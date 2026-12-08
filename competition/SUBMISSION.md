@@ -1,45 +1,47 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: `ft-hf`.
+- Target model: `Qwen/Qwen2.5-Coder-7B-Instruct`.
+- Team lead: @aseembits93.
+- Best-use tracks: none selected.
+- Planned public submission branch: `work`; competition changes are not yet published there.
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+The proposed experiment trains a CUDA coding agent with Halo and graded verifier
+rewards. Mini-swe-agent provides the coding harness, and Harbor evaluates the base
+and trained models with equal budgets. The integration must preserve assistant
+action tokens and their contexts while excluding tool observations from the loss.
+This commit records the track and acknowledgment; implementation is pending.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+No Halo training or evaluation result has been measured. The manifest's result
+fields remain empty.
 
 ## How to reproduce
 
-```bash
-# the one command from run.command in submission.yaml
-```
-
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Training and evaluation commands are pending implementation and verification on
+the participant's H100/H200 hardware. The GPU count and runtime are not measured.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The attribution list is pending the participant's confirmation.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The existing T4 experiment uses a custom trainer and is not a Halo result. The
+Qwen2.5-Coder recipe has not been validated in Halo. Training and evaluation need
+separate task instances; changing input seeds on the same task prompts is
+insufficient to establish that separation.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+Rules read and accepted by @aseembits93, 2026-12-07. The participant confirmed
+acceptance into the competition and reading the Terms and competition README;
+the Dec 13, 11:59 PM PT cutoff; installation of the halo-competition App on the
+private copy under Only select repositories and its periodic recording of pushed
+branches without receipts; the public code and writeup requirements; and the
+four-person limit, including all committers, if working as a team.
