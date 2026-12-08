@@ -22,8 +22,10 @@ The [training pilot](rlvr/TRAINING_PLAN.md) and
 ## Result
 
 Synthetic Halo training, exact checkpoint resume and adapter reload passed on
-the target model. Task fine-tuning and evaluation remain unmeasured; the
-manifest's result fields are empty.
+the target model. The fixed training pilot is collecting episodes; task
+fine-tuning and evaluation remain unmeasured. The manifest's result fields are
+empty. Private [model, dataset and writeup drafts](rlvr/drafts/WRITEUP.md) record
+the method and pending release fields.
 
 ## How to reproduce
 
@@ -33,8 +35,8 @@ under `codecodes123`, with USD 75 total, a USD 70 compute cap and USD 5 reserve.
 All jobs are recorded in [the budget ledger](rlvr/budget.json).
 The [validation record](rlvr/VALIDATION.md) covers confined CUDA execution,
 privacy and cleanup, real mini/Harbor integration, complete training-grader
-fixtures and reference smoke checks. HF marked the last job as timed out while
-the uploaded script record reports exit zero; both are preserved.
+fixtures and reference smoke checks. HF marked the stack validation job as timed
+out while the uploaded script record reports exit zero; both are preserved.
 The [standalone scorer](rlvr/SCORING_REPRODUCTION.md) requires provisioned
 dependencies. Final token-free, fresh-image reproduce commands remain pending.
 

@@ -14,7 +14,7 @@ prompt, inference settings and action budgets used for evaluation.
 Each task has 24 declared cases, eight per family, with two input seeds per case
 (`seed + index` and `seed + index + 7919`), for 48 checks. The decks exercise
 transposed, padded, column-strided and offset views. Backing storage is initialized
-and independently retained so a future grader can reject padding mutations as
+and independently retained so the grader can reject padding mutations as
 well as logical input changes. The trusted references run on CPU using Torch.
 Independent Python integer/neighborhood checks validate them in the CPU tests.
 
@@ -25,10 +25,10 @@ zero and remain in the denominator; unassessed cases remain unassessed.
 Infrastructure errors, duplicate or missing eligible checks, invalid seeds and
 unsupported timing credit are refused.
 
-These are related CUDA skills, not a claim of transfer to an unrelated domain.
+These related CUDA skills test transfer within CUDA programming.
 Integer summation differs mathematically, in dtype and in output from FP32 TopK
-selection. Cross-dilation produces a binary image, not contour points, contour
-ordering, offsets or hierarchy. Morphology is related to image processing and
+selection. Cross-dilation produces a binary image; contour extraction returns
+points, contour ordering, offsets and hierarchy. Morphology is related to image processing and
 may teach useful local-neighborhood reasoning, which should be disclosed.
 The training deck has no exact input shape shared with its corresponding
 evaluation deck and contains no exhaustive 3×3 mask bank. Distinct shapes alone
@@ -49,10 +49,10 @@ the case deck, seed offsets, source/staged-file hashes and a fingerprint. The
 hidden case/reference module and that plan must remain outside the candidate's
 readable endpoint bundle.
 
-GPU grading is not connected yet. Before collection, the reviewed endpoint must
-support one returned tensor, validate dtype/device/shape/contiguity, apply the
-CUDA-only policy guards, compare every output exactly and reject all backing
-storage mutation. It must retain the complete seed ledger for `score_report`.
-Image/framework delegation stays forbidden. No training rollout or paid job has
-been started by this preparation, and no speed reward should be added until its
-independent timing protocol is specified and validated.
+The protected [GPU grader](training_grading.py) passed the complete fixed-fixture
+[validation](VALIDATION.md). It checks the returned tensor's dtype, device,
+shape and contiguity, applies CUDA-only policy guards, compares outputs exactly,
+and checks the complete input backing. It preserves every assessed seed in the
+ledger used by `score_report`. The [fixed pilot](TRAINING_PLAN.md) uses this
+grader. Image/framework delegation stays forbidden; this contract awards no
+speed credit.
