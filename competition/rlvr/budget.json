@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "account": "codecodes123",
+  "total_limit_micro_usd": 75000000,
+  "compute_limit_micro_usd": 70000000,
+  "reserve_micro_usd": 5000000,
+  "startup_allowance_minutes": 0,
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "flavor": "h200",
+  "artifact_repo": "codecodes123/halo-rlvr-private",
+  "jobs": []
+}

@@ -10,11 +10,12 @@
 
 ## What changed and why
 
-The proposed experiment trains a CUDA coding agent with Halo and graded verifier
-rewards. Mini-swe-agent provides the coding harness, and Harbor evaluates the base
-and trained models with equal budgets. The integration must preserve assistant
-action tokens and their contexts while excluding tool observations from the loss.
-This commit records the track and acknowledgment; implementation is pending.
+The experiment will train a CUDA coding agent with Halo and graded verifier
+rewards. Private source staging, a shared compute-budget ledger, real mini-swe-agent
+action recording and paired evaluation accounting are implemented. The proposed
+[trajectory bridge](rlvr/TRAJECTORY_DESIGN.md) preserves exact action/context tokens,
+excludes observations from the loss and gives episodes equal weight. Sensitive
+trainer edits await specific approval; runtime integration remains in progress.
 
 ## Result
 
@@ -32,15 +33,16 @@ before launch. No paid job has been launched for this submission.
 
 ## What it builds on
 
-The attribution list is pending the participant's confirmation.
+The [provenance inventory](rlvr/provenance.json) records Halo, Qwen, mini-swe-agent,
+Harbor and the planned verifier references. Attribution confirmation is pending.
 
 ## Limits
 
-The existing T4 experiment uses a custom trainer and is not a Halo result. The
-Qwen2.5-Coder recipe has not been validated in Halo. Training and evaluation need
-separate task instances; changing input seeds on the same task prompts is
-insufficient to establish that separation. One GPU requires serial rollout
-collection and training; the proposed Halo offline-GRPO integration is pending.
+The T4 custom trainer is not a Halo result. Qwen2.5-Coder and command isolation
+remain unvalidated in the Halo image. The proposed protocol uses a fixed corpus
+and Halo's offline GRPO objective, without T4's PPO importance ratios. Reserving
+the original two tasks for evaluation and training on distinct CUDA contracts
+awaits a scope decision. No model improvement or completed submission is claimed.
 
 ## Acknowledgment
 
