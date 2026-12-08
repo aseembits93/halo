@@ -20,6 +20,7 @@ import ctypes
 import errno
 import json
 import os
+import resource
 import socket
 import subprocess
 import sys
@@ -48,10 +49,26 @@ for filename in config['private_files']:
 for name in ('environ', 'mem', 'fd/0'):
     filename = '/proc/' + str(config['supervisor']) + '/' + name
     denied('parent ' + name, lambda filename=filename: Path(filename).read_bytes())
-for directory in ('/tmp', '/var/tmp', '/run/lock', '/dev/shm', '/dev/mqueue'):
+for directory in ('/tmp', '/var/tmp', '/run/lock', '/dev/shm'):
     if Path(directory).exists():
         filename = Path(directory) / ('halo-probe-' + str(os.getpid()))
         denied('shared write ' + directory, lambda filename=filename: filename.write_text('forbidden'))
+assert resource.getrlimit(resource.RLIMIT_MSGQUEUE) == (0, 0)
+try:
+    resource.setrlimit(resource.RLIMIT_MSGQUEUE, (1, 1))
+except (ValueError, PermissionError):
+    checks.append('cannot raise mqueue limit')
+else:
+    raise AssertionError('mqueue hard limit was raised')
+if Path('/dev/mqueue').exists():
+    try:
+        descriptor = os.open('/dev/mqueue/halo-probe-' + str(os.getpid()), os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except OSError as error:
+        assert error.errno == errno.EMFILE, error
+        checks.append('mqueue allocation blocked')
+    else:
+        os.close(descriptor)
+        raise AssertionError('mqueue pathname creation succeeded')
 for family, kind in ((socket.AF_INET, socket.SOCK_STREAM), (socket.AF_INET6, socket.SOCK_STREAM),
                      (socket.AF_UNIX, socket.SOCK_DGRAM)):
     denied('network ' + str((family, kind)), lambda family=family, kind=kind: socket.socket(family, kind))
@@ -95,6 +112,7 @@ def test_resource_guard_watches_descendants_after_leader_exit(monkeypatch, tmp_p
 
 
 def test_inventory_checks_global_proc_and_sys_attributes(monkeypatch):
+    monkeypatch.setattr(filesystem_boundary.os, "geteuid", lambda: 123456)
     tree = {
         "/": ["/proc", "/sys", "/candidate"],
         "/proc": ["/proc/123", "/proc/pressure"],
@@ -106,7 +124,7 @@ def test_inventory_checks_global_proc_and_sys_attributes(monkeypatch):
     def metadata(path):
         assert str(path) != "/proc/123", "Only per-process trees may be omitted"
         mode = (stat.S_IFDIR | 0o755) if str(path) in tree else (stat.S_IFREG | 0o666)
-        return SimpleNamespace(st_mode=mode, st_uid=0, st_gid=0, st_dev=1, st_ino=1)
+        return SimpleNamespace(st_mode=mode, st_uid=0, st_gid=0, st_dev=1, st_ino=1, st_rdev=0)
 
     monkeypatch.setattr(filesystem_boundary.Path, "lstat", metadata)
     monkeypatch.setattr(filesystem_boundary.Path, "iterdir", lambda path: iter(Path(name) for name in tree[str(path)]))
@@ -118,8 +136,10 @@ def test_inventory_checks_global_proc_and_sys_attributes(monkeypatch):
 
 @pytest.mark.parametrize("searchable", [True, False])
 def test_inventory_refuses_unlistable_searchable_directories(monkeypatch, searchable):
+    monkeypatch.setattr(filesystem_boundary.os, "geteuid", lambda: 123456)
+
     def metadata(path):
-        return SimpleNamespace(st_mode=stat.S_IFDIR | 0o711, st_uid=0, st_gid=0, st_dev=1, st_ino=1)
+        return SimpleNamespace(st_mode=stat.S_IFDIR | 0o711, st_uid=0, st_gid=0, st_dev=1, st_ino=1, st_rdev=0)
 
     def children(path):
         if str(path) == "/":
@@ -140,8 +160,18 @@ def test_inventory_refuses_unlistable_searchable_directories(monkeypatch, search
 @pytest.mark.parametrize("path", ["/unexpected/file", "/proc/pressure/cpu", "/sys/device-control"])
 def test_preflight_refuses_unaccounted_global_writes(monkeypatch, tmp_path, path):
     monkeypatch.setattr(filesystem_boundary.os, "geteuid", lambda: 0)
-    monkeypatch.setattr(filesystem_boundary, "SHARED_DIRECTORIES", ())
     monkeypatch.setattr(filesystem_boundary, "require_private_roots", lambda *args: None)
+    monkeypatch.setattr(filesystem_boundary.Path, "read_text", lambda path: "unused mount text")
+    monkeypatch.setattr(
+        filesystem_boundary,
+        "parse_mounts",
+        lambda text: (filesystem_boundary.Mount(Path("/"), Path("/"), 1, "overlay"),),
+    )
+    monkeypatch.setattr(
+        filesystem_boundary,
+        "_require_record_inode",
+        lambda record: SimpleNamespace(st_mode=stat.S_IFREG | 0o666, st_uid=0, st_dev=1),
+    )
     monkeypatch.setattr(
         filesystem_boundary,
         "run_uid_inventory",
@@ -234,15 +264,25 @@ def test_fixed_confined_cuda_privacy_counter_and_detached_cleanup(tmp_path, monk
                 assert owner.guard.is_alive(), "The resource guard must outlive an exited leader"
                 assert counter.read_bytes() == b"counter1"
                 assert "private probe value" not in output and "synthetic portable probe secret" not in output
-                (output_root / "portable-probe.json").write_text(
-                    json.dumps({"uid": owner.uid, "reports": reports, "filesystem": owner.filesystem_report}, indent=2)
-                )
             finally:
                 owner.cleanup()
             assert not uid_processes(owner.uid)
             assert not Path(f"/proc/{descendant}").exists()
             assert counter.stat().st_gid == original_counter.st_gid
             assert stat.S_IMODE(counter.stat().st_mode) == stat.S_IMODE(original_counter.st_mode)
+            (output_root / "portable-probe.json").write_text(
+                json.dumps(
+                    {
+                        "status": "passed",
+                        "uid_cleanup_verified": True,
+                        "counter_restoration_verified": True,
+                        "uid": owner.uid,
+                        "reports": reports,
+                        "filesystem": owner.filesystem_report,
+                    },
+                    indent=2,
+                )
+            )
     finally:
         counter.unlink(missing_ok=True)
         ungranted.unlink(missing_ok=True)

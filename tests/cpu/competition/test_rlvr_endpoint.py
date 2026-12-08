@@ -180,12 +180,27 @@ def test_launcher_accepts_reserved_high_uid_but_refuses_saved_root(monkeypatch):
     monkeypatch.setattr(launcher.os, "getresuid", lambda: (123456, 123456, 123456))
     monkeypatch.setattr(launcher.os, "getresgid", lambda: (123456, 123456, 123456))
     monkeypatch.setattr(launcher.os, "getgroups", list)
+    monkeypatch.setattr(launcher.resource, "getrlimit", lambda limit: (0, 0))
     monkeypatch.setattr(
         launcher.Path, "read_text", lambda path: "NoNewPrivs: 1\nSeccomp: 2\nCapEff: 0\nCapPrm: 0\nCapAmb: 0"
     )
     launcher.validate_boundary("agent", "submission.py", "deepselect_bench.executor")
     monkeypatch.setattr(launcher.os, "getresuid", lambda: (123456, 123456, 0))
     with pytest.raises(RuntimeError, match="unprivileged UID"):
+        launcher.validate_boundary("agent", "submission.py", "deepselect_bench.executor")
+
+
+@pytest.mark.parametrize("limits", [(0, 1024), (1024, 1024)])
+def test_launcher_requires_irreversible_zero_message_queue_limits(monkeypatch, limits):
+    monkeypatch.setattr(launcher.os, "geteuid", lambda: 123456)
+    monkeypatch.setattr(launcher.os, "getresuid", lambda: (123456, 123456, 123456))
+    monkeypatch.setattr(launcher.os, "getresgid", lambda: (123456, 123456, 123456))
+    monkeypatch.setattr(launcher.os, "getgroups", list)
+    monkeypatch.setattr(
+        launcher.Path, "read_text", lambda path: "NoNewPrivs: 1\nSeccomp: 2\nCapEff: 0\nCapPrm: 0\nCapAmb: 0"
+    )
+    monkeypatch.setattr(launcher.resource, "getrlimit", lambda limit: limits)
+    with pytest.raises(RuntimeError, match="message-queue limits"):
         launcher.validate_boundary("agent", "submission.py", "deepselect_bench.executor")
 
 

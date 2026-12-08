@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from competition.rlvr.sandbox import (
+from competition.rlvr.candidate_processes import (
     build_runtime_environment,
     create_candidate_workspace,
     reserve_candidate_uid,

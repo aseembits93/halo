@@ -63,6 +63,50 @@ left.close()
 right.close()
 """
 
+MQUEUE_PROBE = r"""
+import ctypes, ctypes.util, errno, json, os, resource, stat, sys
+from competition.rlvr.sandbox_worker import apply_prctl, apply_seccomp
+uid, path = json.load(sys.stdin)
+assert path.startswith('/dev/mqueue/halo-limit-probe-')
+directory = os.stat('/dev/mqueue')
+assert directory.st_uid == 0 and directory.st_mode & stat.S_ISVTX
+assert not os.path.lexists(path)
+os.setgroups([])
+os.setresgid(uid, uid, uid)
+os.setresuid(uid, uid, uid)
+resource.setrlimit(resource.RLIMIT_MSGQUEUE, (0, 0))
+apply_prctl(38, 1)
+apply_seccomp()
+try:
+    descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_RDWR, 0o600)
+except OSError as error:
+    assert error.errno == errno.EMFILE, error
+else:
+    os.close(descriptor)
+    raise AssertionError('Ordinary mqueue creation bypassed zero quota')
+assert not os.path.lexists(path)
+try:
+    resource.setrlimit(resource.RLIMIT_MSGQUEUE, (1, 1))
+except ValueError:
+    pass
+except OSError as error:
+    assert error.errno == errno.EPERM
+else:
+    raise AssertionError('Candidate raised its hard message-queue limit')
+assert resource.getrlimit(resource.RLIMIT_MSGQUEUE) == (0, 0)
+libc = ctypes.CDLL(None, use_errno=True)
+libc.syscall.restype = ctypes.c_long
+seccomp = ctypes.CDLL(ctypes.util.find_library('seccomp'))
+seccomp.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+seccomp.seccomp_syscall_resolve_name.restype = ctypes.c_int
+for name in ('mq_open', 'mq_unlink', 'mq_timedsend', 'mq_timedreceive', 'mq_notify', 'mq_getsetattr'):
+    number = seccomp.seccomp_syscall_resolve_name(name.encode())
+    assert number >= 0
+    ctypes.set_errno(0)
+    result = libc.syscall(number, *(ctypes.c_long(-1) for _ in range(5)))
+    assert result == -1 and ctypes.get_errno() == errno.EPERM, (name, result, ctypes.get_errno())
+"""
+
 
 @pytest.mark.parametrize("kind", [socket.SOCK_STREAM, socket.SOCK_SEQPACKET])
 def test_local_ipc_works_but_datagram_and_network_egress_are_denied(kind):
@@ -104,6 +148,36 @@ def test_local_ipc_works_but_datagram_and_network_egress_are_denied(kind):
             if "process" in locals() and process.poll() is None:
                 process.kill()
                 process.wait(timeout=5)
+
+
+def test_mqueue_vfs_creation_and_syscalls_are_denied_with_an_irreversible_zero_limit():
+    if os.environ.get("RLVR_SECCOMP_TESTS") != "1":
+        pytest.skip("Explicit root Linux image test: RLVR_SECCOMP_TESTS=1")
+    assert sys.platform == "linux" and os.geteuid() == 0
+    assert any(
+        line.split()[4] == "/dev/mqueue" and line.split(" - ", 1)[1].split()[0] == "mqueue"
+        for line in Path("/proc/self/mountinfo").read_text().splitlines()
+    )
+    apply_prctl(4, 0)
+    apply_prctl(36, 1)
+    uid = reserve_candidate_uid()
+    path = Path("/dev/mqueue") / ("halo-limit-probe-" + str(uid) + "-" + uuid.uuid4().hex)
+    assert not path.exists()
+    try:
+        result = subprocess.run(
+            [sys.executable, "-c", MQUEUE_PROBE],
+            input=json.dumps([uid, str(path)]),
+            text=True,
+            capture_output=True,
+            timeout=10,
+            check=False,
+            env={"PATH": os.environ["PATH"], "PYTHONPATH": str(Path(__file__).resolve().parents[3])},
+        )
+        assert result.returncode == 0, (result.stdout, result.stderr)
+        assert not path.exists()
+    finally:
+        terminate_uid(uid)
+        path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

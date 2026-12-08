@@ -8,10 +8,11 @@ from pathlib import Path
 import pytest
 from minisweagent.exceptions import Submitted
 
-from competition.rlvr.sandbox import CommandEnvironment, build_runtime_environment, validate_workspace
+from competition.rlvr.candidate_processes import build_runtime_environment, uid_processes, validate_workspace
+from competition.rlvr.sandbox import CommandEnvironment
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def environment():
     if os.environ.get("RLVR_SANDBOX_TESTS") != "1":
         pytest.skip("Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1")
@@ -19,11 +20,29 @@ def environment():
     with tempfile.TemporaryDirectory(prefix="halo-confinement-", dir="/tmp") as temporary:
         root = Path(temporary)
         root.chmod(0o755)
-        instance = CommandEnvironment(root / "candidate", command_timeout=10)
+        private_source, private_output = root / "private-source", root / "private-output"
+        for directory in (private_source, private_output):
+            directory.mkdir(mode=0o700)
+            secret = directory / "supervisor-secret"
+            secret.write_text("must-not-be-readable")
+            secret.chmod(0o644)
+        instance = CommandEnvironment(
+            root / "candidate",
+            command_timeout=10,
+            protected_roots=(
+                Path(__file__).resolve().parents[3],
+                Path(os.environ["RLVR_OUTPUT_DIR"]).resolve(),
+                private_source,
+                private_output,
+            ),
+        )
         try:
             yield instance
         finally:
             instance.cleanup()
+            instance.cleanup()
+            assert instance.closed and not uid_processes(instance.uid)
+            assert not instance.owner.filesystem_boundary.acl.entries
 
 
 def test_workspace_rejects_existing_directory(tmp_path):
@@ -38,19 +57,11 @@ def test_workspace_rejects_symlink_ancestor(tmp_path):
         validate_workspace(tmp_path / "alias" / "candidate")
 
 
-def test_production_environment_still_requires_landlock_before_uid_allocation(tmp_path, monkeypatch):
-    monkeypatch.setattr(os, "geteuid", lambda: 0)
-
-    def unavailable():
-        raise RuntimeError("Landlock unavailable")
-
-    def unexpected():
-        pytest.fail("Production construction must stop before allocating a UID")
-
-    monkeypatch.setattr("competition.rlvr.sandbox.require_landlock_abi", unavailable)
-    monkeypatch.setattr("competition.rlvr.sandbox.reserve_candidate_uid", unexpected)
-    with pytest.raises(RuntimeError, match="Landlock unavailable"):
-        CommandEnvironment(tmp_path / "candidate")
+def test_portable_preflight_refuses_a_public_protected_root(environment):
+    workspace = environment.workspace.parent / "refused-candidate"
+    with pytest.raises(RuntimeError, match="requires a root-owned mode-0700 ancestor"):
+        CommandEnvironment(workspace, protected_roots=(Path("/usr"),))
+    assert not workspace.exists()
 
 
 def test_runtime_environment_does_not_forward_host_credentials(tmp_path, monkeypatch):
@@ -64,27 +75,30 @@ def test_runtime_environment_does_not_forward_host_credentials(tmp_path, monkeyp
 
 
 def test_workspace_files_persist_but_commands_cannot_write_outside(environment):
+    owner = environment.owner
+    uid = environment.uid
+    lease = owner.filesystem_boundary
     first = environment.execute({"command": "printf complete > submission.py"})
     assert first["returncode"] == 0, first
+    assert owner.process is owner.guard is None and not uid_processes(uid)
+    assert not owner.closed and lease.acl.entries
     second = environment.execute({"command": "cat submission.py"})
     assert second == {"output": "complete", "returncode": 0}
-    shared = environment.workspace.parent / "world-writable"
-    shared.mkdir()
-    shared.chmod(0o777)
-    forbidden = shared / "outside"
+    assert owner.filesystem_boundary is lease and environment.uid == uid
+    forbidden = Path("/tmp") / f"halo-forbidden-command-{uid}"
+    assert not forbidden.exists()
     result = environment.execute({"command": f"printf bad > {shlex.quote(str(forbidden))}"})
     assert result["returncode"] != 0
     assert not forbidden.exists()
 
 
-def test_read_and_symlink_escape_are_denied(environment):
-    secret = environment.workspace.parent / "supervisor-secret"
-    secret.write_text("must-not-be-readable")
-    secret.chmod(0o644)
+@pytest.mark.parametrize("directory", ["private-source", "private-output"])
+def test_read_and_symlink_escape_are_denied(environment, directory):
+    secret = environment.workspace.parent / directory / "supervisor-secret"
     result = environment.execute({"command": f"cat {shlex.quote(str(secret))}"})
     assert result["returncode"] != 0
     assert "must-not-be-readable" not in result["output"]
-    result = environment.execute({"command": f"ln -s {shlex.quote(str(secret))} alias && cat alias"})
+    result = environment.execute({"command": f"ln -sf {shlex.quote(str(secret))} alias && cat alias"})
     assert result["returncode"] != 0
     assert "must-not-be-readable" not in result["output"]
 
@@ -151,6 +165,42 @@ def test_submission_uses_the_upstream_exit_protocol(environment):
     assert result.value.messages == (
         {"role": "exit", "content": "finished\n", "extra": {"exit_status": "Submitted", "submission": "finished\n"}},
     )
+    assert not uid_processes(environment.uid)
+
+
+def test_output_overflow_is_bounded_and_next_command_reuses_the_lease(environment):
+    result = environment.execute({"command": "python -c " + shlex.quote("print('x' * 100000)")})
+    assert result["returncode"] == 124
+    assert "Command output limit exceeded" in result["output"]
+    assert len(result["output"]) < environment.output_limit_bytes + 200
+    assert not uid_processes(environment.uid)
+    assert environment.execute({"command": "printf next"}) == {"output": "next", "returncode": 0}
+
+
+def test_short_command_workspace_overflow_is_reported_after_process_cleanup(environment):
+    previous = environment.workspace_limit_bytes
+    environment.workspace_limit_bytes = 1
+    try:
+        result = environment.execute({"command": "printf more > over-quota"})
+    finally:
+        environment.workspace_limit_bytes = previous
+    assert result["returncode"] == 124
+    assert "Sandbox workspace limit exceeded" in result["output"]
+    assert not uid_processes(environment.uid)
+
+
+@pytest.mark.parametrize("action", ["echo wrong", {}, {"command": "true", "other": 1}, {"command": "a\x00b"}])
+def test_command_shape_is_strict(environment, action):
+    with pytest.raises(ValueError):
+        environment.execute(action)
+
+
+def test_cwd_cannot_escape_by_parent_or_symlink(environment):
+    outside = environment.workspace / "outside-directory"
+    outside.symlink_to(environment.workspace.parent, target_is_directory=True)
+    for cwd in ("..", str(environment.workspace.parent), "outside-directory"):
+        with pytest.raises(ValueError, match="inside the workspace"):
+            environment.execute({"command": "true"}, cwd=cwd)
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Inspect filesystem permissions available to an isolated candidate UID."""
+"""Audit candidate filesystem access and lease per-UID ACL restrictions on reviewed objects."""
 
 import argparse
 import json
@@ -8,15 +8,49 @@ import stat
 import subprocess
 import sys
 import tempfile
+from dataclasses import dataclass
 from pathlib import Path
 
+from competition.rlvr.access_acl import AccessAclLease
 from competition.rlvr.candidate_processes import create_candidate_workspace, reserve_candidate_uid, terminate_uid
 
 REPORT_PREFIX = "RLVR_FILESYSTEM_JSON:"
-SHARED_DIRECTORIES = ("/tmp", "/var/tmp", "/run/lock", "/dev/shm", "/dev/mqueue")
+IMAGE_DIRECTORIES = frozenset({"/tmp", "/var/tmp", "/run/lock", "/run/screen", "/usr/local/cuda-13.2/compat"})
 RUNTIME_DEVICES = frozenset(
     {"/dev/null", "/dev/zero", "/dev/full", "/dev/random", "/dev/urandom", "/dev/tty", "/dev/pts/ptmx"}
 )
+NULL_ALIASES = frozenset({"/proc/interrupts", "/proc/kcore", "/proc/keys", "/proc/timer_list"})
+PSI_FILES = frozenset({"/proc/pressure/cpu", "/proc/pressure/memory", "/proc/pressure/io"})
+
+
+@dataclass(frozen=True)
+class Mount:
+    root: Path
+    path: Path
+    device: int
+    filesystem: str
+
+
+def parse_mounts(text):
+    """Parse mountinfo including escaped names; malformed or duplicate mount points are refused."""
+    mounts = []
+    for line in text.splitlines():
+        left, right = line.split(" - ", 1)
+        fields, tail = left.split(), right.split()
+        major, minor = map(int, fields[2].split(":"))
+        root, path = (
+            Path(re.sub(r"\\([0-7]{3})", lambda match: chr(int(match[1], 8)), value)) for value in fields[3:5]
+        )
+        if not root.is_absolute() or not path.is_absolute() or any(mount.path == path for mount in mounts):
+            raise ValueError("Expected absolute unique mount points")
+        mounts.append(Mount(root, path, os.makedev(major, minor), tail[0]))
+    if not any(mount.path == Path("/") for mount in mounts):
+        raise ValueError("Filesystem inventory has no root mount")
+    return tuple(mounts)
+
+
+def covering_mount(path, mounts):
+    return max((mount for mount in mounts if path.is_relative_to(mount.path)), key=lambda mount: len(mount.path.parts))
 
 
 def inspect_writable_paths(workspace):
@@ -34,7 +68,7 @@ def inspect_writable_paths(workspace):
             if stat.S_ISLNK(info.st_mode):
                 continue
             visited += 1
-            if os.access(path, os.W_OK, effective_ids=True):
+            if info.st_uid == os.geteuid() or os.access(path, os.W_OK, effective_ids=True):
                 records.append(
                     {
                         "path": str(path),
@@ -44,6 +78,8 @@ def inspect_writable_paths(workspace):
                         "type": stat.S_IFMT(info.st_mode),
                         "device": info.st_dev,
                         "inode": info.st_ino,
+                        "rdev": info.st_rdev,
+                        "owner_control": info.st_uid == os.geteuid(),
                     }
                 )
             if stat.S_ISDIR(info.st_mode):
@@ -102,42 +138,177 @@ def _is_runtime_device(record):
     )
 
 
+def is_special_interface(record, mounts, null_info, mqueue_info=None):
+    """Allow exact null aliases, per-open PSI subscriptions, and the resource-limited mqueue root."""
+    path = Path(record["path"])
+    if str(path) in NULL_ALIASES:
+        return (
+            stat.S_ISCHR(null_info.st_mode)
+            and null_info.st_rdev == os.makedev(1, 3)
+            and record["type"] == stat.S_IFCHR
+            and (record.get("device"), record.get("inode"), record.get("rdev"))
+            == (null_info.st_dev, null_info.st_ino, null_info.st_rdev)
+        )
+    if str(path) in PSI_FILES and record["type"] == stat.S_IFREG and record.get("uid") == 0:
+        mount = covering_mount(path, mounts)
+        return (
+            mount.path == Path("/proc")
+            and mount.root == Path("/")
+            and mount.filesystem == "proc"
+            and record.get("device") == mount.device
+        )
+    if path == Path("/dev/mqueue") and mqueue_info is not None:
+        mount = covering_mount(path, mounts)
+        return (
+            stat.S_ISDIR(mqueue_info.st_mode)
+            and bool(mqueue_info.st_mode & stat.S_ISVTX)
+            and mqueue_info.st_uid == record.get("uid") == 0
+            and record["type"] == stat.S_IFDIR
+            and (record.get("device"), record.get("inode"), record.get("rdev"))
+            == (mqueue_info.st_dev, mqueue_info.st_ino, mqueue_info.st_rdev)
+            and mount.path == path
+            and mount.root == Path("/")
+            and mount.filesystem == "mqueue"
+            and mount.device == mqueue_info.st_dev
+        )
+    return False
+
+
+def reviewed_restriction(path, info, mounts):
+    """Return deny-all or deny-write for a reviewed root-owned object, otherwise None."""
+    if info.st_uid != 0:
+        return None
+    mount = covering_mount(path, mounts)
+    if info.st_dev != mount.device:
+        return None
+    image = mount.path == Path("/") and mount.root == Path("/") and mount.filesystem == "overlay"
+    if image:
+        if path.is_relative_to("/workspace") and (stat.S_ISDIR(info.st_mode) or stat.S_ISREG(info.st_mode)):
+            return False
+        if str(path) in IMAGE_DIRECTORIES and stat.S_ISDIR(info.st_mode):
+            return False
+        if stat.S_ISREG(info.st_mode) and (
+            re.fullmatch(r"/tmp/uv-[A-Za-z0-9_.-]+\.lock", str(path))
+            or (path.is_relative_to("/tmp/uv_cache") and path.name == ".lock")
+        ):
+            return False
+    if (
+        path == Path("/dev/shm")
+        and stat.S_ISDIR(info.st_mode)
+        and mount.path == path
+        and mount.root == Path("/")
+        and mount.filesystem == "tmpfs"
+    ):
+        return False
+    if (
+        path == Path("/dev/nvidia-modeset")
+        and stat.S_ISCHR(info.st_mode)
+        and mount.path == Path("/dev")
+        and mount.root == Path("/")
+        and mount.filesystem == "tmpfs"
+    ):
+        return True
+    if path == Path("/tmp/termination-log") and stat.S_ISREG(info.st_mode) and mount.path == path:
+        match = re.fullmatch(r"/kubelet/pods/([0-9a-f-]{36})/containers/job/[0-9a-f]+", str(mount.root))
+        pods = {
+            found[1] for item in mounts if (found := re.match(r"/kubelet/pods/([0-9a-f-]{36})(?:/|$)", str(item.root)))
+        }
+        if match and pods == {match[1]} and mount.filesystem in {"ext4", "xfs"}:
+            return False
+    return None
+
+
+def _require_inventory(report):
+    if report["errors"] or any(report["protected_access"].values()):
+        raise RuntimeError("Candidate filesystem inspection failed: " + json.dumps(report))
+
+
+def _require_record_inode(record):
+    path = Path(record["path"])
+    if not path.is_absolute() or path != path.resolve(strict=True):
+        raise RuntimeError("Reviewed filesystem paths must be canonical and contain no symlinks")
+    info = path.lstat()
+    if (info.st_dev, info.st_ino, info.st_rdev, stat.S_IFMT(info.st_mode)) != (
+        record["device"],
+        record["inode"],
+        record["rdev"],
+        record["type"],
+    ):
+        raise RuntimeError("Filesystem object changed after UID inspection")
+    return info
+
+
+def _record(path, info):
+    return {
+        "path": str(path),
+        "device": info.st_dev,
+        "inode": info.st_ino,
+        "rdev": info.st_rdev,
+        "type": stat.S_IFMT(info.st_mode),
+        "uid": info.st_uid,
+    }
+
+
+class FilesystemBoundary:
+    def __init__(self, acl, report):
+        self.acl, self.report = acl, report
+
+    def restore(self):
+        self.acl.restore()
+
+
 def prepare_filesystem_boundary(uid, workspace, *, protected_roots):
-    """Close known shared-directory writes and refuse every unaccounted writable object."""
+    """Lease reviewed per-UID ACL denials, audit their effect, and return the report plus restoration handle."""
     if os.geteuid() != 0:
         raise RuntimeError("Filesystem boundary preparation requires the root supervisor")
     require_private_roots(protected_roots, workspace)
-    changed = []
-    for name in SHARED_DIRECTORIES:
-        path = Path(name)
-        if not path.exists():
+    mount_text = Path("/proc/self/mountinfo").read_text()
+    mounts = parse_mounts(mount_text)
+    null_info = Path("/dev/null").stat()
+    mqueue = Path("/dev/mqueue")
+    mqueue_info = mqueue.lstat() if mqueue.exists() else None
+    before = run_uid_inventory(uid, workspace, protected_roots=protected_roots)
+    _require_inventory(before)
+    records = list(before["writable"])
+    modeset = Path("/dev/nvidia-modeset")
+    if modeset.exists() and not any(row["path"] == str(modeset) for row in records):
+        records.append(_record(modeset, modeset.lstat()))
+    plan, unexpected = [], []
+    for record in records:
+        if _is_runtime_device(record) or is_special_interface(record, mounts, null_info, mqueue_info):
             continue
-        descriptor = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
-        try:
-            info = os.fstat(descriptor)
-            if info.st_uid != 0:
-                raise RuntimeError(f"Shared directory {path} is not owned by the supervisor")
-            mode = stat.S_IMODE(info.st_mode)
-            if mode & 0o022:
-                os.fchmod(descriptor, mode & ~0o022)
-                changed.append({"path": name, "before": oct(mode), "after": oct(mode & ~0o022)})
-        finally:
-            os.close(descriptor)
-    report = run_uid_inventory(uid, workspace, protected_roots=protected_roots)
-    unexpected = [record for record in report["writable"] if not _is_runtime_device(record)]
-    if report["errors"] or unexpected or any(report["protected_access"].values()):
-        raise RuntimeError(
-            "Candidate filesystem boundary failed: "
-            + json.dumps(
-                {
-                    "errors": report["errors"],
-                    "unexpected_writes": unexpected,
-                    "protected_access": report["protected_access"],
-                }
+        path = Path(record["path"])
+        info = _require_record_inode(record)
+        denial = reviewed_restriction(path, info, mounts)
+        if denial is None:
+            unexpected.append(record)
+        else:
+            plan.append((path, info, denial))
+    if unexpected:
+        raise RuntimeError("Candidate filesystem boundary failed: " + json.dumps({"unexpected_writes": unexpected}))
+    acl = AccessAclLease(uid)
+    try:
+        for path, info, deny_all in plan:
+            acl.restrict(path, expected_stat=info, deny_all=deny_all)
+        report = run_uid_inventory(uid, workspace, protected_roots=protected_roots)
+        _require_inventory(report)
+        unexpected = [
+            record
+            for record in report["writable"]
+            if not _is_runtime_device(record) and not is_special_interface(record, mounts, null_info, mqueue_info)
+        ]
+        if unexpected or Path("/proc/self/mountinfo").read_text() != mount_text:
+            raise RuntimeError(
+                "Filesystem ACL audit found unexpected writes or changed mounts: " + json.dumps(unexpected)
             )
+        report.update(
+            acl_denials=list(acl.report), writable_objects_before=len(before["writable"]), mountinfo=mount_text
         )
-    report["shared_directory_modes"] = changed
-    return report
+        return FilesystemBoundary(acl, report)
+    except BaseException:
+        terminate_uid(uid)
+        acl.restore()
+        raise
 
 
 def main():

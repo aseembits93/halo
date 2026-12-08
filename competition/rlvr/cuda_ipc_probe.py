@@ -46,6 +46,8 @@ with socket.socket(fileno=int(sys.argv[1])) as channel:
         import torch
         result['device_count'] = torch.cuda.device_count()
         storage = request['storage']
+        torch.cuda.set_device(storage[0])
+        result['allocator_initialized_before_ipc'] = torch.cuda.is_initialized()
         for index in (1, 4, 6):
             if storage[index] is not None:
                 storage[index] = bytes.fromhex(storage[index])
@@ -113,6 +115,7 @@ def run_worker():
     resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_FSIZE, (32 * 1024**2, 32 * 1024**2))
+    resource.setrlimit(resource.RLIMIT_MSGQUEUE, (0, 0))
     apply_seccomp()
     os.chdir(spec["workspace"])
     os.set_inheritable(spec["fd"], True)

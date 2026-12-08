@@ -38,7 +38,8 @@ required local socket bind. Later hosts lack Landlock support, so generated-code
 execution stays blocked. Stock trainer validation and native Harbor lifecycle
 tests passed. With a complete offline model snapshot, both sampled actions in
 the token audit matched stock Halo exactly. The portable boundary and protected
-training grader are implemented; their runtime validation is pending.
+training grader are implemented. Their runtime checks found writable image
+files and missing initialization in the IPC probe; validation of the fixes is pending.
 
 ## What it builds on
 

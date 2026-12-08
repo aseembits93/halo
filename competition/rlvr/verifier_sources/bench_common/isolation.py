@@ -109,9 +109,12 @@ class IsolatedExecutor:
             }
             if tensor.is_cuda:
                 storage = list(tensor.untyped_storage()._share_cuda_())
-                self.endpoint.grant_cuda_counter(storage[4])
+                if storage[1] is not None and storage[2] > 0:
+                    self.endpoint.grant_cuda_counter(storage[4])
+                elif storage[1] is not None or storage[2] != 0 or tensor.numel() != 0:
+                    raise EndpointInfrastructureError("Invalid zero-byte CUDA input storage")
                 for index in (1, 4, 6):
-                    storage[index] = storage[index].hex()
+                    storage[index] = storage[index].hex() if storage[index] is not None else None
                 storage[7] = False  # Producer synchronization replaces the readiness event.
                 result["storage"] = storage
             elif tensor.device.type == "cpu":

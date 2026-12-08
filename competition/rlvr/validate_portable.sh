@@ -25,4 +25,7 @@ run_phase cpu pytest -m cpu tests/cpu/competition
 run_phase seccomp env RLVR_SECCOMP_TESTS=1 pytest -m cpu tests/cpu/competition/test_rlvr_seccomp.py tests/cpu/competition/test_cuda_ipc_probe.py
 run_phase cuda-ipc python -m competition.rlvr.cuda_ipc_probe
 run_phase portable env RLVR_PORTABLE_TESTS=1 pytest -m cpu tests/cpu/competition/test_rlvr_portable.py
+if [ "$validation_status" -eq 0 ]; then
+    run_phase mini-sandbox env RLVR_SANDBOX_TESTS=1 pytest -m cpu tests/cpu/competition/test_rlvr_sandbox.py
+fi
 exit "$validation_status"

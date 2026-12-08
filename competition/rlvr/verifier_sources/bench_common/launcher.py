@@ -2,6 +2,7 @@
 
 import argparse
 import os
+import resource
 import socket
 import sys
 from importlib import import_module
@@ -38,6 +39,8 @@ def validate_boundary(kind, implementation, executor_module):
         raise RuntimeError("Candidate endpoint requires no-new-privileges and an installed seccomp filter")
     if any(int(fields.get(key, "1"), 16) for key in ("CapEff", "CapPrm", "CapAmb")):
         raise RuntimeError("Candidate endpoint must have no process capabilities")
+    if resource.getrlimit(resource.RLIMIT_MSGQUEUE) != (0, 0):
+        raise RuntimeError("Candidate endpoint requires zero soft and hard POSIX message-queue limits")
 
 
 def main():

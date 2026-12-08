@@ -69,9 +69,10 @@ class CandidateConfinement:
         self.uid = reserve_candidate_uid()
         create_candidate_workspace(self.workspace, self.uid)
         try:
-            self.filesystem_report = prepare_filesystem_boundary(
+            self.filesystem_boundary = prepare_filesystem_boundary(
                 self.uid, self.workspace, protected_roots=protected_roots
             )
+            self.filesystem_report = self.filesystem_boundary.report
         except BaseException:
             terminate_uid(self.uid)
             if not shutil.rmtree.avoids_symlink_attacks:
@@ -80,9 +81,15 @@ class CandidateConfinement:
             self.closed = True
             raise
 
-    def launch(self, argv, *, env, cwd, pass_fds, stdout, stderr):
+    def launch(self, argv, *, env, cwd, pass_fds, stdout, stderr, setup_timeout=None):
         if self.closed or self.process is not None:
-            raise RuntimeError("Confinement instances launch exactly one persistent process")
+            raise RuntimeError("Stop the prior candidate process before launching another")
+        if uid_processes(self.uid):
+            raise RuntimeError("Candidate UID still has processes before a fresh launch")
+        if setup_timeout is not None and (not math.isfinite(setup_timeout) or setup_timeout <= 0):
+            raise ValueError("Setup timeout must be finite and positive")
+        self.stopped.clear()
+        self.violation = None
         if not argv or not all(isinstance(arg, str) and "\x00" not in arg for arg in argv):
             raise ValueError("Expected an explicit executable and string argument list")
         if not Path(argv[0]).is_absolute() or not Path(cwd).resolve().is_relative_to(self.workspace):
@@ -136,11 +143,14 @@ class CandidateConfinement:
             ready_write = None
             with selectors.DefaultSelector() as selector:
                 selector.register(ready_read, selectors.EVENT_READ)
-                deadline = time.monotonic() + min(30, self.command_timeout)
+                setup_limit = min(30, self.command_timeout, setup_timeout if setup_timeout is not None else math.inf)
+                deadline = time.monotonic() + setup_limit
                 ready = b""
                 while True:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0 or not selector.select(remaining):
+                        if setup_timeout is not None and setup_limit == setup_timeout:
+                            raise TimeoutError("Candidate command budget expired during setup")
                         raise RuntimeError("Candidate privilege-drop/exec setup did not complete")
                     chunk = os.read(ready_read, 2)
                     if not chunk:
@@ -189,7 +199,8 @@ class CandidateConfinement:
             if descriptor is not None:
                 os.close(descriptor)
 
-    def cleanup(self):
+    def stop_process(self):
+        """Reap every UID process while retaining the workspace and filesystem lease."""
         self.stopped.set()
         if self.guard is not None:
             self.guard.join(timeout=10)
@@ -197,17 +208,25 @@ class CandidateConfinement:
                 raise RuntimeError("Candidate resource inspection did not stop; abort this job")
         if self.process is not None and self.process.poll() is None:
             self.process.kill()
-        terminate_uid(self.uid)
         if self.process is not None:
             self.process.wait(timeout=5)
+        terminate_uid(self.uid)
+        self.process = None
+        self.guard = None
+        if self.inspection_error is not None:
+            raise RuntimeError("Candidate resource inspection failed; abort this job") from self.inspection_error
+
+    def cleanup(self):
+        if self.closed:
+            return
+        self.stop_process()
         for descriptor, gid, mode in self.grants.values():
             os.fchown(descriptor, 0, gid)
             os.fchmod(descriptor, mode)
             os.close(descriptor)
         self.grants.clear()
+        self.filesystem_boundary.restore()
         self.closed = True
-        if self.inspection_error is not None:
-            raise RuntimeError("Candidate resource inspection failed; abort this job") from self.inspection_error
 
     def _guard_resources(self):
         try:

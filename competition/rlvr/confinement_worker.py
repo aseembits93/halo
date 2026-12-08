@@ -19,6 +19,7 @@ def main():
     resource.setrlimit(resource.RLIMIT_NPROC, (request["process_limit"], request["process_limit"]))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_FSIZE, (request["file_limit_bytes"], request["file_limit_bytes"]))
+    resource.setrlimit(resource.RLIMIT_MSGQUEUE, (0, 0))
     apply_seccomp()
     os.chdir(request["cwd"])
     with open("/dev/null", "rb") as feed:

@@ -5,7 +5,6 @@ import json
 import math
 import os
 import shlex
-import subprocess
 import sys
 import tempfile
 import time
@@ -15,14 +14,9 @@ from minisweagent.exceptions import Submitted
 
 from competition.rlvr.candidate_processes import (
     build_runtime_environment,
-    create_candidate_workspace,
-    reserve_candidate_uid,
-    terminate_uid,
-    uid_processes,
-    validate_workspace,
     workspace_usage,
 )
-from competition.rlvr.sandbox_worker import RUNTIME_READ_PATHS, apply_prctl, require_landlock_abi
+from competition.rlvr.confinement import CandidateConfinement
 
 CUDA_PROBE = r'''
 import json
@@ -65,27 +59,24 @@ class CommandEnvironment:
         workspace_limit_bytes: int = 4 * 1024**3,
         file_limit_bytes: int = 512 * 1024**2,
         output_limit_bytes: int = 65536,
+        protected_roots: tuple[Path, ...] | None = None,
     ):
-        if os.geteuid() != 0:
-            raise RuntimeError("The command sandbox requires root to allocate and drop a dedicated UID")
-        self.landlock_abi = require_landlock_abi()
-        self.workspace = Path(workspace)
-        validate_workspace(self.workspace)
-        protected = [Path(__file__).resolve().parents[2], Path.home()]
-        protected += [
-            Path(os.environ[name]).resolve() for name in ("RLVR_OUTPUT_DIR", "HF_HOME") if os.environ.get(name)
-        ]
-        readable = [Path(path).resolve() for path in RUNTIME_READ_PATHS if Path(path).exists()]
-        for private in protected:
-            if private.is_relative_to(self.workspace) or any(private.is_relative_to(path) for path in readable):
-                raise ValueError(
-                    f"Protected path {private} would be readable; move source, outputs, and credentials outside runtime roots"
-                )
-        if not math.isfinite(command_timeout) or command_timeout <= 0:
-            raise ValueError("Command timeout must be finite and positive")
-        for value in (process_limit, memory_limit_bytes, workspace_limit_bytes, file_limit_bytes, output_limit_bytes):
-            if type(value) is not int or value <= 0:
-                raise ValueError("Sandbox resource limits must be positive integers")
+        if type(output_limit_bytes) is not int or output_limit_bytes <= 0:
+            raise ValueError("Sandbox output limit must be a positive integer")
+        if protected_roots is None:
+            protected_roots = (Path(__file__).resolve().parents[2], Path.home()) + tuple(
+                Path(os.environ[name]).resolve() for name in ("RLVR_OUTPUT_DIR", "HF_HOME") if os.environ.get(name)
+            )
+        self.owner = CandidateConfinement(
+            workspace,
+            protected_roots=protected_roots,
+            command_timeout=command_timeout,
+            process_limit=process_limit,
+            memory_limit_bytes=memory_limit_bytes,
+            workspace_limit_bytes=workspace_limit_bytes,
+            file_limit_bytes=file_limit_bytes,
+        )
+        self.workspace, self.uid = self.owner.workspace, self.owner.uid
         self.command_timeout = command_timeout
         self.process_limit = process_limit
         self.memory_limit_bytes = memory_limit_bytes
@@ -93,11 +84,6 @@ class CommandEnvironment:
         self.file_limit_bytes = file_limit_bytes
         self.output_limit_bytes = output_limit_bytes
         self.closed = False
-        apply_prctl(4, 0)  # PR_SET_DUMPABLE: the supervisor may hold private verifier state.
-        apply_prctl(36, 1)  # PR_SET_CHILD_SUBREAPER: adopt detached grandchildren for reaping.
-        os.close(os.pidfd_open(os.getpid()))
-        self.uid = reserve_candidate_uid()
-        create_candidate_workspace(self.workspace, self.uid)
         self.environment = build_runtime_environment(self.workspace)
 
     def get_template_vars(self, **kwargs):
@@ -105,8 +91,7 @@ class CommandEnvironment:
 
     def serialize(self):
         return {
-            "type": "landlock-seccomp",
-            "landlock_abi": self.landlock_abi,
+            "type": "uid-acl-seccomp",
             "workspace": str(self.workspace),
             "command_timeout": self.command_timeout,
             "process_limit": self.process_limit,
@@ -122,96 +107,80 @@ class CommandEnvironment:
         action = action["command"]
         if not isinstance(action, str) or "\x00" in action:
             raise ValueError("Command must be a string without NUL bytes")
-        limit = self.command_timeout if timeout is None else min(self.command_timeout, timeout)
-        if not math.isfinite(limit) or limit <= 0:
+        if timeout is not None and (type(timeout) not in (float, int) or not math.isfinite(timeout) or timeout <= 0):
             raise ValueError("Command timeout must be finite and positive")
+        limit = self.command_timeout if timeout is None else min(self.command_timeout, timeout)
+        if not isinstance(cwd, str) or "\x00" in cwd:
+            raise ValueError("Command cwd must be a string without NUL bytes")
         directory = (self.workspace / cwd).resolve(strict=True) if cwd else self.workspace
-        if not directory.is_relative_to(self.workspace):
-            raise ValueError("Command cwd must remain inside the workspace")
-        ready_read, ready_write = os.pipe()
-        spec = {
-            "uid": self.uid,
-            "workspace": str(self.workspace),
-            "cwd": str(directory),
-            "action": action,
-            "environment": self.environment,
-            "process_limit": self.process_limit,
-            "file_limit_bytes": self.file_limit_bytes,
-            "ready_fd": ready_write,
-        }
+        if not directory.is_relative_to(self.workspace) or not directory.is_dir():
+            raise ValueError("Command cwd must be a directory inside the workspace")
         reason = None
         child = None
-        try:
-            with tempfile.TemporaryFile() as log, tempfile.TemporaryFile() as feed:
-                feed.write(json.dumps(spec).encode())
-                feed.seek(0)
-                child = subprocess.Popen(
-                    [sys.executable, str(Path(__file__).with_name("sandbox_worker.py"))],
-                    stdin=feed,
+        with tempfile.TemporaryFile() as log:
+            deadline = time.monotonic() + limit
+            try:
+                child = self.owner.launch(
+                    ["/bin/bash", "-c", action],
+                    env=self.environment,
+                    cwd=directory,
+                    pass_fds=(),
                     stdout=log,
                     stderr=log,
-                    close_fds=True,
-                    pass_fds=(ready_write,),
-                    start_new_session=True,
-                    env={"PATH": self.environment["PATH"], "LANG": "C.UTF-8"},
+                    setup_timeout=limit,
                 )
-                os.close(ready_write)
-                ready_write = None
-                deadline = time.monotonic() + limit
                 while child.poll() is None:
                     if time.monotonic() >= deadline:
                         reason = "Command timed out"
                         break
-                    if sum(size for _, size in uid_processes(self.uid)) > self.memory_limit_bytes:
-                        reason = "Sandbox memory limit exceeded"
+                    if os.fstat(log.fileno()).st_size > self.output_limit_bytes:
+                        reason = "Command output limit exceeded"
                         break
-                    try:
-                        if workspace_usage(self.workspace) > self.workspace_limit_bytes:
-                            reason = "Sandbox workspace limit exceeded"
-                            break
-                    except RuntimeError as error:
-                        reason = str(error)
+                    if self.owner.violation:
                         break
                     time.sleep(0.05)
-                if child.poll() is None:
-                    child.kill()
-                child.wait(timeout=5)
-                terminate_uid(self.uid)
-                marker = os.read(ready_read, 1)
-                log.seek(0, os.SEEK_END)
-                length = log.tell()
-                log.seek(0)
-                output = log.read(self.output_limit_bytes).decode("utf-8", errors="replace")
-                if length > self.output_limit_bytes:
-                    output += "\n[command output truncated]"
-                if marker != b"1":
-                    raise RuntimeError(f"Sandbox setup failed before command execution: {output}")
-                if reason:
-                    output += f"\n{reason}"
-                result = {"output": output, "returncode": 124 if reason else child.returncode}
-                lines = output.lstrip().splitlines(keepends=True)
-                if lines and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and result["returncode"] == 0:
-                    submission = "".join(lines[1:])
-                    raise Submitted(
-                        {
-                            "role": "exit",
-                            "content": submission,
-                            "extra": {"exit_status": "Submitted", "submission": submission},
-                        }
-                    )
-                return result
-        finally:
-            if ready_write is not None:
-                os.close(ready_write)
-            os.close(ready_read)
-            if child is not None and child.poll() is None:
-                child.kill()
-                child.wait(timeout=5)
-            terminate_uid(self.uid)
+            except TimeoutError:
+                reason = "Command timed out during sandbox setup"
+            except BaseException:
+                self.closed = True
+                raise
+            finally:
+                try:
+                    self.owner.stop_process()
+                except BaseException:
+                    self.closed = True
+                    raise
+                self.closed = self.closed or self.owner.closed
+            reason = self.owner.violation or reason
+            try:
+                if workspace_usage(self.workspace) > self.workspace_limit_bytes:
+                    reason = "Sandbox workspace limit exceeded"
+            except RuntimeError as error:
+                reason = str(error)
+            length = os.fstat(log.fileno()).st_size
+            log.seek(0)
+            output = log.read(self.output_limit_bytes).decode("utf-8", errors="replace")
+            if length > self.output_limit_bytes:
+                reason = reason or "Command output limit exceeded"
+                output += "\n[command output truncated]"
+            if reason:
+                output += f"\n{reason}"
+            result = {"output": output, "returncode": 124 if reason else child.returncode}
+            lines = output.lstrip().splitlines(keepends=True)
+            if lines and lines[0].strip() == "COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" and result["returncode"] == 0:
+                submission = "".join(lines[1:])
+                raise Submitted(
+                    {
+                        "role": "exit",
+                        "content": submission,
+                        "extra": {"exit_status": "Submitted", "submission": submission},
+                    }
+                )
+            return result
 
     def cleanup(self):
-        terminate_uid(self.uid)
         self.closed = True
+        self.owner.cleanup()
 
 
 def main():

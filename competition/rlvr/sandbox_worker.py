@@ -165,6 +165,12 @@ def apply_seccomp(*, _diagnostic_deny_bind=False):
         "msgsnd",
         "msgrcv",
         "msgctl",
+        "mq_open",
+        "mq_unlink",
+        "mq_timedsend",
+        "mq_timedreceive",
+        "mq_notify",
+        "mq_getsetattr",
         "semget",
         "semop",
         "semtimedop",
@@ -224,6 +230,7 @@ def main():
     resource.setrlimit(resource.RLIMIT_NPROC, (spec["process_limit"], spec["process_limit"]))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_FSIZE, (spec["file_limit_bytes"], spec["file_limit_bytes"]))
+    resource.setrlimit(resource.RLIMIT_MSGQUEUE, (0, 0))
     apply_seccomp()
     apply_landlock(workspace)
     os.chdir(spec["cwd"])
