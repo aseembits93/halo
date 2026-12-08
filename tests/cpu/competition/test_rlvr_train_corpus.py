@@ -214,3 +214,7 @@ def test_timeout_preserves_command_and_terminates_stock_process_group(monkeypatc
     assert signals == [(54321, signal.SIGTERM)] and command == original
     assert json.loads((tmp_path / "train-command.json").read_text())["command"] == command
     assert (tmp_path / "train.log").exists()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

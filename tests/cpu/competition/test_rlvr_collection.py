@@ -271,3 +271,7 @@ def test_collection_refuses_generation_until_protected_grader_provider_validates
         collection.run(config)
     assert state["episodes"] == []
     assert (Path(config["output_directory"]) / "incomplete.json").exists()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

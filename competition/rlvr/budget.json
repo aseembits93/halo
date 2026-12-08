@@ -21,7 +21,7 @@
       "cancel_at_unix": 1796695978.856003,
       "job_id": "6b1761ceee3e16bc21b38c53",
       "url": "https://huggingface.co/jobs/codecodes123/6b1761ceee3e16bc21b38c53",
-      "observed_at": "2026-12-08T03:24:53.191844+00:00",
+      "observed_at": "2026-12-08T03:48:47.157894+00:00",
       "provider_created_at": "2026-12-08T01:47:58.916000+00:00",
       "observed_wall_minutes_upper_bound": 10,
       "charged_upper_bound_micro_usd": 833330
@@ -38,7 +38,7 @@
       "cancel_at_unix": 1796697547.7010062,
       "job_id": "6b176597d4e4160c761f32a5",
       "url": "https://huggingface.co/jobs/codecodes123/6b176597d4e4160c761f32a5",
-      "observed_at": "2026-12-08T03:24:53.191888+00:00",
+      "observed_at": "2026-12-08T03:48:47.157926+00:00",
       "provider_created_at": "2026-12-08T02:04:07.765000+00:00",
       "observed_wall_minutes_upper_bound": 1,
       "charged_upper_bound_micro_usd": 83333
@@ -55,7 +55,7 @@
       "cancel_at_unix": 1796697750.9037728,
       "job_id": "6b176662d4e4160c761f3a18",
       "url": "https://huggingface.co/jobs/codecodes123/6b176662d4e4160c761f3a18",
-      "observed_at": "2026-12-08T03:24:53.191896+00:00",
+      "observed_at": "2026-12-08T03:48:47.157933+00:00",
       "provider_created_at": "2026-12-08T02:07:30.966000+00:00",
       "observed_wall_minutes_upper_bound": 2,
       "charged_upper_bound_micro_usd": 166666
@@ -72,7 +72,7 @@
       "cancel_at_unix": 1796698154.617151,
       "job_id": "6b1767f6d4e4160c761f44a7",
       "url": "https://huggingface.co/jobs/codecodes123/6b1767f6d4e4160c761f44a7",
-      "observed_at": "2026-12-08T03:24:53.191903+00:00",
+      "observed_at": "2026-12-08T03:48:47.157940+00:00",
       "provider_created_at": "2026-12-08T02:14:14.678000+00:00",
       "observed_wall_minutes_upper_bound": 1,
       "charged_upper_bound_micro_usd": 83333
@@ -89,7 +89,7 @@
       "cancel_at_unix": 1796698447.5462751,
       "job_id": "6b17691bd4e4160c761f4ca0",
       "url": "https://huggingface.co/jobs/codecodes123/6b17691bd4e4160c761f4ca0",
-      "observed_at": "2026-12-08T03:24:53.191910+00:00",
+      "observed_at": "2026-12-08T03:48:47.157945+00:00",
       "provider_created_at": "2026-12-08T02:19:07.606000+00:00",
       "observed_wall_minutes_upper_bound": 4,
       "charged_upper_bound_micro_usd": 333332
@@ -106,7 +106,7 @@
       "cancel_at_unix": 1796698693.500088,
       "job_id": "6b176d95d4e4160c761f6ce8",
       "url": "https://huggingface.co/jobs/codecodes123/6b176d95d4e4160c761f6ce8",
-      "observed_at": "2026-12-08T03:24:53.191917+00:00",
+      "observed_at": "2026-12-08T03:48:47.157951+00:00",
       "provider_created_at": "2026-12-08T02:38:13.562000+00:00",
       "observed_wall_minutes_upper_bound": 3,
       "charged_upper_bound_micro_usd": 249999
@@ -123,7 +123,7 @@
       "cancel_at_unix": 1796699341.037924,
       "job_id": "6b17701dd4e4160c761f7e31",
       "url": "https://huggingface.co/jobs/codecodes123/6b17701dd4e4160c761f7e31",
-      "observed_at": "2026-12-08T03:24:53.191924+00:00",
+      "observed_at": "2026-12-08T03:48:47.157957+00:00",
       "provider_created_at": "2026-12-08T02:49:01.114000+00:00",
       "observed_wall_minutes_upper_bound": 3,
       "charged_upper_bound_micro_usd": 249999
@@ -140,7 +140,7 @@
       "cancel_at_unix": 1796700141.303817,
       "job_id": "6b17733dee3e16bc21b418c9",
       "url": "https://huggingface.co/jobs/codecodes123/6b17733dee3e16bc21b418c9",
-      "observed_at": "2026-12-08T03:24:53.191929+00:00",
+      "observed_at": "2026-12-08T03:48:47.157962+00:00",
       "provider_created_at": "2026-12-08T03:02:21.369000+00:00",
       "observed_wall_minutes_upper_bound": 2,
       "charged_upper_bound_micro_usd": 166666
@@ -157,10 +157,27 @@
       "cancel_at_unix": 1796701401.972727,
       "job_id": "6b17782aee3e16bc21b44902",
       "url": "https://huggingface.co/jobs/codecodes123/6b17782aee3e16bc21b44902",
-      "observed_at": "2026-12-08T03:24:53.191934+00:00",
+      "observed_at": "2026-12-08T03:48:47.157968+00:00",
       "provider_created_at": "2026-12-08T03:23:22.037000+00:00",
       "observed_wall_minutes_upper_bound": 2,
       "charged_upper_bound_micro_usd": 166666
+    },
+    {
+      "reservation_id": "34e6b0cf847b4cee9a378635ae60e1ea",
+      "source_revision": "7fea58fd7a3a59401277956e9bec3708c7816c28",
+      "reserved_micro_usd": 1666660,
+      "rate_micro_usd_per_minute": 83333,
+      "timeout_minutes": 20,
+      "startup_allowance_minutes": 0,
+      "submitted_at_unix": 1796701029.238954,
+      "stage": "ERROR",
+      "cancel_at_unix": 1796702229.238954,
+      "job_id": "6b177b65ee3e16bc21b46457",
+      "url": "https://huggingface.co/jobs/codecodes123/6b177b65ee3e16bc21b46457",
+      "observed_at": "2026-12-08T03:48:47.157974+00:00",
+      "provider_created_at": "2026-12-08T03:37:09.300000+00:00",
+      "observed_wall_minutes_upper_bound": 12,
+      "charged_upper_bound_micro_usd": 999996
     }
   ]
 }

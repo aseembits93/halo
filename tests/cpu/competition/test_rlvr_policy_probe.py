@@ -80,3 +80,7 @@ def test_probe_reports_suffix_insertions_and_deletions():
     assert inserted["mismatch_count"] == removed["mismatch_count"] == 1
     assert inserted["mismatches"] == [{"position": 1, "sampled": None, "retokenized": 2}]
     assert removed["mismatches"] == [{"position": 1, "sampled": 2, "retokenized": None}]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

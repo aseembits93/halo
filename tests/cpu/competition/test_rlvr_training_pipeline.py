@@ -268,3 +268,7 @@ def test_forced_cleanup_error_aborts_before_next_candidate_or_training(configure
     with pytest.raises(pipeline.UnverifiedPhaseCleanup):
         pipeline.run(configured, phase_runner=forced)
     assert calls == ["prepare"]
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

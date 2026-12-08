@@ -208,7 +208,7 @@ def test_task_staging_preserves_original_archives_and_declares_native_bridge(tmp
         assert report["tasks"][task] == metadata
         assert report["files"][f"{task}/original_instruction.md"] == metadata["original_instruction_sha256"]
         assert report["files"][f"{task}/instruction.md"] == metadata["instruction_sha256"]
-        assert "exit 2" in (staged / "tests/test.sh").read_text()
+        assert "exit 2" in (staged / "tests" / "test.sh").read_text()
         assert not any((staged / name).exists() for name in ("cases.py", "reference.py", "reward.txt"))
     with pytest.raises(FileExistsError):
         stage_tasks(output)

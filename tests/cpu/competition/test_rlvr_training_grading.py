@@ -291,3 +291,7 @@ def test_worker_infrastructure_failure_produces_no_reward(monkeypatch, tmp_path)
         grading.grade_training_submission(request)
     assert json.loads((episode / "grading/infrastructure.json").read_text())["status"] == "unresolved"
     assert not (episode / "grading/response.json").exists()
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

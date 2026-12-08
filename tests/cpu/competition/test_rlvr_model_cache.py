@@ -31,3 +31,7 @@ def test_complete_public_prefetch_repairs_incomplete_offline_snapshot(monkeypatc
     online = model_cache.pinned_snapshot(tmp_path, local_files_only=False)
     assert cached == repository
     assert model_cache.pinned_snapshot(tmp_path, local_files_only=True) == online
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

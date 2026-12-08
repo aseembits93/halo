@@ -200,3 +200,7 @@ def test_fixed_probe_invokes_only_the_six_pinned_full_decks_and_restores_gate(mo
     assert report["status"] == "passed" and report["production_endpoint_enabled"] is False
     assert not report["model_prompts_created"] and not report["training_corpus_created"]
     assert probe.isolation.ENDPOINT_READY is False
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))
