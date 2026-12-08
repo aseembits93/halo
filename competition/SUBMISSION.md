@@ -33,12 +33,14 @@ repository-write permissions, and prepaid billing are verified. Recheck pricing
 before launch. A bounded H200 runtime/test job is recorded in
 [the budget ledger](rlvr/budget.json). The tokenization return-type fix passed its
 rerun. CUDA initialization inside confinement then failed; fixed diagnostic
-probes will identify the restriction. Stock trainer validation remains pending.
+probes will identify the restriction. A later host lacked Landlock support;
+generated-code execution stays blocked there. Stock trainer validation is pending.
 
 ## What it builds on
 
 The [provenance inventory](rlvr/provenance.json) records Halo, Qwen, mini-swe-agent,
-Harbor and the planned verifier references. Attribution confirmation is pending.
+Harbor and the verifier references. The original complete verifier and task
+sources are privately ported; attribution confirmation remains pending.
 
 ## Limits
 

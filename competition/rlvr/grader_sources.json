@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "source_repository": "https://github.com/aseembits93/final-diffuselabs",
+  "source_revision": "d10fbfc1f0aa69b39f095973ac82700f1852cf74",
+  "reuse": "Private adaptation authorized; attribution and publication license confirmation remains pending before public release.",
+  "upstream_license": "No repository license file found at this revision.",
+  "status": "port in progress; endpoint integration and in-image validation pending",
+  "files": [
+    {
+      "source": "rlvr/Dockerfile.t4",
+      "source_sha256": "f616b3310ce9bd38b97880ff63e67b82bfddc382d77a80c835c73a6d09d45475",
+      "destination": null,
+      "role": "original reference dependency versions and runtime provenance"
+    },
+    {
+      "source": "rlvr/family_rewards.py",
+      "source_sha256": "33b869fca8e83fa1594e9f3c2352ff546baeb32c1e8a8f4d503486f615b4f1f8",
+      "destination": "competition/rlvr/verifier_sources/bench_common/family_rewards.py",
+      "role": "trusted supervisor and reward protocol"
+    },
+    {
+      "source": "rlvr/graded_transport.py",
+      "source_sha256": "dbb1f7ac260565f3d915a12bc4397999c61ae2518c55d00b7b5f8b9f48dcb994",
+      "destination": null,
+      "role": "checked patch specification applied to the isolated executors and workers"
+    },
+    {
+      "source": "rlvr/graded_worker.py",
+      "source_sha256": "0847cfd9d8e1766b2ab79856256d08ae7681626c29634fd5ff604ece024a5add",
+      "destination": "competition/rlvr/verifier_sources/bench_common/graded_worker.py",
+      "role": "trusted supervisor and reward protocol"
+    },
+    {
+      "source": "rlvr/harbor_verifier.py",
+      "source_sha256": "31a8c3399512fbbf40e3eee4b25dec682c6bec741142114a27e3dae79845f050",
+      "destination": null,
+      "role": "invalid-artifact sentinel and protected publication contract"
+    },
+    {
+      "source": "rlvr/jetson_transport/__init__.py",
+      "source_sha256": "50bf110a766c4b81442b7d4c9b4348918e660a16869dfb46ea9f108f776db459",
+      "destination": null,
+      "role": "checked replace helper used during porting only; no Jetson transport copied"
+    },
+    {
+      "source": "rlvr/rewards.py",
+      "source_sha256": "4c580d769e23ca95da4708baf82b2440209dfa2beaba093fb0d8a8c5df5357b7",
+      "destination": "competition/rlvr/verifier_sources/bench_common/rlvr_rewards.py",
+      "role": "trusted supervisor and reward protocol"
+    },
+    {
+      "source": "tasks/deepselect-topk/environment/starter.py",
+      "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+      "destination": "competition/rlvr/task_sources/deepselect-topk/environment/starter.py.txt",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/deepselect-topk/instruction.md",
+      "source_sha256": "70b3b418acb050cb9600fac8483bcbd45d2ac5ae240ebdd03ec0a7bd7f79311b",
+      "destination": "competition/rlvr/task_sources/deepselect-topk/instruction.md",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/deepselect-topk/task.toml",
+      "source_sha256": "ed1564b226dcc6486db299b473f290b09ec5fbeebef365e7a223886f676ea736",
+      "destination": "competition/rlvr/task_sources/deepselect-topk/original_task.toml",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/__init__.py",
+      "source_sha256": "9967ced8dc88fa0167b3524bfcbee28153ca4198d4d2ce0bb0dd3c96baf49130",
+      "destination": "competition/rlvr/verifier_sources/bench_common/__init__.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/isolation.py",
+      "source_sha256": "edb5dfe41d5b580c7a354588bedb307eaef489a2279df1477719deac32f34927",
+      "destination": "competition/rlvr/verifier_sources/bench_common/isolation.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/launcher.py",
+      "source_sha256": "39fff35c380d8e47ae5f05514da9e046b5d1b0272c60de725fdfda8123204619",
+      "destination": "competition/rlvr/verifier_sources/bench_common/launcher.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/policy.py",
+      "source_sha256": "358c21fe7511fad3bde2984a71f6ad5b67b659bf82253bab990cfb0bdf80efd4",
+      "destination": "competition/rlvr/verifier_sources/bench_common/policy.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/reporting.py",
+      "source_sha256": "1d5f39aa75557d5cd51377205c763e64f5a1b18e95c29cea943981531787407f",
+      "destination": "competition/rlvr/verifier_sources/bench_common/reporting.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/tensors.py",
+      "source_sha256": "7daae838c417bf2decfc39b55efcf65d6fbef6c842174fa9d0e0d8123562b0a0",
+      "destination": "competition/rlvr/verifier_sources/bench_common/tensors.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/bench_common/wire.py",
+      "source_sha256": "1a185b207f60248c5b5d0ae92bb0585f987e5992fc4fc22a1950225fb317dd5a",
+      "destination": "competition/rlvr/verifier_sources/bench_common/wire.py",
+      "role": "shared transport; endpoint subset only may be exposed"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/__init__.py",
+      "source_sha256": "7a3ed0ef93905112357166cffa7df3582ef79a42cd73178afe48db0807420c8e",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/__init__.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/cases.py",
+      "source_sha256": "694f92cb63754bc485198c442476261aa9effc4d5a7875619c31e997e8d186b5",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/cases.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/executor.py",
+      "source_sha256": "bf0b49b56a0fee6bce7f057067fd7cce0c3400260726f56553cc55c9f3219dc5",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/executor.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/inputs.py",
+      "source_sha256": "03e38b7430fe7a4f10243636b701b5c68da2061cbcaa90166810199daa34e90c",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/inputs.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/isolation.py",
+      "source_sha256": "0c0baf1ff536cc5c402ad225b44ab10f2a716274ca5b6335a818e57567533abd",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/isolation.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/policy.py",
+      "source_sha256": "84338292a84a7746bb30e64267ae7fe976bf95f260e4478531729f4e8c251deb",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/policy.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/reference.py",
+      "source_sha256": "ec6ca6568c9f1dc75ddf966553db22820dd82a9f1ccf0e6d8484b73cfc652555",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/reference.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/reward.py",
+      "source_sha256": "ab7e0cb699818449e795091c0c9d01f5d76a3c82c03e77442ec06ed9b000867c",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/reward.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/verify.py",
+      "source_sha256": "b3628d460bcdad2f8b47a65458e8c17805d0e3db06aae634feed813305cdf8e4",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/verify.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/deepselect-topk/tests/deepselect_bench/worker.py",
+      "source_sha256": "647ba3775696622e596b56c1d6bcdccba64279670a2d4c0ce12630ec549acc49",
+      "destination": "competition/rlvr/verifier_sources/deepselect_bench/worker.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/environment/starter.py",
+      "source_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+      "destination": "competition/rlvr/task_sources/opencv-contours/environment/starter.py.txt",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/opencv-contours/instruction.md",
+      "source_sha256": "bb9727cf396c2c7a121af0247b71bc44f18cfa109210f1cd3b55fa44195319aa",
+      "destination": "competition/rlvr/task_sources/opencv-contours/instruction.md",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/opencv-contours/task.toml",
+      "source_sha256": "e493e9a4d8e5021aa1092c76796b407e23e7ef77775df8af11561df37b8e2886",
+      "destination": "competition/rlvr/task_sources/opencv-contours/original_task.toml",
+      "role": "exact task source for staging and provenance"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/__init__.py",
+      "source_sha256": "fbd0740341e3eba7bb8d9eb565b32dbf5b03a3111ecfec2cff725aaaee489d6f",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/__init__.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/cases.py",
+      "source_sha256": "c485255ea222bef703d057ab317caaa8e3807048c8d71d7c421dd92c03b3118a",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/cases.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/executor.py",
+      "source_sha256": "4c842b4c6ea493ef02b868860578437bfe7cafc90b42bef2d691edda142c5a28",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/executor.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/isolation.py",
+      "source_sha256": "cc68172138533e00fe85da89578b4561dd03776cc8b5219c25647c2a3671f747",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/isolation.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/policy.py",
+      "source_sha256": "ac4a3e4aee1fa563eda539d1d05bbc4184dec92aadf1fca9bb3dbd35df334cb9",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/policy.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/reference.py",
+      "source_sha256": "29755ee244f8faec5602312a721bd80b228a5f217e9e3d9b09c4263e76fabfa5",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/reference.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/reward.py",
+      "source_sha256": "bca02a3fa4a7fe4b5d4dab6ca2d3d47db5fdf3b3b18785130f272daeeed244fe",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/reward.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/verify.py",
+      "source_sha256": "56b9f29cec834f345538f938fc9c38444633cbba29c10958427d8acfbd2d1cf7",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/verify.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    },
+    {
+      "source": "tasks/opencv-contours/tests/contour_bench/worker.py",
+      "source_sha256": "16e0581d40be9f0073e24528cf93c594a285a48d99862c287fe91fa29824e567",
+      "destination": "competition/rlvr/verifier_sources/contour_bench/worker.py",
+      "role": "task protocol; cases and references are supervisor-only"
+    }
+  ],
+  "adaptations": [
+    "Applied the original graded_transport complete-deck request-error and post-error mutation checks.",
+    "One identical bench_common copy serves both tasks.",
+    "Imports, logging, dictionary syntax and formatting follow Halo conventions; case data and reward arithmetic are unchanged.",
+    "family_rewards uses the copied rlvr_rewards and reporting modules.",
+    "Original launcher is disabled until reviewed HF Jobs UID/Landlock/seccomp endpoint integration.",
+    "Original task.toml is archived; staging derives native Harbor configuration and preserves instruction/starter bytes."
+  ],
+  "reference_wheels": [
+    {
+      "package": "flashinfer-python",
+      "version": "0.7.6",
+      "filename": "flashinfer_python-0.7.6-py3-none-any.whl",
+      "sha256": "09384212478e110c8fa8c3bdf858d964f6182b7ea5d5ad5cd5f93dfba5e2dd6c"
+    },
+    {
+      "package": "opencv-python-headless",
+      "version": "4.12.0.88",
+      "filename": "opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "236c8df54a90f4d02076e6f9c1cc763d794542e886c576a6fee46ec8ff75a7a9"
+    },
+    {
+      "package": "numpy",
+      "version": "2.2.6",
+      "filename": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
+    }
+  ]
+}

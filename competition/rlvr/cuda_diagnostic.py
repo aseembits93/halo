@@ -194,12 +194,28 @@ def main():
     directory = destination.with_suffix("")
     directory.mkdir(parents=True, exist_ok=False)
     report = {
-        "landlock_abi": require_landlock_abi(),
-        "devices": device_inventory(),
+        "uname": dict(zip(("sysname", "nodename", "release", "version", "machine"), os.uname(), strict=True)),
+        "landlock_abi": None,
+        "capability_failure": None,
+        "comparisons_not_run": True,
+        "devices": [],
         "runtime_environment": {key: os.environ[key] for key in RUNTIME_ENVIRONMENT if key in os.environ},
         "strace": shutil.which("strace"),
         "results": [],
     }
+    destination.write_text(json.dumps(report, indent=2) + "\n")
+    try:
+        report["landlock_abi"] = require_landlock_abi()
+    except (RuntimeError, OSError) as error:
+        report["capability_failure"] = {"type": type(error).__name__, "message": str(error)}
+        destination.write_text(json.dumps(report, indent=2) + "\n")
+        sys.stdout.write(
+            json.dumps({key: report[key] for key in ("uname", "capability_failure", "comparisons_not_run")}) + "\n"
+        )
+        return 0
+    report["devices"] = device_inventory()
+    report["comparisons_not_run"] = False
+    destination.write_text(json.dumps(report, indent=2) + "\n")
     for mode in MODES:
         result = run_mode(mode, directory, args.timeout, trace=None)
         record_result(report, result, destination)

@@ -119,6 +119,7 @@ def build_report(scratch):
     if checks["torch_cuda"].get("returncode") != 0:
         failures.append("PyTorch cannot initialize CUDA")
     return {
+        "uname": dict(zip(("sysname", "nodename", "release", "version", "machine"), os.uname(), strict=True)),
         "uid": os.getuid(),
         "gid": os.getgid(),
         "scratch": str(scratch.resolve()),
