@@ -157,9 +157,17 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Preparation only. The participant confirmed the competition acknowledgment and ft-hf track on 2026-12-07. H100/H200 access, the attribution list, training recipe, public artifacts, and measurements are pending."
+notes: "Preparation only. The participant confirmed the competition acknowledgment and ft-hf track on 2026-12-07. Compute is limited to one GPU on Hugging Face Jobs under codecodes123 and USD 75 total. The current hardware listing offers H200 at USD 5/hour; the plan reserves USD 5 and caps cumulative compute charges at USD 70. Target-account authentication, attribution, the training recipe, public artifacts, and measurements are pending."
 limitations: "The existing T4 experiment uses a custom trainer and is not a Halo result. The Qwen2.5-Coder recipe has not been validated in Halo. Separate training and evaluation task instances are required before measuring improvement."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "Qwen/Qwen2.5-Coder-7B-Instruct"}
+extra:
+  model: "Qwen/Qwen2.5-Coder-7B-Instruct"
+  hf_namespace: "codecodes123"
+  target_hardware: "One H200 on Hugging Face Jobs; account availability pending verification"
+  total_budget_usd: "75"
+  compute_budget_usd: "70"
+  quoted_gpu_hourly_rate_usd: "5"
+  planned_gpu_hour_ceiling: "14 cumulative hours at the quoted rate; recheck pricing before launch"
+  training_path: "Serial rollout collection and Halo offline GRPO; multi-turn adapter pending implementation"

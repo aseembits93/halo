@@ -23,8 +23,11 @@ fields remain empty.
 
 ## How to reproduce
 
-Training and evaluation commands are pending implementation and verification on
-the participant's H100/H200 hardware. The GPU count and runtime are not measured.
+Training and evaluation commands are pending implementation. The target is one
+H200 on Hugging Face Jobs under `codecodes123`, with a total budget of USD 75.
+The current listing quotes USD 5/hour. The plan caps cumulative compute charges
+at USD 70 and reserves USD 5 for other costs; account access and pricing must be
+verified before launch. No paid job has been launched for this submission.
 
 ## What it builds on
 
@@ -35,7 +38,8 @@ The attribution list is pending the participant's confirmation.
 The existing T4 experiment uses a custom trainer and is not a Halo result. The
 Qwen2.5-Coder recipe has not been validated in Halo. Training and evaluation need
 separate task instances; changing input seeds on the same task prompts is
-insufficient to establish that separation.
+insufficient to establish that separation. One GPU requires serial rollout
+collection and training; the proposed Halo offline-GRPO integration is pending.
 
 ## Acknowledgment
 
