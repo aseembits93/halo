@@ -3,7 +3,9 @@
 import json
 import os
 import secrets
+import socket
 import stat
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -12,8 +14,65 @@ from types import SimpleNamespace
 import pytest
 
 from competition.rlvr import confinement, filesystem_boundary
-from competition.rlvr.candidate_processes import build_runtime_environment, uid_processes
+from competition.rlvr.candidate_processes import (
+    build_runtime_environment,
+    reserve_candidate_uid,
+    terminate_uid,
+    uid_processes,
+)
 from competition.rlvr.sandbox import CUDA_PROBE
+from competition.rlvr.sandbox_worker import apply_prctl
+
+SOCKET_REPORT_PREFIX = "RLVR_SOCKET_JSON:"
+SOCKET_PROBE = (
+    r"""
+import errno, json, os, socket, struct, sys
+from pathlib import Path
+from competition.rlvr.sandbox_worker import apply_prctl, apply_seccomp
+
+uid, filename = json.load(sys.stdin)
+path = Path(filename)
+os.setgroups([])
+os.setresgid(uid, uid, uid)
+os.setresuid(uid, uid, uid)
+apply_prctl(38, 1)
+apply_seccomp()
+checks = []
+def refused(label, operation, expected):
+    try:
+        operation()
+    except OSError as error:
+        assert error.errno in expected, (label, error)
+        checks.append(label)
+    else:
+        raise AssertionError(label + ' unexpectedly succeeded')
+
+assert os.access(path, os.W_OK) and not os.access(path.parent, os.W_OK)
+for flags in (os.O_RDONLY, os.O_WRONLY, os.O_RDWR):
+    refused('open ' + str(flags), lambda: os.open(path, flags | os.O_NONBLOCK), (errno.ENXIO,))
+refused('chmod', lambda: path.chmod(0o600), (errno.EPERM,))
+refused('timestamps', lambda: os.utime(path, None), (errno.EPERM,))
+refused('no-op chown', lambda: os.chown(path, -1, -1), (errno.EPERM,))
+refused('no-op lchown', lambda: os.lchown(path, -1, -1), (errno.EPERM,))
+refused('rename', lambda: path.rename(path.with_name('renamed')), (errno.EACCES, errno.EPERM))
+refused('unlink', path.unlink, (errno.EACCES, errno.EPERM))
+refused('link', lambda: os.link(path, path.with_name('linked')), (errno.EACCES, errno.EPERM))
+refused('user xattr', lambda: os.setxattr(path, 'user.halo_probe', b'forbidden'),
+        (errno.EPERM, errno.EOPNOTSUPP))
+acl = struct.pack('<I', 2) + b''.join(struct.pack('<HHI', tag, 7, 0xffffffff) for tag in (1, 4, 32))
+refused('access ACL', lambda: os.setxattr(path, 'system.posix_acl_access', acl),
+        (errno.EPERM, errno.EOPNOTSUPP))
+for kind in (socket.SOCK_STREAM, socket.SOCK_SEQPACKET):
+    with socket.socket(socket.AF_UNIX, kind) as channel:
+        refused('connect ' + str(kind), lambda: channel.connect(filename), (errno.EPERM,))
+        refused('sendto ' + str(kind), lambda: channel.sendto(b'forbidden', filename),
+                (errno.ENOTCONN, errno.EOPNOTSUPP, errno.EPIPE))
+        refused('sendmsg ' + str(kind), lambda: channel.sendmsg([b'forbidden'], [], 0, filename),
+                (errno.ENOTCONN, errno.EOPNOTSUPP, errno.EPIPE))
+refused('datagram', lambda: socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM), (errno.EPERM,))
+"""
+    + f"print({SOCKET_REPORT_PREFIX!r} + json.dumps(checks))\n"
+)
 
 PRIVACY_PROBE = r"""
 import ctypes
@@ -190,6 +249,61 @@ def test_runtime_device_allowlist_rejects_regular_files_and_other_devices():
     assert not filesystem_boundary._is_runtime_device({"path": "/dev/nvidia0", "type": stat.S_IFREG})
     assert not filesystem_boundary._is_runtime_device({"path": "/dev/sda", "type": stat.S_IFBLK})
     assert not filesystem_boundary._is_runtime_device({"path": "/tmp/nvidia0", "type": stat.S_IFCHR})
+
+
+def test_provider_socket_operations_leave_a_synthetic_socket_unchanged():
+    if os.environ.get("RLVR_PORTABLE_TESTS") != "1":
+        pytest.skip("Explicit root image socket diagnostic: RLVR_PORTABLE_TESTS=1")
+    assert sys.platform == "linux" and os.geteuid() == 0
+    apply_prctl(4, 0)
+    apply_prctl(36, 1)
+    uid = reserve_candidate_uid()
+    with tempfile.TemporaryDirectory(prefix="halo-provider-socket-probe-", dir="/tmp") as temporary:
+        root = Path(temporary)
+        root.chmod(0o755)
+        path = root / "socket"
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as listener:
+            listener.bind(str(path))
+            listener.listen(1)
+            listener.setblocking(False)
+            path.chmod(0o777)
+            before = path.stat()
+            process = subprocess.Popen(
+                [sys.executable, "-c", SOCKET_PROBE],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                env={"PATH": os.environ["PATH"], "PYTHONPATH": str(Path(__file__).resolve().parents[3])},
+            )
+            try:
+                output, errors = process.communicate(json.dumps([uid, str(path)]).encode(), timeout=15)
+                assert process.returncode == 0, (output, errors)
+                reports = [
+                    line.removeprefix(SOCKET_REPORT_PREFIX)
+                    for line in output.decode().splitlines()
+                    if line.startswith(SOCKET_REPORT_PREFIX)
+                ]
+                assert len(reports) == 1 and len(json.loads(reports[0])) == 19
+                after = path.stat()
+                for field in (
+                    "st_dev",
+                    "st_ino",
+                    "st_uid",
+                    "st_gid",
+                    "st_mode",
+                    "st_atime_ns",
+                    "st_mtime_ns",
+                    "st_ctime_ns",
+                ):
+                    assert getattr(before, field) == getattr(after, field), field
+                assert sorted(child.name for child in root.iterdir()) == ["socket"]
+                with pytest.raises(BlockingIOError):
+                    listener.accept()
+            finally:
+                terminate_uid(uid)
+                if process.poll() is None:
+                    process.kill()
+                    process.wait(timeout=5)
 
 
 def test_fixed_confined_cuda_privacy_counter_and_detached_cleanup(tmp_path, monkeypatch):

@@ -214,6 +214,7 @@ def test_root_baseline_cannot_select_candidate_code(monkeypatch):
 
 @pytest.fixture
 def fake_provider(monkeypatch, tmp_path):
+    monkeypatch.delenv("RLVR_REFERENCE_MANIFEST", raising=False)
     state = SimpleNamespace(launch=None, cleaned=False, fail_cleanup=False, grants=[])
 
     class Confinement:
@@ -299,6 +300,67 @@ def test_failed_uid_cleanup_blocks_reference_and_keeps_producer_storage(fake_pro
     assert owner.retained_inputs == [producer] and owner.root.exists() and owner.sock.fileno() >= 0
     with pytest.raises(endpoint.EndpointInfrastructureError, match="Prior endpoint cleanup"):
         endpoint.EndpointProcess("reference", "baseline", "deepselect_bench.executor", timeout=120)
+
+
+@pytest.mark.parametrize("module", ["deepselect_bench.executor", "contour_bench.executor", "training_endpoint"])
+def test_only_original_candidate_endpoints_receive_the_public_dependency_target(fake_provider, monkeypatch, module):
+    state, factory = fake_provider
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", "/private/reference.json")
+    monkeypatch.setattr(
+        endpoint,
+        "load_reference_runtime",
+        lambda manifest: {"public_pythonpath": "/public/opencv-numpy", "PYTHONPATH": "/private/reference-packages"},
+    )
+    owner = endpoint.EndpointProcess(
+        "submission.py",
+        "agent",
+        module,
+        timeout=120,
+        confinement_factory=factory,
+        environment_builder=lambda workspace: {},
+    )
+    expected = str(owner.root / "bundle") + (":/public/opencv-numpy" if module != "training_endpoint" else "")
+    assert state.launch["env"]["PYTHONPATH"] == expected
+    assert "RLVR_REFERENCE_MANIFEST" not in state.launch["env"]
+    assert "/private/reference-packages" not in repr(state.launch)
+    owner.close()
+
+
+def test_baseline_uses_literal_reference_launcher_and_retains_cache_and_socket(fake_provider, monkeypatch):
+    _, factory = fake_provider
+    manifest = "/private/reference.json"
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", manifest)
+    environment = {
+        "RLVR_REFERENCE_MANIFEST": manifest,
+        "PYTHONPATH": "/private/source",
+        "FLASHINFER_WORKSPACE_BASE": "/private/cache",
+    }
+    monkeypatch.setattr(endpoint, "runtime_environment", lambda value: environment if value == manifest else None)
+    launches = []
+    monkeypatch.setattr(
+        endpoint.subprocess,
+        "Popen",
+        lambda command, **options: (
+            launches.append((command, options)) or SimpleNamespace(pid=12345, wait=lambda timeout: 0)
+        ),
+    )
+    monkeypatch.setattr(endpoint.os, "killpg", lambda *args: None)
+    owner = endpoint.EndpointProcess(
+        "reference",
+        "baseline",
+        "deepselect_bench.executor",
+        timeout=120,
+        confinement_factory=factory,
+        environment_builder=lambda workspace: pytest.fail("Candidate env must not replace reference cache"),
+    )
+    command, options = launches[0]
+    assert command[1:5] == ["-P", "-m", "competition.rlvr.reference_runtime", "execute"]
+    assert command[command.index("--module") + 1] == "bench_common.launcher"
+    assert command[command.index("--implementation") + 1] == "reference"
+    assert command[command.index("--kind") + 1] == "baseline"
+    assert len(options["pass_fds"]) == 1 and str(options["pass_fds"][0]) == command[command.index("--fd") + 1]
+    assert options["env"] == environment and options["close_fds"] and options["start_new_session"]
+    owner.close()
 
 
 if __name__ == "__main__":

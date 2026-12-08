@@ -7,4 +7,5 @@ set -euo pipefail
 reference_target="${HF_HOME%/}/../reference-packages"
 export RLVR_REFERENCE_MANIFEST="$RLVR_OUTPUT_DIR/reference-runtime.json"
 python -m competition.rlvr.reference_runtime install --target "$reference_target" --output "$RLVR_OUTPUT_DIR"
+python -m competition.rlvr.reference_runtime install-public --target "${RLVR_PUBLIC_PYTHON_TARGET:-/tmp/halo-public-opencv}" --output "$RLVR_OUTPUT_DIR"
 python -m competition.rlvr.reference_runtime preflight --output "$RLVR_OUTPUT_DIR/reference-preflight" --timeout 1800 "$@"

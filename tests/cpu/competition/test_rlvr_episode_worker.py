@@ -46,11 +46,13 @@ def episode_request(tmp_path):
 
 @pytest.fixture
 def runtime(monkeypatch):
+    monkeypatch.delenv("RLVR_REFERENCE_MANIFEST", raising=False)
     state = {"cleaned": False, "identity_calls": 0}
 
     class Environment:
-        def __init__(self, path, command_timeout):
+        def __init__(self, path, command_timeout, public_pythonpath=None):
             self.path, self.command_timeout, self.uid = path, command_timeout, os.geteuid()
+            state["public_pythonpath"] = public_pythonpath
             path.mkdir(exist_ok=False)
 
         def cleanup(self):
@@ -130,6 +132,38 @@ def test_infrastructure_error_cleans_workspace_and_does_not_create_a_scored_epis
 def test_task_sources_in_runtime_readable_roots_are_refused(episode_request, runtime):
     episode_request["task_directory"] = "/usr/hidden-grader"
     with pytest.raises(ValueError, match="runtime-readable"):
+        worker.run_request(episode_request)
+    assert runtime["identity_calls"] == 0
+
+
+@pytest.mark.parametrize("public", [None, "/tmp/pinned-public-opencv"])
+def test_reference_handoff_exposes_only_public_self_test_packages(episode_request, runtime, monkeypatch, public):
+    task = worker.Path(episode_request["task_directory"]) / "rlvr.json"
+    metadata = json.loads(task.read_text())
+    metadata["task_id"] = episode_request["task_id"] = "opencv-contours"
+    task.write_text(json.dumps(metadata))
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", "/private/reference-runtime.json")
+    monkeypatch.setattr(
+        worker,
+        "load_reference_runtime",
+        lambda path: {
+            "public_pythonpath": public,
+            "PYTHONPATH": "/private/grader-packages",
+            "FLASHINFER_WORKSPACE_BASE": "/private/jit-cache",
+        },
+    )
+    if public is None:
+        with pytest.raises(RuntimeError, match="self-tests require"):
+            worker.run_request(episode_request)
+        assert runtime["identity_calls"] == 0
+    else:
+        worker.run_request(episode_request)
+        assert runtime["public_pythonpath"] == public
+
+
+def test_training_episodes_refuse_reference_package_handoff(episode_request, runtime, monkeypatch):
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", "/private/reference-runtime.json")
+    with pytest.raises(ValueError, match="reserved for the original"):
         worker.run_request(episode_request)
     assert runtime["identity_calls"] == 0
 

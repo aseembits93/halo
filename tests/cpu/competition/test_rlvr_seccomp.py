@@ -99,7 +99,11 @@ libc.syscall.restype = ctypes.c_long
 seccomp = ctypes.CDLL(ctypes.util.find_library('seccomp'))
 seccomp.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
 seccomp.seccomp_syscall_resolve_name.restype = ctypes.c_int
-for name in ('mq_open', 'mq_unlink', 'mq_timedsend', 'mq_timedreceive', 'mq_notify', 'mq_getsetattr'):
+for name in (
+    'mq_open', 'mq_unlink', 'mq_timedsend', 'mq_timedreceive', 'mq_notify', 'mq_getsetattr',
+    'utime', 'utimes', 'futimesat', 'utimensat',
+    'chown', 'lchown', 'fchown', 'fchownat',
+):
     number = seccomp.seccomp_syscall_resolve_name(name.encode())
     assert number >= 0
     ctypes.set_errno(0)

@@ -14,6 +14,7 @@ from competition.rlvr.grading import grade_submission
 from competition.rlvr.mini_agent import EpisodeBudget, run_episode
 from competition.rlvr.policy import InferenceSettings, SubprocessPolicy
 from competition.rlvr.policy_config import COMMAND_TIMEOUT_SECONDS, IDENTITY_TIMEOUT_SECONDS
+from competition.rlvr.reference_runtime import load_reference_runtime
 from competition.rlvr.sandbox import CommandEnvironment
 from competition.rlvr.sandbox_worker import RUNTIME_READ_PATHS
 from competition.rlvr.submissions import capture_submission
@@ -76,12 +77,26 @@ def collect_episode(request: dict) -> dict:
     if any(task.resolve().is_relative_to(Path(path).resolve()) for path in RUNTIME_READ_PATHS):
         raise ValueError("Task sources must be outside sandbox runtime-readable roots")
     metadata, instruction, starter = load_task(task, request["task_id"])
+    public_pythonpath = None
+    manifest = os.environ.get("RLVR_REFERENCE_MANIFEST")
+    if request["task_id"] in {"deepselect-topk", "opencv-contours"} and not manifest:
+        raise RuntimeError("Original evaluation tasks require a validated reference runtime manifest")
+    if manifest:
+        if request["task_id"] not in {"deepselect-topk", "opencv-contours"}:
+            raise ValueError("Reference packages are reserved for the original evaluation tasks")
+        public_pythonpath = load_reference_runtime(manifest)["public_pythonpath"]
+        if public_pythonpath is None:
+            raise RuntimeError("Original task self-tests require the pinned public OpenCV and NumPy target")
     # Keep this path constant across serial episodes so a task group's initial prompts are identical.
     instruction = instruction.replace("/app/submission.py", str(workspace / "submission.py"))
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     policy = SubprocessPolicy(settings, output / "policy")
     identity = policy.identify(time.monotonic() + IDENTITY_TIMEOUT_SECONDS)
-    environment = CommandEnvironment(workspace, command_timeout=min(COMMAND_TIMEOUT_SECONDS, budget.wall_seconds))
+    environment = CommandEnvironment(
+        workspace,
+        command_timeout=min(COMMAND_TIMEOUT_SECONDS, budget.wall_seconds),
+        public_pythonpath=public_pythonpath,
+    )
     cleaned = False
     try:
         submission = workspace / "submission.py"

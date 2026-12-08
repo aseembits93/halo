@@ -4,13 +4,16 @@ import hashlib
 import json
 import tomllib
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
-from competition.rlvr import grading
+from competition.rlvr import grading, staging
 from competition.rlvr.staging import (
+    CONTOUR_RUNTIME_REPLACEMENT,
     REWARD_PROMPT_VERSION,
     REWARD_REPLACEMENTS,
+    RUNTIME_PROMPT_VERSION,
     SOURCE_ROOT,
     TASKS,
     derive_instruction,
@@ -219,6 +222,65 @@ def test_separate_policy_arms_receive_identical_derived_prompts(tmp_path):
         assert (tmp_path / "base" / task / "instruction.md").read_bytes() == (
             tmp_path / "trained" / task / "instruction.md"
         ).read_bytes()
+
+
+def test_public_runtime_adapts_only_declared_versions_and_preserves_archives(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        staging,
+        "load_reference_runtime",
+        lambda manifest: {
+            "public_pythonpath": "/public/opencv-numpy",
+            "record": {"manifest_sha256": "verified-manifest"},
+        },
+    )
+    output = tmp_path / "tasks"
+    report = stage_tasks(output, reference_manifest=tmp_path / "reference.json")
+    assert report["reference_manifest_sha256"] == "verified-manifest"
+    for task in TASKS:
+        original = (SOURCE_ROOT / task / "instruction.md").read_bytes()
+        derived = (output / task / "instruction.md").read_bytes()
+        assert (output / task / "original_instruction.md").read_bytes() == original
+        assert report["tasks"][task]["runtime_adaptation"] == RUNTIME_PROMPT_VERSION
+        if task == "opencv-contours":
+            before, after = (part.encode() for part in CONTOUR_RUNTIME_REPLACEMENT)
+            assert derived.count(after) == 1 and before not in derived
+            derived = derived.replace(after, before, 1)
+        assert derived == derive_instruction(task, original)
+
+
+def test_staging_refuses_to_promise_missing_public_self_test_dependencies(tmp_path, monkeypatch):
+    monkeypatch.setattr(staging, "load_reference_runtime", lambda manifest: {"public_pythonpath": None})
+    output = tmp_path / "tasks"
+    with pytest.raises(ValueError, match="public OpenCV"):
+        stage_tasks(output, reference_manifest=tmp_path / "reference.json")
+    assert not output.exists()
+
+
+def test_grader_activates_dependencies_in_a_fresh_fixed_launcher_without_seed_in_argv(tmp_path, monkeypatch):
+    manifest = str(tmp_path / "reference.json")
+    environment = {
+        "RLVR_REFERENCE_MANIFEST": manifest,
+        "PYTHONPATH": "/private/source",
+        "FLASHINFER_WORKSPACE_BASE": "/private/cache",
+    }
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", manifest)
+    monkeypatch.setattr(grading, "runtime_environment", lambda value: environment if value == manifest else None)
+    launches = []
+    monkeypatch.setattr(
+        grading.subprocess,
+        "Popen",
+        lambda command, **options: (
+            launches.append((command, options)) or SimpleNamespace(wait=lambda timeout: 0, poll=lambda: 0)
+        ),
+    )
+    submission = tmp_path / "submission.py"
+    grading._run_grader("deepselect-topk", 987654321, submission, tmp_path)
+    command, options = launches[0]
+    assert command[1:5] == ["-P", "-m", "competition.rlvr.reference_runtime", "grade"]
+    assert "987654321" not in " ".join(command) and str(submission) not in command
+    assert options["env"] == environment
+    request = load_request(tmp_path / "request.json", TOTALS)
+    assert request.seed == 987654321 and request.implementation == str(submission)
 
 
 @pytest.fixture

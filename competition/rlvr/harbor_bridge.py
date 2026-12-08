@@ -34,6 +34,7 @@ from competition.rlvr.policy_config import (
     clean_environment,
     settings_fingerprint,
 )
+from competition.rlvr.reference_runtime import load_reference_runtime
 
 HARBOR_VERSION = "0.27.0"
 TERMINATION_GRACE_SECONDS = 20
@@ -128,6 +129,7 @@ class HaloEnvironment(BaseEnvironment):
             raise ValueError("Worker trials require a new workspace and cannot build an image")
         self.control.mkdir(mode=0o700, exist_ok=False)
         (self.control / "home").mkdir(mode=0o700)
+        (self.control / "home" / "hf").mkdir(mode=0o700)
         self.started = True
 
     async def stop(self, delete: bool):
@@ -147,6 +149,12 @@ class HaloEnvironment(BaseEnvironment):
             raise RuntimeError("Grading cannot precede the completed episode")
         request_path, output_path = (self.control / f"{operation}-{name}.json" for name in ("request", "response"))
         request_path.write_text(json.dumps({**self.request, "operation": operation}, allow_nan=False) + "\n")
+        environment = {
+            **clean_environment(InferenceSettings(**self.request["policy"]), self.control / "home"),
+            "RLVR_OUTPUT_DIR": self.request["output_directory"],
+        }
+        if manifest := os.environ.get("RLVR_REFERENCE_MANIFEST"):
+            environment["RLVR_REFERENCE_MANIFEST"] = load_reference_runtime(manifest)["RLVR_REFERENCE_MANIFEST"]
         with (self.control / f"{operation}.log").open("wb") as log:
             self.process = await asyncio.create_subprocess_exec(
                 self.halo_python,
@@ -157,10 +165,7 @@ class HaloEnvironment(BaseEnvironment):
                 "--output",
                 str(output_path),
                 cwd=Path(__file__).resolve().parents[2],
-                env={
-                    **clean_environment(InferenceSettings(**self.request["policy"]), self.control / "home"),
-                    "RLVR_OUTPUT_DIR": self.request["output_directory"],
-                },
+                env=environment,
                 stdin=asyncio.subprocess.DEVNULL,
                 stdout=log,
                 stderr=asyncio.subprocess.STDOUT,

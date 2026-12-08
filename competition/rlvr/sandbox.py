@@ -5,6 +5,7 @@ import json
 import math
 import os
 import shlex
+import stat
 import sys
 import tempfile
 import time
@@ -60,13 +61,29 @@ class CommandEnvironment:
         file_limit_bytes: int = 512 * 1024**2,
         output_limit_bytes: int = 65536,
         protected_roots: tuple[Path, ...] | None = None,
+        public_pythonpath: str | None = None,
     ):
         if type(output_limit_bytes) is not int or output_limit_bytes <= 0:
             raise ValueError("Sandbox output limit must be a positive integer")
+        if public_pythonpath is not None:
+            path = Path(public_pythonpath)
+            if (
+                not path.is_absolute()
+                or path != path.resolve()
+                or not path.is_dir()
+                or path.stat().st_uid != 0
+                or stat.S_IMODE(path.stat().st_mode) != 0o555
+                or os.pathsep in public_pythonpath
+            ):
+                raise ValueError("Public Python packages require a canonical root-owned read-only directory")
         if protected_roots is None:
             protected_roots = (Path(__file__).resolve().parents[2], Path.home()) + tuple(
                 Path(os.environ[name]).resolve() for name in ("RLVR_OUTPUT_DIR", "HF_HOME") if os.environ.get(name)
             )
+        if public_pythonpath is not None and any(
+            Path(public_pythonpath).is_relative_to(root) for root in protected_roots
+        ):
+            raise ValueError("Public Python packages cannot expose protected roots")
         self.owner = CandidateConfinement(
             workspace,
             protected_roots=protected_roots,
@@ -85,6 +102,8 @@ class CommandEnvironment:
         self.output_limit_bytes = output_limit_bytes
         self.closed = False
         self.environment = build_runtime_environment(self.workspace)
+        if public_pythonpath is not None:
+            self.environment["PYTHONPATH"] = public_pythonpath
 
     def get_template_vars(self, **kwargs):
         return {"cwd": str(self.workspace), "working_dir": str(self.workspace), **kwargs}

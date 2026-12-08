@@ -119,6 +119,14 @@ def apply_seccomp(*, _diagnostic_deny_bind=False):
         raise RuntimeError("seccomp_init failed")
     denied = (
         "connect",
+        "utime",
+        "utimes",
+        "futimesat",
+        "utimensat",
+        "chown",
+        "lchown",
+        "fchown",
+        "fchownat",
         "ptrace",
         "process_vm_readv",
         "process_vm_writev",

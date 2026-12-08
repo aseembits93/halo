@@ -26,20 +26,17 @@ manifest's result fields are empty.
 
 ## How to reproduce
 
-Training and evaluation commands are pending implementation. The target is one
+Training and evaluation commands await runtime validation. The target is one
 H200 on Hugging Face Jobs under `codecodes123`, with a total budget of USD 75.
 The current listing quotes USD 5/hour. The plan caps cumulative compute charges
 at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
 repository-write permissions, and prepaid billing are verified. Recheck pricing
-before launch. A bounded H200 runtime/test job is recorded in
-[the budget ledger](rlvr/budget.json). The tokenization return-type fix passed its
-rerun. CUDA initializes under a dedicated UID; the seccomp filter blocks a
-required local socket bind. Later hosts lack Landlock support, so generated-code
-execution stays blocked. Stock trainer validation and native Harbor lifecycle
-tests passed. With a complete offline model snapshot, both sampled actions in
-the token audit matched stock Halo exactly. The portable boundary and protected
-training grader are implemented. Their runtime checks found writable image
-files and missing initialization in the IPC probe; validation of the fixes is pending.
+before launch. All jobs are recorded in [the budget ledger](rlvr/budget.json).
+Stock trainer validation and native Harbor lifecycle tests passed. Both sampled
+actions in the token audit matched stock Halo exactly. CUDA IPC and per-UID ACL
+restoration passed. The latest filesystem preflight refused host-specific
+writable paths before candidate execution; validation of their restrictions is
+pending. The protected training grader has not yet run its complete GPU probe.
 
 ## What it builds on
 

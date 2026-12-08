@@ -321,6 +321,7 @@ def launch(args, api, token):
             staged,
             source_revision=args.revision,
             reservation_id=entry["reservation_id"],
+            cancel_at_unix=entry["cancel_at_unix"],
             scratch=args.scratch,
             command=command,
             repo=ledger["artifact_repo"],

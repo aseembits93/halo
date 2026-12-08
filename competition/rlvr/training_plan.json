@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "method": "first-action-only-stock-offline-grpo",
+  "recipe": "examples/grpo/offline/qwen2/offline-grpo-qwen2.5-coder-cuda.yaml",
+  "recipe_sha256": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+  "budget": {
+    "actions": 6,
+    "prompt_tokens": 8192,
+    "action_tokens": 4096,
+    "wall_seconds": 600,
+    "observation_chars": 4000
+  },
+  "groups": [
+    {"task_id": "train-row-sum", "seeds": [310001, 310101, 310201, 310301], "input_seed": 610001},
+    {"task_id": "train-cross-dilation", "seeds": [320001, 320101, 320201, 320301], "input_seed": 620001},
+    {"task_id": "train-row-sum", "seeds": [311001, 311101, 311201, 311301], "input_seed": 630001},
+    {"task_id": "train-cross-dilation", "seeds": [321001, 321101, 321201, 321301], "input_seed": 640001}
+  ],
+  "limits": {
+    "prepare_seconds": 600,
+    "collection_seconds": 10800,
+    "training_seconds": 2400,
+    "finalization_seconds": 600,
+    "cleanup_grace_seconds": 120,
+    "job_timeout_minutes": 240,
+    "rate_micro_usd_per_minute": 83333,
+    "maximum_micro_usd": 20000000,
+    "evaluation_reserve_micro_usd": 40000000
+  }
+}

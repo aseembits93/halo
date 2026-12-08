@@ -3,8 +3,11 @@
 import asyncio
 import hashlib
 import json
+import os
 import signal
+import stat
 import sys
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -12,10 +15,14 @@ import pytest
 pytest.importorskip("harbor", reason="Run with the isolated Harbor 0.27 dependency target")
 
 from competition.rlvr import harbor_bridge as bridge  # noqa: E402
+from competition.rlvr.filesystem_boundary import require_private_roots  # noqa: E402
+from competition.rlvr.sandbox import CommandEnvironment  # noqa: E402
 
 
 @pytest.fixture
-def request_config(tmp_path):
+def request_config(tmp_path, monkeypatch):
+    monkeypatch.delenv("RLVR_REFERENCE_MANIFEST", raising=False)
+    (tmp_path / "cache").mkdir(mode=0o700)
     task = tmp_path / "diagnostic_task"
     (task / "environment").mkdir(parents=True)
     (task / "tests").mkdir()
@@ -124,6 +131,66 @@ def test_native_trial_records_phases_artifacts_and_protected_reward(request_conf
         assert options["env"]["HF_HUB_OFFLINE"] == "1"
 
 
+def test_start_materializes_private_hf_home_without_redirecting_the_offline_model_cache(request_config, tmp_path):
+    if os.geteuid() != 0:
+        pytest.skip("The live command boundary requires the root Linux image")
+
+    async def check():
+        trial = await bridge.Trial.create(bridge.build_trial_config(request_config, **trial_options(tmp_path)))
+        environment = trial.agent_environment
+        await environment.start(force_build=False)
+        try:
+            values = bridge.clean_environment(
+                bridge.InferenceSettings(**request_config["policy"]), environment.control / "home"
+            )
+            roots = tuple(Path(values[name]) for name in ("HOME", "HF_HOME", "HF_HUB_CACHE"))
+            for root in roots:
+                assert root.is_dir() and root.stat().st_uid == 0 and stat.S_IMODE(root.stat().st_mode) == 0o700
+            require_private_roots(roots, Path(request_config["workspace"]))
+            assert values["HF_HUB_CACHE"] == request_config["policy"]["cache_dir"]
+            assert values["HF_HUB_CACHE"] != values["HF_HOME"]
+            assert values["HF_HUB_OFFLINE"] == values["TRANSFORMERS_OFFLINE"] == "1"
+        finally:
+            await environment.stop(delete=True)
+
+    asyncio.run(check())
+
+
+def test_started_harbor_home_satisfies_real_command_environment_preflight(request_config, tmp_path, monkeypatch):
+    if os.environ.get("RLVR_SANDBOX_TESTS") != "1":
+        pytest.skip("Explicit root Linux image test: RLVR_SANDBOX_TESTS=1")
+    assert sys.platform == "linux" and os.geteuid() == 0
+    with tempfile.TemporaryDirectory(prefix="halo-harbor-command-", dir="/tmp") as temporary:
+        parent = Path(temporary)
+        parent.chmod(0o755)
+        request_config["workspace"] = str(parent / "candidate")
+        output = Path(request_config["output_directory"])
+        output.mkdir(mode=0o700)
+
+        async def check():
+            trial = await bridge.Trial.create(bridge.build_trial_config(request_config, **trial_options(tmp_path)))
+            environment = trial.agent_environment
+            await environment.start(force_build=False)
+            command = None
+            try:
+                values = bridge.clean_environment(
+                    bridge.InferenceSettings(**request_config["policy"]), environment.control / "home"
+                )
+                for name in ("HOME", "HF_HOME", "HF_HUB_CACHE"):
+                    monkeypatch.setenv(name, values[name])
+                monkeypatch.setenv("RLVR_OUTPUT_DIR", str(output))
+                command = CommandEnvironment(Path(request_config["workspace"]), command_timeout=10)
+                assert Path(values["HF_HOME"]) in command.owner.protected_roots
+                result = command.execute({"command": "printf private-home-ready"})
+                assert result == {"returncode": 0, "output": "private-home-ready"}
+            finally:
+                if command is not None:
+                    command.cleanup()
+                await environment.stop(delete=True)
+
+        asyncio.run(check())
+
+
 def test_worker_failure_remains_incomplete_native_trial(request_config, tmp_path, worker, monkeypatch):
     original = bridge.asyncio.create_subprocess_exec
 
@@ -136,6 +203,30 @@ def test_worker_failure_remains_incomplete_native_trial(request_config, tmp_path
     with pytest.raises(RuntimeError, match="Harbor trial is incomplete"):
         asyncio.run(bridge.run_trial(request_config, **trial_options(tmp_path)))
     assert all(call[0]["operation"] == "episode" for call in worker)
+
+
+def test_only_the_validated_manifest_path_reaches_trusted_workers(request_config, tmp_path, worker, monkeypatch):
+    request_config["task_id"] = "deepselect-topk"
+    manifest = str(tmp_path / "reference.json")
+    monkeypatch.setenv("RLVR_REFERENCE_MANIFEST", manifest)
+    checked = []
+
+    def runtime(path):
+        checked.append(path)
+        return {
+            "RLVR_REFERENCE_MANIFEST": manifest,
+            "PYTHONPATH": "/private/reference-target",
+            "FLASHINFER_WORKSPACE_BASE": "/private/reference-cache",
+            "public_pythonpath": "/public/opencv-numpy",
+        }
+
+    monkeypatch.setattr(bridge, "load_reference_runtime", runtime)
+    asyncio.run(bridge.run_trial(request_config, **trial_options(tmp_path)))
+    assert checked == [manifest, manifest]
+    for _, _, options in worker:
+        assert options["env"]["RLVR_REFERENCE_MANIFEST"] == manifest
+        assert "FLASHINFER_WORKSPACE_BASE" not in options["env"]
+        assert "PYTHONPATH" not in options["env"]
 
 
 def test_forced_kill_aborts_even_if_a_reward_was_recorded(request_config, tmp_path, worker, monkeypatch):

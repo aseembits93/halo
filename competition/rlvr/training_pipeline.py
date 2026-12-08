@@ -1,0 +1,344 @@
+"""Execute one predeclared training pilot with bounded phases and no replacement sampling."""
+
+import argparse
+import contextlib
+import json
+import math
+import os
+import re
+import signal
+import stat
+import subprocess
+import sys
+import time
+from collections import Counter
+from dataclasses import asdict
+from pathlib import Path
+
+from competition.rlvr import collection, train_corpus
+from competition.rlvr.collection import _digest, _write
+from competition.rlvr.episode_worker import cleanup_on_termination
+from competition.rlvr.grading import _read_regular
+from competition.rlvr.mini_agent import EpisodeBudget
+from competition.rlvr.model_cache import pinned_snapshot
+from competition.rlvr.policy_config import InferenceSettings, clean_environment
+from competition.rlvr.training_tasks import SEED_OFFSETS, SOURCE_ROOT, TASKS, cases, stage_training_tasks
+from competition.rlvr.verifier_sources.bench_common import isolation
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class UnverifiedPhaseCleanup(RuntimeError):
+    """Forced supervisor termination leaves candidate isolation unverified; stop the whole job."""
+
+
+def validate_plan(plan):
+    """Require the fixed 16-episode pilot and bounded budget; do not normalize its values."""
+    if set(plan) != {"schema", "method", "recipe", "recipe_sha256", "budget", "groups", "limits"}:
+        raise ValueError("Expected the complete frozen training plan")
+    if (
+        type(plan["schema"]) is not int
+        or plan["schema"] != 1
+        or plan["method"] != "first-action-only-stock-offline-grpo"
+    ):
+        raise ValueError("Only the predeclared first-action stock Halo method is supported")
+    budget = EpisodeBudget(**plan["budget"])
+    if asdict(budget) != plan["budget"] or (budget.actions, budget.prompt_tokens, budget.action_tokens) != (
+        6,
+        8192,
+        4096,
+    ):
+        raise ValueError("Freeze all episode fields with six actions and the audited 8192/4096 token caps")
+    if budget.wall_seconds != 600:
+        raise ValueError("The fixed pilot uses a 600-second episode wall budget")
+    groups = plan["groups"]
+    if len(groups) != 4 or Counter(group["task_id"] for group in groups) != Counter(dict.fromkeys(TASKS, 2)):
+        raise ValueError("The pilot requires exactly two complete groups for each separate training task")
+    action_seeds, input_seeds = set(), set()
+    for group in groups:
+        if set(group) != {"task_id", "seeds", "input_seed"} or len(group["seeds"]) != 4:
+            raise ValueError("Every frozen group must contain exactly four explicit episode seeds")
+        for seed in group["seeds"]:
+            if type(seed) is not int or not 0 <= seed < 2**63 - budget.actions:
+                raise ValueError("Episode seeds must fit the full action-seed range")
+            turn_seeds = set(range(seed, seed + budget.actions))
+            if action_seeds.intersection(turn_seeds):
+                raise ValueError("Episode action-seed ranges must be disjoint")
+            action_seeds.update(turn_seeds)
+        seed = group["input_seed"]
+        checks = len(cases(group["task_id"]))
+        if type(seed) is not int or not 0 <= seed < 2**63 - max(SEED_OFFSETS) - checks:
+            raise ValueError("Hidden seeds must fit the complete training case deck")
+        deck_seeds = {seed + index + offset for index in range(checks) for offset in SEED_OFFSETS}
+        if input_seeds.intersection(deck_seeds):
+            raise ValueError("Different reward groups must have disjoint hidden input-seed decks")
+        input_seeds.update(deck_seeds)
+    limits = plan["limits"]
+    expected = {
+        "prepare_seconds",
+        "collection_seconds",
+        "training_seconds",
+        "finalization_seconds",
+        "cleanup_grace_seconds",
+        "job_timeout_minutes",
+        "rate_micro_usd_per_minute",
+        "maximum_micro_usd",
+        "evaluation_reserve_micro_usd",
+    }
+    if set(limits) != expected or any(type(value) is not int or value <= 0 for value in limits.values()):
+        raise ValueError("Declare every phase and cost limit as a positive integer")
+    if [
+        limits[key] for key in ("prepare_seconds", "collection_seconds", "training_seconds", "finalization_seconds")
+    ] != [600, 10800, 2400, 600]:
+        raise ValueError("Keep the frozen 10/180/40/10-minute phase allocation")
+    if limits["job_timeout_minutes"] != 240 or limits["cleanup_grace_seconds"] > limits["finalization_seconds"]:
+        raise ValueError("The single H200 job needs a 240-minute hard cap and reserved cleanup time")
+    if limits["maximum_micro_usd"] > 20_000_000 or limits["evaluation_reserve_micro_usd"] < 40_000_000:
+        raise ValueError("Keep the collection/training allowance at most USD 20 and reserve at least USD 40 for eval")
+    cost = limits["job_timeout_minutes"] * limits["rate_micro_usd_per_minute"]
+    if cost > limits["maximum_micro_usd"]:
+        raise ValueError("The full provider timeout exceeds the frozen training allowance")
+    recipe = ROOT / plan["recipe"]
+    if (
+        Path(plan["recipe"]).is_absolute()
+        or not recipe.resolve().is_relative_to(ROOT)
+        or _digest(recipe) != plan["recipe_sha256"]
+    ):
+        raise ValueError("The committed stock recipe differs from its pre-outcome plan digest")
+    return cost
+
+
+def verify_launch(path):
+    """Read the private bootstrap record and bind this source to its reservation deadline."""
+    path = Path(path)
+    info = path.parent.stat()
+    if path.name != "launch.json" or info.st_uid != os.geteuid() or stat.S_IMODE(info.st_mode) != 0o700:
+        raise ValueError("Use the private HF bootstrap launch.json record")
+    launch = json.loads(_read_regular(path, 65536))
+    if (
+        not re.fullmatch(r"[0-9a-f]{32}", launch.get("reservation_id", ""))
+        or not re.fullmatch(r"[0-9a-f]{40}", launch.get("source_revision", ""))
+        or launch.get("halo_source") != str(ROOT / "halo/__init__.py")
+    ):
+        raise ValueError("The launch record must bind this Halo source to one private reservation")
+    deadline = launch.get("cancel_at_unix")
+    if type(deadline) not in (int, float) or not math.isfinite(deadline) or deadline <= time.time():
+        raise ValueError("The reservation must supply its future absolute cancellation deadline")
+    return launch
+
+
+def phase_timeout(deadline, limits, phase):
+    remaining = deadline - time.time() - limits["finalization_seconds"]
+    if remaining <= 0:
+        raise TimeoutError("Reservation has reached its cleanup/artifact margin; start no further work")
+    return min(limits[f"{phase}_seconds"], remaining)
+
+
+def launch_phase(command, output, phase, environment, timeout, cleanup_seconds):
+    """SIGTERM the supervisor first so its finally blocks clean candidate UIDs and CUDA exports."""
+    _write(output / f"{phase}-command.json", {"command": command, "cwd": str(ROOT), "timeout_seconds": timeout})
+    with (output / f"{phase}.log").open("xb") as log:
+        process = subprocess.Popen(
+            command,
+            cwd=ROOT,
+            env=environment,
+            stdin=subprocess.DEVNULL,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+        try:
+            code = process.wait(timeout=timeout)
+        except BaseException:
+            forced = False
+            if process.poll() is None:
+                with contextlib.suppress(ProcessLookupError):
+                    process.terminate()
+                try:
+                    process.wait(timeout=cleanup_seconds)
+                except subprocess.TimeoutExpired:
+                    forced = True
+                    with contextlib.suppress(ProcessLookupError):
+                        os.killpg(process.pid, signal.SIGKILL)
+                    with contextlib.suppress(subprocess.TimeoutExpired):
+                        process.wait(timeout=10)
+            _write(
+                output / f"{phase}-status.json",
+                {"status": "interrupted", "returncode": process.returncode, "forced_kill": forced},
+            )
+            if forced:
+                raise UnverifiedPhaseCleanup(
+                    "Phase supervisor required SIGKILL; abort this job without further candidates or training"
+                ) from None
+            raise
+    _write(output / f"{phase}-status.json", {"status": "exited", "returncode": code, "forced_kill": False})
+    if code:
+        raise RuntimeError(f"{phase} exited {code}; preserve incomplete evidence and start no later phase")
+
+
+def prepare(config):
+    cache = Path(config["cache_dir"])
+    cache.mkdir(parents=True, mode=0o700, exist_ok=True)
+    manifest = stage_training_tasks(Path(config["tasks_directory"]))
+    snapshot = pinned_snapshot(cache, local_files_only=False)
+    return {"schema": 1, "status": "complete", "task_fingerprint": manifest["fingerprint"], "snapshot": snapshot}
+
+
+def _verify_inputs(artifacts):
+    if any(Path(name).is_symlink() or _digest(name) != expected for name, expected in artifacts.items()):
+        raise ValueError("A predeclared training pipeline source or configuration changed")
+
+
+def run(config, *, phase_runner=launch_phase):
+    keys = {"schema", "plan", "cache_dir", "output_directory", "launch_record"}
+    if set(config) != keys or type(config["schema"]) is not int or config["schema"] != 1:
+        raise ValueError("Expected the schema-1 path-only training pipeline configuration")
+    paths = {key: Path(config[key]) for key in keys - {"schema"}}
+    if any(not path.is_absolute() or path != path.resolve() for path in paths.values()):
+        raise ValueError("Pipeline paths must be canonical and absolute")
+    output = paths["output_directory"]
+    if output.exists() or output.is_relative_to(ROOT) or not output.is_relative_to(paths["launch_record"].parent):
+        raise ValueError("Use a new output directory inside this job's protected artifact directory")
+    if output.is_relative_to(paths["cache_dir"]) or paths["cache_dir"].is_relative_to(output):
+        raise ValueError("Model cache and pipeline output must occupy separate directories")
+    plan = json.loads(_read_regular(paths["plan"], 65536))
+    cost = validate_plan(plan)
+    launch = verify_launch(paths["launch_record"])
+    output.mkdir(mode=0o700)
+    phase = "preflight"
+    try:
+        if not isolation.ENDPOINT_READY:
+            raise RuntimeError("Protected endpoint validation is required before this training pipeline can run")
+        if os.environ.get("RLVR_REFERENCE_MANIFEST"):
+            raise ValueError("Training tasks must not inherit the original-evaluation reference runtime")
+        artifacts = {
+            **collection._source_artifacts(),
+            str(paths["plan"]): _digest(paths["plan"]),
+            str(ROOT / plan["recipe"]): plan["recipe_sha256"],
+        }
+        for task_id in TASKS:
+            for path in (SOURCE_ROOT / task_id).iterdir():
+                if path.is_file():
+                    artifacts[str(path)] = _digest(path)
+        _write(
+            output / "protocol.json",
+            {
+                "schema": 1,
+                "config": config,
+                "plan": plan,
+                "launch": launch,
+                "maximum_cost_micro_usd": cost,
+                "artifacts": artifacts,
+            },
+        )
+        recipe = output / "predeclared.yaml"
+        recipe.write_bytes((ROOT / plan["recipe"]).read_bytes())
+        configurations = {
+            "prepare": {"cache_dir": config["cache_dir"], "tasks_directory": str(output / "tasks")},
+            "collection": {
+                "schema": 1,
+                "cache_dir": config["cache_dir"],
+                "tasks_directory": str(output / "tasks"),
+                "output_directory": str(output / "collection"),
+                "budget": plan["budget"],
+                "groups": plan["groups"],
+            },
+            "training": {
+                "schema": 1,
+                "cache_dir": config["cache_dir"],
+                "collection_directory": str(output / "collection"),
+                "output_directory": str(output / "training"),
+                "recipe": str(recipe),
+                "timeout_seconds": plan["limits"]["training_seconds"],
+            },
+        }
+        for name, value in configurations.items():
+            path = output / f"{name}-config.json"
+            _write(path, value)
+            artifacts[str(path)] = _digest(path)
+        artifacts[str(recipe)] = _digest(recipe)
+        home = output / "worker-home"
+        home.mkdir(mode=0o700)
+        (home / "hf").mkdir(mode=0o700)
+        environment = {
+            **clean_environment(InferenceSettings(cache_dir=config["cache_dir"]), home),
+            "PYTHONPATH": str(ROOT),
+            "RLVR_OUTPUT_DIR": str(paths["launch_record"].parent),
+        }
+        for phase, module in (
+            ("prepare", "training_pipeline"),
+            ("collection", "collection"),
+            ("training", "train_corpus"),
+        ):
+            _verify_inputs(artifacts)
+            phase_environment = dict(environment)
+            if phase == "prepare":
+                phase_environment.pop("HF_HUB_OFFLINE")
+                phase_environment.pop("TRANSFORMERS_OFFLINE")
+            command = [
+                sys.executable,
+                "-m",
+                f"competition.rlvr.{module}",
+                "--prepare" if phase == "prepare" else "--config",
+                str(output / f"{phase}-config.json"),
+            ]
+            phase_runner(
+                command,
+                output,
+                phase,
+                phase_environment,
+                phase_timeout(launch["cancel_at_unix"], plan["limits"], phase),
+                plan["limits"]["cleanup_grace_seconds"],
+            )
+            if phase == "collection":
+                _, observed = train_corpus.validate_collection(output / "collection")
+                if observed["config"] != configurations["collection"]:
+                    raise ValueError("Completed corpus differs from the frozen groups or episode budgets")
+        _verify_inputs(artifacts)
+        trained = json.loads(_read_regular(output / "training/completed.json", 4 * 1024**2))
+        if trained.get("status") != "complete" or trained.get("selected_adapter") != str(
+            output / "training/prepared/checkpoints/checkpoint-3"
+        ):
+            raise ValueError("Only the complete predeclared final stock checkpoint can finish this pipeline")
+        report = {
+            "schema": 1,
+            "status": "complete",
+            "planned_episodes": 16,
+            "planned_groups": 4,
+            "selected_adapter": trained["selected_adapter"],
+            "plan_sha256": _digest(paths["plan"]),
+            "collection_completed_sha256": _digest(output / "collection/completed.json"),
+            "training_completed_sha256": _digest(output / "training/completed.json"),
+            "evaluation_performed": False,
+        }
+        _write(output / "completed.json", report)
+        return report
+    except BaseException as error:
+        _write(
+            output / "incomplete.json",
+            {
+                "schema": 1,
+                "status": "incomplete",
+                "phase": phase,
+                "error": f"{type(error).__name__}: {error}",
+                "replacement_sampling": False,
+            },
+        )
+        raise
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--config", type=Path)
+    mode.add_argument("--prepare", type=Path)
+    args = parser.parse_args()
+    os.umask(0o077)
+    with cleanup_on_termination():
+        config = json.loads(_read_regular(args.prepare or args.config, 65536))
+        result = prepare(config) if args.prepare else run(config)
+    sys.stdout.write(json.dumps(result, sort_keys=True) + "\n")
+
+
+if __name__ == "__main__":
+    main()

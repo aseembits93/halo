@@ -1,0 +1,20 @@
+{
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "9a0d4b53d247b3b3351737d4c5706b9bdffae6aa",
+  "reservation_id": "22210a8557a248c185c54d2e43ecac66",
+  "job_id": "6b17782aee3e16bc21b44902",
+  "source_revision": "35fb1a627cffbbd18802224018fe53f43433b9a7",
+  "terminal_stage": "ERROR",
+  "sha256": {
+    "completion.json": "7eef42a82d8188f344771b99924dc32f7522d532b488632fb07b8d6a221a4680",
+    "console.log": "eb95ba6f425370d8aa8f1f038ca27c1587dfde0dddc9af5b45fdc78162bb434d",
+    "cuda-ipc-probe.json": "491363de255baca5a89f31c7849df709e94f4dba81131af34657bb0f15496e6d",
+    "cuda-ipc-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cuda-ipc-probe.strace": "e34a15c0bf3996e63e1a3e28b6f0026bc3da5d125779156dfd9d73c350b8de1d",
+    "filesystem-diagnostic.json": "21b022618be6afd901b724c36570f241d261a73ab71b3c7a90ed4c9bf92280ed",
+    "launch.json": "f6d3f6a887a6741a05877a4c80237f4f255cf29f7617b357d88c39510b81dab7",
+    "phases.jsonl": "2b443e959f9415add40c26d1dcdafa520d2f1f171c5c128d9b7d1ccc143af211",
+    "runtime-probe.json": "7af5806a8c3b28d0c76da19e77ddfdce46535f152178753d0c993a08caba9433"
+  }
+}

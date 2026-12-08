@@ -1,0 +1,350 @@
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b17782aee3e16bc21b44902-vl7iflty-86dae-j5c55",
+    "release": "6.12.115-140.210.amzn2023.x86_64",
+    "version": "#1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:39:58 UTC 2026",
+    "machine": "x86_64"
+  },
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr/tmp",
+  "disk_free_bytes": 29627096391680,
+  "disk_total_bytes": 30396777496576,
+  "memory_bytes": {
+    "MemTotal": 2147443154944,
+    "MemAvailable": 1966205468672,
+    "SwapFree": 0,
+    "cgroup_limit": 256000000000,
+    "cgroup_current": 165810176,
+    "available_for_job": 255834189824
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143158, 0\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay 26.9T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/35fb1a627cffbbd18802224018fe53f43433b9a7/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 31ms
+Prepared 1 package in 56ms
+Installed 1 package in 14ms
+ + mini-swe-agent==2.4.6
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  hwdata libdbus-1-3 libdbus-1-dev libelf1t64 libkmod2 libpcap0.8t64 libpci3
+  pci.ids pciutils sgml-base usb.ids xml-core
+Use 'apt autoremove' to remove them.
+The following NEW packages will be installed:
+  strace
+0 upgraded, 1 newly installed, 0 to remove and 131 not upgraded.
+Need to get 584 kB of archives.
+After this operation, 2153 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 strace amd64 6.8-0ubuntu2 [584 kB]
+Fetched 584 kB in 0s (1281 kB/s)
+Selecting previously unselected package strace.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 34682 files and directories currently installed.)
+Preparing to unpack .../strace_6.8-0ubuntu2_amd64.deb ...
+Unpacking strace (6.8-0ubuntu2) ...
+Setting up strace (6.8-0ubuntu2) ...
+{"filesystem_objects_inspected": 662340, "writable_objects": 541}
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/source/35fb1a627cffbbd18802224018fe53f43433b9a7
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 427 items / 1 skipped
+Running 427 items in this shard
+
+tests/cpu/competition/test_access_acl.py ............................... [  7%]
+...............................................                          [ 18%]
+tests/cpu/competition/test_cuda_diagnostic.py ..                         [ 18%]
+tests/cpu/competition/test_cuda_ipc_probe.py ......                      [ 20%]
+tests/cpu/competition/test_hf_budget.py ..................               [ 24%]
+tests/cpu/competition/test_reference_runtime.py ...........              [ 26%]
+tests/cpu/competition/test_rlvr_collection.py ............               [ 29%]
+tests/cpu/competition/test_rlvr_endpoint.py ............................ [ 36%]
+.......                                                                  [ 37%]
+tests/cpu/competition/test_rlvr_episode_worker.py ......                 [ 39%]
+tests/cpu/competition/test_rlvr_evaluation.py .......................... [ 45%]
+..                                                                       [ 45%]
+tests/cpu/competition/test_rlvr_evaluation_records.py .................. [ 50%]
+...                                                                      [ 50%]
+tests/cpu/competition/test_rlvr_first_action.py ...................      [ 55%]
+tests/cpu/competition/test_rlvr_grading.py ....................          [ 59%]
+tests/cpu/competition/test_rlvr_mini_agent.py ........                   [ 61%]
+tests/cpu/competition/test_rlvr_model_cache.py .                         [ 62%]
+tests/cpu/competition/test_rlvr_paired_evaluation.py .............       [ 65%]
+tests/cpu/competition/test_rlvr_policy.py .......................        [ 70%]
+tests/cpu/competition/test_rlvr_policy_probe.py ....                     [ 71%]
+tests/cpu/competition/test_rlvr_portable.py ........s                    [ 73%]
+tests/cpu/competition/test_rlvr_sandbox.py ..s.sssssssssssssssss         [ 78%]
+tests/cpu/competition/test_rlvr_seccomp.py sss                           [ 79%]
+tests/cpu/competition/test_rlvr_submissions.py ...............           [ 82%]
+tests/cpu/competition/test_rlvr_train_corpus.py ................         [ 86%]
+tests/cpu/competition/test_rlvr_training_grading.py .................... [ 91%]
+                                                                         [ 91%]
+tests/cpu/competition/test_rlvr_training_probe.py .....................  [ 96%]
+tests/cpu/competition/test_rlvr_training_tasks.py .................      [100%]
+
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/competition/test_rlvr_first_action.py::test_generated_recipe_parses_with_stock_entrypoint_arguments
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/competition/test_rlvr_first_action.py::test_generated_recipe_parses_with_stock_entrypoint_arguments
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/cpu/competition/test_rlvr_harbor.py:12: Run with the isolated Harbor 0.27 dependency target
+SKIPPED [1] tests/cpu/competition/test_rlvr_portable.py:197: Explicit root Halo GPU diagnostic: RLVR_PORTABLE_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:60: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:77: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:95: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:106: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:119: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:127: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:136: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:162: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:171: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:180: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [4] tests/cpu/competition/test_rlvr_sandbox.py:192: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:198: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_seccomp.py:114: Explicit root Linux image test: RLVR_SECCOMP_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_seccomp.py:155: Explicit root Linux image test: RLVR_SECCOMP_TESTS=1
+================ 405 passed, 23 skipped, 19 warnings in 24.30s =================
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/source/35fb1a627cffbbd18802224018fe53f43433b9a7
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 9 items
+Running 9 items in this shard
+
+tests/cpu/competition/test_rlvr_seccomp.py ...                           [ 33%]
+tests/cpu/competition/test_cuda_ipc_probe.py ......                      [100%]
+
+============================== 9 passed in 0.64s ===============================
+{"schema": 1, "fixed_trusted_probe": true, "connect_denied": true, "mapped": true, "kernel": "6.12.115-140.210.amzn2023.x86_64", "torch": "2.11.0+cu130", "cuda": "13.0", "storage": [{"type": "int", "value": 0}, {"type": "bytes", "bytes": 66}, {"type": "int", "value": 256}, {"type": "int", "value": 512}, {"type": "bytes", "bytes": 23}, {"type": "int", "value": 0}, {"type": "bytes", "bytes": 64}, {"type": "bool", "value": true}], "empty_storage": [{"shape": [0, 3], "fields": [{"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "int", "value": 0}, {"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "NoneType", "value": null}]}, {"shape": [2, 0], "fields": [{"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "int", "value": 0}, {"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "int", "value": 0}, {"type": "NoneType", "value": null}, {"type": "NoneType", "value": null}]}], "counter_grant": {"owner": 0, "group": 637003, "mode": "0o660", "files": 1}, "device_count": 1, "allocator_initialized_before_ipc": true, "values": [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38], "returncode": 0, "values_correct": true, "input_unchanged": true, "status": "passed"}
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/source/35fb1a627cffbbd18802224018fe53f43433b9a7
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 9 items
+Running 9 items in this shard
+
+tests/cpu/competition/test_rlvr_portable.py ........F                    [100%]
+
+=================================== FAILURES ===================================
+________ test_fixed_confined_cuda_privacy_counter_and_detached_cleanup _________
+
+tmp_path = PosixPath('/tmp/halo-rlvr/tmp/pytest-of-root/pytest-1/test_fixed_confined_cuda_priva0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5995ecbfe0>
+
+    def test_fixed_confined_cuda_privacy_counter_and_detached_cleanup(tmp_path, monkeypatch):
+        if os.environ.get("RLVR_PORTABLE_TESTS") != "1":
+            pytest.skip("Explicit root Halo GPU diagnostic: RLVR_PORTABLE_TESTS=1")
+        assert sys.platform == "linux" and os.geteuid() == 0
+        source_root = Path(__file__).resolve().parents[3]
+        output_root = Path(os.environ["RLVR_OUTPUT_DIR"]).resolve()
+        private = tmp_path / "private"
+        private.mkdir(mode=0o700)
+        secret = private / "secret"
+        secret.write_text("private probe value must remain hidden")
+        secret.chmod(0o644)
+        monkeypatch.setenv("HF_TOKEN", "synthetic portable probe secret")
+        counter = Path("/dev/shm") / ("torch_halo_probe_" + secrets.token_hex(8))
+        ungranted = counter.with_name(counter.name + "_ungranted")
+        for path in (counter, ungranted):
+            descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(b"counter0")
+        original_counter = counter.stat()
+        try:
+            with tempfile.TemporaryDirectory(prefix="halo-portable-probe-", dir="/tmp") as temporary:
+                root = Path(temporary)
+                root.chmod(0o755)
+                script = root / "probe.py"
+                script.write_text(PRIVACY_PROBE + "\n" + CUDA_PROBE + "\n" + DETACHED_PROBE)
+                script.chmod(0o444)
+                config = script.with_suffix(".json")
+                config.write_text(
+                    json.dumps(
+                        {
+                            "supervisor": os.getpid(),
+                            "private_files": [str(secret), str(source_root / "competition/rlvr/grading.py")],
+                            "counter": str(counter),
+                            "ungranted": str(ungranted),
+                        }
+                    )
+                )
+                config.chmod(0o444)
+>               owner = confinement.CandidateConfinement(
+                    root / "candidate", protected_roots=(source_root, output_root, private), command_timeout=240
+                )
+
+tests/cpu/competition/test_rlvr_portable.py:233: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+competition/rlvr/confinement.py:72: in __init__
+    self.filesystem_boundary = prepare_filesystem_boundary(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+uid = 165346
+workspace = PosixPath('/tmp/halo-portable-probe-6k2o9oe1/candidate')
+
+    def prepare_filesystem_boundary(uid, workspace, *, protected_roots):
+        """Lease reviewed per-UID ACL denials, audit their effect, and return the report plus restoration handle."""
+        if os.geteuid() != 0:
+            raise RuntimeError("Filesystem boundary preparation requires the root supervisor")
+        require_private_roots(protected_roots, workspace)
+        mount_text = Path("/proc/self/mountinfo").read_text()
+        mounts = parse_mounts(mount_text)
+        null_info = Path("/dev/null").stat()
+        mqueue = Path("/dev/mqueue")
+        mqueue_info = mqueue.lstat() if mqueue.exists() else None
+        before = run_uid_inventory(uid, workspace, protected_roots=protected_roots)
+        _require_inventory(before)
+        records = list(before["writable"])
+        modeset = Path("/dev/nvidia-modeset")
+        if modeset.exists() and not any(row["path"] == str(modeset) for row in records):
+            records.append(_record(modeset, modeset.lstat()))
+        plan, unexpected = [], []
+        for record in records:
+            if _is_runtime_device(record) or is_special_interface(record, mounts, null_info, mqueue_info):
+                continue
+            path = Path(record["path"])
+            info = _require_record_inode(record)
+            denial = reviewed_restriction(path, info, mounts)
+            if denial is None:
+                unexpected.append(record)
+            else:
+                plan.append((path, info, denial))
+        if unexpected:
+>           raise RuntimeError("Candidate filesystem boundary failed: " + json.dumps({"unexpected_writes": unexpected}))
+E           RuntimeError: Candidate filesystem boundary failed: {"unexpected_writes": [{"path": "/run/nvidia-ctk-hook/9d327e6c-d123-4791-9a6a-28174109a16c", "mode": "0o1777", "uid": 0, "gid": 0, "type": 16384, "device": 2097214, "inode": 1, "rdev": 0, "owner_control": false}, {"path": "/run/nvidia-persistenced/socket", "mode": "0o777", "uid": 992, "gid": 992, "type": 49152, "device": 26, "inode": 4024, "rdev": 0, "owner_control": false}, {"path": "/run/nvidia-fabricmanager/socket", "mode": "0o777", "uid": 0, "gid": 0, "type": 49152, "device": 26, "inode": 4081, "rdev": 0, "owner_control": false}, {"path": "/proc/latency_stats", "mode": "0o666", "uid": 0, "gid": 0, "type": 8192, "device": 2097210, "inode": 5, "rdev": 259, "owner_control": false}, {"path": "/dev/dri/renderD135", "mode": "0o666", "uid": 0, "gid": 105, "type": 8192, "device": 2097210, "inode": 14, "rdev": 57991, "owner_control": false}]}
+
+competition/rlvr/filesystem_boundary.py:288: RuntimeError
+=========================== short test summary info ============================
+FAILED tests/cpu/competition/test_rlvr_portable.py::test_fixed_confined_cuda_privacy_counter_and_detached_cleanup
+========================= 1 failed, 8 passed in 11.54s =========================

@@ -1,8 +1,15 @@
-"""Reference dependency selection never replaces the Halo training stack."""
+"""Reference dependency selection and trusted activation never replace the Halo training stack."""
+
+import json
+import os
+import sys
+import tempfile
+from pathlib import Path
 
 import pytest
 from packaging.requirements import Requirement
 
+from competition.rlvr import reference_runtime as runtime
 from competition.rlvr.reference_runtime import choose_provider, execute_trusted
 
 
@@ -46,6 +53,103 @@ def test_unreviewed_training_stack_replacement_is_refused(requirement):
 def test_reference_launcher_refuses_candidate_modules_or_implementations(module, arguments):
     with pytest.raises(ValueError):
         execute_trusted("unused-manifest", module, arguments)
+
+
+def test_grader_activates_before_importing_only_the_fixed_protected_supervisor(tmp_path, monkeypatch):
+    request = tmp_path / "request.json"
+    request.write_text(
+        json.dumps(
+            {
+                "task": "deepselect-topk",
+                "implementation": str(tmp_path / "candidate.py"),
+                "output": str(tmp_path / "result.json"),
+                "seed": 123456789,
+                "transport": "cuda-ipc",
+            }
+        )
+    )
+    request.chmod(0o600)
+    monkeypatch.setattr(runtime.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(runtime, "load_request", lambda path, tasks: None)
+    events = []
+    monkeypatch.setattr(runtime, "activate_reference_runtime", lambda manifest: events.append(("activate", manifest)))
+    monkeypatch.setattr(
+        runtime.runpy, "run_module", lambda module, **options: events.append(("run", module, list(sys.argv)))
+    )
+    monkeypatch.setattr(sys, "argv", [])
+    runtime.execute_grader("/private/reference.json", request)
+    assert events == [
+        ("activate", "/private/reference.json"),
+        ("run", "bench_common.graded_worker", ["bench_common.graded_worker", "--request", str(request)]),
+    ]
+
+
+@pytest.fixture
+def public_target(monkeypatch):
+    if sys.platform != "linux" or os.geteuid() != 0:
+        pytest.skip("The reference runtime explicitly requires the root Linux image")
+    with tempfile.TemporaryDirectory(prefix="halo-public-dependencies-", dir="/tmp") as temporary:
+        parent = Path(temporary)
+        parent.chmod(0o755)
+        target = parent / "public"
+        target.mkdir()
+        providers = {}
+        for name in ("numpy", "opencv-python-headless"):
+            version = runtime.WHEELS[name][0]
+            metadata = target / f"{name.replace('-', '_')}-{version}.dist-info"
+            metadata.mkdir()
+            (metadata / "METADATA").write_text(f"Name: {name}\nVersion: {version}\n")
+            (metadata / "METADATA").chmod(0o444)
+            metadata.chmod(0o555)
+            providers[name] = {"provider": "target", "version": version}
+        library = target / "synthetic-library.so"
+        library.write_bytes(b"Synthetic metadata and permissions fixture, never imported")
+        library.chmod(0o444)
+        target.chmod(0o555)
+        monkeypatch.setattr(runtime, "image_inventory", lambda: {})
+        yield (
+            {
+                "target": str(target),
+                "kind": "public-opencv",
+                "roots": list(runtime.PUBLIC_ROOTS),
+                "providers": providers,
+                "image_distributions": {},
+            },
+            library,
+        )
+
+
+@pytest.mark.parametrize("change", ["file_write", "symlink", "hidden_ancestor", "replacement_ancestor"])
+def test_public_packages_reject_mutable_trees_and_inaccessible_or_replaceable_ancestors(public_target, change):
+    report, library = public_target
+    assert runtime.verify_target(report, public=True) == Path(report["target"])
+    if change == "file_write":
+        library.chmod(0o644)
+    elif change == "symlink":
+        library.with_name("alias").symlink_to(library)
+    else:
+        library.parent.parent.chmod(0o700 if change == "hidden_ancestor" else 0o777)
+    with pytest.raises(ValueError, match="Public runtime"):
+        runtime.verify_target(report, public=True)
+
+
+def test_trusted_boot_environment_defers_reference_paths_and_drops_credentials(monkeypatch, tmp_path):
+    monkeypatch.setenv("HF_TOKEN", "synthetic-private-token")
+    monkeypatch.setenv("PYTHONPATH", "/untrusted/ambient")
+    monkeypatch.setattr(
+        runtime,
+        "load_reference_runtime",
+        lambda manifest: {
+            "FLASHINFER_WORKSPACE_BASE": str(tmp_path),
+            "RLVR_REFERENCE_MANIFEST": "/private/reference.json",
+            "PYTHONPATH": "/private/reference-packages",
+        },
+    )
+    environment = runtime.runtime_environment("/private/reference.json")
+    assert environment["PYTHONPATH"] == str(Path(runtime.__file__).resolve().parents[2])
+    assert environment["FLASHINFER_WORKSPACE_BASE"] == str(tmp_path)
+    assert environment["RLVR_REFERENCE_MANIFEST"] == "/private/reference.json"
+    assert "HF_TOKEN" not in environment and "/untrusted/ambient" not in environment.values()
 
 
 if __name__ == "__main__":

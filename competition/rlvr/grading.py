@@ -8,6 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from competition.rlvr.reference_runtime import runtime_environment
 from competition.rlvr.staging import TASKS
 from competition.rlvr.verifier_sources.bench_common.family_rewards import score
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
@@ -74,21 +75,10 @@ def invalid_artifact(task, seed, reason):
 
 
 def _run_grader(task, seed, submission, directory):
-    sources = Path(__file__).with_name("verifier_sources").resolve()
-    allowed = ("PATH", "LD_LIBRARY_PATH", "CUDA_HOME", "CUDA_VISIBLE_DEVICES", "LANG", "LC_ALL")
-    environment = {name: os.environ[name] for name in allowed if name in os.environ}
-    environment.update(
-        PYTHONPATH=os.pathsep.join((str(sources), str(Path(__file__).resolve().parents[2]))),
-        HOME=str(directory),
-        PYTHONNOUSERSITE="1",
-        PYTHONDONTWRITEBYTECODE="1",
-        PYTHONUNBUFFERED="1",
-        OMP_NUM_THREADS="1",
-        OPENBLAS_NUM_THREADS="1",
-        TORCH_CUDA_ARCH_LIST="9.0",
-        FLASHINFER_CUDA_ARCH_LIST="9.0",
-        MAX_JOBS="2",
-    )
+    manifest = os.environ.get("RLVR_REFERENCE_MANIFEST")
+    if not manifest:
+        raise RuntimeError("Protected grading requires RLVR_REFERENCE_MANIFEST")
+    environment = runtime_environment(manifest)
     # /proc/<pid>/cmdline is readable across UIDs. Keep hidden seeds out of argv.
     private_request = directory / "request.json"
     descriptor = os.open(private_request, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -103,7 +93,17 @@ def _run_grader(task, seed, submission, directory):
             },
             request,
         )
-    command = [sys.executable, "-u", "-m", "bench_common.graded_worker", "--request", str(private_request)]
+    command = [
+        sys.executable,
+        "-P",
+        "-m",
+        "competition.rlvr.reference_runtime",
+        "grade",
+        "--manifest",
+        environment["RLVR_REFERENCE_MANIFEST"],
+        "--request",
+        str(private_request),
+    ]
     with (directory / "grader.log").open("xb") as log:
         process = subprocess.Popen(
             command, env=environment, cwd=directory, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT

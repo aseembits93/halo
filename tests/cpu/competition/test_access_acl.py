@@ -157,8 +157,8 @@ def test_unsupported_acl_is_not_retried_or_replaced_with_chmod(tmp_path):
     assert stat.S_IMODE(path.stat().st_mode) == 0o666
 
 
-def _info(mode, device=1, uid=0):
-    return SimpleNamespace(st_uid=uid, st_mode=mode, st_dev=device)
+def _info(mode, device=1, uid=0, inode=1):
+    return SimpleNamespace(st_uid=uid, st_mode=mode, st_dev=device, st_ino=inode)
 
 
 def test_reviewed_paths_refuse_unexpected_mounts_types_and_owners():
@@ -190,20 +190,90 @@ def test_termination_log_requires_this_jobs_single_pod_bind():
     assert filesystem_boundary.reviewed_restriction(mount.path, _info(stat.S_IFREG), (wrong,)) is None
 
 
-def test_modeset_restriction_requires_a_tmpfs_node_not_a_device_bind():
+@pytest.mark.parametrize("name", ["/dev/nvidia-modeset", "/dev/dri/renderD135"])
+def test_graphics_restriction_requires_a_tmpfs_node_not_a_device_bind(name):
     mount = filesystem_boundary.Mount(Path("/"), Path("/dev"), 1, "tmpfs")
-    path = Path("/dev/nvidia-modeset")
+    path = Path(name)
     assert filesystem_boundary.reviewed_restriction(path, _info(stat.S_IFCHR), (mount,)) is True
-    bound = filesystem_boundary.Mount(Path("/nvidia-modeset"), path, 1, "tmpfs")
+    assert not filesystem_boundary._is_runtime_device({"path": name, "type": stat.S_IFCHR})
+    for info in (_info(stat.S_IFREG), _info(stat.S_IFCHR, uid=9), _info(stat.S_IFCHR, device=99)):
+        assert filesystem_boundary.reviewed_restriction(path, info, (mount,)) is None
+    bound = filesystem_boundary.Mount(Path(name.removeprefix("/dev")), path, 1, "tmpfs")
     assert filesystem_boundary.reviewed_restriction(path, _info(stat.S_IFCHR), (mount, bound)) is None
+    for name in ("/dev/dri/card0", "/dev/dri/renderD135extra", "/other/renderD135"):
+        image = filesystem_boundary.Mount(Path("/"), Path("/"), 1, "overlay")
+        assert filesystem_boundary.reviewed_restriction(Path(name), _info(stat.S_IFCHR), (image, mount, bound)) is None
 
 
-def test_null_aliases_require_the_exact_device_inode_and_rdev():
+def test_ctk_directory_requires_the_exact_root_owned_tmpfs_root():
+    path = Path("/run/nvidia-ctk-hook/9d327e6c-d123-4791-9a6a-28174109a16c")
+    mount = filesystem_boundary.Mount(Path("/"), path, 1, "tmpfs")
+    directory = _info(stat.S_IFDIR | 0o1777)
+    assert filesystem_boundary.reviewed_restriction(path, directory, (mount,)) is False
+    for info in (
+        _info(stat.S_IFREG | 0o1777),
+        _info(stat.S_IFDIR | 0o777),
+        _info(stat.S_IFDIR | 0o1777, uid=9),
+        _info(stat.S_IFDIR | 0o1777, device=99),
+        _info(stat.S_IFDIR | 0o1777, inode=2),
+    ):
+        assert filesystem_boundary.reviewed_restriction(path, info, (mount,)) is None
+    for other in (
+        filesystem_boundary.Mount(Path("/host-directory"), path, 1, "tmpfs"),
+        filesystem_boundary.Mount(Path("/"), path.parent, 1, "tmpfs"),
+        filesystem_boundary.Mount(Path("/"), path, 1, "ext4"),
+    ):
+        assert filesystem_boundary.reviewed_restriction(path, directory, (other,)) is None
+    for other_path in (path / "child", path.with_name("not-a-uuid")):
+        other = filesystem_boundary.Mount(Path("/"), other_path, 1, "tmpfs")
+        assert filesystem_boundary.reviewed_restriction(other_path, directory, (other,)) is None
+
+
+@pytest.mark.parametrize("path", sorted(filesystem_boundary.NULL_ALIASES))
+def test_null_aliases_require_the_exact_device_inode_and_rdev(path):
     null = SimpleNamespace(st_mode=stat.S_IFCHR, st_dev=1, st_ino=5, st_rdev=os.makedev(1, 3))
-    row = {"path": "/proc/kcore", "type": stat.S_IFCHR, "device": 1, "inode": 5, "rdev": null.st_rdev}
+    row = {"path": path, "type": stat.S_IFCHR, "device": 1, "inode": 5, "rdev": null.st_rdev}
     assert filesystem_boundary.is_special_interface(row, (), null)
     for key in ("device", "inode", "rdev"):
         assert not filesystem_boundary.is_special_interface({**row, key: 999}, (), null)
+    assert not filesystem_boundary.is_special_interface({**row, "type": stat.S_IFREG}, (), null)
+    assert not filesystem_boundary.is_special_interface({**row, "path": "/proc/unreviewed"}, (), null)
+
+
+@pytest.mark.parametrize("path,uid,gid", filesystem_boundary.PROVIDER_SOCKETS)
+def test_provider_socket_exception_binds_exact_record_and_mount(path, uid, gid):
+    null = SimpleNamespace(st_mode=stat.S_IFCHR)
+    mount = filesystem_boundary.Mount(Path(path.removeprefix("/run")), Path(path), 2, "tmpfs")
+    row = {
+        "path": path,
+        "type": stat.S_IFSOCK,
+        "mode": "0o777",
+        "uid": uid,
+        "gid": gid,
+        "device": 2,
+        "inode": 10,
+        "rdev": 0,
+        "owner_control": False,
+    }
+    assert filesystem_boundary.is_special_interface(row, (mount,), null)
+    for key, wrong in (
+        ("path", "/run/another-provider/socket"),
+        ("type", stat.S_IFREG),
+        ("mode", "0o666"),
+        ("uid", 123456),
+        ("gid", 123456),
+        ("device", 99),
+        ("inode", 0),
+        ("rdev", 99),
+        ("owner_control", True),
+    ):
+        assert not filesystem_boundary.is_special_interface({**row, key: wrong}, (mount,), null)
+    for other in (
+        filesystem_boundary.Mount(Path("/"), mount.path, 2, "tmpfs"),
+        filesystem_boundary.Mount(mount.root, mount.path.parent, 2, "tmpfs"),
+        filesystem_boundary.Mount(mount.root, mount.path, 2, "ext4"),
+    ):
+        assert not filesystem_boundary.is_special_interface(row, (other,), null)
 
 
 def test_psi_allowance_requires_an_exact_root_procfs_interface():

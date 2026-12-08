@@ -28,7 +28,8 @@ from competition.rlvr.policy_config import (
     clean_environment,
     settings_fingerprint,
 )
-from competition.rlvr.staging import TASKS
+from competition.rlvr.reference_runtime import load_reference_runtime
+from competition.rlvr.staging import RUNTIME_PROMPT_VERSION, TASKS
 
 WORKSPACE = Path("/tmp/halo-agent-workspace")
 ORCHESTRATION_ALLOWANCE_SECONDS = 360
@@ -57,6 +58,7 @@ def normalize_config(config):
         "adapter",
         "tasks_directory",
         "harbor_target",
+        "reference_manifest",
         "output_directory",
         "seeds",
         "budget",
@@ -78,12 +80,13 @@ def normalize_config(config):
     if output.is_relative_to(Path(__file__).resolve().parents[2]):
         raise ValueError("Evaluation output must be outside the repository")
     for key, path in paths.items():
-        if key != "output_directory" and (
-            not path.is_dir() or output.is_relative_to(path) or path.is_relative_to(output)
-        ):
-            raise ValueError("Existing input directories and the new output directory must be separate")
+        exists = path.is_file() if key == "reference_manifest" else path.is_dir()
+        if key != "output_directory" and (not exists or output.is_relative_to(path) or path.is_relative_to(output)):
+            raise ValueError("Existing inputs and the new output directory must be separate")
         if path.is_relative_to(WORKSPACE) or WORKSPACE.is_relative_to(path):
             raise ValueError("Evaluation inputs and output must be separate from the fixed candidate workspace")
+    if not load_reference_runtime(paths["reference_manifest"])["public_pythonpath"]:
+        raise ValueError("Original-task evaluation requires the verified public OpenCV and NumPy target")
     budget = EpisodeBudget(**config["budget"])
     return {**config, "budget": asdict(budget), "seeds": sorted(seeds)}
 
@@ -124,6 +127,11 @@ def _tree_files(root):
 def _artifacts(config):
     output, tasks, target = (Path(config[name]) for name in ("output_directory", "tasks_directory", "harbor_target"))
     manifest = json.loads((tasks / "package-manifest.json").read_text())
+    reference = load_reference_runtime(config["reference_manifest"])
+    if manifest.get("reference_manifest_sha256") != reference["record"]["manifest_sha256"] or any(
+        row.get("runtime_adaptation") != RUNTIME_PROMPT_VERSION for row in manifest["tasks"].values()
+    ):
+        raise ValueError("Staged runtime instructions differ from the frozen reference runtime")
     files = _tree_files(tasks)
     if set(manifest["tasks"]) != set(TASKS) or set(files) != {*manifest["files"], "package-manifest.json"}:
         raise ValueError("Staged evaluation task inventory differs from the original two-task manifest")
@@ -132,6 +140,7 @@ def _artifacts(config):
             if hashlib.file_digest(source, "sha256").hexdigest() != expected:
                 raise ValueError("A staged task artifact changed")
     artifacts = {policy: output / f"{policy}-identity.json" for policy in ("base", "trained")}
+    artifacts["reference-manifest"] = Path(config["reference_manifest"])
     artifacts.update({name: output / name for name in ("config.json", "frozen-config.json", "adapter-hashes.json")})
     artifacts.update({f"task/{name}": path for name, path in files.items()})
     artifacts.update(
@@ -177,6 +186,7 @@ def _runtime_config(config, policies):
             name: importlib.metadata.version(name) for name in ("torch", "transformers", "peft", "mini-swe-agent")
         },
         "harbor_packages": packages,
+        "reference_runtime": load_reference_runtime(config["reference_manifest"])["record"],
         "grade_timeout_seconds": GRADER_TIMEOUT_SECONDS + GRADER_CLEANUP_SECONDS + 60,
         "orchestration_allowance_seconds": ORCHESTRATION_ALLOWANCE_SECONDS,
         "trial_cleanup_seconds": TRIAL_CLEANUP_SECONDS,
@@ -225,6 +235,7 @@ def launch_trial(launch_path, *, config, settings, timeout):
         **clean_environment(settings, home),
         "PYTHONPATH": os.pathsep.join((config["harbor_target"], str(Path(__file__).resolve().parents[2]))),
         "RLVR_OUTPUT_DIR": config["output_directory"],
+        "RLVR_REFERENCE_MANIFEST": load_reference_runtime(config["reference_manifest"])["RLVR_REFERENCE_MANIFEST"],
     }
     with (launch_path.parent / "harbor.log").open("xb") as log:
         process = subprocess.Popen(

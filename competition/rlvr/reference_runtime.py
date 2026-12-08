@@ -9,11 +9,13 @@ import json
 import os
 import platform
 import runpy
+import shlex
 import shutil
 import site
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 import zipfile
@@ -21,6 +23,9 @@ from pathlib import Path
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+
+from competition.rlvr.verifier_sources.bench_common.request import load_request
+from competition.rlvr.verifier_sources.bench_common.rlvr_rewards import TOTALS
 
 ROOTS = ("flashinfer-python==0.7.6", "opencv-python-headless==4.12.0.88", "numpy==2.2.6")
 PUBLIC_ROOTS = ROOTS[1:]
@@ -255,6 +260,7 @@ def install(target, output, manifest, public=False):
                 raise RuntimeError("Unexpected symlink in public runtime target")
             path.chmod(0o555 if path.is_dir() or path.stat().st_mode & 0o111 else 0o444)
         target.chmod(0o555)
+        verify_target(report, public=True)
     if public:
         handoff["public"] = report
     else:
@@ -271,6 +277,7 @@ def verify_target(report, public=False):
     expected_mode = 0o555 if public else 0o700
     if (
         not target.is_absolute()
+        or target != target.resolve(strict=True)
         or target.is_symlink()
         or info.st_uid != 0
         or stat.S_IMODE(info.st_mode) != expected_mode
@@ -282,8 +289,33 @@ def verify_target(report, public=False):
         canonicalize_name(dist.metadata["Name"]): dist.version for dist in metadata.distributions(path=[str(target)])
     }
     expected = {name: row["version"] for name, row in report["providers"].items() if row["provider"] == "target"}
-    if installed != expected or any(name not in WHEELS for name in installed):
+    roots = PUBLIC_ROOTS if public else ROOTS
+    root_names = {canonicalize_name(Requirement(root).name) for root in roots}
+    if (
+        report["roots"] != list(roots)
+        or installed != expected
+        or any(name not in WHEELS or version != WHEELS[name][0] for name, version in installed.items())
+        or not root_names <= installed.keys()
+    ):
         raise RuntimeError("Reference target distribution versions changed")
+    if public and set(installed) != root_names:
+        raise RuntimeError("The public target must contain only pinned OpenCV and NumPy")
+    if public:
+        for parent in target.parents:
+            info = parent.stat()
+            mode = stat.S_IMODE(info.st_mode)
+            if info.st_uid != 0 or not mode & 0o001 or (mode & 0o022 and not mode & stat.S_ISVTX):
+                raise ValueError(
+                    "Public runtime ancestors must be searchable root-owned directories protected from replacement"
+                )
+        for path in target.rglob("*"):
+            info = path.lstat()
+            mode = stat.S_IMODE(info.st_mode)
+            if info.st_uid != 0 or not (
+                (stat.S_ISDIR(info.st_mode) and mode == 0o555)
+                or (stat.S_ISREG(info.st_mode) and info.st_nlink == 1 and mode in (0o444, 0o555))
+            ):
+                raise ValueError("Public runtime must contain only immutable root-owned files and directories")
     image = image_inventory()
     for name in ("torch", "transformers", "peft", "triton", "cuda-bindings", "cuda-python"):
         if image.get(name) != report["image_distributions"].get(name):
@@ -302,10 +334,27 @@ def load_reference_runtime(manifest):
     ahead of PYTHONPATH during site initialization; execute_trusted handles it.
     """
     manifest = Path(manifest)
-    info = manifest.lstat()
-    if not stat.S_ISREG(info.st_mode) or info.st_uid != 0 or info.st_mode & 0o022 or info.st_size > 4 * 1024**2:
-        raise ValueError("Reference manifest must be a protected bounded root-owned regular file")
-    handoff = json.loads(manifest.read_text())
+    if not manifest.is_absolute() or manifest != manifest.resolve():
+        raise ValueError("Reference manifest must be an explicit canonical absolute path")
+    descriptor = os.open(manifest, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    with os.fdopen(descriptor, "rb") as source:
+        info = os.fstat(source.fileno())
+        if (
+            not stat.S_ISREG(info.st_mode)
+            or info.st_nlink != 1
+            or info.st_uid != 0
+            or info.st_mode & 0o022
+            or info.st_size > 4 * 1024**2
+        ):
+            raise ValueError("Reference manifest must be a protected bounded root-owned regular file")
+        content = source.read(4 * 1024**2 + 1)
+        after = os.fstat(source.fileno())
+        if len(content) != info.st_size or any(
+            getattr(info, name) != getattr(after, name)
+            for name in ("st_dev", "st_ino", "st_size", "st_mode", "st_mtime_ns", "st_ctime_ns")
+        ):
+            raise ValueError("Reference manifest changed during verification")
+    handoff = json.loads(content)
     if handoff.get("schema") != 1:
         raise ValueError("Unsupported reference runtime manifest")
     target = verify_target(handoff["private"])
@@ -326,6 +375,19 @@ def load_reference_runtime(manifest):
         "FLASHINFER_WORKSPACE_BASE": str(cache),
         "RLVR_REFERENCE_MANIFEST": str(manifest.resolve()),
         "public_pythonpath": str(public) if public else None,
+        "record": {
+            "manifest_sha256": hashlib.sha256(content).hexdigest(),
+            "workspace": str(cache),
+            **{
+                name: {
+                    key: handoff[name][key]
+                    for key in ("target", "roots", "providers", "wheels", "image_distributions")
+                }
+                if handoff.get(name)
+                else None
+                for name in ("private", "public")
+            },
+        },
     }
 
 
@@ -388,6 +450,16 @@ def execute_trusted(manifest, module, arguments):
     runpy.run_module(module, run_name="__main__")
 
 
+def execute_grader(manifest, request):
+    """Activate dependencies before importing the fixed supervisor; candidate code stays in its endpoint."""
+    if os.geteuid() != 0:
+        raise RuntimeError("The protected grader requires the root supervisor")
+    load_request(Path(request), TOTALS)
+    activate_reference_runtime(manifest)
+    sys.argv = ["bench_common.graded_worker", "--request", str(request)]
+    runpy.run_module("bench_common.graded_worker", run_name="__main__")
+
+
 def smoke(kind, output):
     started = time.monotonic()
     torch = importlib.import_module("torch")
@@ -427,6 +499,48 @@ def smoke(kind, output):
     output.write_text(json.dumps(report, indent=2) + "\n")
 
 
+def public_smoke(manifest, output):
+    """Exercise only public self-test packages through the actual candidate command boundary."""
+    runtime = load_reference_runtime(manifest)
+    public = runtime["public_pythonpath"]
+    if not public:
+        raise ValueError("Public self-test validation requires installed OpenCV and NumPy")
+    sandbox = importlib.import_module("competition.rlvr.sandbox")
+    code = (
+        "import cv2,json,numpy,os,torch; from pathlib import Path; "
+        f"target=Path({public!r}); "
+        "assert cv2.__version__=='4.12.0' and numpy.__version__=='2.2.6'; "
+        "assert Path(cv2.__file__).is_relative_to(target) and Path(numpy.__file__).is_relative_to(target); "
+        "assert not Path(torch.__file__).is_relative_to(target); "
+        "assert 'RLVR_REFERENCE_MANIFEST' not in os.environ and 'FLASHINFER_WORKSPACE_BASE' not in os.environ; "
+        "assert torch.ones(2).numpy().tolist()==[1.0,1.0]; "
+        "contours,_=cv2.findContours(numpy.zeros((3,3),dtype=numpy.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); "
+        "assert not contours; "
+        "print(json.dumps({'opencv':cv2.__version__,'numpy':numpy.__version__,'torch':torch.__version__}))"
+    )
+    with tempfile.TemporaryDirectory(prefix="halo-public-runtime-", dir="/tmp") as temporary:
+        parent = Path(temporary)
+        parent.chmod(0o755)
+        environment = sandbox.CommandEnvironment(
+            parent / "candidate",
+            command_timeout=60,
+            public_pythonpath=public,
+            protected_roots=(
+                Path(__file__).resolve().parents[2],
+                Path(manifest).parent,
+                output.parent,
+                Path(runtime["record"]["private"]["target"]),
+                Path(runtime["FLASHINFER_WORKSPACE_BASE"]),
+            ),
+        )
+        try:
+            result = environment.execute({"command": "python -c " + shlex.quote(code)})
+        finally:
+            environment.cleanup()
+    output.write_text(json.dumps(result, indent=2) + "\n")
+    return 0 if result["returncode"] == 0 else 1
+
+
 def preflight(manifest, output, timeout, smoke_only=False):
     if type(timeout) is not int or timeout <= 0:
         raise ValueError("Reference preflight needs a positive total timeout")
@@ -460,6 +574,20 @@ def preflight(manifest, output, timeout, smoke_only=False):
         )
         for kind in ("topk", "contours")
     ]
+    if load_reference_runtime(manifest)["public_pythonpath"]:
+        phases.append(
+            (
+                "public-smoke",
+                [
+                    "competition.rlvr.reference_runtime",
+                    "public-smoke",
+                    "--manifest",
+                    str(manifest),
+                    "--output",
+                    str(output / "public-smoke.json"),
+                ],
+            )
+        )
     if not smoke_only:
         phases += [
             (
@@ -553,6 +681,12 @@ def main():
     execute.add_argument("--manifest", type=Path, required=True)
     execute.add_argument("--module", choices=TRUSTED_MODULES, required=True)
     execute.add_argument("arguments", nargs=argparse.REMAINDER)
+    grade = commands.add_parser("grade")
+    grade.add_argument("--manifest", type=Path, required=True)
+    grade.add_argument("--request", type=Path, required=True)
+    public = commands.add_parser("public-smoke")
+    public.add_argument("--manifest", type=Path, required=True)
+    public.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if args.command in ("install", "install-public"):
         manifest = args.manifest or args.output / "reference-runtime.json"
@@ -572,6 +706,11 @@ def main():
         arguments = args.arguments[1:] if args.arguments[:1] == ["--"] else args.arguments
         execute_trusted(args.manifest, args.module, arguments)
         return 0
+    if args.command == "grade":
+        execute_grader(args.manifest, args.request)
+        return 0
+    if args.command == "public-smoke":
+        return public_smoke(args.manifest, args.output)
     if args.manifest is None:
         parser.error("preflight requires --manifest or RLVR_REFERENCE_MANIFEST")
     return preflight(args.manifest, args.output, args.timeout, args.smoke_only)

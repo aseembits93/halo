@@ -1,0 +1,5 @@
+{"phase":"filesystem","exit_code":0}
+{"phase":"cpu","exit_code":0}
+{"phase":"seccomp","exit_code":0}
+{"phase":"cuda-ipc","exit_code":0}
+{"phase":"portable","exit_code":1}

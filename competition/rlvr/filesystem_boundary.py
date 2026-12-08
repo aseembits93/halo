@@ -19,8 +19,9 @@ IMAGE_DIRECTORIES = frozenset({"/tmp", "/var/tmp", "/run/lock", "/run/screen", "
 RUNTIME_DEVICES = frozenset(
     {"/dev/null", "/dev/zero", "/dev/full", "/dev/random", "/dev/urandom", "/dev/tty", "/dev/pts/ptmx"}
 )
-NULL_ALIASES = frozenset({"/proc/interrupts", "/proc/kcore", "/proc/keys", "/proc/timer_list"})
+NULL_ALIASES = frozenset({"/proc/interrupts", "/proc/kcore", "/proc/keys", "/proc/timer_list", "/proc/latency_stats"})
 PSI_FILES = frozenset({"/proc/pressure/cpu", "/proc/pressure/memory", "/proc/pressure/io"})
+PROVIDER_SOCKETS = (("/run/nvidia-persistenced/socket", 992, 992), ("/run/nvidia-fabricmanager/socket", 0, 0))
 
 
 @dataclass(frozen=True)
@@ -139,7 +140,7 @@ def _is_runtime_device(record):
 
 
 def is_special_interface(record, mounts, null_info, mqueue_info=None):
-    """Allow exact null aliases, per-open PSI subscriptions, and the resource-limited mqueue root."""
+    """Recognize reviewed interfaces whose usable operations are bounded outside filesystem ACLs."""
     path = Path(record["path"])
     if str(path) in NULL_ALIASES:
         return (
@@ -171,6 +172,23 @@ def is_special_interface(record, mounts, null_info, mqueue_info=None):
             and mount.filesystem == "mqueue"
             and mount.device == mqueue_info.st_dev
         )
+    for name, uid, gid in PROVIDER_SOCKETS:
+        if str(path) == name:
+            mount = covering_mount(path, mounts)
+            return (
+                record["type"] == stat.S_IFSOCK
+                and record.get("uid") == uid
+                and record.get("gid") == gid
+                and record.get("mode") == "0o777"
+                and record.get("owner_control") is False
+                and record.get("rdev") == 0
+                and isinstance(record.get("inode"), int)
+                and record["inode"] > 0
+                and mount.path == path
+                and mount.root == Path(name.removeprefix("/run"))
+                and mount.filesystem == "tmpfs"
+                and record.get("device") == mount.device
+            )
     return False
 
 
@@ -201,13 +219,23 @@ def reviewed_restriction(path, info, mounts):
     ):
         return False
     if (
-        path == Path("/dev/nvidia-modeset")
+        (path == Path("/dev/nvidia-modeset") or re.fullmatch(r"/dev/dri/renderD[0-9]+", str(path)))
         and stat.S_ISCHR(info.st_mode)
         and mount.path == Path("/dev")
         and mount.root == Path("/")
         and mount.filesystem == "tmpfs"
     ):
         return True
+    if (
+        re.fullmatch(r"/run/nvidia-ctk-hook/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", str(path))
+        and stat.S_ISDIR(info.st_mode)
+        and stat.S_IMODE(info.st_mode) == 0o1777
+        and info.st_ino == 1
+        and mount.path == path
+        and mount.root == Path("/")
+        and mount.filesystem == "tmpfs"
+    ):
+        return False
     if path == Path("/tmp/termination-log") and stat.S_ISREG(info.st_mode) and mount.path == path:
         match = re.fullmatch(r"/kubelet/pods/([0-9a-f-]{36})/containers/job/[0-9a-f]+", str(mount.root))
         pods = {
@@ -270,9 +298,10 @@ def prepare_filesystem_boundary(uid, workspace, *, protected_roots):
     before = run_uid_inventory(uid, workspace, protected_roots=protected_roots)
     _require_inventory(before)
     records = list(before["writable"])
-    modeset = Path("/dev/nvidia-modeset")
-    if modeset.exists() and not any(row["path"] == str(modeset) for row in records):
-        records.append(_record(modeset, modeset.lstat()))
+    denied_devices = (Path("/dev/nvidia-modeset"), *Path("/dev/dri").glob("renderD[0-9]*"))
+    for path in denied_devices:
+        if path.exists() and not any(row["path"] == str(path) for row in records):
+            records.append(_record(path, path.lstat()))
     plan, unexpected = [], []
     for record in records:
         if _is_runtime_device(record) or is_special_interface(record, mounts, null_info, mqueue_info):

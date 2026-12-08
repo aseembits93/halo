@@ -15,6 +15,7 @@ import tempfile
 from pathlib import Path
 from typing import Protocol
 
+from competition.rlvr.reference_runtime import load_reference_runtime, runtime_environment
 from competition.rlvr.verifier_sources.bench_common.launcher import EXECUTOR_MODULES
 
 VERIFIER_ROOT = Path(__file__).with_name("verifier_sources")
@@ -170,16 +171,22 @@ class EndpointProcess:
                 )
                 self.uid = self.confinement.uid
                 pythonpath = str(self.root / "bundle")
+                if executor_module != "training_endpoint" and (manifest := os.environ.get("RLVR_REFERENCE_MANIFEST")):
+                    public = load_reference_runtime(manifest)["public_pythonpath"]
+                    if not public:
+                        raise EndpointInfrastructureError("Original-task endpoints require public OpenCV and NumPy")
+                    pythonpath += os.pathsep + public
+                environment = environment_builder(workspace)
+                environment.update(PYTHONPATH=pythonpath, FLASHINFER_CUDA_ARCH_LIST="9.0", PYTHONUNBUFFERED="1")
             else:
                 self.uid = 0
                 workspace.mkdir(mode=0o700)
                 for name in (".home", ".cache", ".tmp"):
                     (workspace / name).mkdir(mode=0o700)
-                pythonpath = os.pathsep.join(
-                    [str(VERIFIER_ROOT.resolve()), *filter(None, os.environ.get("PYTHONPATH", "").split(os.pathsep))]
-                )
-            environment = environment_builder(workspace)
-            environment.update(PYTHONPATH=pythonpath, FLASHINFER_CUDA_ARCH_LIST="9.0", PYTHONUNBUFFERED="1")
+                manifest = os.environ.get("RLVR_REFERENCE_MANIFEST")
+                if not manifest:
+                    raise EndpointInfrastructureError("Trusted baseline requires RLVR_REFERENCE_MANIFEST")
+                environment = runtime_environment(manifest)
             self.sock, child = socket.socketpair(socket.AF_UNIX, socket.SOCK_STREAM)
             self.sock.settimeout(timeout)
             command = [
@@ -196,6 +203,20 @@ class EndpointProcess:
                 "--executor-module",
                 executor_module,
             ]
+            if kind == "baseline":
+                command = [
+                    sys.executable,
+                    "-P",
+                    "-m",
+                    "competition.rlvr.reference_runtime",
+                    "execute",
+                    "--manifest",
+                    environment["RLVR_REFERENCE_MANIFEST"],
+                    "--module",
+                    "bench_common.launcher",
+                    "--",
+                    *command[4:],
+                ]
             options = {
                 "env": environment,
                 "cwd": workspace,

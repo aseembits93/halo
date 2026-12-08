@@ -21,6 +21,8 @@ run_phase() {
     printf '{"phase":"%s","exit_code":%d}\n' "$phase_name" "$phase_code" >> "$RLVR_OUTPUT_DIR/phases.jsonl"
 }
 run_phase filesystem python -m competition.rlvr.filesystem_boundary
+run_phase lint ruff check .
+run_phase conventions pytest -m cpu tests/cpu/conventions
 run_phase cpu pytest -m cpu tests/cpu/competition
 run_phase seccomp env RLVR_SECCOMP_TESTS=1 pytest -m cpu tests/cpu/competition/test_rlvr_seccomp.py tests/cpu/competition/test_cuda_ipc_probe.py
 run_phase cuda-ipc python -m competition.rlvr.cuda_ipc_probe

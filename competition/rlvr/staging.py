@@ -3,13 +3,21 @@
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import sys
 from pathlib import Path
 
+from competition.rlvr.reference_runtime import load_reference_runtime
+
 TASKS = {"deepselect-topk": "topk", "opencv-contours": "find_contours"}
 SOURCE_ROOT = Path(__file__).with_name("task_sources")
 REWARD_PROMPT_VERSION = "family-balanced-reward-v1"
+RUNTIME_PROMPT_VERSION = "halo-hopper-public-opencv-v1"
+CONTOUR_RUNTIME_REPLACEMENT = (
+    "has PyTorch 2.10.0, CUDA 12.8, NVCC, Ninja, NumPy 2.2.6, and OpenCV Python\n4.12.0.88.",
+    "has PyTorch 2.11.0 built with CUDA 13.0, NVCC 13.2, Ninja, NumPy 2.2.6, and\nOpenCV Python 4.12.0.88.",
+)
 REWARD_REPLACEMENTS = {
     "deepselect-topk": (
         (
@@ -63,8 +71,8 @@ def _sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def derive_instruction(task_id: str, original: bytes) -> bytes:
-    """Change only the pinned obsolete reward wording; preserve every other prompt byte."""
+def derive_instruction(task_id: str, original: bytes, *, public_runtime=False) -> bytes:
+    """Replace only exact reward spans and, for a verified public target, obsolete runtime versions."""
     if task_id not in REWARD_REPLACEMENTS:
         raise ValueError("Unknown original evaluation task")
     derived = original
@@ -73,15 +81,23 @@ def derive_instruction(task_id: str, original: bytes) -> bytes:
         if derived.count(before) != 1:
             raise ValueError(f"Pinned reward wording changed for {task_id}; refusing an ambiguous replacement")
         derived = derived.replace(before, after, 1)
+    if public_runtime and task_id == "opencv-contours":
+        before, after = (value.encode() for value in CONTOUR_RUNTIME_REPLACEMENT)
+        if derived.count(before) != 1:
+            raise ValueError("Pinned contour runtime wording changed; refusing an ambiguous replacement")
+        derived = derived.replace(before, after, 1)
     return derived
 
 
-def stage_tasks(output: Path) -> dict:
+def stage_tasks(output: Path, *, reference_manifest: Path | None = None) -> dict:
     """Create only bridge task packages; hidden cases, references and rewards stay outside them."""
     output = Path(output).resolve()
     repo = Path(__file__).resolve().parents[2]
     if output.is_relative_to(repo):
         raise ValueError("Staged task packages must live outside the repository")
+    runtime = load_reference_runtime(reference_manifest) if reference_manifest is not None else None
+    if runtime is not None and not runtime["public_pythonpath"]:
+        raise ValueError("Original contour self-tests require the verified public OpenCV and NumPy target")
     provenance = json.loads(Path(__file__).with_name("grader_sources.json").read_text())
     originals = {row["destination"]: row["source_sha256"] for row in provenance["files"] if row["destination"]}
     output.mkdir(parents=True, mode=0o700, exist_ok=False)
@@ -100,7 +116,9 @@ def stage_tasks(output: Path) -> dict:
                 raise ValueError(f"Original task source changed: {original}")
             shutil.copyfile(original, destination / target)
         (destination / "instruction.md").write_bytes(
-            derive_instruction(task_id, (destination / "original_instruction.md").read_bytes())
+            derive_instruction(
+                task_id, (destination / "original_instruction.md").read_bytes(), public_runtime=runtime is not None
+            )
         )
         (destination / "task.toml").write_text(
             'schema_version = "1.4"\nartifacts = ["/app/submission.py"]\n\n'
@@ -125,6 +143,7 @@ def stage_tasks(output: Path) -> dict:
             "instruction_sha256": _sha256(destination / "instruction.md"),
             "original_instruction_sha256": _sha256(destination / "original_instruction.md"),
             "instruction_adaptation": REWARD_PROMPT_VERSION,
+            "runtime_adaptation": RUNTIME_PROMPT_VERSION if runtime is not None else None,
             "starter_sha256": _sha256(destination / "starter.py"),
         }
         (destination / "rlvr.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -132,6 +151,7 @@ def stage_tasks(output: Path) -> dict:
     report = {
         "schema": 1,
         "source_revision": provenance["source_revision"],
+        "reference_manifest_sha256": runtime["record"]["manifest_sha256"] if runtime is not None else None,
         "tasks": manifests,
         "files": {
             str(path.relative_to(output)): _sha256(path) for path in sorted(output.rglob("*")) if path.is_file()
@@ -144,8 +164,9 @@ def stage_tasks(output: Path) -> dict:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--reference-manifest", type=Path, default=os.environ.get("RLVR_REFERENCE_MANIFEST"))
     args = parser.parse_args()
-    sys.stdout.write(json.dumps(stage_tasks(args.output), indent=2) + "\n")
+    sys.stdout.write(json.dumps(stage_tasks(args.output, reference_manifest=args.reference_manifest), indent=2) + "\n")
 
 
 if __name__ == "__main__":
