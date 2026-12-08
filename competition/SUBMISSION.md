@@ -26,8 +26,9 @@ fields remain empty.
 Training and evaluation commands are pending implementation. The target is one
 H200 on Hugging Face Jobs under `codecodes123`, with a total budget of USD 75.
 The current listing quotes USD 5/hour. The plan caps cumulative compute charges
-at USD 70 and reserves USD 5 for other costs; account access and pricing must be
-verified before launch. No paid job has been launched for this submission.
+at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
+repository-write permissions, and prepaid billing are verified. Recheck pricing
+before launch. No paid job has been launched for this submission.
 
 ## What it builds on
 
