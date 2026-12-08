@@ -13,7 +13,7 @@ from pathlib import Path
 from competition.rlvr.grading import grade_submission
 from competition.rlvr.mini_agent import EpisodeBudget, run_episode
 from competition.rlvr.policy import InferenceSettings, SubprocessPolicy
-from competition.rlvr.policy_config import IDENTITY_TIMEOUT_SECONDS
+from competition.rlvr.policy_config import COMMAND_TIMEOUT_SECONDS, IDENTITY_TIMEOUT_SECONDS
 from competition.rlvr.sandbox import CommandEnvironment
 from competition.rlvr.sandbox_worker import RUNTIME_READ_PATHS
 from competition.rlvr.submissions import capture_submission
@@ -81,7 +81,7 @@ def collect_episode(request: dict) -> dict:
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     policy = SubprocessPolicy(settings, output / "policy")
     identity = policy.identify(time.monotonic() + IDENTITY_TIMEOUT_SECONDS)
-    environment = CommandEnvironment(workspace, command_timeout=min(180, budget.wall_seconds))
+    environment = CommandEnvironment(workspace, command_timeout=min(COMMAND_TIMEOUT_SECONDS, budget.wall_seconds))
     cleaned = False
     try:
         submission = workspace / "submission.py"

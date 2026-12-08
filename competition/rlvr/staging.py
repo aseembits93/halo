@@ -9,10 +9,71 @@ from pathlib import Path
 
 TASKS = {"deepselect-topk": "topk", "opencv-contours": "find_contours"}
 SOURCE_ROOT = Path(__file__).with_name("task_sources")
+REWARD_PROMPT_VERSION = "family-balanced-reward-v1"
+REWARD_REPLACEMENTS = {
+    "deepselect-topk": (
+        (
+            "The Harbor reward is **1 when correctness, automated policy checks, and the performance\n"
+            "goal below all pass, 0 otherwise**.",
+            "The Harbor reward uses **family-balanced-v1**. Invalid or policy-ineligible\n"
+            "submissions receive **0**. Eligible submissions with some incorrect results\n"
+            "receive **0.8 * C_family**, where C_family is the equally weighted mean of\n"
+            "the contract/edge, normal production-shape, and varied production-distribution\n"
+            "correctness rates. Full correctness receives **0.8 + 0.15 * S + 0.05 * B**.\n"
+            "B is the original binary success indicator: it is 1 only when all correctness,\n"
+            "policy, and performance requirements pass, and 0 otherwise. S is the minimum\n"
+            "of 1, the dense geometric-mean speedup divided by 1.10, the worst scored-case\n"
+            "speedup divided by 0.50, and the sampler-family geometric-mean speedup divided\n"
+            "by 1.0. Speed credit requires full correctness and complete validated timing;\n"
+            "without that timing, S and B are zero. Infrastructure failures remain\n"
+            "unresolved rather than receiving a fabricated reward.",
+        ),
+        (
+            "The ragged case must remain correct and is timed, but cannot improve this reward's\n"
+            "aggregate: the score isolates dense token sampling.",
+            "The ragged case must remain correct and is timed, but cannot improve the speed\n"
+            "component S: that component isolates dense token sampling.",
+        ),
+    ),
+    "opencv-contours": (
+        (
+            "Reward 1 requires",
+            "The original binary success indicator B equals 1 only with",
+        ),
+        (
+            "A correct slower solution gets reward 0.",
+            "The Harbor reward uses **family-balanced-v1**. Invalid or policy-ineligible\n"
+            "submissions receive **0**. Eligible submissions with some incorrect results\n"
+            "receive **0.8 * C_family**, where C_family is the equally weighted mean of\n"
+            "the exhaustive topology, structure/edge, and production-shape/density\n"
+            "correctness rates. Full correctness receives **0.8 + 0.15 * S + 0.05 * B**;\n"
+            "a correct slower solution therefore still receives graded correctness credit.\n"
+            "B is zero when the original full-success requirements above do not all pass.\n"
+            "S is the minimum of 1, the scored geometric-mean speedup divided by 1.20,\n"
+            "and the worst scored-case speedup divided by 0.50. Speed credit requires full\n"
+            "correctness and complete validated timing; without that timing, S and B are\n"
+            "zero. Infrastructure failures remain unresolved rather than receiving a\n"
+            "fabricated reward.",
+        ),
+    ),
+}
 
 
 def _sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def derive_instruction(task_id: str, original: bytes) -> bytes:
+    """Change only the pinned obsolete reward wording; preserve every other prompt byte."""
+    if task_id not in REWARD_REPLACEMENTS:
+        raise ValueError("Unknown original evaluation task")
+    derived = original
+    for before, after in REWARD_REPLACEMENTS[task_id]:
+        before, after = before.encode(), after.encode()
+        if derived.count(before) != 1:
+            raise ValueError(f"Pinned reward wording changed for {task_id}; refusing an ambiguous replacement")
+        derived = derived.replace(before, after, 1)
+    return derived
 
 
 def stage_tasks(output: Path) -> dict:
@@ -30,7 +91,7 @@ def stage_tasks(output: Path) -> dict:
         (destination / "environment").mkdir(parents=True)
         (destination / "tests").mkdir()
         for name, target in (
-            ("instruction.md", "instruction.md"),
+            ("instruction.md", "original_instruction.md"),
             ("environment/starter.py.txt", "starter.py"),
             ("original_task.toml", "original_task.toml"),
         ):
@@ -38,6 +99,9 @@ def stage_tasks(output: Path) -> dict:
             if _sha256(original) != originals[str(original.relative_to(repo))]:
                 raise ValueError(f"Original task source changed: {original}")
             shutil.copyfile(original, destination / target)
+        (destination / "instruction.md").write_bytes(
+            derive_instruction(task_id, (destination / "original_instruction.md").read_bytes())
+        )
         (destination / "task.toml").write_text(
             'schema_version = "1.4"\nartifacts = ["/app/submission.py"]\n\n'
             f'[task]\nname = "halo-family-v1/{task_id}"\n\n'
@@ -59,6 +123,8 @@ def stage_tasks(output: Path) -> dict:
             "task_id": task_id,
             "entrypoint": entrypoint,
             "instruction_sha256": _sha256(destination / "instruction.md"),
+            "original_instruction_sha256": _sha256(destination / "original_instruction.md"),
+            "instruction_adaptation": REWARD_PROMPT_VERSION,
             "starter_sha256": _sha256(destination / "starter.py"),
         }
         (destination / "rlvr.json").write_text(json.dumps(manifest, indent=2) + "\n")

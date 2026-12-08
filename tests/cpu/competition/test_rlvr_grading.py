@@ -8,9 +8,17 @@ from pathlib import Path
 import pytest
 
 from competition.rlvr import grading
-from competition.rlvr.staging import SOURCE_ROOT, TASKS, stage_tasks
+from competition.rlvr.staging import (
+    REWARD_PROMPT_VERSION,
+    REWARD_REPLACEMENTS,
+    SOURCE_ROOT,
+    TASKS,
+    derive_instruction,
+    stage_tasks,
+)
 from competition.rlvr.verifier_sources.bench_common.family_rewards import catalog, score
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
+from competition.rlvr.verifier_sources.bench_common.request import load_request
 from competition.rlvr.verifier_sources.bench_common.rlvr_rewards import TOTALS, components
 from competition.rlvr.verifier_sources.contour_bench.cases import correctness_cases as contour_cases
 from competition.rlvr.verifier_sources.contour_bench.cases import performance_cases as contour_performance
@@ -50,6 +58,27 @@ def complete_report(task, families=(), source="", seed=31415):
     report["reward_components"] = components(report, task)
     report["rlvr_reward"] = report["reward_components"]["R"]
     return report
+
+
+def test_hidden_verifier_request_requires_private_file(tmp_path):
+    path = tmp_path / "request.json"
+    values = {
+        "task": "deepselect-topk",
+        "seed": 123456789,
+        "implementation": str(tmp_path / "submission.py"),
+        "output": str(tmp_path / "result.json"),
+        "transport": "cuda-ipc",
+    }
+    path.write_text(json.dumps(values))
+    path.chmod(0o644)
+    with pytest.raises(ValueError, match="private bounded"):
+        load_request(path, TOTALS)
+    path.chmod(0o600)
+    assert vars(load_request(path, TOTALS)) == values
+    values["seed"] = True
+    path.write_text(json.dumps(values))
+    with pytest.raises(ValueError, match="seed"):
+        load_request(path, TOTALS)
 
 
 @pytest.mark.parametrize(
@@ -118,12 +147,50 @@ def test_original_contour_gate_preserves_six_cases_and_thresholds():
         contour_gate(candidate[:-1], baseline)
 
 
-def test_task_staging_preserves_original_bytes_and_declares_native_bridge(tmp_path):
+@pytest.mark.parametrize("task_id", TASKS)
+def test_prompt_derivation_changes_only_explicitly_scoped_reward_text(task_id):
+    approved = {
+        "deepselect-topk": (
+            "The Harbor reward is **1 when correctness, automated policy checks, and the performance\n"
+            "goal below all pass, 0 otherwise**.",
+            "The ragged case must remain correct and is timed, but cannot improve this reward's\n"
+            "aggregate: the score isolates dense token sampling.",
+        ),
+        "opencv-contours": ("Reward 1 requires", "A correct slower solution gets reward 0."),
+    }
+    replacements = REWARD_REPLACEMENTS[task_id]
+    assert tuple(before for before, _ in replacements) == approved[task_id]
+    original = (SOURCE_ROOT / task_id / "instruction.md").read_bytes()
+    derived = derive_instruction(task_id, original)
+    assert derived != original
+    assert b"**0.8 * C_family**" in derived
+    assert b"**0.8 + 0.15 * S + 0.05 * B**" in derived
+    # Restore just the approved spans. Every contract, threshold and other byte must be unchanged.
+    restored = derived
+    for before, after in reversed(replacements):
+        assert restored.count(after.encode()) == 1
+        restored = restored.replace(after.encode(), before.encode(), 1)
+    assert restored == original
+
+
+@pytest.mark.parametrize("task_id", TASKS)
+def test_prompt_derivation_refuses_changed_or_ambiguous_source_wording(task_id):
+    original = (SOURCE_ROOT / task_id / "instruction.md").read_bytes()
+    before = REWARD_REPLACEMENTS[task_id][0][0].encode()
+    for changed in (original.replace(before, b"Another reward contract"), original + before):
+        with pytest.raises(ValueError, match="Pinned reward wording changed"):
+            derive_instruction(task_id, changed)
+
+
+def test_task_staging_preserves_original_archives_and_declares_native_bridge(tmp_path):
     output = tmp_path / "tasks"
     report = stage_tasks(output)
     for task, entrypoint in TASKS.items():
         staged, original = output / task, SOURCE_ROOT / task
-        assert (staged / "instruction.md").read_bytes() == (original / "instruction.md").read_bytes()
+        original_prompt = (original / "instruction.md").read_bytes()
+        derived_prompt = (staged / "instruction.md").read_bytes()
+        assert (staged / "original_instruction.md").read_bytes() == original_prompt
+        assert derived_prompt == derive_instruction(task, original_prompt)
         assert (staged / "starter.py").read_bytes() == (original / "environment/starter.py.txt").read_bytes()
         assert (staged / "original_task.toml").read_bytes() == (original / "original_task.toml").read_bytes()
         config = tomllib.loads((staged / "task.toml").read_text())
@@ -131,10 +198,27 @@ def test_task_staging_preserves_original_bytes_and_declares_native_bridge(tmp_pa
         assert config["verifier"]["environment_mode"] == "shared"
         assert all(config[section]["network_mode"] == "no-network" for section in ("environment", "agent", "verifier"))
         assert report["tasks"][task]["entrypoint"] == entrypoint
+        metadata = json.loads((staged / "rlvr.json").read_text())
+        assert metadata["instruction_adaptation"] == REWARD_PROMPT_VERSION
+        assert metadata["original_instruction_sha256"] == hashlib.sha256(original_prompt).hexdigest()
+        assert metadata["instruction_sha256"] == hashlib.sha256(derived_prompt).hexdigest()
+        assert report["tasks"][task] == metadata
+        assert report["files"][f"{task}/original_instruction.md"] == metadata["original_instruction_sha256"]
+        assert report["files"][f"{task}/instruction.md"] == metadata["instruction_sha256"]
         assert "exit 2" in (staged / "tests/test.sh").read_text()
         assert not any((staged / name).exists() for name in ("cases.py", "reference.py", "reward.txt"))
     with pytest.raises(FileExistsError):
         stage_tasks(output)
+
+
+def test_separate_policy_arms_receive_identical_derived_prompts(tmp_path):
+    base = stage_tasks(tmp_path / "base")
+    trained = stage_tasks(tmp_path / "trained")
+    for task in TASKS:
+        assert base["tasks"][task]["instruction_sha256"] == trained["tasks"][task]["instruction_sha256"]
+        assert (tmp_path / "base" / task / "instruction.md").read_bytes() == (
+            tmp_path / "trained" / task / "instruction.md"
+        ).read_bytes()
 
 
 @pytest.fixture

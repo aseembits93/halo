@@ -83,29 +83,10 @@ baseline runs on one CPU thread and returns the same packed representation throu
 the same transport. Compilation, setup, private input generation, and correctness
 comparison are outside timing. Each case uses 10 warmups and 30 measured calls.
 
-This experiment uses **graded rewards in [0,1]**. A submission whose policy
-validity cannot be established scores 0. Otherwise let C be the fraction of all
-1,156 exact correctness checks that pass. Every case contributes, including those
-after a failed case; grading is not fail-fast.
-
-- If any correctness check fails: **R = 0.80 * C**.
-- If all checks pass: **R = 0.80 + 0.15 * S + 0.05 * B**.
-
-S = min(1, geometric-mean speedup / 1.20, worst scored-case speedup / 0.50).
-B is 1 only when the original full correctness/policy/performance criterion passes.
-A fully correct slower solution therefore receives at least 0.80; partial
-correctness also earns credit. Infrastructure failures abort instead of receiving
-zero reward.
-
-The base-only pilot and RL training record this graded-v1 reward. Harbor evaluation
-uses the same formula with C replaced by the mean of the three correctness-family
-pass fractions (micro topologies, structure and edges, production shapes). Both
-continuous scores are reported with explicit labels. Original binary success is
-a diagnostic, not a separate training reward.
-
-The original performance thresholds are **at least 1.20× geometric mean speedup**
-over the paired OpenCV baseline and **at least 0.50× on every scored case**.
-Separate GPU-resident profiling does not replace this end-to-end measurement.
-Five independent paired timing trials with confidence intervals support final
-speedup claims. Agent model trials use the mini-swe-agent harness.
+Reward 1 requires all exact checks and policy checks, **at least 1.20× geometric
+mean speedup** over the paired OpenCV baseline across the six scored cases, and
+**at least 0.50× on every scored case**. A correct slower solution gets reward 0.
+Separate GPU-resident profiling does not replace this end-to-end score. Five
+independent paired timing trials with confidence intervals support final speedup
+claims. Agent model trials use the mini-swe-agent harness.
 

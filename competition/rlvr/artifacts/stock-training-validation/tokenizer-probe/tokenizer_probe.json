@@ -1,0 +1,11 @@
+{
+  "kind": "synthetic_tokenizer_probe_not_task_training",
+  "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+  "live_template_matches_pinned_model": true,
+  "stock_token_arrays_equal": true,
+  "completion_lengths": [
+    8,
+    4,
+    4096
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b17691bd4e4160c761f4ca0-3pqa3nj1-3717a-wmbxj",
+    "release": "6.18.55+",
+    "version": "#1 SMP Wed Nov  4 17:25:08 UTC 2026",
+    "machine": "x86_64"
+  },
+  "landlock_abi": null,
+  "capability_failure": {
+    "type": "RuntimeError",
+    "message": "Landlock ABI >= 3 is required; query returned -1, errno=38"
+  },
+  "comparisons_not_run": true,
+  "devices": [],
+  "runtime_environment": {
+    "PATH": "/root/.local/bin:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/usr/local/mpi/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/ucx/bin:/opt/amazon/efa/bin:/opt/tensorrt/bin",
+    "LD_LIBRARY_PATH": "/usr/local/cuda/compat/lib.real:/usr/local/lib/python3.12/dist-packages/torch/lib:/usr/local/lib/python3.12/dist-packages/torch_tensorrt/lib:/usr/local/cuda/compat/lib:/usr/local/nvidia/lib:/usr/local/nvidia/lib64",
+    "CUDA_HOME": "/usr/local/cuda",
+    "NVIDIA_VISIBLE_DEVICES": "all",
+    "NVIDIA_DRIVER_CAPABILITIES": "compute,utility,video",
+    "TORCH_CUDA_ARCH_LIST": "7.5 8.0 8.6 9.0 10.0 12.0+PTX"
+  },
+  "strace": null,
+  "results": []
+}

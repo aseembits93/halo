@@ -13,7 +13,12 @@ import sys
 import tempfile
 from pathlib import Path
 
-from competition.rlvr.sandbox import CommandEnvironment
+from competition.rlvr.sandbox import (
+    build_runtime_environment,
+    create_candidate_workspace,
+    reserve_candidate_uid,
+    terminate_uid,
+)
 from competition.rlvr.sandbox_worker import apply_landlock, apply_prctl, apply_seccomp, require_landlock_abi
 
 MODES = ("root-image", "root-fixed", "uid", "uid-seccomp", "uid-landlock", "uid-both")
@@ -47,6 +52,9 @@ for path in sorted(glob.glob('/dev/nvidia*') + glob.glob('/dev/nvidia-caps/*') +
     devices.append(item)
 print(json.dumps({'uid': os.getuid(), 'gid': os.getgid(), 'devices': devices}), flush=True)
 driver = ctypes.CDLL('libcuda.so.1')
+with open('/proc/self/maps') as mappings:
+    driver_paths = sorted({line.split(maxsplit=5)[-1].strip() for line in mappings if '/libcuda.so' in line})
+print(json.dumps({'libcuda_paths': driver_paths}), flush=True)
 driver.cuInit.argtypes = [ctypes.c_uint]
 driver.cuInit.restype = ctypes.c_int
 code = driver.cuInit(0)
@@ -108,11 +116,16 @@ def run_mode(mode, directory, timeout, trace):
     with tempfile.TemporaryDirectory(prefix="halo-cuda-diagnostic-", dir="/tmp") as temporary:
         parent = Path(temporary)
         parent.chmod(0o755)
-        environment = CommandEnvironment(parent / "runtime")
-        child_env = dict(environment.environment)
+        apply_prctl(4, 0)
+        apply_prctl(36, 1)
+        os.close(os.pidfd_open(os.getpid()))
+        uid = reserve_candidate_uid()
+        workspace = parent / "runtime"
+        create_candidate_workspace(workspace, uid)
+        child_env = build_runtime_environment(workspace)
         if mode == "root-image":
             child_env.update({key: os.environ[key] for key in RUNTIME_ENVIRONMENT if key in os.environ})
-        spec = {"uid": environment.uid, "workspace": str(environment.workspace), "environment": child_env}
+        spec = {"uid": uid, "workspace": str(workspace), "environment": child_env}
         name = mode + ("-strace" if trace else "")
         command = [sys.executable, "-m", "competition.rlvr.cuda_diagnostic", "--worker", mode]
         if trace:
@@ -140,7 +153,7 @@ def run_mode(mode, directory, timeout, trace):
                     stderr=log,
                     start_new_session=True,
                     env={
-                        "PATH": environment.environment["PATH"],
+                        "PATH": child_env["PATH"],
                         "PYTHONPATH": str(Path(__file__).resolve().parents[2]),
                         "LANG": "C.UTF-8",
                     },
@@ -154,7 +167,7 @@ def run_mode(mode, directory, timeout, trace):
                 log.seek(0)
                 result["output"] = log.read(65536).decode("utf-8", errors="replace")
         finally:
-            environment.cleanup()
+            terminate_uid(uid)
     return result
 
 
@@ -198,7 +211,10 @@ def main():
         "landlock_abi": None,
         "capability_failure": None,
         "comparisons_not_run": True,
+        "skipped_modes": [],
         "devices": [],
+        "environment_variable_names": sorted(os.environ),
+        "root_image_omitted_environment_names": sorted(set(os.environ) - set(RUNTIME_ENVIRONMENT)),
         "runtime_environment": {key: os.environ[key] for key in RUNTIME_ENVIRONMENT if key in os.environ},
         "strace": shutil.which("strace"),
         "results": [],
@@ -208,15 +224,17 @@ def main():
         report["landlock_abi"] = require_landlock_abi()
     except (RuntimeError, OSError) as error:
         report["capability_failure"] = {"type": type(error).__name__, "message": str(error)}
+        report["skipped_modes"] = ["uid-landlock", "uid-both"]
         destination.write_text(json.dumps(report, indent=2) + "\n")
         sys.stdout.write(
-            json.dumps({key: report[key] for key in ("uname", "capability_failure", "comparisons_not_run")}) + "\n"
+            json.dumps({key: report[key] for key in ("uname", "capability_failure", "skipped_modes")}) + "\n"
         )
-        return 0
     report["devices"] = device_inventory()
     report["comparisons_not_run"] = False
     destination.write_text(json.dumps(report, indent=2) + "\n")
     for mode in MODES:
+        if mode in report["skipped_modes"]:
+            continue
         result = run_mode(mode, directory, args.timeout, trace=None)
         record_result(report, result, destination)
     if report["strace"]:

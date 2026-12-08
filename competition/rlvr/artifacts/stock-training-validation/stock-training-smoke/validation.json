@@ -1,0 +1,35 @@
+{
+  "kind": "synthetic_trainer_validation_not_task_training",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "trainer": "halo.trainers.grpo.offline.trainer.OfflineGRPOTrainer",
+  "initial": {
+    "step": 2,
+    "gradient_norms": [
+      0.25,
+      0.24609375
+    ],
+    "adapter_tensors": 112
+  },
+  "resumed": {
+    "step": 3,
+    "gradient_norms": [
+      0.25,
+      0.24609375,
+      0.251953125
+    ],
+    "adapter_tensors": 112
+  },
+  "uninterrupted": {
+    "step": 3,
+    "gradient_norms": [
+      0.25,
+      0.24609375,
+      0.251953125
+    ],
+    "adapter_tensors": 112
+  },
+  "resume_max_adapter_difference": 0.0,
+  "changed_on_resumed_step": 112,
+  "reloaded_max_logit_change": 0.125
+}

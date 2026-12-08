@@ -69,35 +69,16 @@ disable or evade the checks.
 
 ## Evaluation
 
-This experiment uses **graded rewards in [0,1]**, not an all-or-nothing reward.
-A submission whose policy validity cannot be established scores 0. Otherwise let
-C be the fraction of all 196 correctness checks that pass. Every check remains in
-the denominator; grading does not stop at the first wrong answer.
-
-- If any correctness check fails: **R = 0.80 * C**.
-- If all checks pass: **R = 0.80 + 0.15 * S + 0.05 * B**.
-
-S is the minimum of 1, dense geometric-mean speedup / 1.10, worst dense-case
-speedup / 0.50, and the sampler-family speedup / 1.00. B is 1 only if the original
-full correctness/policy/performance criterion passes, otherwise 0. Thus partial
-correctness earns credit before performance optimization. Infrastructure failures
-abort grading rather than becoming zero-reward examples.
-
-The base-only pilot and RL training record this graded-v1 reward. Harbor evaluation
-uses the same formula with C replaced by the mean of the three correctness-family
-pass fractions (contract edges, production shapes, production distributions).
-Both continuous scores are reported with explicit labels. The original binary
-success result is a diagnostic, not a separate training reward.
-
-Correctness is exact: no approximate value tolerance, and no requirement to
-reproduce a particular tie index. The original performance thresholds compare
-against FlashInfer TopK on the same GPU:
+The Harbor reward is **1 when correctness, automated policy checks, and the performance
+goal below all pass, 0 otherwise**. Correctness is exact:
+no approximate value tolerance, and no requirement to reproduce a particular tie index.
+The protected verifier compares your implementation to FlashInfer TopK on the same GPU:
 
 - At least **1.10× geometric mean speedup** across the five non-ragged performance cases.
 - At least **0.50× speedup on every non-ragged case** (no regression beyond 2× latency).
 
 The ragged case must remain correct and is timed, but cannot improve this reward's
-aggregate: the speed component isolates dense token sampling. FlashInfer uses a ragged GPU
+aggregate: the score isolates dense token sampling. FlashInfer uses a ragged GPU
 selection path with gathering, padding and output-order adaptation; ragged speedups
 are reported separately from dense selection performance.
 Each case has 10 warmups and 30 measured calls. Inputs change on every call. The
@@ -109,7 +90,7 @@ timing. Baseline and candidate use the same protocol, inputs, and worker environ
 Full correctness now requires 196 calls: the stress deck and every performance shape
 under two seeds, including uniform, Laplace, exponential, lognormal, positively and
 negatively shifted normals, narrow/wide normals, constants and ties at full dimensions.
-The normal-input deck above determines the speed component. Harbor reward is
+The six-case normal-input deck above determines the performance reward. Harbor reward is
 single-run feedback; stable performance conclusions require independent paired trials with
 confidence intervals and reviewed Nsight traces, including distribution-specific GPU
 timings and cache-aware memory-bandwidth checks. Triton remains prohibited.

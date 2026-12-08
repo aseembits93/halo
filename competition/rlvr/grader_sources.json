@@ -56,7 +56,7 @@
     },
     {
       "source": "tasks/deepselect-topk/instruction.md",
-      "source_sha256": "70b3b418acb050cb9600fac8483bcbd45d2ac5ae240ebdd03ec0a7bd7f79311b",
+      "source_sha256": "79322e133a0bd42d140322c3be9158d4b940d99b589fcd63133fba235a8fdb20",
       "destination": "competition/rlvr/task_sources/deepselect-topk/instruction.md",
       "role": "exact task source for staging and provenance"
     },
@@ -176,7 +176,7 @@
     },
     {
       "source": "tasks/opencv-contours/instruction.md",
-      "source_sha256": "bb9727cf396c2c7a121af0247b71bc44f18cfa109210f1cd3b55fa44195319aa",
+      "source_sha256": "5e4eb72c75e18dc8a8492101aec4bcc3d4429022c0193dd78a96f943425c39ed",
       "destination": "competition/rlvr/task_sources/opencv-contours/instruction.md",
       "role": "exact task source for staging and provenance"
     },
@@ -247,7 +247,8 @@
     "Imports, logging, dictionary syntax and formatting follow Halo conventions; case data and reward arithmetic are unchanged.",
     "family_rewards uses the copied rlvr_rewards and reporting modules.",
     "Original launcher is disabled until reviewed HF Jobs UID/Landlock/seccomp endpoint integration.",
-    "Original task.toml is archived; staging derives native Harbor configuration and preserves instruction/starter bytes."
+    "Original task.toml and instruction.md are archived byte-for-byte; staging derives native Harbor configuration and preserves starter bytes.",
+    "The staged instruction replaces only pinned obsolete reward wording with family-balanced-v1 scoring; original and derived instruction hashes are both recorded."
   ],
   "reference_wheels": [
     {
@@ -268,5 +269,6 @@
       "filename": "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
       "sha256": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249"
     }
-  ]
+  ],
+  "source_verification": "All source hashes checked against git objects at source_revision; concurrent original worktree edits excluded."
 }

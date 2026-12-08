@@ -1,0 +1,21 @@
+{
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "aef99952933e261658a5ab24e8684c111a792ea5",
+  "reservation_id": "74db156c4aa44eee803f782808ca1e48",
+  "job_id": "6b17691bd4e4160c761f4ca0",
+  "sha256": {
+    "runtime-probe.json": "a7960f3ef3074006b3be6efc9405f90118a96f1fabee9ce23e1584a50f5bde68",
+    "console.log": "6059935dd187b964aab04cee721f82d93ba7b21e62236beb42ab7a9fe12105a6",
+    "completion.json": "26b7f87829dca452e30c88fc1b95d5d34021bfc98a13eee46a506a2836dc5006",
+    "launch.json": "33a26f3f4531479f7b046f6330d001bdf387290f4f57b2bdd0e22489de5f2eb8",
+    "cuda-diagnostic.json": "2b95988d121f633f5ebf859c4393a06fe1d57c71c214cc7d82b18980f129d259",
+    "tokenizer-probe/tokenizer_probe.json": "0e380c0a1efbe6902e8afd4ee5ae6138a86e0b7712419cb9001d54214c7679b0",
+    "stock-training-smoke/validation.json": "cac99efe7603f83dd27aef5274958de904f7a949617add422c471d4bff5aa276",
+    "stock-training-smoke/initial.yaml": "8d3fb680a09b7e88d8a88688215a59a54c5b6070bb17cbb1e79cad8b3c62a3c1",
+    "stock-training-smoke/resume.yaml": "9fe9db393831417a7c2bf8ec54494598e18d77e9a35ad6ae4bffe155ccc08fa5",
+    "stock-training-smoke/uninterrupted.yaml": "c5ad84aa48ef4c6f51901ae7855559c80d3c866c4ea17f9d815e5deb47552cc3",
+    "harbor-dependencies.txt": "029abd08ad31d30b5cb52a603a06a062271535235e19d0f3be5ab26a9a53f766",
+    "stock-training-smoke/synthetic-diagnostic.jsonl": "0eef68c71a4506cbdd58801bdc5b55f7d25da5eaa0902de9609b30952fd96903"
+  }
+}

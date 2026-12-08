@@ -1,0 +1,1 @@
+{"prompt": [{"role": "system", "content": "Write one bash command."}, {"role": "user", "content": "Print hello."}], "completions": [[{"role": "assistant", "content": "```bash\nprintf hello\n```<|im_end|>", "sampled_completion": true}], [{"role": "assistant", "content": "```bash\nprintf wrong\n```<|im_end|>", "sampled_completion": true}]], "rewards": [1.0, 0.0]}

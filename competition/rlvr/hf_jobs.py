@@ -29,6 +29,7 @@ import json
 import os
 from pathlib import Path
 import shutil
+import stat
 import subprocess
 import sys
 import tarfile
@@ -37,6 +38,7 @@ import time
 from huggingface_hub import HfApi, hf_hub_download
 
 spec = json.loads(sys.argv[1])
+os.umask(0o077)
 token = os.environ.pop("HF_TOKEN")
 os.environ.pop("HUGGING_FACE_HUB_TOKEN", None)
 api = HfApi(token=token)
@@ -45,7 +47,9 @@ if api.whoami()["name"] != "codecodes123":
 if not api.dataset_info(spec["repo"]).private:
     raise RuntimeError("Artifact repository must remain private")
 scratch = Path(spec["scratch"])
-scratch.mkdir(parents=True, exist_ok=True)
+scratch.mkdir(parents=True, mode=0o700, exist_ok=True)
+if scratch.is_symlink() or scratch.stat().st_uid != os.geteuid() or stat.S_IMODE(scratch.stat().st_mode) != 0o700:
+    raise RuntimeError("Job scratch must be one private directory owned by the supervisor")
 if shutil.disk_usage(scratch).free < 50 * 1024**3:
     raise RuntimeError("Scratch needs at least 50 GiB free before staging")
 os.environ["HF_HOME"] = str(scratch / "hf")

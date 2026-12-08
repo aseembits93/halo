@@ -20,8 +20,9 @@ changes; runtime integration remains in progress.
 
 ## Result
 
-No Halo training or evaluation result has been measured. The manifest's result
-fields remain empty.
+Synthetic Halo training, exact checkpoint resume and adapter reload passed on
+the target model. Task fine-tuning and evaluation remain unmeasured; the
+manifest's result fields are empty.
 
 ## How to reproduce
 
@@ -34,7 +35,8 @@ before launch. A bounded H200 runtime/test job is recorded in
 [the budget ledger](rlvr/budget.json). The tokenization return-type fix passed its
 rerun. CUDA initialization inside confinement then failed; fixed diagnostic
 probes will identify the restriction. A later host lacked Landlock support;
-generated-code execution stays blocked there. Stock trainer validation is pending.
+generated-code execution stays blocked there. Stock trainer validation and
+native Harbor lifecycle tests passed in the isolated image environments.
 
 ## What it builds on
 
@@ -44,11 +46,11 @@ sources are privately ported; attribution confirmation remains pending.
 
 ## Limits
 
-The T4 custom trainer is not a Halo result. Qwen2.5-Coder and command isolation
-remain unvalidated in the Halo image. The proposed protocol uses a fixed corpus
+The T4 custom trainer is not a Halo result. Candidate CUDA isolation remains
+unresolved. The proposed protocol uses a fixed corpus
 and Halo's offline GRPO objective, without T4's PPO importance ratios. Reserving
-the original two tasks for evaluation and training on distinct CUDA contracts
-awaits a scope decision. No model improvement or completed submission is claimed.
+the original two tasks for evaluation keeps them separate from the new
+[training contracts](rlvr/TRAINING_CONTRACTS.md). No task improvement is claimed.
 
 ## Acknowledgment
 

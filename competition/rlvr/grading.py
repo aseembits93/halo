@@ -89,22 +89,21 @@ def _run_grader(task, seed, submission, directory):
         FLASHINFER_CUDA_ARCH_LIST="9.0",
         MAX_JOBS="2",
     )
-    command = [
-        sys.executable,
-        "-u",
-        "-m",
-        "bench_common.graded_worker",
-        "--task",
-        task,
-        "--implementation",
-        str(submission),
-        "--seed",
-        str(seed),
-        "--transport",
-        "cuda-ipc",
-        "--output",
-        str(directory / "result.json"),
-    ]
+    # /proc/<pid>/cmdline is readable across UIDs. Keep hidden seeds out of argv.
+    private_request = directory / "request.json"
+    descriptor = os.open(private_request, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "w") as request:
+        json.dump(
+            {
+                "task": task,
+                "implementation": str(submission),
+                "seed": seed,
+                "transport": "cuda-ipc",
+                "output": str(directory / "result.json"),
+            },
+            request,
+        )
+    command = [sys.executable, "-u", "-m", "bench_common.graded_worker", "--request", str(private_request)]
     with (directory / "grader.log").open("xb") as log:
         process = subprocess.Popen(
             command, env=environment, cwd=directory, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT

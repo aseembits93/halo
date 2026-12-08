@@ -64,8 +64,17 @@ and every endpoint launch refuses execution. No unconfined fallback is allowed.
 
 ## Integration and staging
 
-[staging.py](staging.py) emits only task instructions, the unchanged starter,
-original metadata, a derived Harbor task config and a schema-1 `rlvr.json`.
+[staging.py](staging.py) preserves the pinned prompt as `original_instruction.md`
+and emits a derived `instruction.md` that replaces only obsolete binary-reward
+descriptions with the actual `family-balanced-v1` formula. Correctness rules,
+performance rules and thresholds are preserved. Exact, unique text replacements
+are versioned as `family-balanced-reward-v1` and refuse changed source wording.
+Both prompt hashes are recorded in `rlvr.json` and the package manifest. Base
+and trained arms receive the identical derived prompt; the source archives
+remain byte-identical to the pinned original commit.
+
+Staging also emits the unchanged starter, original metadata, a derived Harbor
+task config and the schema-1 `rlvr.json`.
 The derived config declares one GPU and no networking. It selects the native
 shared Harbor environment; protected grading still runs separately. The
 archived `original_task.toml` records the original Docker-based task metadata.

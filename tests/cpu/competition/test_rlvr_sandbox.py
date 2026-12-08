@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from minisweagent.exceptions import Submitted
 
-from competition.rlvr.sandbox import CommandEnvironment, validate_workspace
+from competition.rlvr.sandbox import CommandEnvironment, build_runtime_environment, validate_workspace
 
 
 @pytest.fixture
@@ -36,6 +36,31 @@ def test_workspace_rejects_symlink_ancestor(tmp_path):
     (tmp_path / "alias").symlink_to(tmp_path / "actual", target_is_directory=True)
     with pytest.raises(ValueError, match="without symlinks"):
         validate_workspace(tmp_path / "alias" / "candidate")
+
+
+def test_production_environment_still_requires_landlock_before_uid_allocation(tmp_path, monkeypatch):
+    monkeypatch.setattr(os, "geteuid", lambda: 0)
+
+    def unavailable():
+        raise RuntimeError("Landlock unavailable")
+
+    def unexpected():
+        pytest.fail("Production construction must stop before allocating a UID")
+
+    monkeypatch.setattr("competition.rlvr.sandbox.require_landlock_abi", unavailable)
+    monkeypatch.setattr("competition.rlvr.sandbox.reserve_candidate_uid", unexpected)
+    with pytest.raises(RuntimeError, match="Landlock unavailable"):
+        CommandEnvironment(tmp_path / "candidate")
+
+
+def test_runtime_environment_does_not_forward_host_credentials(tmp_path, monkeypatch):
+    monkeypatch.setenv("HF_TOKEN", "test-sentinel-not-a-credential")
+    monkeypatch.setenv("AWS_SECRET_ACCESS_KEY", "test-sentinel-not-a-credential")
+    child = build_runtime_environment(tmp_path)
+    assert "HF_TOKEN" not in child
+    assert "AWS_SECRET_ACCESS_KEY" not in child
+    assert child["HOME"] == str(tmp_path / ".home")
+    assert child["TMPDIR"] == str(tmp_path / ".tmp")
 
 
 def test_workspace_files_persist_but_commands_cannot_write_outside(environment):

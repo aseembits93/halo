@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Halo RLVR for CUDA coding agents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "In-progress Halo post-training of Qwen2.5-Coder with mini-swe-agent and graded CUDA verifier rewards. Private job staging, exact action recording and paired evaluation accounting are implemented. The revised approach uses stock offline GRPO on each full episode's first action; runtime integration and measurements are pending."
+description: "In-progress Halo post-training of Qwen2.5-Coder with mini-swe-agent and graded CUDA verifier rewards. Stock offline GRPO trains each full episode's first action. Synthetic H200 validation confirmed Halo optimizer updates, exact resume and adapter reload. Native Harbor integration is implemented; confined CUDA execution and task measurements remain pending."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -155,10 +155,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2", "competition/rlvr/artifacts/training-attempt-1"]       # paths with logs, traces or profiles
+artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2", "competition/rlvr/artifacts/training-attempt-1", "competition/rlvr/artifacts/stock-training-validation"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Implementation in progress. Runtime validation passed 821 tests with four existing cache-dependent skips. After a tokenization fix, all 121 integration tests passed. Confined CUDA failed with error 304; the next host lacked Landlock and stopped before training. Four jobs have a conservative USD 1.166662 cost upper bound, not a billing measurement. Harbor bridging and the private full-verifier port await runtime validation; endpoint execution remains blocked. The USD 75 limit retains USD 5 reserve. Halo trainer code is unchanged. Attribution and the task split await confirmation."
-limitations: "No Halo training or Harbor model comparison has run. Qwen2.5-Coder and candidate isolation need validation in the Halo image. The proposed first training protocol is fixed-corpus offline GRPO, which differs from the T4 custom PPO-style update. Final publication remains unauthorized."
+notes: "Synthetic H200 validation trained Qwen2.5-Coder with unchanged Halo: resumed and uninterrupted step-3 adapters matched exactly, and reload changed logits. 134 integration tests passed with ten skips; eleven isolated Harbor lifecycle tests also passed. Earlier confinement tests passed, but CUDA initialization failed and later hosts lacked Landlock. Endpoint execution stays blocked. Five jobs have a conservative USD 1.499994 cost upper bound, not billed spend. The USD 75 limit retains USD 5 reserve. Original tasks are reserved for eval; separate training contracts are prepared. Attribution confirmation is pending."
+limitations: "Only synthetic Halo trainer validation has run; no task fine-tuning or Harbor model comparison is measured. Candidate CUDA isolation and the protected persistent endpoint remain unresolved. The first protocol is fixed-corpus offline GRPO on initial actions, which differs from the T4 custom PPO-style update. Final publication remains unauthorized."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

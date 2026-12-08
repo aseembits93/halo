@@ -237,5 +237,53 @@ def test_timeout_requires_graceful_cleanup_or_fatal_marker(request_config, tmp_p
     assert signals == [signal.SIGTERM, signal.SIGKILL]
 
 
+def test_path_only_cli_reads_all_private_launch_values_from_config(request_config, tmp_path, monkeypatch):
+    request, output, config = (tmp_path / name for name in ("request.json", "response.json", "launch.json"))
+    request.write_text(json.dumps(request_config))
+    options = trial_options(tmp_path)
+    config.write_text(
+        json.dumps(
+            {**options, "trials_dir": str(options["trials_dir"]), "request": str(request), "output": str(output)}
+        )
+    )
+    seen = []
+
+    async def run(document, values):
+        seen.append((document, values))
+        return {"synthetic_cli_test": True}
+
+    monkeypatch.setattr(bridge, "_run_cli", run)
+    monkeypatch.setattr(sys, "argv", ["harbor_bridge", "--config", str(config)])
+    bridge.main()
+    assert seen == [(request_config, options)]
+    assert json.loads(output.read_text()) == {"synthetic_cli_test": True}
+
+
+def test_sigterm_cancels_native_trial_and_runs_its_cleanup(monkeypatch):
+    cleaned = []
+
+    async def check():
+        loop = asyncio.get_running_loop()
+
+        def register(number, callback):
+            assert number == signal.SIGTERM
+            loop.call_soon(callback)
+
+        async def trial(*args, **kwargs):
+            try:
+                await asyncio.Event().wait()
+            finally:
+                cleaned.append(True)
+
+        monkeypatch.setattr(loop, "add_signal_handler", register)
+        monkeypatch.setattr(loop, "remove_signal_handler", lambda number: True)
+        monkeypatch.setattr(bridge, "run_trial", trial)
+        with pytest.raises(asyncio.CancelledError):
+            await bridge._run_cli({}, {})
+
+    asyncio.run(check())
+    assert cleaned == [True]
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

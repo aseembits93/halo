@@ -353,25 +353,43 @@ async def run_trial(request: dict, **kwargs) -> dict:
     }
 
 
+async def _run_cli(request, options):
+    loop = asyncio.get_running_loop()
+    current = asyncio.current_task()
+    loop.add_signal_handler(signal.SIGTERM, current.cancel)
+    try:
+        return await run_trial(request, **options)
+    finally:
+        loop.remove_signal_handler(signal.SIGTERM)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--request", type=Path, required=True)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--halo-python", required=True)
-    parser.add_argument("--trials-dir", type=Path, required=True)
-    parser.add_argument("--trial-name", required=True)
-    parser.add_argument("--grade-timeout-seconds", type=int, required=True)
+    parser.add_argument("--config", type=Path)
+    parser.add_argument("--request", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--halo-python")
+    parser.add_argument("--trials-dir", type=Path)
+    parser.add_argument("--trial-name")
+    parser.add_argument("--grade-timeout-seconds", type=int)
     args = parser.parse_args()
-    result = asyncio.run(
-        run_trial(
-            json.loads(args.request.read_text()),
-            halo_python=args.halo_python,
-            trials_dir=args.trials_dir,
-            trial_name=args.trial_name,
-            grade_timeout_seconds=args.grade_timeout_seconds,
-        )
-    )
-    args.output.write_text(json.dumps(result, allow_nan=False) + "\n")
+    options = {key: value for key, value in vars(args).items() if key != "config"}
+    if args.config:
+        if any(value is not None for value in options.values()):
+            parser.error("--config cannot be combined with legacy launch arguments")
+        document = json.loads(args.config.read_text())
+        if set(document) != set(options):
+            parser.error("Private launch config must contain the complete Harbor launch fields")
+        options = document
+    elif any(value is None for value in options.values()):
+        parser.error("Provide --config or all legacy launch arguments")
+    request = json.loads(Path(options.pop("request")).read_text())
+    output = Path(options.pop("output"))
+    options["trials_dir"] = Path(options["trials_dir"])
+    result = asyncio.run(_run_cli(request, options))
+    with output.open("x") as stream:
+        json.dump(result, stream, allow_nan=False)
+        stream.write("\n")
 
 
 if __name__ == "__main__":

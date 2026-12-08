@@ -1,0 +1,57 @@
+model_name_or_path: Qwen/Qwen2.5-Coder-7B-Instruct
+model_revision: c03e6d358207e414f1eca0bb1891e29f1db0e242
+attn_implementation: sdpa
+chat_template: competition/rlvr/qwen_action.jinja
+force_chat_template: true
+dataset:
+- /tmp/halo-rlvr/outputs/74db156c4aa44eee803f782808ca1e48/stock-training-smoke/synthetic-diagnostic.jsonl
+output_dir: 
+  /tmp/halo-rlvr/outputs/74db156c4aa44eee803f782808ca1e48/stock-training-smoke/uninterrupted
+max_prompt_length: 256
+max_completion_length: 128
+loss_type: grpo
+advantage_method: z_norm
+best_completion_emphasis: 0.0
+drop_degenerate_groups: true
+policy_gradient_formulation: reinforce
+kl_beta: 0.02
+min_log_prob:
+use_peft: true
+lora_r: 8
+lora_alpha: 16
+lora_dropout: 0.0
+lora_target_modules:
+- q_proj
+- v_proj
+bf16: true
+use_liger_kernel: false
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 2
+num_train_epochs: 3.0
+learning_rate: 1e-05
+weight_decay: 0.0
+lr_scheduler_type: constant
+warmup_steps: 0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+eval_strategy: no
+generate_eval_examples: false
+save_strategy: steps
+save_steps: 1
+save_total_limit:
+save_only_model: false
+report_to: none
+logging_steps: 1
+logging_first_step: true
+logging_nan_inf_filter: false
+remove_unused_columns: false
+dataloader_num_workers: 0
+dataloader_drop_last: true
+test_size:
+max_steps: 3
+resume_from_checkpoint: false

@@ -132,6 +132,60 @@ def _workspace_usage(workspace, entry_limit=100000):
     return size
 
 
+def reserve_candidate_uid():
+    """Reserve a process-free UID for this container; reservations are never reused."""
+    leases = Path("/run/halo-rlvr-uid-leases")
+    leases.mkdir(mode=0o700, exist_ok=True)
+    if leases.is_symlink() or leases.stat().st_uid != 0 or stat.S_IMODE(leases.stat().st_mode) != 0o700:
+        raise RuntimeError("The sandbox UID lease directory must be root-owned with mode 0700")
+    for _ in range(100):
+        uid = 100000 + secrets.randbelow(900000)
+        try:
+            descriptor = os.open(leases / str(uid), os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_CLOEXEC, 0o600)
+        except FileExistsError:
+            continue
+        os.close(descriptor)
+        if not _uid_processes(uid):
+            return uid
+    raise RuntimeError("Could not reserve an unused sandbox UID")
+
+
+def create_candidate_workspace(workspace, uid):
+    """Create a new workspace and its private caches owned by an already reserved UID."""
+    validate_workspace(workspace)
+    workspace.mkdir(mode=0o700)
+    os.chown(workspace, uid, uid)
+    for name in (".home", ".cache", ".tmp"):
+        path = workspace / name
+        path.mkdir(mode=0o700)
+        os.chown(path, uid, uid)
+
+
+def build_runtime_environment(workspace):
+    """Build the fixed CUDA runtime environment without forwarding process secrets."""
+    return {
+        "PATH": "/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin",
+        "HOME": str(workspace / ".home"),
+        "TMPDIR": str(workspace / ".tmp"),
+        "XDG_CACHE_HOME": str(workspace / ".cache"),
+        "TORCH_EXTENSIONS_DIR": str(workspace / ".cache" / "torch_extensions"),
+        "CUDA_CACHE_PATH": str(workspace / ".cache" / "cuda"),
+        "CUDA_HOME": "/usr/local/cuda",
+        "LD_LIBRARY_PATH": "/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/lib",
+        "TORCH_CUDA_ARCH_LIST": "9.0",
+        "PYTHONNOUSERSITE": "1",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONHASHSEED": "0",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "MAX_JOBS": "2",
+        "LANG": "C.UTF-8",
+        "USER": "candidate",
+        "LOGNAME": "candidate",
+    }
+
+
 class CommandEnvironment:
     def __init__(
         self,
@@ -174,50 +228,9 @@ class CommandEnvironment:
         apply_prctl(4, 0)  # PR_SET_DUMPABLE: the supervisor may hold private verifier state.
         apply_prctl(36, 1)  # PR_SET_CHILD_SUBREAPER: adopt detached grandchildren for reaping.
         os.close(os.pidfd_open(os.getpid()))
-        leases = Path("/run/halo-rlvr-uid-leases")
-        leases.mkdir(mode=0o700, exist_ok=True)
-        if leases.is_symlink() or leases.stat().st_uid != 0 or stat.S_IMODE(leases.stat().st_mode) != 0o700:
-            raise RuntimeError("The sandbox UID lease directory must be root-owned with mode 0700")
-        for _ in range(100):
-            self.uid = 100000 + secrets.randbelow(900000)
-            try:
-                descriptor = os.open(
-                    leases / str(self.uid), os.O_CREAT | os.O_EXCL | os.O_WRONLY | os.O_CLOEXEC, 0o600
-                )
-            except FileExistsError:
-                continue
-            os.close(descriptor)
-            if not _uid_processes(self.uid):
-                break
-        else:
-            raise RuntimeError("Could not reserve an unused sandbox UID")
-        self.workspace.mkdir(mode=0o700)
-        os.chown(self.workspace, self.uid, self.uid)
-        for name in (".home", ".cache", ".tmp"):
-            path = self.workspace / name
-            path.mkdir(mode=0o700)
-            os.chown(path, self.uid, self.uid)
-        self.environment = {
-            "PATH": "/usr/local/cuda/bin:/usr/local/bin:/usr/bin:/bin",
-            "HOME": str(self.workspace / ".home"),
-            "TMPDIR": str(self.workspace / ".tmp"),
-            "XDG_CACHE_HOME": str(self.workspace / ".cache"),
-            "TORCH_EXTENSIONS_DIR": str(self.workspace / ".cache" / "torch_extensions"),
-            "CUDA_CACHE_PATH": str(self.workspace / ".cache" / "cuda"),
-            "CUDA_HOME": "/usr/local/cuda",
-            "LD_LIBRARY_PATH": "/usr/local/cuda/lib64:/usr/local/nvidia/lib:/usr/local/nvidia/lib64:/usr/local/lib",
-            "TORCH_CUDA_ARCH_LIST": "9.0",
-            "PYTHONNOUSERSITE": "1",
-            "PYTHONDONTWRITEBYTECODE": "1",
-            "PYTHONHASHSEED": "0",
-            "OMP_NUM_THREADS": "1",
-            "OPENBLAS_NUM_THREADS": "1",
-            "MKL_NUM_THREADS": "1",
-            "MAX_JOBS": "2",
-            "LANG": "C.UTF-8",
-            "USER": "candidate",
-            "LOGNAME": "candidate",
-        }
+        self.uid = reserve_candidate_uid()
+        create_candidate_workspace(self.workspace, self.uid)
+        self.environment = build_runtime_environment(self.workspace)
 
     def get_template_vars(self, **kwargs):
         return {"cwd": str(self.workspace), "working_dir": str(self.workspace), **kwargs}

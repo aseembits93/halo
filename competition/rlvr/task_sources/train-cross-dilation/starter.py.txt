@@ -1,0 +1,6 @@
+"""Implement a single binary cross-dilation with embedded CUDA code."""
+
+
+def cross_dilate(mask):
+    """CUDA uint8 [height, width] -> contiguous CUDA uint8 [height, width], values 0 or 1."""
+    raise NotImplementedError("Implement the task in a custom CUDA kernel")

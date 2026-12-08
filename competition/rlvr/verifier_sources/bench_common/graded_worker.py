@@ -14,6 +14,7 @@ import torch
 from bench_common.isolation import ISOLATION_VERSION, CandidateRequestError
 from bench_common.policy import SubmissionPolicyError
 from bench_common.reporting import write_report
+from bench_common.request import load_request
 from bench_common.rlvr_rewards import TOTALS, VERSION, components, infrastructure_error
 from bench_common.wire import read_exact, send
 
@@ -289,12 +290,8 @@ def finish(report, task):
 def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--task", choices=TOTALS, required=True)
-    parser.add_argument("--implementation", required=True)
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--seed", type=int, required=True)
-    parser.add_argument("--transport", choices=["host-mapped", "cuda-ipc"], required=True)
-    args = parser.parse_args()
+    parser.add_argument("--request", type=Path, required=True)
+    args = load_request(parser.parse_args().request, TOTALS)
     args.warmup, args.repeats, args.workload, args.smoke, args.device = 10, 30, "all", False, "cuda"
 
     def terminate(*_):

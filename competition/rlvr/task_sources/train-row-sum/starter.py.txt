@@ -1,0 +1,6 @@
+"""Implement exact int32-to-int64 row reduction using embedded CUDA code."""
+
+
+def row_sum(x):
+    """CUDA int32 [rows, columns] -> contiguous CUDA int64 [rows]."""
+    raise NotImplementedError("Implement the task in a custom CUDA kernel")

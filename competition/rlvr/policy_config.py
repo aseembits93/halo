@@ -10,6 +10,7 @@ from pathlib import Path
 MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"
 REVISION = "c03e6d358207e414f1eca0bb1891e29f1db0e242"
 IDENTITY_TIMEOUT_SECONDS = 120
+COMMAND_TIMEOUT_SECONDS = 180
 
 
 @dataclass(frozen=True)
