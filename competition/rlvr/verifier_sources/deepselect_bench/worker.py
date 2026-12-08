@@ -13,6 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import torch
+from bench_common.isolation import CandidateDeadlineExceeded, EndpointInfrastructureError
 from bench_common.reporting import write_report
 
 from . import DEEPSELECT_REVISION, SUITE_VERSION
@@ -73,6 +74,8 @@ def _call(client, x, end, case, seed, private_pool, profile_label=None):
     request_error = None
     try:
         output = client.run(profile_label=profile_label) if profile_label else client.run()
+    except (CandidateDeadlineExceeded, EndpointInfrastructureError):
+        raise
     except Exception as exc:
         request_error = exc
     elapsed = (time.perf_counter_ns() - started) / 1000

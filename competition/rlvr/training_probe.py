@@ -11,8 +11,8 @@ import sys
 from contextlib import contextmanager
 from pathlib import Path
 
-from competition.rlvr.episode_worker import cleanup_on_termination
 from competition.rlvr.grading import _read_regular
+from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_grading import evaluate
 from competition.rlvr.training_tasks import TASKS, cases, score_report
 from competition.rlvr.verifier_sources.bench_common import isolation

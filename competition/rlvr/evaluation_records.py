@@ -157,12 +157,14 @@ def build_record(
         raise ValueError("Report does not belong to the frozen original-task evaluation plan")
     if policy not in ("base", "trained") or type(seed) is not int or seed < 0 or report.get("seed") != seed:
         raise ValueError("Report policy or input seed differs from the planned episode")
-    if report.get("status") == "infrastructure_error" or infrastructure_error(report.get("error")):
+    if report.get("status") == "infrastructure_error" or infrastructure_error(
+        report.get("error"), origin=report.get("error_origin")
+    ):
         raise IncompleteEvaluation("Protected grader encountered an infrastructure failure")
     ledger = report.get("correctness_cases", [])
     if not isinstance(ledger, list):
         raise ValueError("Protected correctness outcomes must be a list")
-    if any(infrastructure_error(row.get("error")) for row in ledger):
+    if any(infrastructure_error(row.get("error"), origin=row.get("error_origin")) for row in ledger):
         raise IncompleteEvaluation("Protected correctness case encountered an infrastructure failure")
     if type(report.get("timing_complete")) is not bool or type(report.get("reward")) is not int:
         raise ValueError("Timing completeness and original binary reward have invalid types")

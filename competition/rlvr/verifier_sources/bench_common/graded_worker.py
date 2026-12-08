@@ -11,12 +11,11 @@ from pathlib import Path
 
 import torch
 
-from bench_common.isolation import ISOLATION_VERSION, CandidateRequestError
+from bench_common.isolation import ISOLATION_VERSION, CandidateDeadlineExceeded, CandidateRequestError
 from bench_common.policy import SubmissionPolicyError
 from bench_common.reporting import write_report
 from bench_common.request import load_request
-from bench_common.rlvr_rewards import TOTALS, VERSION, components, infrastructure_error
-from bench_common.wire import read_exact, send
+from bench_common.rlvr_rewards import TOTALS, VERSION, components
 
 
 class InfrastructureFailure(RuntimeError):
@@ -35,14 +34,14 @@ class CompleteDeckClient:
     def prepare_tensors(self, *args, **kwargs):
         try:
             return super().prepare_tensors(*args, **kwargs)
+        except CandidateRequestError:
+            raise
         except (OSError, ValueError) as error:
-            if infrastructure_error(error):
-                raise InfrastructureFailure(str(error)) from error
             raise ProtocolFailure(str(error)) from error
 
     def send_run(self, profile_label):
         try:
-            send(self.sock, {"op": "run", "profile_label": profile_label})
+            self.start_request({"op": "run", "profile_label": profile_label})
         except (OSError, ValueError) as error:
             raise ProtocolFailure(str(error)) from error
 
@@ -73,12 +72,12 @@ def receive_outputs(client, expected, limit):
                 # Consume malformed-shape payloads completely, then test the next case.
                 while size:
                     chunk = min(size, 65536)
-                    read_exact(client.sock, chunk)
+                    client.read_payload(chunk)
                     size -= chunk
             elif description is None:
                 result.append(None)
             elif size:
-                raw = read_exact(client.sock, size)
+                raw = client.read_payload(size)
                 result.append(
                     torch.frombuffer(raw, dtype=getattr(torch, description["dtype"])).reshape(description["shape"])
                 )
@@ -127,8 +126,6 @@ def client_types(task):
 
 def classify(error):
     text = f"{type(error).__name__}: {error}"
-    if infrastructure_error(text):
-        raise InfrastructureFailure(text) from error
     violation = (
         isinstance(error, SubmissionPolicyError)
         or getattr(error, "policy_violation", False)
@@ -136,6 +133,17 @@ def classify(error):
         or "end mutated" in text
     )
     return text[:2000], violation
+
+
+def execution_budget_failure(report, error):
+    report["submission_policy"]["status"] = "failed"
+    report["submission_policy"]["reason"] = "candidate_execution_budget"
+    report["error"] = str(error)
+    report["error_origin"] = "candidate"
+    report["execution_budget"] = error.evidence
+    report["timing_complete"] = False
+    report["performance_gate"] = None
+    report["reward"] = 0
 
 
 def evaluate(args):
@@ -186,6 +194,7 @@ def evaluate(args):
         except (SubmissionPolicyError, SyntaxError) as error:
             report["submission_policy"]["status"] = "failed"
             report["error"] = str(error)
+            report["error_origin"] = "candidate"
             return finish(report, task)
         deck = (
             original.correctness_cases("all", False)
@@ -221,8 +230,14 @@ def evaluate(args):
                         original.checked_request(client, case, seed, cpu, exposed)
                     row["passed"] = True
                     report["correctness"]["passed"] += 1
+                except CandidateDeadlineExceeded as error:
+                    row.update(error=str(error), error_origin="candidate", input_unchanged=None)
+                    report["correctness_cases"].append(row)
+                    execution_budget_failure(report, error)
+                    return finish(report, task)
                 except (CandidateRequestError, ValueError, AssertionError) as error:
                     row["error"], row["policy_violation"] = classify(error)
+                    row["error_origin"] = "candidate"
                     if row["policy_violation"]:
                         report["submission_policy"]["status"] = "failed"
                     if initializing and client is None:
@@ -231,6 +246,7 @@ def evaluate(args):
                             "failed" if row["policy_violation"] else "not_established"
                         )
                         report["error"] = "Candidate initialization failed: " + row["error"]
+                        report["error_origin"] = "candidate"
                         report["correctness_cases"].append(row)
                         return finish(report, task)
                     if isinstance(error, ProtocolFailure):
@@ -250,8 +266,12 @@ def evaluate(args):
             else:
                 report["cases"] = original.timed_cases(client, args, "agent", original.performance_cases())
                 report["diagnostics"] = original.timed_cases(client, args, "agent", original.DIAGNOSTIC_CASES)
+        except CandidateDeadlineExceeded as error:
+            execution_budget_failure(report, error)
+            return finish(report, task)
         except (CandidateRequestError, ValueError, AssertionError) as error:
             report["error"], violation = classify(error)
+            report["error_origin"] = "candidate"
             if violation:
                 report["submission_policy"]["status"] = "failed"
             return finish(report, task)
@@ -273,7 +293,11 @@ def evaluate(args):
         return finish(report, task)
     except Exception as error:
         report.update(
-            status="infrastructure_error", error=f"{type(error).__name__}: {error}", reward=None, rlvr_reward=None
+            status="infrastructure_error",
+            error=f"{type(error).__name__}: {error}",
+            error_origin="verifier",
+            reward=None,
+            rlvr_reward=None,
         )
         return report
     finally:

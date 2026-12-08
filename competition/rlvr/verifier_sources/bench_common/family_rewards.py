@@ -130,7 +130,7 @@ def score(report, task):
             or type(row.get("policy_violation")) is not bool
         ):
             raise ValueError("Unexpected, duplicated, or invalid case ledger entry")
-        if infrastructure_error(row.get("error")):
+        if infrastructure_error(row.get("error"), origin=row.get("error_origin")):
             raise ValueError("Infrastructure failure in case ledger cannot receive a score")
         if row["policy_violation"] and raw["policy_eligible"]:
             raise ValueError("Case policy violation contradicts policy eligibility")

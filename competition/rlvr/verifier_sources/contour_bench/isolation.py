@@ -2,7 +2,6 @@ import math
 
 import torch
 from bench_common.isolation import IsolatedExecutor
-from bench_common.wire import read_exact, send
 
 
 class ContourClient(IsolatedExecutor):
@@ -17,7 +16,7 @@ class ContourClient(IsolatedExecutor):
     def run(self, expected_shapes, profile_label=None):
         # Private expected sizes never cross the boundary. Reject forged lengths
         # before reading any payload, bounding allocation and wire traffic.
-        send(self.sock, {"op": "run", "profile_label": profile_label})
+        self.start_request({"op": "run", "profile_label": profile_label})
         descriptions = self._response().get("outputs")
         if not isinstance(descriptions, list) or len(descriptions) != 3:
             raise ValueError("missing packed outputs; worker verdicts are not accepted")
@@ -28,7 +27,7 @@ class ContourClient(IsolatedExecutor):
         result = []
         for shape in expected_shapes:
             size = math.prod(shape) * 4
-            raw = read_exact(self.sock, size)
+            raw = self.read_payload(size)
             result.append(
                 torch.frombuffer(raw, dtype=torch.int32).reshape(shape)
                 if size

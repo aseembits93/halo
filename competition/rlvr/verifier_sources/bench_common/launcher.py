@@ -8,7 +8,20 @@ import sys
 from importlib import import_module
 from pathlib import Path
 
+import torch
+
+from .wire import send
+
 EXECUTOR_MODULES = ("deepselect_bench.executor", "contour_bench.executor", "training_endpoint")
+
+
+def announce_runtime(sock):
+    """Establish the fixed CUDA runtime before any submitted module is imported."""
+    if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+        raise RuntimeError("The trusted endpoint runtime requires exactly one available CUDA GPU")
+    torch.cuda.init()
+    torch.cuda.synchronize()
+    send(sock, {"runtime_ready": True})
 
 
 def validate_boundary(kind, implementation, executor_module):

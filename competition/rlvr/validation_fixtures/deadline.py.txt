@@ -1,0 +1,6 @@
+import time
+
+
+def row_sum(x):
+    time.sleep(5)
+    raise RuntimeError("fixed sleep fixture completed without the expected supervisor deadline")

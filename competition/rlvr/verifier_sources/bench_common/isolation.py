@@ -5,15 +5,17 @@ import errno
 import math
 import os
 import subprocess
+import time
 from pathlib import Path
 
 import torch
 
 from competition.rlvr.endpoint import EndpointInfrastructureError, EndpointProcess
+from competition.rlvr.gpu_health import verify_cuda_recovery
 
-from .wire import receive, send
+from .wire import read_exact, receive, send
 
-ISOLATION_VERSION = "fresh-exec-leased-uid-v2"
+ISOLATION_VERSION = "fresh-exec-leased-uid-v3"
 ENDPOINT_READY = False
 
 
@@ -37,6 +39,14 @@ class CandidateRequestError(ValueError):
         self.policy_violation = policy_violation
 
 
+class CandidateDeadlineExceeded(RuntimeError):
+    """A supervisor deadline, verified UID cleanup and a successful trusted CUDA recovery check."""
+
+    def __init__(self, evidence):
+        super().__init__("Candidate execution budget exceeded")
+        self.evidence = evidence
+
+
 class IsolatedExecutor:
     def __init__(self, implementation, kind, timeout=None, profile_prefix=None, nsys="nsys", *, executor_module):
         if not ENDPOINT_READY:
@@ -56,16 +66,60 @@ class IsolatedExecutor:
         self.process, self.uid = self.endpoint.process, self.endpoint.uid
         self.inputs = ()
         self.closed = False
+        self.kind, self.timeout = kind, timeout
+        self.phase, self.deadline = "runtime_ready", time.monotonic() + timeout
         try:
+            if self._response() != {"runtime_ready": True}:
+                raise EndpointInfrastructureError("Trusted executor runtime handshake failed")
+            self.phase, self.deadline = "import", time.monotonic() + timeout
             if self._response() != {"ready": True}:
-                raise ValueError("invalid executor handshake")
+                raise CandidateRequestError("Invalid candidate import handshake")
         except BaseException:
             self.close()
             raise
 
+    def _expired(self, error):
+        phase, kind, timeout = self.phase, self.kind, self.timeout
+        self.close()
+        if kind != "agent" or phase == "runtime_ready":
+            raise EndpointInfrastructureError(f"Trusted {kind} endpoint exceeded its {phase} deadline") from error
+        try:
+            health = verify_cuda_recovery()
+        except Exception as failure:
+            raise EndpointInfrastructureError(f"CUDA recovery failed after candidate cleanup: {failure}") from failure
+        raise CandidateDeadlineExceeded(
+            {
+                "origin": "supervisor",
+                "phase": phase,
+                "limit_seconds": timeout,
+                "uid_cleanup_verified": True,
+                "cuda_health": health,
+                "transport_diagnostic": str(error)[:2000],
+            }
+        ) from error
+
+    def start_request(self, message, fds=()):
+        if self.closed:
+            raise EndpointInfrastructureError("Endpoint is closed")
+        self.phase, self.deadline = message["op"], time.monotonic() + self.timeout
+        try:
+            send(self.sock, message, fds, deadline=self.deadline)
+        except TimeoutError as error:
+            self._expired(error)
+
+    def read_payload(self, size):
+        try:
+            return read_exact(self.sock, size, deadline=self.deadline)
+        except TimeoutError as error:
+            self._expired(error)
+        except (OSError, ValueError) as error:
+            if self.kind != "agent":
+                raise EndpointInfrastructureError(f"Trusted baseline payload failed: {error}") from error
+            raise
+
     def _response(self):
         try:
-            response, fds = receive(self.sock)
+            response, fds = receive(self.sock, deadline=self.deadline)
             if fds:
                 for fd in fds:
                     os.close(fd)
@@ -77,6 +131,10 @@ class IsolatedExecutor:
                     or ("policy_violation" in response and type(response["policy_violation"]) is not bool)
                 ):
                     raise ValueError("invalid endpoint error frame")
+                if self.kind != "agent" or self.phase == "runtime_ready":
+                    raise EndpointInfrastructureError(
+                        "Trusted endpoint failed before candidate execution: " + response["error"][:2000]
+                    )
                 raise CandidateRequestError(
                     response["error"][:2000],
                     response.get("policy_violation", "SubmissionPolicyError" in response["error"]),
@@ -84,9 +142,13 @@ class IsolatedExecutor:
             return response
         except CandidateRequestError:
             raise
+        except TimeoutError as error:
+            self._expired(error)
         except (OSError, ValueError, RecursionError) as exc:
             self.log.flush()
             diagnostic = os.pread(self.log.fileno(), 4000, 0).decode(errors="replace")
+            if self.kind != "agent" or self.phase == "runtime_ready":
+                raise EndpointInfrastructureError(f"Trusted endpoint transport failed: {exc}\n{diagnostic}") from exc
             raise ValueError(f"isolated execution failed: {exc}\n{diagnostic}") from exc
 
     def prepare_tensors(self, tensors, **parameters):
@@ -125,10 +187,13 @@ class IsolatedExecutor:
                 raise EndpointInfrastructureError("Unsupported trusted input device")
             return result
 
-        request = {"op": "prepare", **parameters, **{name: describe(tensor) for name, tensor in tensors.items()}}
-        for device in {tensor.device for tensor in tensors.values() if tensor is not None and tensor.is_cuda}:
-            torch.cuda.synchronize(device)
-        send(self.sock, request, fds)
+        try:
+            request = {"op": "prepare", **parameters, **{name: describe(tensor) for name, tensor in tensors.items()}}
+            for device in {tensor.device for tensor in tensors.values() if tensor is not None and tensor.is_cuda}:
+                torch.cuda.synchronize(device)
+        except Exception as error:
+            raise EndpointInfrastructureError(f"Trusted input export failed: {error}") from error
+        self.start_request(request, fds)
         if self._response() != {"ready": True}:
             raise ValueError("invalid preparation response")
         self.inputs = tuple(tensors.values())

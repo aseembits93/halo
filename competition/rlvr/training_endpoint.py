@@ -8,6 +8,7 @@ import socket
 import traceback
 
 import torch
+from bench_common.launcher import announce_runtime
 from bench_common.policy import SubmissionPolicyError, submission_guard
 from bench_common.tensors import tensor_from_description
 from bench_common.wire import receive, send
@@ -60,7 +61,9 @@ def serve(sock, implementation, kind):
     if kind != "agent":
         raise ValueError("Training endpoints execute candidates only")
     torch.set_num_threads(1)
+    announce_runtime(sock)
     module = load(implementation)
+    torch.cuda.synchronize()
     send(sock, {"ready": True})
     x = function = None
     with torch.inference_mode():
@@ -79,6 +82,7 @@ def serve(sock, implementation, kind):
                         raise ValueError("Missing input tensor or requested training callable")
                     if descriptors:
                         raise ValueError("Unexpected input file descriptors")
+                    torch.cuda.synchronize()
                     send(sock, {"ready": True})
                 elif request.get("op") == "run":
                     if set(request) != {"op"} or descriptors or function is None or x is None:

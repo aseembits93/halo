@@ -62,11 +62,18 @@ The runtime configuration contains only paths, in addition to its schema:
 }
 ```
 
-Run it inside the Halo image after endpoint validation:
+After endpoint validation, the HF bootstrap can run one command:
 
 ```bash
-python -m competition.rlvr.training_pipeline --config /absolute/private-config.json
+bash competition/rlvr/run_training.sh
 ```
+
+The wrapper writes a new private `training-config.json` under `RLVR_OUTPUT_DIR`,
+using that directory's `launch.json`, `HF_HOME/hub`, the committed training plan
+and `training-pilot` output directory. It checks disk, RAM, GPU and compiler with
+the runtime probe before installing pinned mini-swe-agent with `--no-deps` or
+starting any model download. A private explicit config remains supported:
+`bash competition/rlvr/run_training.sh /absolute/private-config.json`.
 
 The output directory must be new and inside the private bootstrap artifact
 directory. Its `launch.json` must bind the current source and reservation and

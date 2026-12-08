@@ -143,9 +143,12 @@ def test_production_entrypoint_remains_disabled(monkeypatch):
 def test_error_frames_require_an_actual_boolean_policy_flag(monkeypatch, tmp_path, violation):
     client = object.__new__(isolation.IsolatedExecutor)
     client.sock = object()
+    client.kind, client.phase, client.deadline = "agent", "run", 1234
     with (tmp_path / "log").open("w+b") as client.log:
         monkeypatch.setattr(
-            isolation, "receive", lambda sock: ({"error": "candidate failure", "policy_violation": violation}, [])
+            isolation,
+            "receive",
+            lambda sock, **kwargs: ({"error": "candidate failure", "policy_violation": violation}, []),
         )
         if type(violation) is bool:
             with pytest.raises(isolation.CandidateRequestError) as raised:

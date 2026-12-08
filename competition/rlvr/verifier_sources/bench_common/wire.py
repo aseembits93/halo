@@ -13,6 +13,14 @@ MAX_PAYLOAD = 2**31
 MAX_DESCRIPTORS = 2
 
 
+def _remaining_timeout(sock, deadline):
+    if deadline is not None:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError("submission transport exceeded its absolute deadline")
+        sock.settimeout(remaining)
+
+
 def read_exact(sock, size, *, deadline=None):
     if type(size) is not int or not 0 <= size <= MAX_PAYLOAD:
         raise ValueError("invalid bounded payload size")
@@ -37,7 +45,7 @@ def read_exact(sock, size, *, deadline=None):
         sock.settimeout(timeout)
 
 
-def send(sock, message, fds=()):
+def send(sock, message, fds=(), *, deadline=None):
     if not isinstance(message, dict):
         raise ValueError("protocol message must be an object")
     fds = tuple(fds)
@@ -48,10 +56,16 @@ def send(sock, message, fds=()):
         raise ValueError("protocol header too large")
     prefix = struct.pack("!I", len(header))
     rights = [(socket.SOL_SOCKET, socket.SCM_RIGHTS, array.array("i", fds))] if fds else []
-    sent = sock.sendmsg([prefix], rights)
-    if not sent:
-        raise ValueError("submission connection closed while sending a frame")
-    sock.sendall(prefix[sent:] + header)
+    timeout = sock.gettimeout()
+    try:
+        _remaining_timeout(sock, deadline)
+        sent = sock.sendmsg([prefix], rights)
+        if not sent:
+            raise ValueError("submission connection closed while sending a frame")
+        _remaining_timeout(sock, deadline)
+        sock.sendall(prefix[sent:] + header)
+    finally:
+        sock.settimeout(timeout)
 
 
 def _object(pairs):
@@ -74,11 +88,13 @@ def _finite_number(value):
     return number
 
 
-def receive(sock):
+def receive(sock, *, deadline=None):
     timeout = sock.gettimeout()
-    deadline = None if timeout is None else time.monotonic() + timeout
+    if deadline is None and timeout is not None:
+        deadline = time.monotonic() + timeout
     descriptors = []
     try:
+        _remaining_timeout(sock, deadline)
         prefix, ancillary, flags, _ = sock.recvmsg(
             4, socket.CMSG_SPACE(MAX_DESCRIPTORS * array.array("i").itemsize), getattr(socket, "MSG_CMSG_CLOEXEC", 0)
         )
@@ -116,3 +132,5 @@ def receive(sock):
         for descriptor in descriptors:
             os.close(descriptor)
         raise
+    finally:
+        sock.settimeout(timeout)

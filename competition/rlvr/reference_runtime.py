@@ -24,6 +24,7 @@ from pathlib import Path
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
+from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.verifier_sources.bench_common.request import load_request
 from competition.rlvr.verifier_sources.bench_common.rlvr_rewards import TOTALS
 
@@ -636,17 +637,21 @@ def preflight(manifest, output, timeout, smoke_only=False):
             process = subprocess.Popen([sys.executable, "-P", "-m", *command], env=environment, stdout=log, stderr=log)
             try:
                 code = process.wait(timeout=remaining)
-            except subprocess.TimeoutExpired:
+            except BaseException:
                 process.terminate()
                 try:
                     process.wait(timeout=15)
                 except subprocess.TimeoutExpired as error:
                     process.kill()
-                    process.wait(timeout=5)
-                    raise RuntimeError("Reference cleanup unverified; stop the job") from error
+                    try:
+                        process.wait(timeout=5)
+                    finally:
+                        raise RuntimeError("Reference cleanup unverified; stop the job") from error
                 raise
         outcomes.append({"phase": name, "returncode": code})
         (output / "phases.json").write_text(json.dumps(outcomes, indent=2) + "\n")
+        if code:
+            return 1  # A failed child cannot attest that its endpoint cleanup completed.
     if not smoke_only and all(row["returncode"] == 0 for row in outcomes):
         for task, total in (("topk", 196), ("contours", 1156)):
             report = json.loads((output / (task + "-full.json")).read_text())
@@ -661,6 +666,7 @@ def preflight(manifest, output, timeout, smoke_only=False):
     return 0 if all(row["returncode"] == 0 for row in outcomes) else 1
 
 
+@cleanup_on_termination()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)

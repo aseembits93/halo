@@ -7,7 +7,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from competition.rlvr.hf_jobs import refresh_jobs, reserve_cost, save_ledger, validate_account, validate_ledger
+from competition.rlvr.hf_jobs import (
+    encode_launch_spec,
+    refresh_jobs,
+    reserve_cost,
+    save_ledger,
+    validate_account,
+    validate_ledger,
+)
 
 
 def build_ledger():
@@ -28,6 +35,13 @@ def build_hardware(rate=83333):
 def test_wrong_account_rejected():
     with pytest.raises(ValueError, match="codecodes123"):
         validate_account("aseembits93")
+
+
+def test_bootstrap_argument_size_is_bounded_before_reservation():
+    spec = {"command": ["bash", "competition/rlvr/run_eval.sh"], "inputs": None}
+    assert json.loads(encode_launch_spec(spec)) == spec
+    with pytest.raises(ValueError, match="argument size"):
+        encode_launch_spec({"command": ["x" * (96 * 1024)]})
 
 
 def test_full_attempt_cost_and_cumulative_cap():

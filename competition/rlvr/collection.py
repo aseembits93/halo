@@ -11,7 +11,7 @@ import time
 from dataclasses import asdict
 from pathlib import Path
 
-from competition.rlvr.episode_worker import cleanup_on_termination, collect_episode, load_task, system_prompt
+from competition.rlvr.episode_worker import collect_episode, load_task, system_prompt
 from competition.rlvr.grading import _read_regular
 from competition.rlvr.mini_agent import MINI_VERSION, ActionSample, EpisodeBudget
 from competition.rlvr.model_cache import pinned_snapshot
@@ -24,6 +24,7 @@ from competition.rlvr.policy_config import (
     InferenceSettings,
     settings_fingerprint,
 )
+from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_grading import grade_training_submission
 from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, score_report
 from competition.rlvr.verifier_sources.bench_common import isolation

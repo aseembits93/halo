@@ -17,11 +17,11 @@ from pathlib import Path
 
 from competition.rlvr import collection, train_corpus
 from competition.rlvr.collection import _digest, _write
-from competition.rlvr.episode_worker import cleanup_on_termination
 from competition.rlvr.grading import _read_regular
 from competition.rlvr.mini_agent import EpisodeBudget
 from competition.rlvr.model_cache import pinned_snapshot
 from competition.rlvr.policy_config import InferenceSettings, clean_environment
+from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_tasks import SEED_OFFSETS, SOURCE_ROOT, TASKS, cases, stage_training_tasks
 from competition.rlvr.verifier_sources.bench_common import isolation
 

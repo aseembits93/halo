@@ -14,7 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 import torch
-from bench_common.isolation import ISOLATION_VERSION
+from bench_common.isolation import ISOLATION_VERSION, CandidateDeadlineExceeded, EndpointInfrastructureError
 from bench_common.reporting import write_report
 
 from . import (
@@ -91,6 +91,8 @@ def checked_request(client, case, seed, cpu, exposed, profile_label=None):
     request_error = None
     try:
         result = client.run([t.shape for t in expected], profile_label=profile_label)
+    except (CandidateDeadlineExceeded, EndpointInfrastructureError):
+        raise
     except Exception as exc:
         request_error = exc
     elapsed = (time.perf_counter_ns() - started) / 1000

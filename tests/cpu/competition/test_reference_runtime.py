@@ -2,6 +2,8 @@
 
 import json
 import os
+import signal
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -150,6 +152,97 @@ def test_trusted_boot_environment_defers_reference_paths_and_drops_credentials(m
     assert environment["FLASHINFER_WORKSPACE_BASE"] == str(tmp_path)
     assert environment["RLVR_REFERENCE_MANIFEST"] == "/private/reference.json"
     assert "HF_TOKEN" not in environment and "/untrusted/ambient" not in environment.values()
+
+
+@pytest.mark.parametrize("exit_code", [1, -9])
+def test_failed_reference_phase_records_failure_and_stops_before_another_launch(monkeypatch, tmp_path, exit_code):
+    commands = []
+    monkeypatch.setattr(runtime, "runtime_environment", lambda manifest: {})
+    monkeypatch.setattr(runtime, "load_reference_runtime", lambda manifest: {"public_pythonpath": "/public"})
+
+    class FailedPhase:
+        def wait(self, timeout):
+            assert timeout > 0
+            return exit_code
+
+    def launch(command, **options):
+        commands.append(command)
+        return FailedPhase()
+
+    monkeypatch.setattr(runtime.subprocess, "Popen", launch)
+    output = tmp_path / "preflight"
+    assert runtime.preflight(tmp_path / "manifest.json", output, 60) == 1
+    assert len(commands) == 1
+    assert commands[0][commands[0].index("--kind") + 1] == "topk"
+    assert json.loads((output / "phases.json").read_text()) == [{"phase": "topk-smoke", "returncode": exit_code}]
+
+
+@pytest.mark.parametrize("force_kill", [False, True])
+@pytest.mark.parametrize("interruption", [SystemExit(143), subprocess.TimeoutExpired("reference", 60)])
+def test_reference_cancellation_stops_and_reaps_the_child_before_aborting(
+    monkeypatch, tmp_path, interruption, force_kill
+):
+    events = []
+    monkeypatch.setattr(runtime, "runtime_environment", lambda manifest: {})
+    monkeypatch.setattr(runtime, "load_reference_runtime", lambda manifest: {"public_pythonpath": None})
+
+    class InterruptedPhase:
+        waits = 0
+
+        def wait(self, timeout):
+            self.waits += 1
+            if self.waits == 1:
+                raise interruption
+            events.append(("wait", timeout))
+            if self.waits == 2 and force_kill:
+                raise subprocess.TimeoutExpired("reference", timeout)
+            return -signal.SIGKILL if force_kill else -signal.SIGTERM
+
+        def terminate(self):
+            events.append("terminate")
+
+        def kill(self):
+            events.append("kill")
+
+    def launch(command, **options):
+        events.append("launch")
+        return InterruptedPhase()
+
+    monkeypatch.setattr(runtime.subprocess, "Popen", launch)
+    with pytest.raises(RuntimeError if force_kill else type(interruption)) as caught:
+        runtime.preflight(tmp_path / "manifest.json", tmp_path / "preflight", 60)
+    expected = ["launch", "terminate", ("wait", 15)]
+    if force_kill:
+        expected += ["kill", ("wait", 5)]
+        assert "cleanup unverified" in str(caught.value)
+    else:
+        assert caught.value is interruption
+    assert events == expected
+
+
+def test_reference_entrypoint_defers_repeated_termination_until_cleanup_finishes(monkeypatch):
+    previous = object()
+    handlers = {signal.SIGTERM: previous}
+    events = []
+
+    def install_handler(number, handler):
+        old, handlers[number] = handlers[number], handler
+        return old
+
+    def public_smoke(manifest, output):
+        try:
+            handlers[signal.SIGTERM](signal.SIGTERM, None)
+        finally:
+            events.append("cleanup")
+            assert handlers[signal.SIGTERM] == signal.SIG_IGN
+
+    monkeypatch.setattr(signal, "signal", install_handler)
+    monkeypatch.setattr(runtime, "public_smoke", public_smoke)
+    monkeypatch.setattr(sys, "argv", ["reference", "public-smoke", "--manifest", "/manifest", "--output", "/output"])
+    with pytest.raises(SystemExit) as caught:
+        runtime.main()
+    assert caught.value.code == 143
+    assert events == ["cleanup"] and handlers[signal.SIGTERM] is previous
 
 
 if __name__ == "__main__":

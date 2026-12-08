@@ -18,6 +18,11 @@ from pathlib import Path
 
 from huggingface_hub import HfApi, get_token
 
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from competition.rlvr.job_inputs import verify_remote_inputs  # noqa: E402
+
 TERMINAL_STAGES = frozenset({"COMPLETED", "ERROR", "CANCELED", "DELETED"})
 IMAGE = "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
 
@@ -94,6 +99,9 @@ print(json.dumps({"source_revision": spec["source_revision"], "halo_source": str
     "outputs": str(outputs)}), flush=True)
 status = 1
 try:
+    if spec.get("inputs") is not None:
+        from competition.rlvr.job_inputs import stage_inputs
+        stage_inputs(api, token, spec["inputs"], scratch / "inputs" / spec["reservation_id"], outputs, spec["repo"])
     with (outputs / "console.log").open("w") as log:
         child = subprocess.Popen(spec["command"], cwd=source, env=env,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
@@ -286,6 +294,14 @@ def monitor(api, ledger_path, reservation_id):
         time.sleep(15)
 
 
+def encode_launch_spec(spec):
+    """Bound the single Linux argv entry before recording a paid reservation."""
+    encoded = json.dumps(spec, allow_nan=False)
+    if len(encoded.encode()) > 96 * 1024:
+        raise ValueError("Launch specification exceeds the bounded bootstrap argument size")
+    return encoded
+
+
 def launch(args, api, token):
     root = Path(__file__).resolve().parents[2]
     with locked_ledger(args.ledger) as ledger:
@@ -298,6 +314,9 @@ def launch(args, api, token):
             command = command[1:]
         if not command or command[0] not in {"python", "bash"}:
             raise ValueError("Run a source entry point through python or bash, never the image's halo executable")
+        inputs = json.loads(args.inputs.read_text()) if args.inputs is not None else None
+        if inputs is not None:
+            verify_remote_inputs(api, inputs, ledger["artifact_repo"])
         staged = stage_source(api, root, args.revision, ledger["artifact_repo"])
         validate_account(api.whoami()["name"])
         active = refresh_jobs(api, ledger)
@@ -315,8 +334,6 @@ def launch(args, api, token):
             "stage": "SUBMITTING",
             "cancel_at_unix": submitted + args.minutes * 60,
         }
-        ledger["jobs"].append(entry)
-        save_ledger(args.ledger, ledger)
         spec = dict(
             staged,
             source_revision=args.revision,
@@ -324,12 +341,16 @@ def launch(args, api, token):
             cancel_at_unix=entry["cancel_at_unix"],
             scratch=args.scratch,
             command=command,
+            inputs=inputs,
             repo=ledger["artifact_repo"],
         )
+        encoded = encode_launch_spec(spec)
+        ledger["jobs"].append(entry)
+        save_ledger(args.ledger, ledger)
         try:
             job = api.run_job(
                 image=ledger["image"],
-                command=["python", "-u", "-c", BOOTSTRAP, json.dumps(spec)],
+                command=["python", "-u", "-c", BOOTSTRAP, encoded],
                 flavor=ledger["flavor"],
                 timeout=args.minutes * 60,
                 namespace=ledger["account"],
@@ -362,6 +383,7 @@ def main():
     submit.add_argument("--revision", required=True)
     submit.add_argument("--minutes", required=True, type=int)
     submit.add_argument("--scratch", default="/tmp/halo-rlvr")
+    submit.add_argument("--inputs", type=Path, help="Exact private artifact files, digests and immutable revision")
     submit.add_argument("command", nargs=argparse.REMAINDER)
     subparsers.add_parser("status", help="Read provider state and update observations without launching")
     watch = subparsers.add_parser("monitor", help="Resume the cancellation guard for an existing reservation")

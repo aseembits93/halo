@@ -25,8 +25,6 @@ from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases,
 from competition.rlvr.verifier_sources.bench_common import isolation
 from competition.rlvr.verifier_sources.bench_common.policy import SubmissionPolicyError, check_source
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
-from competition.rlvr.verifier_sources.bench_common.rlvr_rewards import infrastructure_error
-from competition.rlvr.verifier_sources.bench_common.wire import read_exact, send
 
 POLICY_VERSION = "training-cuda-only-v1"
 MAX_OUTPUT_BYTES = 4 * 1024**2
@@ -69,10 +67,10 @@ def receive_output(client, expected):
             remaining = size
             while remaining:
                 chunk = min(remaining, 65536)
-                read_exact(client.sock, chunk)
+                client.read_payload(chunk)
                 remaining -= chunk
             raise CaseFailure("Output shape, dtype, device, contiguity or byte count differs from the contract")
-        raw = read_exact(client.sock, size) if size else None
+        raw = client.read_payload(size) if size else None
     except CaseFailure:
         raise
     except (ValueError, OSError) as error:
@@ -102,7 +100,7 @@ class TrainingClient(isolation.IsolatedExecutor):
 
     def run(self, expected):
         try:
-            send(self.sock, {"op": "run"})
+            self.start_request({"op": "run"})
         except (ValueError, OSError) as error:
             raise ProtocolFailure(str(error)) from error
         return receive_output(self, expected)
@@ -144,8 +142,6 @@ def _report(task_id, seed, source):
 
 def _classify(error):
     message = f"{type(error).__name__}: {error}"
-    if infrastructure_error(message):
-        raise InfrastructureFailure(message) from error
     violation = isinstance(error, SubmissionPolicyError) or bool(getattr(error, "policy_violation", False))
     return message[:4000], violation
 
@@ -209,6 +205,8 @@ def _evaluate_deck(task_id, seed, implementation, source, *, device, client_fact
                 }
                 report["active_case"] = {"id": case.id, "seed": input_seed}
                 restart = False
+                skipped_readback = False
+                operational_failure = None
                 try:
                     if client is None:
                         client = client_factory(implementation)
@@ -222,16 +220,30 @@ def _evaluate_deck(task_id, seed, implementation, source, *, device, client_fact
                     if not torch.equal(output, private.expected):
                         raise CaseFailure("Output differs from the exact private CPU reference")
                     row["passed"] = True
+                except isolation.CandidateDeadlineExceeded as error:
+                    skipped_readback = True
+                    operational_failure = error
+                    row.update(error=str(error), error_origin="candidate")
+                    report["policy_eligible"] = False
+                    report["policy"]["error"] = str(error)
+                    report["policy"]["reason"] = "candidate_execution_budget"
+                    report["execution_budget"] = error.evidence
                 except (isolation.CandidateRequestError, CaseFailure, ProtocolFailure) as error:
                     row["error"], row["policy_violation"] = _classify(error)
+                    row["error_origin"] = "candidate"
                     restart = isinstance(error, ProtocolFailure)
                     if client is None:
                         # Candidate import/callable initialization failed independently of inputs.
                         report["policy_eligible"] = False
                         report["policy"]["error"] = "Candidate initialization failed: " + row["error"]
+                except BaseException:
+                    skipped_readback = True
+                    raise
                 finally:
-                    row["input_unchanged"] = _unmutated(backing, private.original_backing)
-                    if not row["input_unchanged"]:
+                    row["input_unchanged"] = (
+                        None if skipped_readback else _unmutated(backing, private.original_backing)
+                    )
+                    if row["input_unchanged"] is False:
                         row["passed"] = False
                         row["policy_violation"] = True
                         row["error"] = "Input backing storage mutated, including logical values or padding"
@@ -240,6 +252,9 @@ def _evaluate_deck(task_id, seed, implementation, source, *, device, client_fact
                 report["cases"].append(row)
                 report.pop("active_case")
                 persist(report)
+                if operational_failure is not None:
+                    report["status"] = "complete"
+                    return report
                 if restart and client is not None:
                     client.close()
                     client = None

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "metric": "family-balanced-v1",
+  "tasks": ["deepselect-topk", "opencv-contours"],
+  "seeds": [410001, 420001, 430001],
+  "budget": {
+    "actions": 6,
+    "prompt_tokens": 8192,
+    "action_tokens": 4096,
+    "wall_seconds": 600,
+    "observation_chars": 4000
+  },
+  "training_plan_sha256": "b025d173274de96ed1d6bf56f488c156fa4caeecb4507a4a5eb587a4919d7bb7",
+  "harbor_requirements_sha256": "029abd08ad31d30b5cb52a603a06a062271535235e19d0f3be5ab26a9a53f766",
+  "grader_sources_sha256": "ec8729a14405210a2dd46f325f4b6c0a62e58340bac4f9a8bb6a8e010b81c769",
+  "checkpoint": "checkpoint-3",
+  "limits": {
+    "prepare_seconds": 1500,
+    "preflight_seconds": 1800,
+    "evaluation_seconds": 14100,
+    "finalization_seconds": 600,
+    "cleanup_grace_seconds": 120,
+    "job_timeout_minutes": 300,
+    "rate_micro_usd_per_minute": 83333,
+    "maximum_micro_usd": 25000000
+  }
+}

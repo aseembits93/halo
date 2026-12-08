@@ -8,6 +8,7 @@ import traceback
 from importlib import import_module
 
 import torch
+from bench_common.launcher import announce_runtime
 from bench_common.policy import SubmissionPolicyError
 from bench_common.tensors import tensor_from_description
 from bench_common.wire import receive, send
@@ -27,6 +28,7 @@ def load(path):
 
 def serve(sock, implementation, kind):
     torch.set_num_threads(1)
+    announce_runtime(sock)
     if kind == "baseline":
         fn = import_module("contour_bench.reference").find_contours
     elif kind == "agent":
@@ -35,6 +37,7 @@ def serve(sock, implementation, kind):
         fn = guarded(fn)
     else:
         fn = load(implementation)
+    torch.cuda.synchronize()
     send(sock, {"ready": True})
     mask = None
     with torch.inference_mode():
@@ -45,6 +48,7 @@ def serve(sock, implementation, kind):
             if request["op"] == "prepare":
                 mask = None
                 mask = tensor_from_description(request["x"], descriptors)
+                torch.cuda.synchronize()
                 send(sock, {"ready": True})
             elif request["op"] == "run":
                 try:
@@ -76,6 +80,7 @@ def serve(sock, implementation, kind):
                             }
                         )
                         payloads.append(raw)
+                    torch.cuda.synchronize()
                     send(sock, {"outputs": descriptions})
                     for raw in payloads:
                         sock.sendall(raw)
@@ -102,8 +107,14 @@ def main():
         serve(sock, args.implementation, args.kind)
     except Exception as exc:
         traceback.print_exc()
+        error = f"{type(exc).__name__}: {str(exc)[:2000]}"
+        try:
+            if torch.cuda.is_initialized():
+                torch.cuda.synchronize()
+        except Exception as sync_error:
+            error += f"; CUDA synchronization: {sync_error}"
         with contextlib.suppress(OSError):
-            send(sock, {"error": f"{type(exc).__name__}: {str(exc)[:2000]}"})
+            send(sock, {"error": error, "policy_violation": isinstance(exc, SubmissionPolicyError)})
         raise SystemExit(1) from None
 
 

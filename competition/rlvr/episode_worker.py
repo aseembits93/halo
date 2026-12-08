@@ -5,9 +5,7 @@ import hashlib
 import json
 import os
 import shutil
-import signal
 import time
-from contextlib import contextmanager
 from pathlib import Path
 
 from competition.rlvr.grading import grade_submission
@@ -18,6 +16,7 @@ from competition.rlvr.reference_runtime import load_reference_runtime
 from competition.rlvr.sandbox import CommandEnvironment
 from competition.rlvr.sandbox_worker import RUNTIME_READ_PATHS
 from competition.rlvr.submissions import capture_submission
+from competition.rlvr.termination import cleanup_on_termination
 
 
 def load_task(directory: Path, task_id: str) -> tuple[dict, str, bytes]:
@@ -45,21 +44,6 @@ def system_prompt(workspace: Path, budget: EpisodeBudget, command_timeout: int) 
         f"Keep commands below {command_timeout} seconds. You have {budget.actions} shell actions. "
         "When finished, run: echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"
     )
-
-
-@contextmanager
-def cleanup_on_termination():
-    """Convert Harbor's graceful cancellation into normal Python finally-block cleanup."""
-
-    def terminate(number, frame):
-        signal.signal(signal.SIGTERM, signal.SIG_IGN)
-        raise SystemExit(128 + number)
-
-    previous = signal.signal(signal.SIGTERM, terminate)
-    try:
-        yield
-    finally:
-        signal.signal(signal.SIGTERM, previous)
 
 
 def collect_episode(request: dict) -> dict:

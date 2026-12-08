@@ -10,7 +10,6 @@ from bench_common.isolation import (
 from bench_common.isolation import (
     processes as processes,
 )
-from bench_common.wire import read_exact, send
 
 
 class IsolatedSubmission(IsolatedExecutor):
@@ -43,7 +42,7 @@ class IsolatedSubmission(IsolatedExecutor):
         self.device = x.device.type
 
     def run(self, profile_label=None):
-        send(self.sock, {"op": "run", "profile_label": profile_label})
+        self.start_request({"op": "run", "profile_label": profile_label})
         response = self._response()
         descriptions = response.get("outputs")
         if not isinstance(descriptions, list) or len(descriptions) != 2:
@@ -60,6 +59,6 @@ class IsolatedSubmission(IsolatedExecutor):
             expected = {"shape": self.shape, "dtype": self.dtypes[i], "device": self.device, "bytes": size}
             if description != expected:
                 raise ValueError("invalid output shape, dtype, device, or byte count")
-            raw = read_exact(self.sock, size)
+            raw = self.read_payload(size)
             output.append(torch.frombuffer(raw, dtype=dtype).reshape(self.shape))
         return tuple(output)

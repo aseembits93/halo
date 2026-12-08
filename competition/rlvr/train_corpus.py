@@ -17,11 +17,11 @@ from ruamel.yaml import YAML
 
 from competition.rlvr import inference
 from competition.rlvr.collection import _digest, _write
-from competition.rlvr.episode_worker import cleanup_on_termination
 from competition.rlvr.grading import _read_regular
 from competition.rlvr.model_cache import pinned_snapshot
 from competition.rlvr.policy import SubprocessPolicy, adapter_fingerprints
 from competition.rlvr.policy_config import MODEL, REVISION, InferenceSettings, clean_environment
+from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_smoke import _checkpoint_evidence
 
 ROOT = Path(__file__).resolve().parents[2]

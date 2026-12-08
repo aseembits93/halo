@@ -6,7 +6,13 @@ VERSION = "graded-v1"
 TOTALS = {"deepselect-topk": 196, "opencv-contours": 1156}
 
 
-def infrastructure_error(error):
+def infrastructure_error(error, *, origin=None):
+    if origin not in (None, "candidate", "verifier"):
+        raise ValueError("Unknown protected error origin")
+    if origin == "candidate":
+        return False
+    if origin == "verifier":
+        return True
     text = str(error).lower()
     return any(
         term in text
@@ -36,7 +42,9 @@ def infrastructure_error(error):
 
 
 def components(report, task):
-    if report.get("status") == "infrastructure_error" or infrastructure_error(report.get("error")):
+    if report.get("status") == "infrastructure_error" or infrastructure_error(
+        report.get("error"), origin=report.get("error_origin")
+    ):
         raise ValueError("Infrastructure failure cannot receive a training reward")
     correctness = report["correctness"]
     total = TOTALS[task]

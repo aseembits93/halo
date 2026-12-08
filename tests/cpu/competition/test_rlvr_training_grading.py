@@ -13,6 +13,7 @@ import torch
 from competition.rlvr import training_grading as grading
 from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, reference, score_report
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
+from competition.rlvr.verifier_sources.bench_common.wire import read_exact
 
 SOURCE = b'kernel_source = "__global__ void unfinished() {}"\ndef row_sum(x):\n    raise NotImplementedError\n'
 
@@ -184,7 +185,9 @@ def test_output_transport_rejects_candidate_verdicts_and_invalid_tensor_contract
     sender, receiver = socket.socketpair()
     try:
         sender.sendall(bytes(16))
-        client = SimpleNamespace(sock=receiver, _response=lambda: response)
+        client = SimpleNamespace(
+            sock=receiver, _response=lambda: response, read_payload=lambda size: read_exact(receiver, size)
+        )
         with pytest.raises((grading.CaseFailure, grading.ProtocolFailure)):
             grading.receive_output(client, expected)
         if change not in ("oversize", "verdict"):
@@ -202,7 +205,11 @@ def test_output_transport_compares_bytes_and_handles_empty_tensors():
         expected = expected_frame()
         values = torch.tensor([2**40, -(2**40)], dtype=torch.int64)
         sender.sendall(values.numpy().tobytes())
-        client = SimpleNamespace(sock=receiver, _response=lambda: {"outputs": [expected]})
+        client = SimpleNamespace(
+            sock=receiver,
+            _response=lambda: {"outputs": [expected]},
+            read_payload=lambda size: read_exact(receiver, size),
+        )
         assert torch.equal(grading.receive_output(client, expected), values)
         expected.update(shape=[0], bytes=0)
         assert grading.receive_output(client, expected).shape == (0,)
