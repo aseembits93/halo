@@ -1,0 +1,255 @@
+{
+  "schema": 1,
+  "job_id": "6b17701dd4e4160c761f7e31",
+  "reservation_id": "ebc19435afbc449d9ed83d4a51fc8921",
+  "source_revision": "e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7",
+  "artifact_repository": "codecodes123/halo-rlvr-private",
+  "artifact_revision": "87b70b5e6900df8d8c018933c34b5670410e1b12",
+  "terminal": true,
+  "artifacts": [
+    {
+      "path": "completion.json",
+      "bytes": 88,
+      "sha256": "59e4e6faf2b4d70bcd0e5a489063f8bb9e78e290c294a146ac412b789b09c25c"
+    },
+    {
+      "path": "console.log",
+      "bytes": 13900,
+      "sha256": "8ca87a90febf2e4312394361ce263e8bd63c61c9c1156ad669e6bf5c4705129b"
+    },
+    {
+      "path": "cuda-diagnostic.json",
+      "bytes": 17191,
+      "sha256": "aab6dfc54728efdae2587cdbfb56d70d632efa836d1c9c37e414be6086a28f30"
+    },
+    {
+      "path": "cuda-diagnostic/uid-network-strace.log",
+      "bytes": 1733,
+      "sha256": "3156f678bebce650c1d68505b92206d4cb385c6942b8ef073865288c6316ebf4"
+    },
+    {
+      "path": "cuda-diagnostic/uid-network-strace.strace",
+      "bytes": 791,
+      "sha256": "9a5af427f3232ea28efe0e6e103c8606caa60723cc3a3bc685435eba3f68be18"
+    },
+    {
+      "path": "cuda-diagnostic/uid-seccomp-bind-network-strace.log",
+      "bytes": 1733,
+      "sha256": "d6dfd1a902606ff62536df7f8727af96e8fe7ac0ec7e34091a5caa3d976987a2"
+    },
+    {
+      "path": "cuda-diagnostic/uid-seccomp-bind-network-strace.strace",
+      "bytes": 1283,
+      "sha256": "07a313262990531e6772e3974a32bff59ae2168e97129273429dfa47f5867cbe"
+    },
+    {
+      "path": "cuda-diagnostic/uid-seccomp-network-strace.log",
+      "bytes": 2110,
+      "sha256": "90d28b5b73769704e65a44e177c1813c00305827948753fcfcbfab71f9ab3b64"
+    },
+    {
+      "path": "cuda-diagnostic/uid-seccomp-network-strace.strace",
+      "bytes": 1682,
+      "sha256": "3b66ac04ddbc07b446d88041936f3a94ff447d8956045cb6e0f76133b8d67a05"
+    },
+    {
+      "path": "launch.json",
+      "bytes": 594,
+      "sha256": "687aa1405d9845f26c3d1921f4a3cbb398f70abc3f4e2fbfa094baff29c369ef"
+    },
+    {
+      "path": "phases.jsonl",
+      "bytes": 131,
+      "sha256": "4976b8c8c28f042da6e8bbc92b4584ffbaa19d766dd2491c56870673fab9228a"
+    },
+    {
+      "path": "policy-probe/audit-73001.json",
+      "bytes": 14052,
+      "sha256": "a5ea8c4affbe53ab7939c378953ea1a6a5c1781a9a3052c2beb5c803a1d7a2de"
+    },
+    {
+      "path": "policy-probe/audit-73002.json",
+      "bytes": 17346,
+      "sha256": "dc689639944874098569288d6b72249b0992f294cb4e42690de23be0e1f01d01"
+    },
+    {
+      "path": "policy-probe/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "431c1854f7fb0490ac91c7fdb7ed7a525d483b09d5766c73142403d081929448"
+    },
+    {
+      "path": "policy-probe/policy/request-0000.log",
+      "bytes": 4141,
+      "sha256": "f655118ab99168421a75ba92a36cfd34030d5d05d85dd30a9bc0b1108742c1f4"
+    },
+    {
+      "path": "policy-probe/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "6748938d30f492f861513d7c0425e385f99ebe8c79049fd5791fb8d195d2dd95"
+    },
+    {
+      "path": "policy-probe/policy/request-0001.json",
+      "bytes": 1841,
+      "sha256": "b42c3b3ffe5a844430bd98c3d0acf29018dac01f76ac30493584cac30485ca9d"
+    },
+    {
+      "path": "policy-probe/policy/request-0001.log",
+      "bytes": 8271,
+      "sha256": "aaa43ef800e2853bd4c6cabba2f20f97a12acc0271dfbde64da18bac7b5aa66c"
+    },
+    {
+      "path": "policy-probe/policy/request-0001.response.json",
+      "bytes": 5763,
+      "sha256": "4ddf1334f0ed501376f9270b8d436f5324782b6ebb62ff7e47c1d76204d34998"
+    },
+    {
+      "path": "policy-probe/policy/request-0002.json",
+      "bytes": 1841,
+      "sha256": "e42711f7a31b796b6b72e2e8e0304d8b372bd2cee9ba3635d3aa1d0355dfa40d"
+    },
+    {
+      "path": "policy-probe/policy/request-0002.log",
+      "bytes": 8269,
+      "sha256": "9c8d07c8659f5429659a861b87b78135d583a3529d73121d72cba05c5c3b2799"
+    },
+    {
+      "path": "policy-probe/policy/request-0002.response.json",
+      "bytes": 6994,
+      "sha256": "7539d1805127c83d6d21695c2700fc8f7ca7135ddbc1d4d8b94a379fb6f9f40b"
+    },
+    {
+      "path": "policy-probe/report.json",
+      "bytes": 42849,
+      "sha256": "8097dbd0942d392bd384f2e28128c9a1825e149139fae72600a9071d4a5c6aed"
+    },
+    {
+      "path": "policy-probe/request.json",
+      "bytes": 1663,
+      "sha256": "219e1eabd06d02b305a249c9e3a5e0f4f47618a681a9aa772c53d623a959da1b"
+    },
+    {
+      "path": "policy-probe/sample-73001.json",
+      "bytes": 7141,
+      "sha256": "58b074e0631aae6e3e6f42fbd4e6980c75155ba88b1e306808ccb32e276269d1"
+    },
+    {
+      "path": "policy-probe/sample-73002.json",
+      "bytes": 8788,
+      "sha256": "a7731113357ee2a4b7cd35b646a0b68470f8f6dead96a8a5bd84b2dc4f21af4a"
+    },
+    {
+      "path": "runtime-probe.json",
+      "bytes": 2793,
+      "sha256": "832321c341e87b82c995a28e8af5b8e11d7526e3e7c40bb15b52e97490a70a6c"
+    }
+  ],
+  "source_files": {
+    "competition/rlvr/hf_jobs.py": "c8a352d52baca0c044328347237735ee84a809878e11ae63f42a925fcb327c8f",
+    "competition/rlvr/runtime_probe.py": "34ed1b86a8141977d4a7d5deb9680381d72ae37021ceb043512cb409cb42140d",
+    "competition/rlvr/sandbox.py": "c933b15c3eb9d1954519ebd027907716aab4b20e4699f48e1388104ee7e03d6b",
+    "competition/rlvr/sandbox_worker.py": "a44a4adad035a55d3cd47d41c0f365ee031ff20b0133bbbbc090db1d03696dc1",
+    "competition/rlvr/cuda_diagnostic.py": "31182a9f407b967d3b4329a70e355b524ff4aff959847e2cc4c0420d364d47f9",
+    "competition/rlvr/diagnose_cuda_bind.sh": "f0465fda023536949b562ccfd0f334813a94cc3e8172e9462cbfd48eabb5689b",
+    "competition/rlvr/filesystem_boundary.py": "d78ee6e3f5405180fa0b31112f6fcdc393c8a3a0091b1b1519f55dbe3a08af83",
+    "competition/rlvr/policy_probe.py": "4be5f7f373083de5a5334562dee5df7ae7368375688abb56797bccbc54a4834c",
+    "competition/rlvr/policy.py": "34d8987e394d8399c940fa75f3ccaf73e9b870f0df508aa3e33c27d21eb0d7a5",
+    "competition/rlvr/policy_config.py": "f1cdb49213b1991f9aaf54b1c71781ab67f9a6c5940f5048ac6a5c4a81a0b4a0",
+    "competition/rlvr/inference.py": "469bba06787db08b12a3582f00a519d7e66de398573042079fb158aefcea47d8",
+    "competition/rlvr/model_cache.py": "ee851c5bc10460655764882ab1a42f179237fd308280e0692595482d1557f152"
+  },
+  "source_archive_sha256": "62701e080ec5f6020871946b37212c4bbd9ac56dae7cb49e3db8b4a497092e30",
+  "source_staging_revision": "7a01250715b67396110be2ea7bb37777385f0152",
+  "early_artifact_revision": "ffb86c963fa806f3b3d3325260d15c23b3237af9",
+  "job_stage": "ERROR",
+  "omitted_generated_artifacts": {
+    "artifact_revision": "87b70b5e6900df8d8c018933c34b5670410e1b12",
+    "preserved_at": "/tmp/halo-job7-outputcache",
+    "files": [
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/0/a/7eddf9c2b27560",
+        "bytes": 192173,
+        "sha256": "a5636f54fcd83b8c45b64a2f199c1a2091515c0548927ca17fbe204e2a08866f"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+        "bytes": 3956,
+        "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/5/0/9fc75ad7fb78f5",
+        "bytes": 187149,
+        "sha256": "2b97d4fd6e719d0dd2c6c84e7ff914448cbc0ebfae0b54cc41f1f01d62ac676e"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/5/2/01b0228a6f4bd2",
+        "bytes": 147987,
+        "sha256": "59d96ff50b383b9ecec7ad356820c2f00eaa0345abaed8968021cdb418381005"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/5/8/0025189133f5e4",
+        "bytes": 129385,
+        "sha256": "32cc83f27dbf2f7a27bea44562268c1ecc54a4706f37e8e3b69a5a2e6c45bbcb"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/6/1/c24cee91b1f5ba",
+        "bytes": 116633,
+        "sha256": "65aab9d97466fd27be0b9f96e59c11f284b65ce0c97883895a9768a033492afb"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/6/2/5ba8ab9ece3a1d",
+        "bytes": 205322,
+        "sha256": "d2dd2d0578fc910b22609f884b2ae5f4b1415b5bc12d3c1b17d3d1723f6d17bc"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/8/6/b7be863d559209",
+        "bytes": 126353,
+        "sha256": "4aa81fb9767dd8f346c58c9233093e0036c7282f8644b30db56b4003e7159716"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/8/a/4ea560c693a042",
+        "bytes": 184984,
+        "sha256": "8b3c574744349e4c94c26aee1586c18f641a809d2a8752baa69749bd94ccf35a"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/b/5/8a43d38cb9df79",
+        "bytes": 178135,
+        "sha256": "58f28e9cec14317e26f02ffb2530943a339c08e2309e674284c27470a35f95fb"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/b/d/e2c50cda627dd0",
+        "bytes": 181188,
+        "sha256": "aef4f2312a20d6274961c7b761be292753d6601a7d68ecc4b4778d661d994064"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/c/1/1b1ccedca454e6",
+        "bytes": 127781,
+        "sha256": "038d330f18c1d922313011b31140fe1f3178738a63ae2c3c0c985b81c2853abc"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/d/d/131859f108732b",
+        "bytes": 194347,
+        "sha256": "fdfc58e9c526dea280e54e690d4147049fe6a57b07703caade7fccccc7bda78f"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/e/e/4e5df9bcd7ff1f",
+        "bytes": 118437,
+        "sha256": "4f5c479e206cb819e242d8ac1f0b71b6d3710f7ed8669dd06d6790044eb74ca1"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/f/4/bb86ddfef1110f",
+        "bytes": 127957,
+        "sha256": "b4680ecfddb8e21f147b61d6e90de7461d3fe3b2e2f976d1ed106f1a2724ce70"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.nv/ComputeCache/index",
+        "bytes": 256,
+        "sha256": "4d9db9bb2d2502b111440abfec86cf6549671a53121812cc147ef0476affc19d"
+      },
+      {
+        "path": "policy-probe/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+        "bytes": 55832,
+        "sha256": "019e64ac472c40c02cfefae176144e9ace20851af6331bbf075919237efdcd50"
+      }
+    ]
+  }
+}

@@ -1,101 +1,76 @@
-"""Trusted Linux launcher: drop privileges before importing any candidate code."""
+"""Enter the public endpoint only after the fresh confinement exec has completed."""
 
 import argparse
-import ctypes
-import ctypes.util
-import errno
 import os
-import resource
-import signal
+import socket
 import sys
 from importlib import import_module
+from pathlib import Path
+
+EXECUTOR_MODULES = ("deepselect_bench.executor", "contour_bench.executor", "training_endpoint")
+
+
+def validate_boundary(kind, implementation, executor_module):
+    """Refuse privileged candidate imports and arbitrary trusted-baseline implementations."""
+    if executor_module not in EXECUTOR_MODULES:
+        raise RuntimeError("Unsupported verifier endpoint")
+    if kind == "baseline":
+        if os.geteuid() != 0 or implementation != "reference" or executor_module == "training_endpoint":
+            raise RuntimeError("Trusted baseline requires root and one literal packaged reference")
+        return
+    uid = os.geteuid()
+    if (
+        kind != "agent"
+        or implementation == "reference"
+        or uid == 0
+        or os.getresuid() != (uid, uid, uid)
+        or os.getresgid() != (uid, uid, uid)
+        or os.getgroups()
+    ):
+        raise RuntimeError("Candidate endpoint requires a dedicated unprivileged UID")
+    fields = {
+        key: value.strip()
+        for key, value in (
+            line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines() if ":" in line
+        )
+    }
+    if fields.get("NoNewPrivs") != "1" or fields.get("Seccomp") != "2":
+        raise RuntimeError("Candidate endpoint requires no-new-privileges and an installed seccomp filter")
+    if any(int(fields.get(key, "1"), 16) for key in ("CapEff", "CapPrm", "CapAmb")):
+        raise RuntimeError("Candidate endpoint must have no process capabilities")
 
 
 def main():
-    if os.geteuid() != 0:
-        raise SystemExit("isolated evaluation requires a root supervisor inside the GPU container")
-    libc = ctypes.CDLL(None, use_errno=True)
     parser = argparse.ArgumentParser()
-    parser.add_argument("--uid", type=int, required=True)
-    parser.add_argument(
-        "--executor-module", required=True, choices=["deepselect_bench.executor", "contour_bench.executor"]
-    )
-    args, executor_args = parser.parse_known_args()
-    if not 10000 <= args.uid < 60000:
-        raise SystemExit("invalid isolated UID")
-    parent = os.getppid()
-    os.setgroups([])
-    os.setgid(args.uid)
-    os.setuid(args.uid)
-    # No setuid binary, file capability, or child can regain the supervisor's UID.
-    if libc.prctl(38, 1, 0, 0, 0) or libc.prctl(1, signal.SIGKILL, 0, 0, 0):
-        raise OSError(ctypes.get_errno(), "cannot establish privilege boundary")
-    if os.getppid() != parent:
-        raise SystemExit("supervisor exited")
-    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
-    resource.setrlimit(resource.RLIMIT_FSIZE, (1024**3, 1024**3))
-
-    # Ninja needs process groups. The supervisor reaps the entire unique UID,
-    # including descendants that create new groups or sessions.
-    library = ctypes.util.find_library("seccomp")
-    if not library:
-        raise SystemExit("libseccomp is required; refusing unconfined execution")
-    seccomp = ctypes.CDLL(library)
-    seccomp.seccomp_init.argtypes = [ctypes.c_uint32]
-    seccomp.seccomp_init.restype = ctypes.c_void_p
-    seccomp.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
-    seccomp.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
-    seccomp.seccomp_load.argtypes = [ctypes.c_void_p]
-    seccomp.seccomp_release.argtypes = [ctypes.c_void_p]
-
-    class Compare(ctypes.Structure):
-        _fields_ = [("arg", ctypes.c_uint), ("op", ctypes.c_int), ("a", ctypes.c_uint64), ("b", ctypes.c_uint64)]
-
-    seccomp.seccomp_rule_add_array.argtypes = [
-        ctypes.c_void_p,
-        ctypes.c_uint32,
-        ctypes.c_int,
-        ctypes.c_uint,
-        ctypes.POINTER(Compare),
-    ]
-    context = seccomp.seccomp_init(0x7FFF0000)  # SCMP_ACT_ALLOW
-    if not context:
-        raise RuntimeError("cannot allocate seccomp filter")
+    parser.add_argument("--executor-module", required=True, choices=EXECUTOR_MODULES)
+    parser.add_argument("--kind", required=True, choices=("agent", "baseline"))
+    parser.add_argument("--implementation", required=True)
+    parser.add_argument("--fd", type=int, required=True)
+    args = parser.parse_args()
+    validate_boundary(args.kind, args.implementation, args.executor_module)
+    if args.fd < 3:
+        raise RuntimeError("Endpoint requires one explicitly inherited socket descriptor")
+    channel = socket.socket(fileno=args.fd)
     try:
-        for name in (
-            "ptrace",
-            "process_vm_writev",
-            "process_vm_readv",
-            "mount",
-            "umount2",
-            "unshare",
-            "setns",
-            "bpf",
-            "reboot",
-            "kexec_load",
+        if (
+            channel.family != socket.AF_UNIX
+            or channel.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) != socket.SOCK_STREAM
         ):
-            syscall = seccomp.seccomp_syscall_resolve_name(name.encode())
-            if syscall >= 0 and seccomp.seccomp_rule_add(context, 0x00050000 | errno.EPERM, syscall, 0):
-                raise RuntimeError("cannot install seccomp rule")
-        for family in (2, 10):  # AF_INET, AF_INET6; existing local IPC stays usable.
-            comparison = Compare(0, 4, family, 0)  # SCMP_CMP_EQ
-            syscall = seccomp.seccomp_syscall_resolve_name(b"socket")
-            if seccomp.seccomp_rule_add_array(context, 0x00050000 | errno.EPERM, syscall, 1, ctypes.byref(comparison)):
-                raise RuntimeError("cannot restrict network access")
-        if seccomp.seccomp_load(context):
-            raise RuntimeError("cannot enable seccomp")
+            raise RuntimeError("Endpoint transport must be a connected Unix stream")
+        channel.getpeername()
+        os.set_inheritable(args.fd, False)
     finally:
-        seccomp.seccomp_release(context)
-    # Stay in the already instrumented process. An exec would make Nsight open
-    # a new collector connection after the network seccomp filter is active.
-    # Both privilege drop and seccomp precede every executor/candidate import.
-    # The already loaded profiler remains active; compiler subprocesses must
-    # not inherit its preload and attempt a fresh collector connection.
-    os.environ.pop("LD_PRELOAD", None)
-    sys.argv = [args.executor_module, *executor_args]
-    executor_main = import_module(args.executor_module).main
-    executor_main()
+        channel.detach()
+    sys.argv = [
+        args.executor_module,
+        "--fd",
+        str(args.fd),
+        "--implementation",
+        args.implementation,
+        "--kind",
+        args.kind,
+    ]
+    import_module(args.executor_module).main()
 
 
 if __name__ == "__main__":

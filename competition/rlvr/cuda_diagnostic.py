@@ -83,7 +83,7 @@ def run_worker(args):
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
     if args.worker in {"uid-seccomp", "uid-both", BIND_MODE}:
-        apply_seccomp(_diagnostic_allow_bind=args.worker == BIND_MODE)
+        apply_seccomp(_diagnostic_deny_bind=args.worker != BIND_MODE)
     if args.worker in {"uid-landlock", "uid-both"}:
         apply_landlock(Path(spec["workspace"]))
     os.chdir(spec["workspace"])

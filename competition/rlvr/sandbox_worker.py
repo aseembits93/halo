@@ -102,7 +102,7 @@ def apply_landlock(workspace):
         os.close(ruleset)
 
 
-def apply_seccomp(*, _diagnostic_allow_bind=False):
+def apply_seccomp(*, _diagnostic_deny_bind=False):
     library = ctypes.util.find_library("seccomp")
     if library is None:
         raise RuntimeError("libseccomp is required; the command cannot run unconfined")
@@ -119,7 +119,6 @@ def apply_seccomp(*, _diagnostic_allow_bind=False):
         raise RuntimeError("seccomp_init failed")
     denied = (
         "connect",
-        "bind",
         "ptrace",
         "process_vm_readv",
         "process_vm_writev",
@@ -172,21 +171,29 @@ def apply_seccomp(*, _diagnostic_allow_bind=False):
         "semctl",
     )
     try:
-        for name in denied:
-            # Only the fixed trusted CUDA diagnostic may vary this rule. The
-            # command worker has no JSON selector and always uses the default.
-            if name == "bind" and _diagnostic_allow_bind:
-                continue
+        # Preserve the old refusal only as a fixed diagnostic control. CUDA
+        # requires its local SEQPACKET listener; candidate workers use default.
+        for name in denied + (("bind",) if _diagnostic_deny_bind else ()):
             number = seccomp.seccomp_syscall_resolve_name(name.encode())
             if number < 0 or seccomp.seccomp_rule_add(context, 0x00050000 | errno.EPERM, number, 0):
                 raise RuntimeError(f"Cannot install seccomp refusal for {name}")
         number = seccomp.seccomp_syscall_resolve_name(b"clone3")
         if number < 0 or seccomp.seccomp_rule_add(context, 0x00050000 | errno.ENOSYS, number, 0):
             raise RuntimeError("Cannot disable clone3; libc must fall back to filtered clone")
-        socket = seccomp.seccomp_syscall_resolve_name(b"socket")
-        # Only AF_UNIX is retained for socketpair-style local IPC; connect and bind are refused above.
-        if seccomp.seccomp_rule_add(context, 0x00050000 | errno.EPERM, socket, 1, ArgumentComparison(0, 1, 1, 0)):
-            raise RuntimeError("Cannot restrict socket families")
+        for name in (b"socket", b"socketpair"):
+            number = seccomp.seccomp_syscall_resolve_name(name)
+            if number < 0 or seccomp.seccomp_rule_add(
+                context, 0x00050000 | errno.EPERM, number, 1, ArgumentComparison(0, 1, 1, 0)
+            ):
+                raise RuntimeError("Cannot restrict socket families")
+            # Strip CLOEXEC/NONBLOCK with SOCK_TYPE_MASK. STREAM and SEQPACKET
+            # require connect, which remains denied. DGRAM could bypass that
+            # denial using sendto/sendmsg to a named or abstract local socket.
+            for kind in set(range(16)) - {1, 5}:
+                if seccomp.seccomp_rule_add(
+                    context, 0x00050000 | errno.EPERM, number, 1, ArgumentComparison(1, 7, 0xF, kind)
+                ):
+                    raise RuntimeError("Cannot restrict socket types")
         clone = seccomp.seccomp_syscall_resolve_name(b"clone")
         for flag in (0x00020000, 0x02000000, 0x04000000, 0x08000000, 0x10000000, 0x20000000, 0x40000000):
             if seccomp.seccomp_rule_add(

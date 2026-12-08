@@ -1,0 +1,4 @@
+{"phase":"cuda","exit_code":0}
+{"phase":"filesystem","exit_code":1}
+{"phase":"cpu","exit_code":0}
+{"phase":"policy","exit_code":0}

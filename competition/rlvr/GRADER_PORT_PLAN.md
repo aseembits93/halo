@@ -54,12 +54,12 @@ one connected Unix socket, never a reward path, oracle tensor or hidden seed.
 Its responses are bounded JSON plus raw tensor bytes; no pickle, candidate
 verdict or candidate timing is accepted.
 
-The persistent endpoint must use the new UID/Landlock/seccomp sandbox. CUDA IPC
+The persistent endpoint uses the [candidate boundary](CONFINEMENT.md). CUDA IPC
 requires access to PyTorch's input lifetime counter files in `/dev/shm`; access
 must be limited to the exported files, with producer allocations kept alive
 until endpoint shutdown. A directory-wide grant is not part of this design.
-The exact endpoint API is owned by the sandbox implementation and requires
-review. Until it is integrated, `bench_common.isolation.ENDPOINT_READY` is false
+The portable provider and fresh-exec endpoint API are implemented. Until their
+GPU validation passes, `bench_common.isolation.ENDPOINT_READY` is false
 and every endpoint launch refuses execution. No unconfined fallback is allowed.
 
 ## Integration and staging

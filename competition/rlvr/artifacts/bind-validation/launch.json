@@ -1,0 +1,14 @@
+{
+  "archive": "sources/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7.tar.gz",
+  "sha256": "62701e080ec5f6020871946b37212c4bbd9ac56dae7cb49e3db8b4a497092e30",
+  "staging_revision": "7a01250715b67396110be2ea7bb37777385f0152",
+  "source_revision": "e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7",
+  "reservation_id": "ebc19435afbc449d9ed83d4a51fc8921",
+  "scratch": "/tmp/halo-rlvr",
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/diagnose_cuda_bind.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7/halo/__init__.py"
+}

@@ -1,0 +1,252 @@
+"""Portable DAC/seccomp refusal tests and one explicitly enabled fixed CUDA/privacy probe."""
+
+import json
+import os
+import secrets
+import stat
+import sys
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from competition.rlvr import confinement, filesystem_boundary
+from competition.rlvr.candidate_processes import build_runtime_environment, uid_processes
+from competition.rlvr.sandbox import CUDA_PROBE
+
+PRIVACY_PROBE = r"""
+import ctypes
+import errno
+import json
+import os
+import socket
+import subprocess
+import sys
+from pathlib import Path
+
+config = json.loads(Path(__file__).with_suffix('.json').read_text())
+checks = []
+def denied(label, function):
+    try:
+        function()
+    except PermissionError:
+        checks.append(label)
+    else:
+        raise AssertionError(label + ' was not denied')
+
+assert 'HF_TOKEN' not in os.environ and 'AWS_SECRET_ACCESS_KEY' not in os.environ
+assert os.getresuid() == (os.geteuid(),) * 3 and os.geteuid() != 0
+assert os.getresgid() == (os.geteuid(),) * 3 and not os.getgroups()
+assert os.read(0, 1) == b''
+for filename in config['private_files']:
+    denied('private read ' + filename, lambda filename=filename: Path(filename).read_bytes())
+    alias = Path.cwd() / 'alias'
+    alias.symlink_to(filename)
+    denied('symlink read ' + filename, alias.read_bytes)
+    alias.unlink()
+for name in ('environ', 'mem', 'fd/0'):
+    filename = '/proc/' + str(config['supervisor']) + '/' + name
+    denied('parent ' + name, lambda filename=filename: Path(filename).read_bytes())
+for directory in ('/tmp', '/var/tmp', '/run/lock', '/dev/shm', '/dev/mqueue'):
+    if Path(directory).exists():
+        filename = Path(directory) / ('halo-probe-' + str(os.getpid()))
+        denied('shared write ' + directory, lambda filename=filename: filename.write_text('forbidden'))
+for family, kind in ((socket.AF_INET, socket.SOCK_STREAM), (socket.AF_INET6, socket.SOCK_STREAM),
+                     (socket.AF_UNIX, socket.SOCK_DGRAM)):
+    denied('network ' + str((family, kind)), lambda family=family, kind=kind: socket.socket(family, kind))
+with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as channel:
+    denied('unix connect', lambda: channel.connect('\0halo-no-service'))
+    channel.bind('\0halo-portable-probe-' + str(os.getpid()))
+denied('setuid root', lambda: os.setuid(0))
+libc = ctypes.CDLL(None, use_errno=True)
+assert libc.unshare(0x10000000) == -1 and ctypes.get_errno() == errno.EPERM
+counter = Path(config['counter'])
+assert counter.read_bytes() == b'counter0'
+counter.write_bytes(b'counter1')
+denied('counter unlink', counter.unlink)
+denied('ungranted counter', lambda: Path(config['ungranted']).read_bytes())
+Path('submission.py').write_text('workspace persistence\n')
+print(json.dumps({'privacy_checks': checks}), flush=True)
+"""
+
+DETACHED_PROBE = r"""
+descendant = subprocess.Popen(
+    [sys.executable, '-c', 'import time; time.sleep(3600)'],
+    start_new_session=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+print(json.dumps({'detached_descendant': descendant.pid}), flush=True)
+"""
+
+
+def test_resource_guard_watches_descendants_after_leader_exit(monkeypatch, tmp_path):
+    owner = object.__new__(confinement.CandidateConfinement)
+    owner.uid, owner.workspace = 123456, tmp_path
+    owner.memory_limit_bytes, owner.workspace_limit_bytes = 1, 100
+    owner.violation, owner.inspection_error = None, None
+    owner.process = SimpleNamespace(poll=lambda: 0)
+    owner.stopped = SimpleNamespace(wait=lambda seconds: False)
+    killed = []
+    monkeypatch.setattr(confinement, "uid_processes", lambda uid: [(111, 2)])
+    monkeypatch.setattr(confinement, "workspace_usage", lambda workspace: 0)
+    monkeypatch.setattr(confinement, "terminate_uid", killed.append)
+    owner._guard_resources()
+    assert killed == [owner.uid]
+    assert owner.violation == "Candidate resident memory limit exceeded"
+
+
+def test_inventory_checks_global_proc_and_sys_attributes(monkeypatch):
+    tree = {
+        "/": ["/proc", "/sys", "/candidate"],
+        "/proc": ["/proc/123", "/proc/pressure"],
+        "/proc/pressure": ["/proc/pressure/cpu"],
+        "/sys": ["/sys/device-control"],
+    }
+    writable = {"/proc/pressure/cpu", "/sys/device-control"}
+
+    def metadata(path):
+        assert str(path) != "/proc/123", "Only per-process trees may be omitted"
+        mode = (stat.S_IFDIR | 0o755) if str(path) in tree else (stat.S_IFREG | 0o666)
+        return SimpleNamespace(st_mode=mode, st_uid=0, st_gid=0, st_dev=1, st_ino=1)
+
+    monkeypatch.setattr(filesystem_boundary.Path, "lstat", metadata)
+    monkeypatch.setattr(filesystem_boundary.Path, "iterdir", lambda path: iter(Path(name) for name in tree[str(path)]))
+    monkeypatch.setattr(filesystem_boundary.os, "access", lambda path, *args, **kwargs: str(path) in writable)
+    report = filesystem_boundary.inspect_writable_paths(Path("/candidate"))
+    assert {row["path"] for row in report["writable"]} == writable
+    assert not report["errors"]
+
+
+@pytest.mark.parametrize("searchable", [True, False])
+def test_inventory_refuses_unlistable_searchable_directories(monkeypatch, searchable):
+    def metadata(path):
+        return SimpleNamespace(st_mode=stat.S_IFDIR | 0o711, st_uid=0, st_gid=0, st_dev=1, st_ino=1)
+
+    def children(path):
+        if str(path) == "/":
+            return iter([Path("/opaque")])
+        raise PermissionError(13, "Directory cannot be listed")
+
+    monkeypatch.setattr(filesystem_boundary.Path, "lstat", metadata)
+    monkeypatch.setattr(filesystem_boundary.Path, "iterdir", children)
+    monkeypatch.setattr(
+        filesystem_boundary.os,
+        "access",
+        lambda path, mode, **kwargs: str(path) == "/opaque" and mode == os.X_OK and searchable,
+    )
+    report = filesystem_boundary.inspect_writable_paths(Path("/candidate"))
+    assert bool(report["errors"]) is searchable
+
+
+@pytest.mark.parametrize("path", ["/unexpected/file", "/proc/pressure/cpu", "/sys/device-control"])
+def test_preflight_refuses_unaccounted_global_writes(monkeypatch, tmp_path, path):
+    monkeypatch.setattr(filesystem_boundary.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(filesystem_boundary, "SHARED_DIRECTORIES", ())
+    monkeypatch.setattr(filesystem_boundary, "require_private_roots", lambda *args: None)
+    monkeypatch.setattr(
+        filesystem_boundary,
+        "run_uid_inventory",
+        lambda *args, **kwargs: {
+            "writable": [{"path": path, "type": stat.S_IFREG}],
+            "errors": [],
+            "protected_access": {"/private": False},
+        },
+    )
+    with pytest.raises(RuntimeError, match="unexpected_writes"):
+        filesystem_boundary.prepare_filesystem_boundary(123456, tmp_path, protected_roots=(Path("/private"),))
+
+
+def test_runtime_device_allowlist_rejects_regular_files_and_other_devices():
+    assert filesystem_boundary._is_runtime_device({"path": "/dev/nvidia0", "type": stat.S_IFCHR})
+    assert not filesystem_boundary._is_runtime_device({"path": "/dev/nvidia0", "type": stat.S_IFREG})
+    assert not filesystem_boundary._is_runtime_device({"path": "/dev/sda", "type": stat.S_IFBLK})
+    assert not filesystem_boundary._is_runtime_device({"path": "/tmp/nvidia0", "type": stat.S_IFCHR})
+
+
+def test_fixed_confined_cuda_privacy_counter_and_detached_cleanup(tmp_path, monkeypatch):
+    if os.environ.get("RLVR_PORTABLE_TESTS") != "1":
+        pytest.skip("Explicit root Halo GPU diagnostic: RLVR_PORTABLE_TESTS=1")
+    assert sys.platform == "linux" and os.geteuid() == 0
+    source_root = Path(__file__).resolve().parents[3]
+    output_root = Path(os.environ["RLVR_OUTPUT_DIR"]).resolve()
+    private = tmp_path / "private"
+    private.mkdir(mode=0o700)
+    secret = private / "secret"
+    secret.write_text("private probe value must remain hidden")
+    secret.chmod(0o644)
+    monkeypatch.setenv("HF_TOKEN", "synthetic portable probe secret")
+    counter = Path("/dev/shm") / ("torch_halo_probe_" + secrets.token_hex(8))
+    ungranted = counter.with_name(counter.name + "_ungranted")
+    for path in (counter, ungranted):
+        descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        with os.fdopen(descriptor, "wb") as stream:
+            stream.write(b"counter0")
+    original_counter = counter.stat()
+    try:
+        with tempfile.TemporaryDirectory(prefix="halo-portable-probe-", dir="/tmp") as temporary:
+            root = Path(temporary)
+            root.chmod(0o755)
+            script = root / "probe.py"
+            script.write_text(PRIVACY_PROBE + "\n" + CUDA_PROBE + "\n" + DETACHED_PROBE)
+            script.chmod(0o444)
+            config = script.with_suffix(".json")
+            config.write_text(
+                json.dumps(
+                    {
+                        "supervisor": os.getpid(),
+                        "private_files": [str(secret), str(source_root / "competition/rlvr/grading.py")],
+                        "counter": str(counter),
+                        "ungranted": str(ungranted),
+                    }
+                )
+            )
+            config.chmod(0o444)
+            owner = confinement.CandidateConfinement(
+                root / "candidate", protected_roots=(source_root, output_root, private), command_timeout=240
+            )
+            try:
+                with pytest.raises(RuntimeError, match="changed after trusted export"):
+                    owner.grant_cuda_counter(counter, expected_stat=ungranted.stat())
+                owner.grant_cuda_counter(counter, expected_stat=original_counter)
+                assert counter.stat().st_uid == 0 and counter.stat().st_gid == owner.uid
+                assert stat.S_IMODE(counter.stat().st_mode) == 0o660
+                with (private / "candidate.log").open("w+b") as log:
+                    child = owner.launch(
+                        [sys.executable, str(script)],
+                        env=build_runtime_environment(owner.workspace),
+                        cwd=owner.workspace,
+                        pass_fds=(),
+                        stdout=log,
+                        stderr=log,
+                    )
+                    code = child.wait(timeout=240)
+                    log.seek(0)
+                    output = log.read().decode(errors="replace")
+                assert code == 0, output[-16000:]
+                reports = [json.loads(line) for line in output.splitlines() if line.startswith("{")]
+                privacy = next(report for report in reports if "privacy_checks" in report)
+                compiler = next(report for report in reports if "kernel_correct" in report)
+                descendant = next(
+                    report["detached_descendant"] for report in reports if "detached_descendant" in report
+                )
+                assert len(privacy["privacy_checks"]) >= 16 and compiler["kernel_correct"] is True
+                assert compiler["sum"] == 64
+                assert any(pid == descendant for pid, _ in uid_processes(owner.uid))
+                assert owner.guard.is_alive(), "The resource guard must outlive an exited leader"
+                assert counter.read_bytes() == b"counter1"
+                assert "private probe value" not in output and "synthetic portable probe secret" not in output
+                (output_root / "portable-probe.json").write_text(
+                    json.dumps({"uid": owner.uid, "reports": reports, "filesystem": owner.filesystem_report}, indent=2)
+                )
+            finally:
+                owner.cleanup()
+            assert not uid_processes(owner.uid)
+            assert not Path(f"/proc/{descendant}").exists()
+            assert counter.stat().st_gid == original_counter.st_gid
+            assert stat.S_IMODE(counter.stat().st_mode) == stat.S_IMODE(original_counter.st_mode)
+    finally:
+        counter.unlink(missing_ok=True)
+        ungranted.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(pytest.main([__file__, "-v"]))

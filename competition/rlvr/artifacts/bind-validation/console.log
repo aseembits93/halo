@@ -1,0 +1,347 @@
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b17701dd4e4160c761f7e31-jvfxvrpd-689df-622r5",
+    "release": "6.18.55+",
+    "version": "#1 SMP Wed Nov  4 17:25:08 UTC 2026",
+    "machine": "x86_64"
+  },
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr/tmp",
+  "disk_free_bytes": 10718603345920,
+  "disk_total_bytes": 12777882288128,
+  "memory_bytes": {
+    "MemTotal": 3119975202816,
+    "MemAvailable": 3031042842624,
+    "SwapFree": 0,
+    "cgroup_limit": 360000000000,
+    "cgroup_current": 174809088,
+    "available_for_job": 359825190912
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143156, 0\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay  9.7T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 23ms
+Prepared 1 package in 21ms
+Installed 1 package in 10ms
+ + mini-swe-agent==2.4.6
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages were automatically installed and are no longer required:
+  hwdata libdbus-1-3 libdbus-1-dev libelf1t64 libkmod2 libpcap0.8t64 libpci3
+  pci.ids pciutils sgml-base usb.ids xml-core
+Use 'apt autoremove' to remove them.
+The following NEW packages will be installed:
+  strace
+0 upgraded, 1 newly installed, 0 to remove and 131 not upgraded.
+Need to get 584 kB of archives.
+After this operation, 2153 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble/main amd64 strace amd64 6.8-0ubuntu2 [584 kB]
+Fetched 584 kB in 1s (592 kB/s)
+Selecting previously unselected package strace.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 34682 files and directories currently installed.)
+Preparing to unpack .../strace_6.8-0ubuntu2_amd64.deb ...
+Unpacking strace (6.8-0ubuntu2) ...
+Setting up strace (6.8-0ubuntu2) ...
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+{"uname": {"sysname": "Linux", "nodename": "j-codecodes123-6b17701dd4e4160c761f7e31-jvfxvrpd-689df-622r5", "release": "6.18.55+", "version": "#1 SMP Wed Nov  4 17:25:08 UTC 2026", "machine": "x86_64"}, "capability_failure": {"type": "RuntimeError", "message": "Landlock ABI >= 3 is required; query returned -1, errno=38"}, "skipped_modes": ["uid-landlock", "uid-both"]}
+{"mode": "uid", "trace": true, "returncode": 0, "cuInit": 0, "error_name": "CUDA_SUCCESS", "device_count": 1, "allocation_ok": true}
+{"mode": "uid-seccomp", "trace": true, "returncode": 1, "cuInit": 304, "error_name": "CUDA_ERROR_OPERATING_SYSTEM", "device_count": 1, "last_error": "RuntimeError: Unexpected error from cudaGetDeviceCount(). Did you run some cuda functions before calling NumCudaDevices() that might have already set an error? Error 304: OS call failed or operation not supported on this OS"}
+{"mode": "uid-seccomp-bind", "trace": true, "returncode": 0, "cuInit": 0, "error_name": "CUDA_SUCCESS", "device_count": 1, "allocation_ok": true}
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/halo-rlvr/source/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7/competition/rlvr/filesystem_boundary.py", line 96, in <module>
+    main()
+  File "/tmp/halo-rlvr/source/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7/competition/rlvr/filesystem_boundary.py", line 82, in main
+    report = json.loads(child.stdout)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/source/e25e8a31aa1aba752dd29d6ba3b0832ae6de0ce7
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, xdist-3.8.0, flakefinder-1.1.0, shard-0.1.2, rerunfailures-16.1, hypothesis-6.130.8
+collected 24 items
+Running 24 items in this shard
+
+tests/cpu/competition/test_rlvr_policy.py .......................        [ 95%]
+tests/cpu/competition/test_rlvr_model_cache.py .                         [100%]
+
+============================== 24 passed in 1.00s ==============================
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+
+
+Downloading bytes:           |  0.00B            [A
+
+Reconstructing (incomplete total...): |          |  0.00B /  0.00B            [A
+
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s][AWarning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/08/2026 02:49:55 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+12/08/2026 02:49:55 - WARNING - huggingface_hub.utils._http - Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 4.88GB            [A
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          |  0.00B / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          |   663B / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 12.0kB / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 18.4kB / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 19.9kB / 9.81GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 19.9kB / 14.1GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 20.2kB / 15.2GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 20.2kB / 15.2GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 1.69MB / 15.2GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 1.72MB / 15.2GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 1.72MB / 15.2GB            [A
+
+Reconstructing (incomplete total...):   0%|          | 1.73MB / 15.2GB            [A
+
+Downloading bytes: ▍         |  704MB,   ???B/s  [A
+
+Reconstructing (incomplete total...):   0%|          | 41.8MB / 15.2GB,   ???B/s  [A
+
+Downloading bytes: █▎        | 2.03GB,  645MB/s  [A
+
+Reconstructing (incomplete total...):  12%|█▏        | 1.78GB / 15.2GB, 34.6MB/s  [A
+
+Downloading bytes: ██▍       | 3.72GB, 1.03GB/s  [A
+
+Reconstructing (incomplete total...):  19%|█▊        | 2.85GB / 15.2GB,  855MB/s  [A
+
+Downloading bytes: ███▊      | 5.77GB, 1.32GB/s  [A
+
+Downloading bytes: ███▊      | 5.77GB, 1.65GB/s  [A
+
+Reconstructing (incomplete total...):  44%|████▍     | 6.76GB / 15.2GB,  839MB/s  [A
+
+Fetching 14 files:  79%|███████▊  | 11/14 [00:04<00:01,  2.25it/s][A
+
+Downloading bytes: █████     | 7.74GB, 1.65GB/s  [A
+
+Reconstructing (incomplete total...):  62%|██████▏   | 9.51GB / 15.2GB, 1.86GB/s  [A
+
+Downloading bytes: ██████▏   | 9.49GB, 1.75GB/s  [A
+
+Downloading bytes: ███████▎  | 11.2GB, 1.25GB/s  [A
+
+Reconstructing (incomplete total...):  81%|████████  | 12.4GB / 15.2GB, 2.12GB/s  [A
+
+Downloading bytes: ████████▋ | 13.2GB, 1.19GB/s  [A
+
+Reconstructing (incomplete total...):  93%|█████████▎| 14.3GB / 15.2GB, 1.29GB/s  [A
+
+Fetching 14 files: 100%|██████████| 14/14 [00:12<00:00,  1.01it/s][A
+Fetching 14 files: 100%|██████████| 14/14 [00:12<00:00,  1.16it/s]
+
+
+Downloading bytes: ██████████| 13.2GB, 1.36GB/s  [A
+
+Download complete: ██████████| 13.2GB, 1.36GB/s  [A
+
+Reconstruction complete: 100%|██████████| 15.2GB / 15.2GB, 1.25GB/s               [A[INFO|configuration_utils.py:1035] 2026-12-08 02:50:23,834 >> loading configuration file /tmp/halo-rlvr/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/config.json
+[INFO|configuration_utils.py:1109] 2026-12-08 02:50:23,838 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+
+
+Download complete: ██████████| 13.2GB, 1.36GB/s  [A
+
+Reconstruction complete: 100%|██████████| 15.2GB / 15.2GB, 1.25GB/s  [A{"status": "passed", "seeds": [73001, 73002], "output": "/tmp/halo-rlvr/outputs/ebc19435afbc449d9ed83d4a51fc8921/policy-probe"}
+
+Download complete: ██████████| 13.2GB, 1.36GB/s  
+
+Reconstruction complete: 100%|██████████| 15.2GB / 15.2GB, 1.25GB/s  

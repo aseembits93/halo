@@ -36,8 +36,9 @@ before launch. A bounded H200 runtime/test job is recorded in
 rerun. CUDA initializes under a dedicated UID; the seccomp filter blocks a
 required local socket bind. Later hosts lack Landlock support, so generated-code
 execution stays blocked. Stock trainer validation and native Harbor lifecycle
-tests passed. The sampled-token audit needs a complete offline model snapshot
-before it can generate an action.
+tests passed. With a complete offline model snapshot, both sampled actions in
+the token audit matched stock Halo exactly. The portable boundary and protected
+training grader are implemented; their runtime validation is pending.
 
 ## What it builds on
 
