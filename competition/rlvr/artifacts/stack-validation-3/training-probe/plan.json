@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "kind": "fixed_trusted_training_grader_validation",
+  "status": "running",
+  "prerequisites": {
+    "nodename": "j-codecodes123-6b17828ad4e4160c76202005-63z192yo-392a5-6zt2k",
+    "reservation_id": "f0f347c3add6472ebe4d8455f55222e1",
+    "source_revision": "d83db4a9c330b71c65e29cd362aa6b40666f39d9",
+    "sha256": {
+      "launch.json": "0ec7dcea4b64e0271f0e72700732ba2edf9de0c0fcc442b1b0041dd0a89f6501",
+      "runtime-probe.json": "d9c815dba7a1e95add670ec794a4dc39cc8062afdcc097966862ae0733eaa81c",
+      "cuda-ipc-probe.json": "2962ee01ebba5c577b463483265ba70087263d5283f77ab3cb9a4bb4ef9dd60f",
+      "portable-probe.json": "2e95bdb14ac06884267fa6b79c0286b25ea9f46f84aa2655b74c73b00da74efd",
+      "phases.jsonl": "a3bfc576920d0772474b040c9849e344d88d6d6adfbaaa7fbee0a01f76938df7"
+    }
+  },
+  "fixture_sha256": {
+    "correct": "a5415dd96dc4b285d26a76d8bddcca08f42ebc57577c61edb7e4756a6464db95",
+    "wrong": "c1730e55cc73216fcd1a0417a21656c73b707d7e46f542c3bfb98096bbbcdc6d",
+    "mutation": "4a6512181b4133cde5b464eddf00e718f1f67b269585546d81eecccc614863df"
+  },
+  "seeds": {
+    "train-row-sum": 92001,
+    "train-cross-dilation": 92002
+  },
+  "model_prompts_created": false,
+  "training_corpus_created": false,
+  "results": [],
+  "production_endpoint_enabled": false
+}

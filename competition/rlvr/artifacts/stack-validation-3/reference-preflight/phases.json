@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "topk-smoke",
+    "returncode": 0
+  },
+  {
+    "phase": "contours-smoke",
+    "returncode": 0
+  },
+  {
+    "phase": "public-smoke",
+    "returncode": 0
+  }
+]

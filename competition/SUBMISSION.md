@@ -15,8 +15,9 @@ rewards. Private source staging, a shared compute-budget ledger, real mini-swe-a
 action recording and paired evaluation accounting are implemented. The revised
 [first-action method](rlvr/FIRST_ACTION_DESIGN.md) uses stock Halo offline GRPO:
 each full episode's graded reward trains its initial action. Later actions affect
-the reward but receive no direct gradient. The participant declined trainer
-changes; runtime integration remains in progress.
+the reward but receive no direct gradient. Halo's trainer code is unchanged.
+The [training pilot](rlvr/TRAINING_PLAN.md) and
+[paired Harbor evaluation](rlvr/EVAL_PLAN.md) are frozen before task outcomes.
 
 ## Result
 
@@ -26,17 +27,16 @@ manifest's result fields are empty.
 
 ## How to reproduce
 
-Training and evaluation commands await runtime validation. The target is one
-H200 on Hugging Face Jobs under `codecodes123`, with a total budget of USD 75.
-The current listing quotes USD 5/hour. The plan caps cumulative compute charges
-at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
-repository-write permissions, and prepaid billing are verified. Recheck pricing
-before launch. All jobs are recorded in [the budget ledger](rlvr/budget.json).
-Stock trainer validation and native Harbor lifecycle tests passed. Both sampled
-actions in the token audit matched stock Halo exactly. Confined CUDA compilation,
-CUDA IPC, privacy checks and per-UID cleanup passed. Test-convention failures
-stopped the latest job before the complete training-grader and reference probes;
-the test fixes await their image rerun.
+Private job commands are `bash competition/rlvr/run_training.sh` and
+`bash competition/rlvr/run_eval.sh`. The target is one H200 on Hugging Face Jobs
+under `codecodes123`, with USD 75 total, a USD 70 compute cap and USD 5 reserve.
+All jobs are recorded in [the budget ledger](rlvr/budget.json).
+The [validation record](rlvr/VALIDATION.md) covers confined CUDA execution,
+privacy and cleanup, real mini/Harbor integration, complete training-grader
+fixtures and reference smoke checks. HF marked the last job as timed out while
+the uploaded script record reports exit zero; both are preserved.
+The [standalone scorer](rlvr/SCORING_REPRODUCTION.md) requires provisioned
+dependencies. Final token-free, fresh-image reproduce commands remain pending.
 
 ## What it builds on
 
@@ -46,11 +46,11 @@ sources are privately ported; attribution confirmation remains pending.
 
 ## Limits
 
-The T4 custom trainer is not a Halo result. Full protected grading remains
-unvalidated. The proposed protocol uses a fixed corpus
-and Halo's offline GRPO objective, without T4's PPO importance ratios. Reserving
-the original two tasks for evaluation keeps them separate from the new
-[training contracts](rlvr/TRAINING_CONTRACTS.md). No task improvement is claimed.
+The T4 custom trainer is not a Halo result. The fixed-corpus protocol uses Halo's
+offline GRPO objective without T4's PPO importance ratios. Original tasks remain
+separate from the new [training contracts](rlvr/TRAINING_CONTRACTS.md).
+Evaluation requires both complete original reference decks to pass first.
+No task improvement is claimed; publication remains unauthorized.
 
 ## Acknowledgment
 

@@ -58,9 +58,9 @@ The persistent endpoint uses the [candidate boundary](CONFINEMENT.md). CUDA IPC
 requires access to PyTorch's input lifetime counter files in `/dev/shm`; access
 must be limited to the exported files, with producer allocations kept alive
 until endpoint shutdown. A directory-wide grant is not part of this design.
-The portable provider and fresh-exec endpoint API are implemented. Until their
-GPU validation passes, `bench_common.isolation.ENDPOINT_READY` is false
-and every endpoint launch refuses execution. No unconfined fallback is allowed.
+The portable provider and fresh-exec training endpoint passed
+[GPU validation](VALIDATION.md), enabling `bench_common.isolation.ENDPOINT_READY`.
+Every live boundary check remains mandatory. No unconfined fallback is allowed.
 
 ## Integration and staging
 
@@ -108,9 +108,9 @@ The FlashInfer wheel SHA256 is
 the Linux x86-64 OpenCV headless wheel SHA256 is
 `236c8df54a90f4d02076e6f9c1cc763d794542e886c576a6fee46ec8ff75a7a9`.
 
-In-image CPU checks must verify exact case catalogs/order/counts, seed ledgers,
-original reward vectors/thresholds, staged task hashes, invalid-artifact handling
-and infrastructure refusals. GPU validation must first prove confined CUDA and
-IPC, private-file denial, bounded malformed frames, mutation/policy controls,
-timeout and descendant cleanup. Then run the trusted references over both full
-correctness decks and original timing cases before grading any model artifact.
+The [validation record](VALIDATION.md) covers in-image CPU checks for case
+catalogs, seed ledgers, reward vectors, staging and infrastructure refusals,
+plus GPU checks for confined CUDA, IPC, privacy, mutation and deadline cleanup.
+Original-task evaluation must additionally run the trusted references over both
+full correctness decks and original timing cases before grading its model
+artifacts. Reference smoke checks alone do not satisfy that evaluation gate.

@@ -17,6 +17,13 @@ storage, and runs a fixed trusted CUDA recovery sentinel in a fresh process
 with a 45-second bound. Cleanup or recovery failure remains infrastructure;
 the job stops without assigning a model reward.
 
+A forcibly terminated consumer cannot decrement PyTorch's CUDA IPC reference
+counter. PyTorch can warn about that counter and retain exported allocations
+until the producer exits. Every artifact has a fresh grader process, and an
+execution-limit failure ends that artifact's deck, so these allocations do not
+accumulate in the collector. Cleanup and recovery evidence determine whether
+execution can continue; the supervisor never adjusts IPC counters manually.
+
 A verified candidate execution-limit failure makes that artifact operationally
 ineligible, with zero reward under the existing eligibility rule. Its actual
 case prefix and attempted count remain recorded. No missing cases are filled
@@ -35,5 +42,7 @@ workloads and thresholds are unchanged.
 hash-pinned five-second sleep fixture, a real confined endpoint, CUDA IPC input
 and a 0.5-second request deadline set after preparation. It requires successful
 same-job confinement and IPC prerequisites. Its gate is process-local and
-restricted to that fixture; production remains disabled. It runs no model,
-collects no task episodes and launches no infinite CUDA kernel.
+restricted to that fixture. This pre-enablement diagnostic runs from the pinned
+[validation source revision](VALIDATION.md); it restores that revision's disabled
+gate. It runs no model, collects no task episodes and launches no infinite CUDA
+kernel.

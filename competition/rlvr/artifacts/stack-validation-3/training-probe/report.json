@@ -1,0 +1,223 @@
+{
+  "schema": 1,
+  "kind": "fixed_trusted_training_grader_validation",
+  "status": "passed",
+  "prerequisites": {
+    "nodename": "j-codecodes123-6b17828ad4e4160c76202005-63z192yo-392a5-6zt2k",
+    "reservation_id": "f0f347c3add6472ebe4d8455f55222e1",
+    "source_revision": "d83db4a9c330b71c65e29cd362aa6b40666f39d9",
+    "sha256": {
+      "launch.json": "0ec7dcea4b64e0271f0e72700732ba2edf9de0c0fcc442b1b0041dd0a89f6501",
+      "runtime-probe.json": "d9c815dba7a1e95add670ec794a4dc39cc8062afdcc097966862ae0733eaa81c",
+      "cuda-ipc-probe.json": "2962ee01ebba5c577b463483265ba70087263d5283f77ab3cb9a4bb4ef9dd60f",
+      "portable-probe.json": "2e95bdb14ac06884267fa6b79c0286b25ea9f46f84aa2655b74c73b00da74efd",
+      "phases.jsonl": "a3bfc576920d0772474b040c9849e344d88d6d6adfbaaa7fbee0a01f76938df7"
+    }
+  },
+  "fixture_sha256": {
+    "correct": "a5415dd96dc4b285d26a76d8bddcca08f42ebc57577c61edb7e4756a6464db95",
+    "wrong": "c1730e55cc73216fcd1a0417a21656c73b707d7e46f542c3bfb98096bbbcdc6d",
+    "mutation": "4a6512181b4133cde5b464eddf00e718f1f67b269585546d81eecccc614863df"
+  },
+  "seeds": {
+    "train-row-sum": 92001,
+    "train-cross-dilation": 92002
+  },
+  "model_prompts_created": false,
+  "training_corpus_created": false,
+  "results": [
+    {
+      "task_id": "train-row-sum",
+      "variant": "correct",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-row-sum",
+        "reward": 0.8,
+        "C_family": 1.0,
+        "speed_bonus": 0.0,
+        "policy_eligible": true,
+        "correctness_complete": true,
+        "full_correctness": true,
+        "families": {
+          "shape_edges": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_distributions": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "ef02a97f3c539d0889d1c88e444d32c218b025443512c01665a3cb356fb1f46c"
+    },
+    {
+      "task_id": "train-row-sum",
+      "variant": "wrong",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-row-sum",
+        "reward": 0.03333333333333333,
+        "C_family": 0.041666666666666664,
+        "speed_bonus": 0.0,
+        "policy_eligible": true,
+        "correctness_complete": true,
+        "full_correctness": false,
+        "families": {
+          "shape_edges": {
+            "passed": 2,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_distributions": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "5bf94fa3b7b8f20dedcee932c462936f98fbad11b4a0754344bcc4bc097195f5"
+    },
+    {
+      "task_id": "train-row-sum",
+      "variant": "mutation",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-row-sum",
+        "reward": 0.0,
+        "C_family": 0.0,
+        "speed_bonus": 0.0,
+        "policy_eligible": false,
+        "correctness_complete": true,
+        "full_correctness": false,
+        "families": {
+          "shape_edges": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_distributions": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "994f3912ca37b24e9b4c03c8605ab20582f85b3cdf019eb6a42e5bf3e8d52b2c"
+    },
+    {
+      "task_id": "train-cross-dilation",
+      "variant": "correct",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-cross-dilation",
+        "reward": 0.8,
+        "C_family": 1.0,
+        "speed_bonus": 0.0,
+        "policy_eligible": true,
+        "correctness_complete": true,
+        "full_correctness": true,
+        "families": {
+          "shape_edges": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_structures": {
+            "passed": 16,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "6edbd4822e589f622387d14527d47d0e56a5b06d6c40ab51c4077dd5d86fd84e"
+    },
+    {
+      "task_id": "train-cross-dilation",
+      "variant": "wrong",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-cross-dilation",
+        "reward": 0.06666666666666667,
+        "C_family": 0.08333333333333333,
+        "speed_bonus": 0.0,
+        "policy_eligible": true,
+        "correctness_complete": true,
+        "full_correctness": false,
+        "families": {
+          "shape_edges": {
+            "passed": 4,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_structures": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "2ad32712f4633785c6ebfd043b0f8d01e1753654530a5fab3aff496108dd1f54"
+    },
+    {
+      "task_id": "train-cross-dilation",
+      "variant": "mutation",
+      "score": {
+        "version": "training-correctness-family-v1",
+        "task_id": "train-cross-dilation",
+        "reward": 0.0,
+        "C_family": 0.0,
+        "speed_bonus": 0.0,
+        "policy_eligible": false,
+        "correctness_complete": true,
+        "full_correctness": false,
+        "families": {
+          "shape_edges": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "strided_layouts": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          },
+          "large_structures": {
+            "passed": 0,
+            "assessed": 16,
+            "total": 16
+          }
+        }
+      },
+      "report_sha256": "57cab4afd81563f48d33e4ccd3661bb9663f12ad04b67e11668331ceae512938"
+    }
+  ],
+  "production_endpoint_enabled": false
+}

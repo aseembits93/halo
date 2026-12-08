@@ -132,8 +132,8 @@ def test_slow_payload_has_an_absolute_deadline(monkeypatch):
     assert state.timeout == 1.0
 
 
-def test_production_entrypoint_remains_disabled(monkeypatch):
-    assert isolation.ENDPOINT_READY is False
+def test_disabled_gate_refuses_launch(monkeypatch):
+    monkeypatch.setattr(isolation, "ENDPOINT_READY", False)
     monkeypatch.setattr(isolation, "EndpointProcess", lambda *args, **kwargs: pytest.fail("must not launch"))
     with pytest.raises(RuntimeError, match="not yet validated"):
         isolation.IsolatedExecutor("submission.py", "agent", executor_module="deepselect_bench.executor")

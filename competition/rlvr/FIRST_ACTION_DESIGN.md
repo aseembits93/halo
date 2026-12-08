@@ -5,7 +5,8 @@ uses the existing offline-GRPO entry point, dataset schema, template override,
 loss, optimizer and checkpoint machinery. Implementation is in
 [first_action.py](first_action.py), [qwen_action.jinja](qwen_action.jinja) and the
 [Qwen recipe](../../examples/grpo/offline/qwen2/offline-grpo-qwen2.5-coder-cuda.yaml).
-In-image validation and a measured training result remain pending.
+Exact-token handling, synthetic stock training/resume and the protected training
+grader passed [validation](VALIDATION.md). Task fine-tuning remains unmeasured.
 
 ## Training scope
 

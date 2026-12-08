@@ -16,7 +16,7 @@ from competition.rlvr.gpu_health import verify_cuda_recovery
 from .wire import read_exact, receive, send
 
 ISOLATION_VERSION = "fresh-exec-leased-uid-v3"
-ENDPOINT_READY = False
+ENDPOINT_READY = True
 
 
 def processes():

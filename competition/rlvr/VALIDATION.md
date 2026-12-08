@@ -1,0 +1,61 @@
+# Runtime validation
+
+The candidate boundary and complete training grader are validated on one H200
+in `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Production endpoint execution
+is enabled after accepting the immutable evidence below. Every live boundary
+check remains mandatory; there is no unconfined fallback.
+
+The validation source is `d83db4a9c330b71c65e29cd362aa6b40666f39d9`. Its command
+was `bash competition/rlvr/validate_stack.sh`, in HF job
+`codecodes123/6b17828ad4e4160c76202005`. The private artifact dataset revision is
+`1ced4db661e7ecf8a8e07eeb0f8db3ebde278268`. The
+[local inventory](artifacts/stack-validation-3/source.json) binds every archived
+file by SHA-256 and records its remote path. Executable source artifacts retain
+their exact bytes under `.py.txt` names.
+
+The provider reported `ERROR / Job timeout` at the 20-minute boundary. The
+uploaded [completion record](artifacts/stack-validation-3/completion.json)
+reports script exit code 0 and no upload errors. Each accepted phase has its
+own successful report. This is evidence of those checks, not a claim that HF
+reported a successful job.
+
+| Check | Recorded outcome |
+| --- | --- |
+| Corrected repository conventions | 21 tests and 2,950 subtests passed |
+| Competition CPU suite | 561 passed; 24 explicit integration skips |
+| Seccomp and IPC unit checks | 9 passed |
+| Real cross-UID CUDA IPC | Mapped values and input preservation passed |
+| Portable boundary | 10 tests; 20 privacy checks; 517 per-UID ACL denials |
+| Real mini-swe command boundary | 21 tests passed |
+| Native Harbor lifecycle and command boundary | 16 tests passed |
+| Candidate deadline | Cleanup, CUDA recovery and unchanged input passed |
+| Complete training grader | All six fixtures assessed all 48 cases each |
+| Reference smoke | TopK, contours and public OpenCV imports passed |
+
+The [training fixture report](artifacts/stack-validation-3/training-probe/report.json)
+contains correct, wrong-output and mutation variants for each training task.
+Both correct variants passed 48/48 and scored 0.8. Wrong row sums passed 2/48;
+wrong dilation passed 4/48, preserving their expected partial credit. Both
+mutation variants detected all 48 mutations, including empty views, and scored
+zero as ineligible. No model prompts or training corpus were created.
+
+The [deadline report](artifacts/stack-validation-3/deadline-probe/report.json)
+records a 0.5-second request deadline, verified UID cleanup, successful trusted
+CUDA recovery and unchanged producer input. The
+[IPC bookkeeping limitation](EXECUTION_LIMITS.md) and its warning remain in the
+evidence. The fixed validators restore the disabled gate in their own process.
+Re-run those pre-enablement validators from the validation source revision;
+their production-gate refusal is intentional on later enabled revisions.
+
+The [TopK smoke report](artifacts/stack-validation-3/reference-preflight/topk-smoke.json)
+records 592.662 seconds for the initial import, compilation and checks, rounded
+up from its raw duration. Reference installation preserved the image's model
+and training distributions. Both complete original correctness decks and
+timing checks remain mandatory in the evaluation job's preflight; these smoke
+reports do not replace it.
+
+Earlier [stock Halo training evidence](artifacts/stock-training-validation/source.json)
+established optimizer updates, exact resume and finite adapter reload on the
+pinned target model. No task fine-tuning, paired model comparison or model-quality
+improvement has yet been measured. Standalone scoring tests added after this
+validation revision require their own image run before use.

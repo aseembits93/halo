@@ -1,9 +1,9 @@
 # Candidate execution boundary
 
-The portable provider is implemented but has not passed its GPU and filesystem
-validation. Generated task collection and the verifier endpoint remain disabled.
-[The validation script](validate_portable.sh) runs fixed trusted probes before
-production collection is enabled.
+The portable provider and complete training grader passed their
+[H200 validation](VALIDATION.md). Production endpoint execution is enabled;
+every launch still checks the live UID, filesystem, seccomp and IPC boundary.
+Unknown host layouts remain fatal setup errors.
 
 ## Files and processes
 
@@ -84,9 +84,11 @@ CUDA IPC requires an explicit input lifetime counter file. The provider checks
 its inode and root ownership, grants group access to the leased UID, and keeps
 the producer storage alive until every candidate process is gone. It restores
 the original counter permissions after cleanup. The candidate receives no write
-access to the shared-memory directory. The fixed cross-UID CUDA IPC probe has
-passed; the complete confined endpoint and empty-storage reconstruction still
-need GPU validation.
+access to the shared-memory directory. The fixed cross-UID CUDA IPC probe and
+complete training endpoint passed the [recorded validation](VALIDATION.md),
+including empty views over nonzero backing storage. The probe recorded true
+zero-byte export metadata; reconstruction of that branch remains unmeasured
+on the GPU.
 
 The packaged reference runs in a separate trusted root process after candidate
 cleanup. That branch accepts only the literal reference implementation and the
