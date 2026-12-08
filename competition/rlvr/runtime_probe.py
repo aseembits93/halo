@@ -29,6 +29,19 @@ def build_report(scratch):
         key, value = line.split(":", 1)
         if key in {"MemTotal", "MemAvailable", "SwapFree"}:
             memory[key] = int(value.split()[0]) * 1024
+    cgroup = Path("/sys/fs/cgroup")
+    if (cgroup / "memory.max").is_file():
+        maximum = (cgroup / "memory.max").read_text().strip()
+        if maximum != "max":
+            memory["cgroup_limit"] = int(maximum)
+            memory["cgroup_current"] = int((cgroup / "memory.current").read_text())
+    elif (cgroup / "memory/memory.limit_in_bytes").is_file():
+        memory["cgroup_limit"] = int((cgroup / "memory/memory.limit_in_bytes").read_text())
+        memory["cgroup_current"] = int((cgroup / "memory/memory.usage_in_bytes").read_text())
+    memory["available_for_job"] = min(
+        memory.get("MemAvailable", 0),
+        max(0, memory.get("cgroup_limit", memory.get("MemTotal", 0)) - memory.get("cgroup_current", 0)),
+    )
     status = {}
     for line in Path("/proc/self/status").read_text().splitlines():
         key, value = line.split(":", 1)
@@ -93,10 +106,12 @@ def build_report(scratch):
     failures = []
     if disk.free < 50 * 1024**3:
         failures.append("less than 50 GiB free scratch")
-    if memory.get("MemAvailable", 0) < 64 * 1024**3:
+    if memory["available_for_job"] < 64 * 1024**3:
         failures.append("less than 64 GiB available RAM")
     if checks["gpu"].get("returncode") != 0 or len(gpu_rows) != 1 or "H200" not in gpu_rows[0]:
         failures.append("expected exactly one H200")
+    elif float(gpu_rows[0].split(",")[2].strip()) < 64 * 1024:
+        failures.append("less than 64 GiB free GPU memory")
     if not idle:
         failures.append("GPU has an active compute process or could not be inspected")
     if checks["compile_sm90"].get("returncode") != 0:

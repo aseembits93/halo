@@ -3,6 +3,7 @@
 import json
 
 import pytest
+from minisweagent.exceptions import TimeExceeded
 
 from competition.rlvr import mini_agent
 from competition.rlvr.mini_agent import ActionSample, EpisodeBudget, run_episode
@@ -83,6 +84,28 @@ def test_late_generation_retains_tokens_but_executes_no_command(tmp_path, monkey
     )
     assert result["exit_status"] == "TimeExceeded"
     assert result["turns"][0]["completion_ids"] == [2]
+    assert environment.commands == []
+    assert environment.cleaned
+
+
+def test_no_action_budget_outcome_remains_an_evaluable_episode(tmp_path):
+    environment = RecordingEnvironment()
+
+    def generate(history, seed, deadline):
+        raise TimeExceeded({"role": "exit", "content": "TimeExceeded", "extra": {"exit_status": "TimeExceeded"}})
+
+    result = run_episode(
+        instruction="Task",
+        system_prompt="System",
+        environment=environment,
+        generate=generate,
+        budget=EpisodeBudget(),
+        seed=2,
+        identity={"model": "test", "revision": "test", "tokenizer_sha256": "test"},
+        output=tmp_path / "episode",
+    )
+    assert result["turns"] == []
+    assert result["exit_status"] == "TimeExceeded"
     assert environment.commands == []
     assert environment.cleaned
 

@@ -12,10 +12,11 @@
 
 The experiment will train a CUDA coding agent with Halo and graded verifier
 rewards. Private source staging, a shared compute-budget ledger, real mini-swe-agent
-action recording and paired evaluation accounting are implemented. The proposed
-[trajectory bridge](rlvr/TRAJECTORY_DESIGN.md) preserves exact action/context tokens,
-excludes observations from the loss and gives episodes equal weight. Sensitive
-trainer edits await specific approval; runtime integration remains in progress.
+action recording and paired evaluation accounting are implemented. The revised
+[first-action method](rlvr/FIRST_ACTION_DESIGN.md) uses stock Halo offline GRPO:
+each full episode's graded reward trains its initial action. Later actions affect
+the reward but receive no direct gradient. The participant declined trainer
+changes; runtime integration remains in progress.
 
 ## Result
 
@@ -29,7 +30,8 @@ H200 on Hugging Face Jobs under `codecodes123`, with a total budget of USD 75.
 The current listing quotes USD 5/hour. The plan caps cumulative compute charges
 at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
 repository-write permissions, and prepaid billing are verified. Recheck pricing
-before launch. No paid job has been launched for this submission.
+before launch. A bounded H200 runtime/test job is recorded in
+[the budget ledger](rlvr/budget.json); it is not a task-training run.
 
 ## What it builds on
 

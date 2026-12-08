@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Halo RLVR for CUDA coding agents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "In-progress Halo post-training of Qwen2.5-Coder with mini-swe-agent and graded CUDA verifier rewards. Private job staging, exact action recording and paired evaluation accounting are implemented; the trajectory trainer bridge, runtime integration and measurements are pending."
+description: "In-progress Halo post-training of Qwen2.5-Coder with mini-swe-agent and graded CUDA verifier rewards. Private job staging, exact action recording and paired evaluation accounting are implemented. The revised approach uses stock offline GRPO on each full episode's first action; runtime integration and measurements are pending."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -155,9 +155,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/rlvr/artifacts/runtime-validation"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Implementation in progress. Account codecodes123 is authorized for one GPU and USD 75 total; the launcher limits compute reservations to USD 70, retaining USD 5 reserve. Trainer changes await the specific approval required by CLAUDE.md. Attribution and a distinct training/evaluation task split await confirmation. No paid job has been launched."
+notes: "Implementation in progress. The first H200 runtime validation completed: 821 tests passed and four existing tokenizer-cache tests skipped. The ledger records a conservative USD 0.83333 cost upper bound, not a billing measurement. The USD 75 total limit retains USD 5 reserve. The participant declined trainer changes; the revision uses stock Halo offline GRPO. Attribution and the task split await confirmation."
 limitations: "No Halo training or Harbor model comparison has run. Qwen2.5-Coder and candidate isolation need validation in the Halo image. The proposed first training protocol is fixed-corpus offline GRPO, which differs from the T4 custom PPO-style update. Final publication remains unauthorized."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
@@ -165,9 +165,9 @@ limitations: "No Halo training or Harbor model comparison has run. Qwen2.5-Coder
 extra:
   model: "Qwen/Qwen2.5-Coder-7B-Instruct"
   hf_namespace: "codecodes123"
-  target_hardware: "One H200 on Hugging Face Jobs; not provisioned"
+  target_hardware: "One H200 on Hugging Face Jobs; first runtime probe verified CUDA and SM90 compilation"
   total_budget_usd: "75"
   compute_budget_usd: "70"
   quoted_gpu_hourly_rate_usd: "5"
   planned_gpu_hour_ceiling: "14 cumulative hours at the quoted rate; recheck pricing before launch"
-  training_path: "Serial fixed-corpus collection and Halo offline GRPO; opt-in trajectory design awaiting specific trainer approval"
+  training_path: "Serial full-episode collection; stock Halo offline GRPO trains first assistant actions using final graded rewards; trainer code unchanged"

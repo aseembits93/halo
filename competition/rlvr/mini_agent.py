@@ -183,8 +183,8 @@ def run_episode(
         result = agent.run(task=instruction, system_prompt=system_prompt)
     finally:
         environment.cleanup()
-    if not policy.turns:
-        raise RuntimeError("Episode produced no sampled action; its reward group is incomplete")
+    if not policy.turns and result["exit_status"] not in ("TimeExceeded", "LimitsExceeded"):
+        raise RuntimeError("Episode ended without a sampled action or a recorded budget limit")
     record = {
         "harness": "mini-swe-agent",
         "mini_version": MINI_VERSION,

@@ -1,0 +1,19 @@
+{%- for message in messages %}
+    {%- if message['role'] not in ['system', 'user', 'assistant'] or message['content'] is not string %}
+        {{- raise_exception('The CUDA agent template supports text system, user and assistant messages only.') }}
+    {%- endif %}
+    {%- if loop.first and message['role'] != 'system' %}
+        {{- '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n' }}
+    {%- endif %}
+    {{- '<|im_start|>' + message['role'] + '\n' + message['content'] }}
+    {%- if message.get('sampled_completion', false) %}
+        {%- if not loop.last or message['role'] != 'assistant' %}
+            {{- raise_exception('A sampled completion must be the final assistant message.') }}
+        {%- endif %}
+    {%- else %}
+        {{- '<|im_end|>\n' }}
+    {%- endif %}
+{%- endfor %}
+{%- if messages[-1]['role'] == 'user' or add_generation_prompt %}
+    {{- '<|im_start|>assistant\n' }}
+{%- endif %}
