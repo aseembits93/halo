@@ -1,0 +1,17 @@
+{
+  "archive": "sources/fbbead71a7f9a806515e17f7cb9867101b6a41b6.tar.gz",
+  "sha256": "1af26d7fae15e302d74b56a68330538675d7643d81a915703ec59d930f5ca836",
+  "staging_revision": "a15b6d064c82fd73311a1b9474655a88bd8d1eb9",
+  "source_revision": "fbbead71a7f9a806515e17f7cb9867101b6a41b6",
+  "reservation_id": "35897ae7901d4ab4919a48940a58ee99",
+  "cancel_at_unix": 1796718722.5740612,
+  "scratch": "/tmp/halo-rlvr",
+  "inputs": null,
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "-c",
+    "python competition/rlvr/runtime_probe.py && uv --no-config pip install --system --no-deps mini-swe-agent==2.4.6 && pytest -m cpu tests/cpu/competition/test_rlvr_score_model.py tests/cpu/competition/test_rlvr_endpoint.py && bash competition/rlvr/run_training.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/fbbead71a7f9a806515e17f7cb9867101b6a41b6/halo/__init__.py"
+}

@@ -22,8 +22,9 @@ The [training pilot](rlvr/TRAINING_PLAN.md) and
 ## Result
 
 Synthetic Halo training, exact checkpoint resume and adapter reload passed on
-the target model. The fixed training pilot is collecting episodes; task
-fine-tuning and evaluation remain unmeasured. The manifest's result fields are
+the target model. The participant stopped the task pilot after eight of sixteen
+episodes completed, all with zero reward. Its corpus is incomplete; no task
+training updates or model evaluation ran. The manifest's result fields are
 empty. Private [model, dataset and writeup drafts](rlvr/drafts/WRITEUP.md) record
 the method and pending release fields.
 

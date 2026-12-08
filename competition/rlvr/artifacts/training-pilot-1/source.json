@@ -1,0 +1,966 @@
+{
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "ced29c68df1017833aba71a39a7ddae902808003",
+  "reservation_id": "35897ae7901d4ab4919a48940a58ee99",
+  "job_id": "6b178842d4e4160c762048f2",
+  "source_revision": "fbbead71a7f9a806515e17f7cb9867101b6a41b6",
+  "terminal_stage": "CANCELED",
+  "terminal_message": null,
+  "run_status": "incomplete_stopped_by_user",
+  "planned_episodes": 16,
+  "final_completion_present": false,
+  "per_file_limit_bytes": 1000000,
+  "sha256": {
+    "console.log": "5d412afe72b390f53b969a0dbbba24f298478e78d9c4d79cb3391c545485ac89",
+    "launch.json": "c755f38602b8c5b99ff23642b457ee1cf3a33708b3a8b2494c3efc2835ed0b58",
+    "runtime-probe.json": "b88e56fcaedb0d6604fb3b4e2ec58e7a94607a505c039e2a81d6f72ee92e5145",
+    "training-config.json": "999b3a56ca61884de1b3912d568b70453681ea4fda4a03fa25511724e47cad30",
+    "training-pilot/collection-command.json": "32a4bb160a3dd599267ae512315372684089fa953900019c4c617660296ff5f7",
+    "training-pilot/collection-config.json": "5df81bc935fb633d51ead69438f5412048dd510082c56be27a3a1400b52c2953",
+    "training-pilot/collection.log": "681cec74e7b4e34b52a03108eaf55f14b57d2feb9316299845c0e91b2a740c20",
+    "training-pilot/collection/group-000/episode-000/binding.json": "de6b4af298445d479c09f2c1923c09b7025d37aeff474d9115396a6d0c444cfe",
+    "training-pilot/collection/group-000/episode-000/captured.json": "9b965fc41eb650799bdf5149022f0fc68a1a4e9c3f1dda0b42bc6f1405403155",
+    "training-pilot/collection/group-000/episode-000/grading/family-score.json": "70943cde0653848bdf5e91d2b91034defb43278b224527cee35444fcc026c9c0",
+    "training-pilot/collection/group-000/episode-000/grading/result.json": "d4b1986e7ce471deeb75509ee3a9b9609cb06297faa00889b49e6d4068f4d7ca",
+    "training-pilot/collection/group-000/episode-001/binding.json": "33822e741567454dc7ee83e010528afe3aaeda8472b6a258abbfc5e34a196885",
+    "training-pilot/collection/group-000/episode-001/captured.json": "ab49ed69f4a079cdf0f2ca2ae12b65d8fccc894e84114fecdb45abae671afcb7",
+    "training-pilot/collection/group-000/episode-001/grading/family-score.json": "53e3343fc832e28f7d365ba0050de370632da632e8f0612af78d73e54bd88669",
+    "training-pilot/collection/group-000/episode-001/grading/result.json": "c2e72c9cb27c85321c523ebaee71daae643f7e13b84ed00fdaf4c0ad72e0e487",
+    "training-pilot/collection/group-000/episode-002/binding.json": "ee0fb7540dc8b2ddb1bde5410c28a9d55382dbc68f27e57de7f259af36b5d211",
+    "training-pilot/collection/group-000/episode-002/captured.json": "7cf315b1b5d8db43fc73be333a98c24eb5f7026355b1b6c2f7e29a594644e100",
+    "training-pilot/collection/group-000/episode-002/grading/family-score.json": "9d3b27335cad6b3ae09cafe1527c5bc347619ddc55ff83348bec557e7e145133",
+    "training-pilot/collection/group-000/episode-002/grading/result.json": "e8dad862a68125aca160c1cc8839699db71725d175cab17f1815abb076bab11f",
+    "training-pilot/collection/group-000/episode-003/binding.json": "a2247cc32b3f0916991cd050f610edbb5bf2f0f7d09cf3073c1c33b4a423305f",
+    "training-pilot/collection/group-000/episode-003/captured.json": "268e7be2cdbd6809bcb7bc3dce1c281a676e3ec816fff71b6b67da4efcff330b",
+    "training-pilot/collection/group-000/episode-003/grading/family-score.json": "235c5fb1d4d9260621a61d39a1ee88297efcc75634e21a594da0a5e41d5cb133",
+    "training-pilot/collection/group-000/episode-003/grading/result.json": "4c13d0dc9161d6d87bec0ad92b01c53937f83f59bd4e3e3b041ddab6a8a7501f",
+    "training-pilot/collection/group-001/episode-000/binding.json": "e21bc0c1acd13589203a821b61e7c36ee9c7919f709870937bcba9e47c4c445f",
+    "training-pilot/collection/group-001/episode-000/captured.json": "cd879cb1fee0fdcbac75a5c7050df82a94d423d104f0e34fe0bcf2f16771c305",
+    "training-pilot/collection/group-001/episode-000/grading/family-score.json": "c09f52322fb744d92f0e594a0ecfc940f36d44c06317ea6c76607633ee091138",
+    "training-pilot/collection/group-001/episode-000/grading/result.json": "5c75c3e171f4387435e1da39377b13cddf13f154e800cab23ecd84eb9c1cd043",
+    "training-pilot/collection/group-001/episode-001/binding.json": "f48d3f7c8bf88fa1f0c14a213c143fb881c4f1f6f57247fbf7263af961977fc0",
+    "training-pilot/collection/group-001/episode-001/captured.json": "1dcb1dd69cb0b5994a2c0bff431d609f25cc7693f35622d13cc37f66c4cb1df0",
+    "training-pilot/collection/group-001/episode-001/grading/family-score.json": "f06455a2d8079012a4ad309c88be72ec44beb1a3d4fadd3ffc2cce3f96c87cfb",
+    "training-pilot/collection/group-001/episode-001/grading/result.json": "e5881709e9a9a8b863505a47a0eb3319ed02313f03be599221269bc659bd3886",
+    "training-pilot/collection/group-001/episode-002/binding.json": "de19393a8fb72c51cd77dfbd08c0cae5342d0a06b8c13d69b51f083d923826d1",
+    "training-pilot/collection/group-001/episode-002/captured.json": "917a71365ac6c6465edb22910d5337ed27c738dd07bbb9fd40cdfd61213758f9",
+    "training-pilot/collection/group-001/episode-002/grading/family-score.json": "9b74cdc72d8c1a286047bda574336e4a601f2eecd8a98b4fd73037a51e4fa99c",
+    "training-pilot/collection/group-001/episode-002/grading/result.json": "8481dcd976278ab89b946867d09c1a2f3ffd9f34090305931371d0d69efce070",
+    "training-pilot/collection/group-001/episode-003/binding.json": "b587ec38c002379ac3a9bf81d0bf0093617cb1216e6efebbed0cff1919c81755",
+    "training-pilot/collection/group-001/episode-003/captured.json": "51df7aeeb23f58a6ac4fe5f6a63ca93d09bf1a288149bd35d0c8d4b65af50d85",
+    "training-pilot/collection/group-001/episode-003/grading/family-score.json": "5f8ecf98daf10de50b51913efac502833c3decb6e61173d8fdb3dfa6dd7b5504",
+    "training-pilot/collection/group-001/episode-003/grading/result.json": "342aa73addd4c682d904718db5d2e113dcc9fb47e6a56c098fbfa838ff3de691",
+    "training-pilot/collection/plan.json": "d03b090f6e50f277b5bec68a3cbde0e962be6542d98af473e183ff07d24e2a3e",
+    "training-pilot/predeclared.yaml": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+    "training-pilot/prepare-command.json": "b0658180d7251e5002727f100920760d8dffa72b5731881d376b21fe9cd8a2b5",
+    "training-pilot/prepare-config.json": "9df41dffc46a79e118d7b414ae3c24a190bace263e79a9cda2c15db5046c0b7a",
+    "training-pilot/prepare-status.json": "4fbedd819b63d5a457e8c704c1db8e8a9c3c2a23387babd6a21f453aa32efa9c",
+    "training-pilot/prepare.log": "de38b2058c7666c46b8a1a5a26e7e36a792b220af29414fc9fb4ef353693b38f",
+    "training-pilot/protocol.json": "dbdb3a020aeb1bd50489748ef4938f1486c9d6fd417126a7bccee9cf5ed2224f",
+    "training-pilot/training-config.json": "a2affbd8eae7b1806bc0635a7472871e1b5a13c45009de0dbf98d84a5384fba0"
+  },
+  "remote_paths": {
+    "console.log": "runs/35897ae7901d4ab4919a48940a58ee99/console.log",
+    "launch.json": "runs/35897ae7901d4ab4919a48940a58ee99/launch.json",
+    "runtime-probe.json": "runs/35897ae7901d4ab4919a48940a58ee99/runtime-probe.json",
+    "training-config.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-config.json",
+    "training-pilot/collection-command.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection-command.json",
+    "training-pilot/collection-config.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection-config.json",
+    "training-pilot/collection.log": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection.log",
+    "training-pilot/collection/group-000/episode-000/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/binding.json",
+    "training-pilot/collection/group-000/episode-000/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/captured.json",
+    "training-pilot/collection/group-000/episode-000/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/grading/family-score.json",
+    "training-pilot/collection/group-000/episode-000/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/grading/result.json",
+    "training-pilot/collection/group-000/episode-001/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/binding.json",
+    "training-pilot/collection/group-000/episode-001/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/captured.json",
+    "training-pilot/collection/group-000/episode-001/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/grading/family-score.json",
+    "training-pilot/collection/group-000/episode-001/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/grading/result.json",
+    "training-pilot/collection/group-000/episode-002/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/binding.json",
+    "training-pilot/collection/group-000/episode-002/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/captured.json",
+    "training-pilot/collection/group-000/episode-002/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/grading/family-score.json",
+    "training-pilot/collection/group-000/episode-002/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/grading/result.json",
+    "training-pilot/collection/group-000/episode-003/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/binding.json",
+    "training-pilot/collection/group-000/episode-003/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/captured.json",
+    "training-pilot/collection/group-000/episode-003/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/grading/family-score.json",
+    "training-pilot/collection/group-000/episode-003/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/grading/result.json",
+    "training-pilot/collection/group-001/episode-000/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/binding.json",
+    "training-pilot/collection/group-001/episode-000/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/captured.json",
+    "training-pilot/collection/group-001/episode-000/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/grading/family-score.json",
+    "training-pilot/collection/group-001/episode-000/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/grading/result.json",
+    "training-pilot/collection/group-001/episode-001/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/binding.json",
+    "training-pilot/collection/group-001/episode-001/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/captured.json",
+    "training-pilot/collection/group-001/episode-001/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/grading/family-score.json",
+    "training-pilot/collection/group-001/episode-001/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/grading/result.json",
+    "training-pilot/collection/group-001/episode-002/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/binding.json",
+    "training-pilot/collection/group-001/episode-002/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/captured.json",
+    "training-pilot/collection/group-001/episode-002/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/grading/family-score.json",
+    "training-pilot/collection/group-001/episode-002/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/grading/result.json",
+    "training-pilot/collection/group-001/episode-003/binding.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/binding.json",
+    "training-pilot/collection/group-001/episode-003/captured.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/captured.json",
+    "training-pilot/collection/group-001/episode-003/grading/family-score.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/grading/family-score.json",
+    "training-pilot/collection/group-001/episode-003/grading/result.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/grading/result.json",
+    "training-pilot/collection/plan.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/plan.json",
+    "training-pilot/predeclared.yaml": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/predeclared.yaml",
+    "training-pilot/prepare-command.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/prepare-command.json",
+    "training-pilot/prepare-config.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/prepare-config.json",
+    "training-pilot/prepare-status.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/prepare-status.json",
+    "training-pilot/prepare.log": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/prepare.log",
+    "training-pilot/protocol.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/protocol.json",
+    "training-pilot/training-config.json": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/training-config.json"
+  },
+  "skipped": [
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/7/e68c7be73c25f5",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/4/c/14109193b4ca7e",
+      "bytes": 187152,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/5/b/b2f74b2ccaa2c3",
+      "bytes": 187152,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/6/1/691f3bde8e0c55",
+      "bytes": 184987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/6/f/c6186db45a98a5",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/8/a/772f64079d739c",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/9/d/34f3b9f90f054e",
+      "bytes": 187152,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/c/9/2bbb2376af09ba",
+      "bytes": 184987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/d/0/56c30b20c3db41",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/d/5/49526f73b53fc6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/e/3/e372d8d1cd7ff6",
+      "bytes": 126357,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/e/a/5378b143ea99e5",
+      "bytes": 184991,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 384,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/2/7/e68c7be73c25f5",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/4/c/14109193b4ca7e",
+      "bytes": 187152,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/6/1/691f3bde8e0c55",
+      "bytes": 184987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/6/f/c6186db45a98a5",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/9/d/34f3b9f90f054e",
+      "bytes": 187152,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/c/9/2bbb2376af09ba",
+      "bytes": 184987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/d/0/56c30b20c3db41",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/d/5/49526f73b53fc6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 320,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/0/9/c4f7dcb3a4588a",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/2/b/d6914da4dba531",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/3/c/cf6440e3e04030",
+      "bytes": 3956,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/3/f/de73917bdb57b4",
+      "bytes": 205322,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/7/2/8973a7a6552199",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/8/5/24df5a08f284a5",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/9/1/b73cf77bd28a32",
+      "bytes": 184984,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/9/3/d79f728fa1cb55",
+      "bytes": 127781,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/a/5/09b1916b3312b6",
+      "bytes": 126353,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/c/5/22de03d3d8d75e",
+      "bytes": 187149,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/e/a/b36afbef9f762b",
+      "bytes": 147987,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/identity-policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/worker-home/hf/.agent_harnesses.json",
+      "bytes": 9285,
+      "reason": "runtime cache excluded"
+    },
+    {
+      "path": "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/worker-home/hf/xet/logs/xet_20261208T043300369+0000_943.log",
+      "bytes": 1695698,
+      "reason": "runtime cache excluded"
+    }
+  ],
+  "bound_episode_count": 8,
+  "bound_episode_paths": [
+    "training-pilot/collection/group-000/episode-000",
+    "training-pilot/collection/group-000/episode-001",
+    "training-pilot/collection/group-000/episode-002",
+    "training-pilot/collection/group-000/episode-003",
+    "training-pilot/collection/group-001/episode-000",
+    "training-pilot/collection/group-001/episode-001",
+    "training-pilot/collection/group-001/episode-002",
+    "training-pilot/collection/group-001/episode-003"
+  ],
+  "partial_episode_paths": [
+    "training-pilot/collection/group-002/episode-000"
+  ],
+  "archive_scope": "minimal provenance, status and logs, frozen collection plan, completed binding/capture/grade evidence",
+  "remote_only_sha256": {
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/config.json": "5df81bc935fb633d51ead69438f5412048dd510082c56be27a3a1400b52c2953",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/episode/action-000.json": "dff38f183ed7c4277be5cfdeffc9cb2b423d90d8701026e176b16cd984bc2456",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/episode/episode.json": "7531f5179f3f4fde06efbe9ec063e94d942cacdacc9dcefc7fd1089d20ed7f16",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/episode/trajectory.json": "061c88d680f98968564893d33b47dad7bc5026356c787f92c26d3053dd330131",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/grading/request.json": "8a30f647b6c4e67b7484b104dc4d6690d143932ada67bca851a13ac065a39255",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/grading/response.json": "f098daf649465355459aed7a0b9a0e75b61c57526b7555c9e4a65dce8dd8551a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0000.log": "d6aa106718e20f9375feabf5630846d4baabdef75c8db2ec07958fdc8d8e8796",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0001.json": "194dc368861bc769dc91f2dcb54caa57ee160be42ce2fd3a88142049b78f6e77",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0001.log": "eb0bc2e8ec1c646e97b7996d86e849aa118e5f40340cc9868d42fe8f04942237",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/policy/request-0001.response.json": "f76471e0378323a97b378069cc2ae21445ef1db9865cad3c7e51bc49e208262f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-000/submission.py": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/episode/action-000.json": "64109a1d39ab1d902ec272088559b2a9a705a30e6635c8bd2e530cfaade15dff",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/episode/action-001.json": "4872bbe0e25618fbcd8b8283005604ed621b696253357455755acc10493cda4f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/episode/episode.json": "a383856bade1e274f0ef0995835a2efcbbb270f28a2641d3ef21bc1437d3ab5d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/episode/trajectory.json": "bf17559d4c52b45500096b1b5b78119686ed2df28a947971534da5cc4364e95a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/grading/request.json": "a86b935f646ae1168cb75b5a4afbe13840566447c364ebe9c9fd076b1253ba1d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/grading/response.json": "7b034b6ebcfc904b63575d01920a15c8ef6c3515d424a70eecc431c5bb89dd9e",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0000.log": "f300b1711065fe02f4b642ffb7d39bcb0fbbbe6dd357fd044eab3ee831b8daef",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0001.json": "5196fc825c12869fd22e22e983b5cd7460355f46894908e8535f10ad8771cc70",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0001.log": "1545a559b1c8b2163c402b598081bf1383fd2d6e64481471e0333ea0483e52bb",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0001.response.json": "12e56798b67280855558c7c89c4e2cb8336a858e8b47579d8256c8120b559958",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0002.json": "4848d52bd1fb7cd5c9bddc75db1d15e8a9e9e76574fb05cf778c7fe3e60d4e07",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0002.log": "176ad862fb83dfc8bcea19d1c3f58ca78cf36d7db083d5fb5d96952f5a564f2c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/policy/request-0002.response.json": "4a6627f930208a6944d4a9dc1c82f2cef102d6afd7a4e4078303a05dab2be628",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-001/submission.py": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/episode/action-000.json": "ff7863da8870499f37e85dd971eb67beacf9e6b00146ce93eb20df797381c1a1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/episode/action-001.json": "501e4c5647bff64690b12c31e8ee02a506e412de67143571e65d9aea388f90dc",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/episode/episode.json": "af9432000ebc1fd01bc0a95f18bceab608d7aec25e73496f674af14785022c35",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/episode/trajectory.json": "5aafe7c81ba50567ea04b0c7288caee00bd786da122e07e63bd804701fe12240",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/grading/request.json": "bf252a26f7acda8c3a71bcde6d452a857f1ecc19fc3278b6c439b1fbee729a29",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/grading/response.json": "33564a97e697eb0d92574eeb40a60c8816abd95a7b177a80fa03b6ca89b78b68",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0000.log": "0c605b9c1aa4b9abeb944ed7531238964be0f1c11199b577acbd061dac615a76",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0001.json": "114d87025d799995a3802fed8e221475abed7d7a11e5676af9dd61bbca6e6d41",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0001.log": "8f2fea095564ec66c261f83cb93ebbb9184c7881aabdabbd0b5e66c7b0c872c0",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0001.response.json": "ad498c4b9f7ed22e695c474ed525d749eeeed48df772dce56deb9df824d6d496",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0002.json": "acb12a8ebf7c5f720ffa55341facb3b28f8078bba18970d3784ea136d7291f9d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0002.log": "e60de4d923803c8e40424c98a8670c6ab5df0297bfc885174fc7c9d24f5cde88",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/policy/request-0002.response.json": "ee760628217ad7b18d4f3fda28089c54aebbd9c48983fe957c5d0005a845c4cf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-002/submission.py": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/episode/action-000.json": "ce2237f739baae65d1663585fad5fab89fade557d4de37060c3b7db65fe46c9c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/episode/action-001.json": "ce29c7980de15ede57adc8aadb2ec21b5f4a9153d9aa6fb4814e57d5f0bf2590",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/episode/episode.json": "2bfeffce8cf1ecb3b3f5e6ecd19e8ddfefd3869b8dc089cac16780d8afaa21b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/episode/trajectory.json": "5595c9c58900c487da24aa8578d8abf6cd744ffbb18b0f4223ac0fa3afb31211",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/grading/request.json": "b8b1aa6a856409598c152df3cd0dd47d180b8ada41efbf7c0ae993c8c0743b8b",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/grading/response.json": "5c596ea99cc94db0425adb6cc11f1ea067e87ba310e0717b93ff7423005165b8",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0000.log": "d617ca39cfef47eaf632cc55ec6bb9297f5d9e1f00a3d119de44f09aac44b8f8",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0001.json": "6dfcf8ee16100e522d7749951a94b6de81b40e52f305bd2776786a1b59b3fc6d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0001.log": "d9b17c2b0e4ea2e3235ad18d905622908f055f715cec781e5bfb6f260756cab5",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0001.response.json": "f4c72027b8c27afe88fbfaa199190fd425a44e73a61e1fd6dbdb36cd70de62c1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0002.json": "a8eaf2ac42c3ec8f0ede51f8d47281bb973127dd61b83f79405fb60f518bb129",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0002.log": "e2cf087fa2f8ec0b671549312dae2e1edefb269f2200999604b8a9fbddafa72e",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/policy/request-0002.response.json": "6719fdd22937398acfcb252d0b9efdd6f9d6fe751e520e5611352bb8ad4d6249",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-000/episode-003/submission.py": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-000.json": "e404fd2eba3be8ac359a410f593aa6da3ef67ec6ad18a6d08fab72f1f4b4c6eb",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-001.json": "260a0ba7b4185da8df020ef7cf1586bb9dbd89b40bfd2c5d16944ae4bf7331d3",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-002.json": "bf32dde398f208a8c166cf771264f9cea512a5967e31b80cab5742f099474eca",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-003.json": "821c0384dde6bb077e16017cbcbd83caea7465ce7895807a8af114ab28a9317b",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-004.json": "71d0a43d661d6288c484fa81a3ec9c61049e2e1d9886a13a80aebdefd6d04429",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/action-005.json": "288d4bdeadd9b1fce41ec9d14ef53b54509581db1e86e374484aeda5cdd40176",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/episode.json": "678e1a23b0815948199c527c8fef0b9e059df3827eb938a06dd97a9cb285772f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/episode/trajectory.json": "965f3381867a6fce6af7d6d47d003b1a2d96447f9b4a190706e00df5faa0dffa",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/grading/request.json": "0bf1193fa46ef1f9961740fa57a8020e92952b815763265ad1c934f3078d1667",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/grading/response.json": "7c9231605314743a2aebe2b5b711bf0b60d7def25dcaba88567b7462cd1966bb",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0000.log": "d57332c0a79249b11e0e392cd99428e5d260c51a5888b58455e30dc16c8ff7ee",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0001.json": "81f4b93af3e24312049cd09f960cf759adf4e7d9a6114e41673749ff256f4bd3",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0001.log": "e2c311f81d9b800d86f8438470e6b1100fd71bce19275f011c5d9c5caf6087cd",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0001.response.json": "40ae433fb34775e75a5caef38c55c1f8f0b57519acbe74ffc0b9cd1e529937fe",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0002.json": "33801e6f5d4a196820e94636f718e0922ceabab34eb1748b5d354069c17f9783",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0002.log": "2a6f4df51dfd1cc14f96617d3d33c18a33dfb3a73586c1659ffcde8c4dc82270",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0002.response.json": "44c2c5fe615fb33414e79125822e571a0e04be82fc01c973c36d7e44925b994f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0003.json": "855190c15dff364f2c8f9dc81e644a98de2fbc45edc4c50f11e27c770647f2e7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0003.log": "eeda9b81b73744870dacaaf036d6e40c9153751bcdc8286d141d24d08dbbac84",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0003.response.json": "a93087705f17d13cd30cd5c87cc11a1680b40117dc6df729e95d6902cdf264e2",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0004.json": "e8dc321d660894146b50e29835b424df3f9d3c34ba3be23a07268ff273a44fa1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0004.log": "7c4565197cb873d83c1e74e0e316b088d8a2fd6842e486ba66928d061a25bdd4",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0004.response.json": "80bf1bf22fadaf8e22977ef27357f34f66fe0421f3597ac9a4ada98d7cd59956",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0005.json": "663457cd63cc81005779da84c285d0a7714e352b7fc3bd17f6507a8b14d39db6",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0005.log": "f04b6a68c5e3f45edc4212a83b612fe56437356538f21b235509bec96187d82e",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0005.response.json": "1951ca4afabee7d28e5851b52e718bdbb0513147e99225f0904f41f162533be4",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0006.json": "0d894823e684fee591f88c3712a94e4c7d4b635a9ce46bd3ae5349a0fda02827",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0006.log": "82f1680174e69ba316649ce9c634046f691ac60b6517828d1bdc3f1ab9bb784b",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/policy/request-0006.response.json": "9c095aca663b51a7f3f1eff42f3f24cefa03ff9335b78f2d30e56920f3671641",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-000/submission.py": "b0e47e4bac7181ecd2cf6f460502e0cb49a9ec8e0b31245a457bae25734f2d42",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-000.json": "7cc6f47d26820df1b7aeaa70aebb90129e0a079224b1a3eda876f24f75a51a44",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-001.json": "50cb0ca3790f7665c238017da512e8c2918eff10d57517538372e5acd9a6f855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-002.json": "b2d23c9a704c643efb378d4e16fcb6ca707ce11d21ceef8e689f2cced7f193ae",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-003.json": "f37ba34b8fa6a9949159041e8aa04cc156536bdba5d35fdd8d4ca11970791c11",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-004.json": "6f07f9373be1c30917c422830edec12ce4a1b78e89b1a262d817d8994ca8414c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/action-005.json": "94cf17d534019adb136987e7faf04a66ca5d5eb75410b5fb04ed2d779d1ca486",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/episode.json": "c196a079a79b61628bd534b9dfaf5de0c4015cfe2f778e51c65851610fbf7da3",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/episode/trajectory.json": "17827598e0f93abff2fbbabb455fe327392d9c1248efc4d850f0a763b54814fc",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/grading/response.json": "27c152a8120f6de0163b452aded82518ef8faea5e33779fd84735636b3312f18",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0000.log": "8c962bf7a4e7b81f2c6f9a167b72bce7cb92f04b6bc1e5d448b26fa5c4cf9146",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0001.json": "ddf4ee6c8d17feae83732b52ced4cbf7fedd3fa8b065f3a122bbd19761c100ac",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0001.log": "d564c3dfc7102559b4493597732b6045ca107ba1307a801180a31cdc558d6928",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0001.response.json": "d37b501ace0690971b14dbf10adbb2fd3bab673f1e038baba5d814fd73789338",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0002.json": "574b0c6ec5d81b7b7e735eeb708937d8c2a592a5ba91688b6cb6a2b5c39a8496",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0002.log": "1495c67ca128037462746cff2c74ee963f72f2822cd2842bc5841808bff03b9a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0002.response.json": "4a4691b2271a7663b1ff1a3cbffb2d6b082f1951f548d976e89dc215a25ddaec",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0003.json": "8f22059ce4b7e4e9f39b7c58a084733aa2df04aa2eb27b4adfd90b6313ee3543",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0003.log": "d0148e33e8c18070ae331901eec15a6d1ebf055593505a245fc3f2c6679be212",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0003.response.json": "4e768f3f1e7c76f617ad23b5005eb6d162fe66901340f9a546fbdb25a28d27d9",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0004.json": "8851344d37c97d78b60009199e45d27694057e5ef01b7f9882492c751e462c00",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0004.log": "b0c9f8eb5615567adf4eb7d207899889d293a3d703812c4abe80538f74b63eb0",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0004.response.json": "3c14651cb741e2efa1a8890de41c89cbfcec859f3315940966e3ca81a177346a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0005.json": "9076726d5341dee1fd42574515ecd2728e9aa17cb93a304436c1573c78f60b9e",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0005.log": "8c49378e287103b9e54b294b7716a796fdc3dbe9aa3db80318bcd591f1a7fdc5",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0005.response.json": "a2e61b0646af307907041d33f8f6179ce6dfda0bf5c60acae958839739a28f49",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0006.json": "4b9e38e689a82f238df876dbaf4c0191d99793dfb5078c982a14123d319df65b",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0006.log": "aeea271e5eee2cf47683178616d9167cfea55a6969b13ef1bd58ceea82e26bb7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-001/policy/request-0006.response.json": "18bfc024c8dcc696a066cb577f6e544e84e99a805abe7b7e1aa87833495870a8",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-000.json": "6b71f4b9ee45cf194a612954c7f2ba27078c30cf2008f0a3dd1b8737dd7f19ed",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-001.json": "d06451936188c1c356a2d0178d6df9318dd5ca94ef4f32f2c7ee313e884b5996",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-002.json": "a94a8bf20eb11bcb88f2b3d88297795c92095430f059a1120cf7361fdabf81e0",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-003.json": "c60875ab4cc9faf471325a4fe4c4f1a7f4fec8275d5035578e2c7fe27f907779",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-004.json": "f152285bd4fbe3305ebd8d54df1f06f91a846ca9ca5f86466edd7bef56a15d44",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/action-005.json": "4a4095a84a4525b2a5155e682fa13649fad047e0ac11ae279eefb64e9cac53c2",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/episode.json": "313321ebc0a4b7e03b0d20472fb4be45439f4b3abb6177e3cbadc2ed08e80894",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/episode/trajectory.json": "4c1165ca319a970f56fc7f27dd29fef03b147798cfd591c4ff37f7ebf198b054",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/grading/request.json": "e9bfe19d0250fe1579369de87528289765f1499160c67a52bd1373f3a15c49fd",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/grading/response.json": "4ec3294143642906d27b990f6f9975645ea1bb9a16143b503356213dd6cc8471",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0000.log": "248879d533694b933e0f32926147977617d79b10f30975d72276f59548a89b21",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0001.json": "95032d16d44c7aab163b456b8164b678a3746ca88b46fa8c31c7ec2da4db9c7c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0001.log": "6845ed396919bbed15c0faf8f932b3a7cca6b3c128158379b2339f2e1d9dbd07",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0001.response.json": "46709484e7f28300182505777b9bfce670154f0e9f2fb210efc3a07381fa9848",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0002.json": "6e806a556e0809ae011a6dda7d254551b18f61ea3ce2bf8e27486e5fbc6e3a78",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0002.log": "856fc50251141416693512ce3124f1b22df77ecdf45766e94dfa2c4dd403fa8c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0002.response.json": "ca81dfa128850c87030819f3d1fa8e99a9401c20512e0035f95c1e13d0c1dcf8",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0003.json": "2f7fb3bad9ccd06b0a188384828be4e04e22d3c748fbe0a65ecea966db8bc040",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0003.log": "7db2907e53fc1c86cc1560f5f453027b75a94176bc5676c6962e270a6cec5b7a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0003.response.json": "cf4419f5dd1be4c51c54be8dceabcec31e6060fb8a634bea28fd8900fc27459a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0004.json": "dcde20891ba98fbc748305f421443c85e323b4b7c5e213376b30af1893e9c093",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0004.log": "1ac39ff475a022e9af3c7dbec921c2d6f4297f97a0b59e96b961d67983109dec",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0004.response.json": "83c31644a780da20ee3df7971d9374d8834be063eaf011ecf4a6a19e49a0ea4d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0005.json": "aa5dc2ce501c68388a9b6dbc8c1b9ed19ba495b6697ee36bb27c2fd4dfba218d",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0005.log": "f745b0156e909610549feff2045a4780b36841572921614af6873f0c2569f9ed",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0005.response.json": "2a2f77336fde9d35a59136a263a3556122225a2adb694ec2d9ae14d717a2c0f6",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0006.json": "d18141c9891209fee41879911a7a9568bfd9845bf9061404fd26f1738cf43e97",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0006.log": "7ce4a6ab1c392b46f2e0593133336e0ce68039f069f4d83b18e82102a3a16b66",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/policy/request-0006.response.json": "b011460d4f5d97fb0a514714eb51c370fd9145c6740c0bd42842821c1fe54c67",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-002/submission.py": "79dbd5ac4542ff3c41c843e2086f1484a30fe60bbc49bbca050dcc12befb398c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/episode/action-000.json": "462bd1146874c4f5456ebf0f510367822443b6cfeaf1cbf0687e629d6dd7324c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/episode/action-001.json": "a7d8b31076630313bf1829f07b9d1b28f3a336cd210ed83b17131e20a41a1b72",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/episode/episode.json": "c132766dde4393bd998fc319ccf1f75904a8cdbe088abb6e0f2c5b3a52dd947e",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/episode/trajectory.json": "308c6794444f9692c17828ee52ebb032ca10c5e8356aed91448233633c6e7722",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/grading/grader.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/grading/request.json": "15c2a4fbc5a6576f41ae3f9bd0568edf2e0c4bfeb1e553357a210fc5a6331bc9",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/grading/response.json": "f883b447fc5c5e2d5f11658aa4ef02f1b922805112ea9eda967ba011fe593cc0",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0000.log": "496989a428b60bcacd135818c89402727888c3ee4d834aa7542edbfed6455e8f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0001.json": "426146aea97d006c2a2459aa5fb2c8d5a4d7e14b8e966ed906b1ef876dbd5c97",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0001.log": "846808f40aeaa80ea845eafba5512e241125bb9eafa033299a352ed5fb460c29",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0001.response.json": "70041fefb2ea51b4539c140d9d8cfb45416f78c4fb7bfda4d7b5cea0a72ee0b4",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0002.json": "7b8eff8da99514bb5f19484b8bee5700bccb6b8b76cf8ad6d2777a700a65844a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0002.log": "10f5d5596781a16167666002c5259b57c074d152cb0737df6efd8260915c1ba5",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/policy/request-0002.response.json": "150ca3ade11479d7fbebba53676839a699623a50145be1ecb2ca181b577f08f0",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-001/episode-003/submission.py": "79dbd5ac4542ff3c41c843e2086f1484a30fe60bbc49bbca050dcc12befb398c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-002/episode-000/policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/group-002/episode-000/policy/request-0000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/identity-policy/request-0000.json": "c03e75b1cf99b67a466eb2fbcb75059a0dbf76f59e70ac1dba2f64b42e53efaf",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/identity-policy/request-0000.log": "63a6e006ea179a15eb2cda3f48323f64a8cad624badeab70851a387c58c84595",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/identity-policy/request-0000.response.json": "4ddf2e2faaeb70d8c395c7d49853e3eda912c4fd4f8031b5dddb914a3d4606b7",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/collection/identity.json": "549f04b22875ee4f5ba2b9758325997a5278381480977a587c35e46441aa608f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-cross-dilation/instruction.md": "fdfa689a4dd14c53fdb1874aad2124abc3efc2bc129225e08c194de85ed9082a",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-cross-dilation/rlvr.json": "635be71ce722dc1bc01133b3dc1387cbcf6028d7653c9770dc7c1f8ab81098cd",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-cross-dilation/starter.py": "79dbd5ac4542ff3c41c843e2086f1484a30fe60bbc49bbca050dcc12befb398c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-cross-dilation/task.toml": "29c6e1a13bb81430b547f0df170335c5e089f249575c1d2cbdd217b1dfc63d32",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-cross-dilation/tests/test.sh": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-row-sum/instruction.md": "59070da9c5d0008b2e9a130cad4f7b547e69ec0504be78c5009b818e2d8339e6",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-row-sum/rlvr.json": "51174aa3170cd7af43acae933a41e1c25ddb68e3926f4a09819a2382a9b2e13b",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-row-sum/starter.py": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-row-sum/task.toml": "027589b5fa2bd64323454438e733cdddb999990f4ce818c5a3215449a0508e8c",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/train-row-sum/tests/test.sh": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f",
+    "runs/35897ae7901d4ab4919a48940a58ee99/training-pilot/tasks/training-plan.json": "08aeb2419111d757af4a601da03e9304c6ecbedc1e692ede39bbbb6914cea1a5"
+  }
+}

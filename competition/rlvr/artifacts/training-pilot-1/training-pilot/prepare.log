@@ -1,0 +1,9 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/35897ae7901d4ab4919a48940a58ee99/training-pilot/worker-h
+ome/.config/mini-swe-agent/.env'
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/08/2026 04:33:00 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:02,  5.21it/s]Fetching 14 files:  14%|█▍        | 2/14 [00:00<00:01,  6.97it/s]Fetching 14 files:  43%|████▎     | 6/14 [00:00<00:00, 14.48it/s]Fetching 14 files:  64%|██████▍   | 9/14 [00:01<00:00,  8.50it/s]Fetching 14 files:  79%|███████▊  | 11/14 [00:16<00:07,  2.44s/it]Fetching 14 files:  86%|████████▌ | 12/14 [00:16<00:04,  2.06s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:19<00:02,  2.10s/it]Fetching 14 files: 100%|██████████| 14/14 [00:21<00:00,  2.09s/it]Fetching 14 files: 100%|██████████| 14/14 [00:21<00:00,  1.52s/it]
+{"schema": 1, "snapshot": "/tmp/halo-rlvr/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242", "status": "complete", "task_fingerprint": "269fcffe43142e2bb132769d8c407bd37940c2df09b2d7bee55866699d37dc82"}

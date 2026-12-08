@@ -57,5 +57,22 @@ reports do not replace it.
 Earlier [stock Halo training evidence](artifacts/stock-training-validation/source.json)
 established optimizer updates, exact resume and finite adapter reload on the
 pinned target model. No task fine-tuning, paired model comparison or model-quality
-improvement has yet been measured. Standalone scoring tests added after this
-validation revision require their own image run before use.
+improvement has yet been measured.
+
+## Participant-stopped training pilot
+
+HF job `codecodes123/6b178842d4e4160c762048f2` used source
+`fbbead71a7f9a806515e17f7cb9867101b6a41b6`. Its startup passed all 58
+standalone-scorer and endpoint tests inside the pinned image. The participant
+then requested a stop during collection, and HF reports `CANCELED`.
+
+The [partial archive](artifacts/training-pilot-1/source.json) is pinned to private
+dataset revision `ced29c68df1017833aba71a39a7ddae902808003`. It preserves eight
+completed episode bindings and protected grades, each with reward zero. Six
+episodes left the starter unchanged, one depended on external CUDA files, and
+one wrote invalid Python. These are resolved candidate failures. The next
+episode is partial; the remaining planned outcomes are unmeasured. No task
+optimizer update or model evaluation ran, and no complete-corpus token audit
+or all-sixteen-ties result is claimed. Raw trajectories remain at their recorded
+immutable private paths. No final job-completion upload was present in this
+snapshot.

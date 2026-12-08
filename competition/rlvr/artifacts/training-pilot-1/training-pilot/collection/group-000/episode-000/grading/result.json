@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "version": "training-correctness-family-v1",
+  "task_id": "train-row-sum",
+  "seed": 610001,
+  "created_at": "2026-12-08T04:35:44.192141+00:00",
+  "source_sha256": "d3b2f0d94b5175ce907a3e21f15f94d446e22ad386deda4511b00f53d74d71b1",
+  "source_bytes": 241,
+  "generator_sha256": "2abc1ecf226c225670e9337c235e591693db6a0302b957cde33e26fb94a8bff0",
+  "endpoint_sha256": "b500ebadb9c10158b86904dfffe459c72a088121b3a90bb501a1d5a5ffd9ad95",
+  "status": "complete",
+  "policy_eligible": false,
+  "policy": {
+    "version": "training-cuda-only-v1",
+    "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+    "error": "SubmissionPolicyError: CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source"
+  },
+  "cases": [],
+  "checks_total": 48,
+  "timing_complete": false,
+  "speed_bonus": 0.0,
+  "isolation": "fresh-exec-leased-uid-v3"
+}

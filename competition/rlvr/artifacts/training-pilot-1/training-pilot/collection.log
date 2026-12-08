@@ -1,0 +1,6 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/35897ae7901d4ab4919a48940a58ee99/training-pilot/worker-h
+ome/.config/mini-swe-agent/.env'
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Fetching 14 files: 100%|██████████| 14/14 [00:00<00:00, 1963.63it/s]
