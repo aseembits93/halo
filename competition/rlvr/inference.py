@@ -7,11 +7,11 @@ from dataclasses import asdict
 from pathlib import Path
 
 import torch
-from huggingface_hub import snapshot_download
 from peft import PeftModel
 from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer, GenerationConfig, set_seed
 
 from competition.rlvr.first_action import tokenizer_fingerprint
+from competition.rlvr.model_cache import pinned_snapshot
 from competition.rlvr.policy import (
     MODEL,
     REVISION,
@@ -26,7 +26,7 @@ from halo.model_loading.finalization import finalize_loaded_model
 
 
 def _load_identity(settings):
-    snapshot = snapshot_download(MODEL, revision=REVISION, cache_dir=settings.cache_dir, local_files_only=True)
+    snapshot = pinned_snapshot(settings.cache_dir, local_files_only=True)
     tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
     template = Path(settings.template_path).read_text()
     tokenizer.chat_template = template

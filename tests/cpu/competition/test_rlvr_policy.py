@@ -11,6 +11,7 @@ from minisweagent.exceptions import TimeExceeded
 
 from competition.rlvr import policy
 from competition.rlvr.policy import InferenceSettings, SubprocessPolicy, bounded_prompt, clean_environment
+from competition.rlvr.policy_config import CUDA_COMPILER_INCLUDE_PATH
 
 
 class RecordingTokenizer:
@@ -110,6 +111,18 @@ def test_worker_environment_excludes_credentials_and_python_injection(monkeypatc
     assert result["HF_HUB_OFFLINE"] == result["HF_HUB_DISABLE_IMPLICIT_TOKEN"] == "1"
     assert result["HF_HUB_CACHE"] == settings.cache_dir
     assert result["HOME"] == str(tmp_path / "empty-home")
+
+
+def test_worker_uses_fixed_cuda_headers_and_only_named_image_tool_paths(monkeypatch, tmp_path):
+    for name in ("CPATH", "C_INCLUDE_PATH", "CPLUS_INCLUDE_PATH", "CC", "CXX", "TRITON_BUILD_IMPL"):
+        monkeypatch.setenv(name, "/untrusted/compiler-injection")
+    monkeypatch.setenv("TRITON_PTXAS_PATH", "/usr/local/cuda/bin/ptxas")
+    monkeypatch.setenv("TRITON_CUDART_PATH", "/usr/local/cuda/include")
+    result = clean_environment(InferenceSettings(cache_dir=str(tmp_path / "cache")), tmp_path / "home")
+    assert result["CPATH"] == CUDA_COMPILER_INCLUDE_PATH
+    assert result["TRITON_PTXAS_PATH"] == "/usr/local/cuda/bin/ptxas"
+    assert result["TRITON_CUDART_PATH"] == "/usr/local/cuda/include"
+    assert "/untrusted/compiler-injection" not in result.values()
 
 
 @pytest.fixture

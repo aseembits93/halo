@@ -33,10 +33,11 @@ at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
 repository-write permissions, and prepaid billing are verified. Recheck pricing
 before launch. A bounded H200 runtime/test job is recorded in
 [the budget ledger](rlvr/budget.json). The tokenization return-type fix passed its
-rerun. CUDA initialization inside confinement then failed; fixed diagnostic
-probes will identify the restriction. A later host lacked Landlock support;
-generated-code execution stays blocked there. Stock trainer validation and
-native Harbor lifecycle tests passed in the isolated image environments.
+rerun. CUDA initializes under a dedicated UID; the seccomp filter blocks a
+required local socket bind. Later hosts lack Landlock support, so generated-code
+execution stays blocked. Stock trainer validation and native Harbor lifecycle
+tests passed. The sampled-token audit needs a complete offline model snapshot
+before it can generate an action.
 
 ## What it builds on
 

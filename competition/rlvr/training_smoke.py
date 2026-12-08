@@ -9,13 +9,13 @@ import sys
 from pathlib import Path
 
 import torch
-from huggingface_hub import snapshot_download
 from peft import PeftModel
 from ruamel.yaml import YAML
 from safetensors.torch import load_file
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from competition.rlvr.first_action import MODEL_ID, MODEL_REVISION
+from competition.rlvr.model_cache import pinned_snapshot
 from halo.model_loading.dtype import configure_float32_matmul_precision
 from halo.model_loading.finalization import finalize_loaded_model
 
@@ -44,11 +44,7 @@ def _checkpoint_evidence(directory: Path, step: int) -> tuple[dict, dict]:
 
 def run(output: Path) -> dict:
     output.mkdir(parents=True, exist_ok=False)
-    snapshot = snapshot_download(
-        MODEL_ID,
-        revision=MODEL_REVISION,
-        allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.jinja"],
-    )
+    snapshot = pinned_snapshot(None, local_files_only=False)
     tokenizer = AutoTokenizer.from_pretrained(snapshot)
     original_template = tokenizer.chat_template
     tokenizer.chat_template = Path("competition/rlvr/qwen_action.jinja").read_text()

@@ -102,7 +102,7 @@ def apply_landlock(workspace):
         os.close(ruleset)
 
 
-def apply_seccomp():
+def apply_seccomp(*, _diagnostic_allow_bind=False):
     library = ctypes.util.find_library("seccomp")
     if library is None:
         raise RuntimeError("libseccomp is required; the command cannot run unconfined")
@@ -173,6 +173,10 @@ def apply_seccomp():
     )
     try:
         for name in denied:
+            # Only the fixed trusted CUDA diagnostic may vary this rule. The
+            # command worker has no JSON selector and always uses the default.
+            if name == "bind" and _diagnostic_allow_bind:
+                continue
             number = seccomp.seccomp_syscall_resolve_name(name.encode())
             if number < 0 or seccomp.seccomp_rule_add(context, 0x00050000 | errno.EPERM, number, 0):
                 raise RuntimeError(f"Cannot install seccomp refusal for {name}")

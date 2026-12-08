@@ -1,0 +1,8 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+{"uid": 0, "gid": 0, "devices": [{"path": "/dev/nvidia-caps", "uid": 0, "gid": 0, "mode": "0o755"}, {"path": "/dev/nvidia-caps/nvidia-cap1", "uid": 0, "gid": 0, "mode": "0o400", "open_errno": 1}, {"path": "/dev/nvidia-caps/nvidia-cap2", "uid": 0, "gid": 0, "mode": "0o444", "open_errno": 1}, {"path": "/dev/nvidia-modeset", "uid": 0, "gid": 0, "mode": "0o666", "open_readwrite": true}, {"path": "/dev/nvidia-uvm", "uid": 0, "gid": 0, "mode": "0o666", "open_readwrite": true}, {"path": "/dev/nvidia-uvm-tools", "uid": 0, "gid": 0, "mode": "0o666", "open_readwrite": true}, {"path": "/dev/nvidia0", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia1", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia2", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia3", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia4", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia5", "uid": 0, "gid": 0, "mode": "0o666", "open_readwrite": true}, {"path": "/dev/nvidia6", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidia7", "uid": 0, "gid": 0, "mode": "0o666", "open_errno": 1}, {"path": "/dev/nvidiactl", "uid": 0, "gid": 0, "mode": "0o666", "open_readwrite": true}]}
+{"libcuda_paths": ["/usr/local/cuda-13.2/compat/lib.real/libcuda.so.595.45.04"]}
+{"cuInit": 0, "error_name": "CUDA_SUCCESS"}
+{"device_count": 1, "torch": "2.11.0+cu130", "cuda": "13.0"}
+{"allocation_ok": true, "sum": 32.0, "device": "NVIDIA H200"}

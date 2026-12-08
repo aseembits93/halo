@@ -1,0 +1,30 @@
+{
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "3990454ec4ca4983230cee7b17b2aadda5acb3d9",
+  "reservation_id": "5e510c7c756643159b41cea13dee99b4",
+  "job_id": "6b176d95d4e4160c761f6ce8",
+  "source_revision": "c5201abb397b7a1b7472d9b8081a655f06fa0790",
+  "terminal_stage": "ERROR",
+  "sha256": {
+    "completion.json": "4acd408351a9d0efb125b2db8e94fa3881b93cefeadc18655a4cd725bfcf7ca5",
+    "console.log": "fad940a259e9339bfeb04d88557e40a8f88fceb2edf244c20906b54473f8b2dd",
+    "cuda-diagnostic.json": "312dde29789ccb9498d4805615f2db7843c622a595b0ba4572c6c54ee1fbc9f7",
+    "cuda-diagnostic/root-fixed.log": "049964017d0a0aabcd8f82e8fee5d52a1112054f085039e008f61dfdc4626fab",
+    "cuda-diagnostic/root-image.log": "43189c61a5c70f5678d7e3ab918315684fdca9c764f68a9c22e234f2d8d9ee51",
+    "cuda-diagnostic/uid-seccomp-strace.log": "5257b0e624312ecccf9d1f0a4fdf45e425b8b50dd4ace4c2bd9e3008a5d203bf",
+    "cuda-diagnostic/uid-seccomp-strace.strace": "a28e98cbee23ec7790212290991c3d98e2b76f1d80fc39817bffbf4531106fe1",
+    "cuda-diagnostic/uid-seccomp.log": "1a6646a6a8c74e33ec50c4a0c8958d24b3af11af7b216a4985a900521abf8a21",
+    "cuda-diagnostic/uid-strace.log": "b9f92ca98a01af3d5441194a50b5901ac333aa08965f2130250ab4b56fbf9e78",
+    "cuda-diagnostic/uid-strace.strace": "816bd02713d7cbd5c54c0bf304fd38ce100cfd839673113c371920f9707c8968",
+    "cuda-diagnostic/uid.log": "f171254981eefe4cf1c71fa769716b4eeeab4212ad05554c162a4ecadefc1ef0",
+    "harbor-dependencies.txt": "029abd08ad31d30b5cb52a603a06a062271535235e19d0f3be5ab26a9a53f766",
+    "launch.json": "0d2f55ecf360ede07db9bac7bbb5de65489da27f35a31b8096108e99d5e2e399",
+    "phases.jsonl": "d5e277ca82d524c06c40bbe6e2ef53b4d24ff7b248cb39926f44c9eb347bfcf2",
+    "policy-probe/policy/request-0000.json": "f42b3fd188dfad8ffd0a8de83c681b5ba0e38e3e179fbc1eb215079193da7122",
+    "policy-probe/policy/request-0000.log": "54ffec57079551334a00a8f62f88279180bb60f58efe6257a8c884fcb0ab8404",
+    "policy-probe/report.json": "0a633474a517bedc61c288d06be04dcba574f692543cc1401d8474eed73dba74",
+    "policy-probe/request.json": "ee390c8b41bf8bea0646952199a065c5dada269f20804039771a59b803fe5bb3",
+    "runtime-probe.json": "7de4bf8758fdff5411cfb37a9708e6d4196208d6329e8819c83fe69c58564082"
+  }
+}

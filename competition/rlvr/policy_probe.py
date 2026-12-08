@@ -11,11 +11,11 @@ from dataclasses import asdict
 from itertools import zip_longest
 from pathlib import Path
 
-from huggingface_hub import snapshot_download
 from huggingface_hub.constants import HF_HUB_CACHE
 from transformers import AutoTokenizer
 
 from competition.rlvr.first_action import tokenizer_fingerprint
+from competition.rlvr.model_cache import pinned_snapshot
 from competition.rlvr.policy import SubprocessPolicy
 from competition.rlvr.policy_config import MODEL, REVISION, InferenceSettings
 from halo.trainers.grpo.offline.group_rows import tokenize_offline_grpo_rows
@@ -147,13 +147,7 @@ def run(output: Path, cache_dir: Path, *, query_timeout_seconds=600) -> dict:
     }
     _write(output / "request.json", report)
     try:
-        snapshot = snapshot_download(
-            MODEL,
-            revision=REVISION,
-            cache_dir=settings.cache_dir,
-            token=False,
-            allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.jinja"],
-        )
+        snapshot = pinned_snapshot(settings.cache_dir, local_files_only=False)
         report["snapshot"] = snapshot
         policy = SubprocessPolicy(settings, output / "policy")
         identity = policy.identify(time.monotonic() + 120)

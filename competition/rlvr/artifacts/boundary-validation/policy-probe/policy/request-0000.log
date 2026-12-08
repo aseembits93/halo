@@ -1,0 +1,54 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/5e510c7c756643159b41cea13dee99b4/policy-probe/policy/wor
+ker-home/.config/mini-swe-agent/.env'
+/tmp/tmp7omjvpe1/cuda_utils.c:1:10: fatal error: cuda.h: No such file or directory
+    1 | #include "cuda.h"
+      |          ^~~~~~~~
+compilation terminated.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:62: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/tmp/tmp2mv61ihy/cuda_utils.c:1:10: fatal error: cuda.h: No such file or directory
+    1 | #include "cuda.h"
+      |          ^~~~~~~~
+compilation terminated.
+/usr/local/lib/python3.12/dist-packages/fla/utils/hardware.py:157: UserWarning: Triton is not supported on current platform, roll back to CPU.
+  _cpu_device_warning()
+/tmp/tmpgsiw_8px/cuda_utils.c:1:10: fatal error: cuda.h: No such file or directory
+    1 | #include "cuda.h"
+      |          ^~~~~~~~
+compilation terminated.
+/tmp/tmpz5esl53u/cuda_utils.c:1:10: fatal error: cuda.h: No such file or directory
+    1 | #include "cuda.h"
+      |          ^~~~~~~~
+compilation terminated.
+/tmp/tmpw5hafc7y/cuda_utils.c:1:10: fatal error: cuda.h: No such file or directory
+    1 | #include "cuda.h"
+      |          ^~~~~~~~
+compilation terminated.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/halo-rlvr/source/c5201abb397b7a1b7472d9b8081a655f06fa0790/competition/rlvr/inference.py", line 153, in <module>
+    main()
+  File "/tmp/halo-rlvr/source/c5201abb397b7a1b7472d9b8081a655f06fa0790/competition/rlvr/inference.py", line 145, in main
+    result = run_request(json.loads(args.request.read_text()))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/halo-rlvr/source/c5201abb397b7a1b7472d9b8081a655f06fa0790/competition/rlvr/inference.py", line 66, in run_request
+    snapshot, tokenizer, model_config, identity = _load_identity(settings)
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/halo-rlvr/source/c5201abb397b7a1b7472d9b8081a655f06fa0790/competition/rlvr/inference.py", line 29, in _load_identity
+    snapshot = snapshot_download(MODEL, revision=REVISION, cache_dir=settings.cache_dir, local_files_only=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_snapshot_download.py", line 330, in snapshot_download
+    _raise_if_incomplete_snapshot(
+  File "/usr/local/lib/python3.12/dist-packages/huggingface_hub/_snapshot_download.py", line 586, in _raise_if_incomplete_snapshot
+    raise IncompleteSnapshotError(
+huggingface_hub.errors.IncompleteSnapshotError: The cached snapshot for 'Qwen/Qwen2.5-Coder-7B-Instruct' (revision 'c03e6d358207e414f1eca0bb1891e29f1db0e242', commit c03e6d358207e414f1eca0bb1891e29f1db0e242) is incomplete: 3 file(s) are missing (.gitattributes, LICENSE, README.md). Outgoing traffic is disabled ('local_files_only=True'). Re-run the download with network access to complete the snapshot.

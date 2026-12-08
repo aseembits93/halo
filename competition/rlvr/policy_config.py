@@ -11,6 +11,7 @@ MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"
 REVISION = "c03e6d358207e414f1eca0bb1891e29f1db0e242"
 IDENTITY_TIMEOUT_SECONDS = 120
 COMMAND_TIMEOUT_SECONDS = 180
+CUDA_COMPILER_INCLUDE_PATH = "/usr/local/cuda/include:/usr/local/cuda/targets/x86_64-linux/include/cccl"
 
 
 @dataclass(frozen=True)
@@ -54,6 +55,13 @@ def clean_environment(settings: InferenceSettings, home: Path) -> dict[str, str]
         "CUDA_VISIBLE_DEVICES",
         "NVIDIA_VISIBLE_DEVICES",
         "NVIDIA_DRIVER_CAPABILITIES",
+        "TRITON_CUDACRT_PATH",
+        "TRITON_CUDART_PATH",
+        "TRITON_CUOBJDUMP_PATH",
+        "TRITON_CUPTI_INCLUDE_PATH",
+        "TRITON_CUPTI_LIB_PATH",
+        "TRITON_NVDISASM_PATH",
+        "TRITON_PTXAS_PATH",
         "LANG",
         "LC_ALL",
     )
@@ -68,6 +76,9 @@ def clean_environment(settings: InferenceSettings, home: Path) -> dict[str, str]
         "TOKENIZERS_PARALLELISM": "false",
         "PYTHONNOUSERSITE": "1",
         "PYTHONDONTWRITEBYTECODE": "1",
+        # Triton's host C helper includes cuda.h; GCC does not search CUDA_HOME by itself.
+        # Fix the supported Hopper image paths instead of inheriting arbitrary compiler injection.
+        "CPATH": CUDA_COMPILER_INCLUDE_PATH,
         "OMP_NUM_THREADS": "1",
         "OPENBLAS_NUM_THREADS": "1",
     }

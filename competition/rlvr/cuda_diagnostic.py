@@ -22,6 +22,7 @@ from competition.rlvr.sandbox import (
 from competition.rlvr.sandbox_worker import apply_landlock, apply_prctl, apply_seccomp, require_landlock_abi
 
 MODES = ("root-image", "root-fixed", "uid", "uid-seccomp", "uid-landlock", "uid-both")
+BIND_MODE = "uid-seccomp-bind"
 RUNTIME_ENVIRONMENT = (
     "PATH",
     "LD_LIBRARY_PATH",
@@ -81,8 +82,8 @@ def run_worker(args):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_NPROC, (64, 64))
-    if args.worker in {"uid-seccomp", "uid-both"}:
-        apply_seccomp()
+    if args.worker in {"uid-seccomp", "uid-both", BIND_MODE}:
+        apply_seccomp(_diagnostic_allow_bind=args.worker == BIND_MODE)
     if args.worker in {"uid-landlock", "uid-both"}:
         apply_landlock(Path(spec["workspace"]))
     os.chdir(spec["workspace"])
@@ -112,7 +113,7 @@ def device_inventory():
     return records
 
 
-def run_mode(mode, directory, timeout, trace):
+def run_mode(mode, directory, timeout, trace, *, trace_network=False):
     with tempfile.TemporaryDirectory(prefix="halo-cuda-diagnostic-", dir="/tmp") as temporary:
         parent = Path(temporary)
         parent.chmod(0o755)
@@ -126,7 +127,7 @@ def run_mode(mode, directory, timeout, trace):
         if mode == "root-image":
             child_env.update({key: os.environ[key] for key in RUNTIME_ENVIRONMENT if key in os.environ})
         spec = {"uid": uid, "workspace": str(workspace), "environment": child_env}
-        name = mode + ("-strace" if trace else "")
+        name = mode + (("-network-strace" if trace_network else "-strace") if trace else "")
         command = [sys.executable, "-m", "competition.rlvr.cuda_diagnostic", "--worker", mode]
         if trace:
             command = [
@@ -136,12 +137,16 @@ def run_mode(mode, directory, timeout, trace):
                 "-s",
                 "160",
                 "-e",
-                "status=failed",
+                "trace=%network" if trace_network else "status=failed",
                 "-o",
                 str(directory / f"{name}.strace"),
                 *command,
             ]
-        result = {"mode": mode, "trace": bool(trace)}
+        result = {
+            "mode": mode,
+            "trace": bool(trace),
+            "trace_kind": ("network" if trace_network else "failed") if trace else None,
+        }
         try:
             with (directory / f"{name}.log").open("w+b") as log, tempfile.TemporaryFile() as feed:
                 feed.write(json.dumps(spec).encode())
@@ -192,7 +197,12 @@ def record_result(report, result, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--worker", choices=MODES, help=argparse.SUPPRESS)
+    parser.add_argument("--worker", choices=(*MODES, BIND_MODE), help=argparse.SUPPRESS)
+    parser.add_argument(
+        "--bind-diagnostic",
+        action="store_true",
+        help="Compare fixed UID, seccomp, and seccomp-with-bind probes under a complete network syscall trace",
+    )
     parser.add_argument("--output", type=Path)
     parser.add_argument("--timeout", type=float, default=60)
     args = parser.parse_args()
@@ -207,6 +217,7 @@ def main():
     directory = destination.with_suffix("")
     directory.mkdir(parents=True, exist_ok=False)
     report = {
+        "diagnostic": "unix-bind" if args.bind_diagnostic else "isolation-matrix",
         "uname": dict(zip(("sysname", "nodename", "release", "version", "machine"), os.uname(), strict=True)),
         "landlock_abi": None,
         "capability_failure": None,
@@ -220,6 +231,8 @@ def main():
         "results": [],
     }
     destination.write_text(json.dumps(report, indent=2) + "\n")
+    if args.bind_diagnostic and report["strace"] is None:
+        raise RuntimeError("The fixed bind diagnostic requires strace to capture successful network syscalls")
     try:
         report["landlock_abi"] = require_landlock_abi()
     except (RuntimeError, OSError) as error:
@@ -232,12 +245,13 @@ def main():
     report["devices"] = device_inventory()
     report["comparisons_not_run"] = False
     destination.write_text(json.dumps(report, indent=2) + "\n")
-    for mode in MODES:
+    for mode in ("uid", "uid-seccomp", BIND_MODE) if args.bind_diagnostic else MODES:
         if mode in report["skipped_modes"]:
             continue
-        result = run_mode(mode, directory, args.timeout, trace=None)
+        options = {"trace": report["strace"], "trace_network": True} if args.bind_diagnostic else {"trace": None}
+        result = run_mode(mode, directory, args.timeout, **options)
         record_result(report, result, destination)
-    if report["strace"]:
+    if report["strace"] and not args.bind_diagnostic:
         for result in tuple(report["results"]):
             if result["returncode"] != 0 or result["mode"] == "uid":
                 traced = run_mode(result["mode"], directory, args.timeout, trace=report["strace"])

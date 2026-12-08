@@ -1,0 +1,14 @@
+{
+  "archive": "sources/c5201abb397b7a1b7472d9b8081a655f06fa0790.tar.gz",
+  "sha256": "b0dd32242b6dfec6ae9ca0b676af6ad5534c04fc91154e85d65969301c3821f6",
+  "staging_revision": "5e86e46efce88ba2f84b01c768f95bb112c39522",
+  "source_revision": "c5201abb397b7a1b7472d9b8081a655f06fa0790",
+  "reservation_id": "5e510c7c756643159b41cea13dee99b4",
+  "scratch": "/tmp/halo-rlvr",
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/validate_boundary.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/c5201abb397b7a1b7472d9b8081a655f06fa0790/halo/__init__.py"
+}
