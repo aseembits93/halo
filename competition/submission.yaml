@@ -155,9 +155,9 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1"]       # paths with logs, traces or profiles
+artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Implementation in progress. Runtime validation passed 821 tests with four existing cache-dependent skips. The second job passed 96 tests, including all 11 confinement checks; ten tests failed because tokenization returned dictionaries. Calls now request token lists explicitly; rerun pending. Two jobs have a conservative USD 0.916663 cost upper bound, not a billing measurement. The USD 75 limit retains USD 5 reserve. Halo trainer code is unchanged. Attribution and the task split await confirmation."
+notes: "Implementation in progress. Runtime validation passed 821 tests with four existing cache-dependent skips. A tokenization return-type error was fixed; the rerun passed all 121 integration tests. Confined CUDA initialization then failed with error 304, before tokenizer/model smoke validation. Three jobs have a conservative USD 1.083329 cost upper bound, not a billing measurement. The USD 75 limit retains USD 5 reserve. Halo trainer code is unchanged. Attribution and the task split await confirmation."
 limitations: "No Halo training or Harbor model comparison has run. Qwen2.5-Coder and candidate isolation need validation in the Halo image. The proposed first training protocol is fixed-corpus offline GRPO, which differs from the T4 custom PPO-style update. Final publication remains unauthorized."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
