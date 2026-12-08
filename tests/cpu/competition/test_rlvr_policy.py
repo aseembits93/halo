@@ -17,7 +17,8 @@ class RecordingTokenizer:
     def __init__(self):
         self.histories = []
 
-    def apply_chat_template(self, history, *, tokenize, add_generation_prompt):
+    def apply_chat_template(self, history, *, tokenize, add_generation_prompt, return_dict=False):
+        assert return_dict is False
         assert tokenize and add_generation_prompt
         self.histories.append(history)
         return [ord(character) for row in history for character in f"{row['role']}:{row['content']}\n"]

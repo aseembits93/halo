@@ -78,13 +78,18 @@ def bounded_prompt(tokenizer, history: list[dict], limit: int) -> tuple[list[int
             raise ValueError("Message content must be text")
         clean.append({"role": row["role"], "content": row["content"]})
     initial = clean[:2]
-    if len(tokenizer.apply_chat_template(initial, tokenize=True, add_generation_prompt=True)) > limit:
+    if (
+        len(tokenizer.apply_chat_template(initial, tokenize=True, add_generation_prompt=True, return_dict=False))
+        > limit
+    ):
         raise ValueError("The full initial task exceeds max_prompt_tokens")
     tail, omitted = clean[2:], 0
     if tail and tail[0]["role"] != "assistant":
         raise ValueError("Post-task history must start with an assistant exchange")
     while True:
-        tokens = tokenizer.apply_chat_template(initial + tail, tokenize=True, add_generation_prompt=True)
+        tokens = tokenizer.apply_chat_template(
+            initial + tail, tokenize=True, add_generation_prompt=True, return_dict=False
+        )
         if len(tokens) <= limit:
             return tokens, omitted
         boundary = next((index for index in range(1, len(tail)) if tail[index]["role"] == "assistant"), len(tail))

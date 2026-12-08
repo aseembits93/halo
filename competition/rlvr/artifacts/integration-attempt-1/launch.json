@@ -1,0 +1,14 @@
+{
+  "archive": "sources/946b1f80acf76bd1cb0481f8d0ef93ac6dfeb83d.tar.gz",
+  "sha256": "9e5fa388e391ff45adb5e3ad37afffaa7fabe6fbc11099ae1ce5c1ea4e1cf5cf",
+  "staging_revision": "5b2a0a1ca7b93c8c3a2e332277e5f00bf5b1eb01",
+  "source_revision": "946b1f80acf76bd1cb0481f8d0ef93ac6dfeb83d",
+  "reservation_id": "6828668ae7de4586aa340a20ef85e3c3",
+  "scratch": "/tmp/halo-rlvr",
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/validate_integration.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/946b1f80acf76bd1cb0481f8d0ef93ac6dfeb83d/halo/__init__.py"
+}

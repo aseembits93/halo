@@ -325,7 +325,9 @@ def probe_stock_tokenization(tokenizer, recipe, *, original_template, eos_token_
         "rewards": [1.0, 0.0, 0.5],
     }
     tokenized = _tokenize_group(row, tokenizer, recipe, eos_token_ids, drop_degenerate=False)
-    expected_prompt = tokenizer.apply_chat_template(prompts[0], tokenize=True, add_generation_prompt=True)
+    expected_prompt = tokenizer.apply_chat_template(
+        prompts[0], tokenize=True, add_generation_prompt=True, return_dict=False
+    )
     if (
         tokenized["prompt_input_ids"] != [expected_prompt] * len(action_ids)
         or tokenized["completion_input_ids"] != action_ids

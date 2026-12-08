@@ -54,9 +54,12 @@ def run(output: Path) -> dict:
     tokenizer.chat_template = Path("competition/rlvr/qwen_action.jinja").read_text()
     prompt = [{"role": "system", "content": "Write one bash command."}, {"role": "user", "content": "Print hello."}]
     expected_prompt = tokenizer.apply_chat_template(
-        prompt, chat_template=original_template, add_generation_prompt=True
+        prompt, chat_template=original_template, tokenize=True, add_generation_prompt=True, return_dict=False
     )
-    if tokenizer.apply_chat_template(prompt, add_generation_prompt=True) != expected_prompt:
+    if (
+        tokenizer.apply_chat_template(prompt, tokenize=True, add_generation_prompt=True, return_dict=False)
+        != expected_prompt
+    ):
         raise ValueError("The collection template changed the original Qwen prompt")
     row = {
         "prompt": prompt,

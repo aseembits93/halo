@@ -31,7 +31,9 @@ The current listing quotes USD 5/hour. The plan caps cumulative compute charges
 at USD 70 and reserves USD 5 for other costs. Authentication, Jobs-write and
 repository-write permissions, and prepaid billing are verified. Recheck pricing
 before launch. A bounded H200 runtime/test job is recorded in
-[the budget ledger](rlvr/budget.json); it is not a task-training run.
+[the budget ledger](rlvr/budget.json). A second job passed the confinement tests
+but stopped on a tokenization return-type mismatch before CUDA isolation or
+training validation. The corrected calls await a rerun.
 
 ## What it builds on
 

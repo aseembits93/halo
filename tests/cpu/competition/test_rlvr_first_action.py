@@ -64,7 +64,7 @@ def recipe():
 
 def build_episode(tokenizer, recipe, seed, *, text="```bash\necho hello\n```", finish_reason="eos", later_tokens=0):
     messages = [{"role": "system", "content": "Write CUDA."}, {"role": "user", "content": "Task {{ literal }}."}]
-    prompt_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True)
+    prompt_ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=False)
     ids = tokenizer.encode(text, add_special_tokens=False)
     if finish_reason == "eos":
         ids.append(tokenizer.eos_token_id)

@@ -1,0 +1,717 @@
+{
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr/tmp",
+  "disk_free_bytes": 28861389611008,
+  "disk_total_bytes": 30396777496576,
+  "memory_bytes": {
+    "MemTotal": 2147443167232,
+    "MemAvailable": 1935144321024,
+    "SwapFree": 0,
+    "cgroup_limit": 256000000000,
+    "cgroup_current": 159281152,
+    "available_for_job": 255840718848
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143158, 0\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay 26.2T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/946b1f80acf76bd1cb0481f8d0ef93ac6dfeb83d/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 35ms
+Prepared 1 package in 46ms
+Installed 1 package in 14ms
+ + mini-swe-agent==2.4.6
+All checks passed!
+2589 files already formatted
+OK: every relative link, anchor and code reference resolves
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/source/946b1f80acf76bd1cb0481f8d0ef93ac6dfeb83d
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 106 items
+Running 106 items in this shard
+
+tests/cpu/competition/test_hf_budget.py ..................               [ 16%]
+tests/cpu/competition/test_rlvr_evaluation.py .......................... [ 41%]
+..                                                                       [ 43%]
+tests/cpu/competition/test_rlvr_first_action.py F.FF....FFFF.FFF...      [ 61%]
+tests/cpu/competition/test_rlvr_mini_agent.py ........                   [ 68%]
+tests/cpu/competition/test_rlvr_policy.py ......................         [ 89%]
+tests/cpu/competition/test_rlvr_sandbox.py ...........                   [100%]
+
+=================================== FAILURES ===================================
+____ test_stock_mapping_keeps_first_tokens_only_including_malformed_actions ____
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_stock_mapping_keeps_first_tokens_only_including_malformed_actions(tokenizer, recipe):
+        episodes = [
+            build_episode(tokenizer, recipe, 1, later_tokens=100),
+            build_episode(tokenizer, recipe, 2, text="no action here", later_tokens=2),
+        ]
+>       row, audit = build_group(episodes, [0.8, 0.2], tokenizer, recipe)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/competition/test_rlvr_first_action.py:124: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 71, 78, 220, 71, 68, 75, 75, 78, 198, 63, 63, 63, 258], text='```bash\necho hello\n```', seed=1, finish_reason='eos')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+________________ test_capped_first_action_gets_no_unsampled_eos ________________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_capped_first_action_gets_no_unsampled_eos(tokenizer, recipe):
+        episodes = [build_episode(tokenizer, recipe, seed, text="x" * 64, finish_reason="length") for seed in (1, 2)]
+>       row, audit = build_group(episodes, [1.0, 0.0], tokenizer, recipe)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/competition/test_rlvr_first_action.py:148: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 87, 87, 87], text='xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', seed=1, finish_reason='length')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+______________________ test_short_length_stop_is_refused _______________________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_short_length_stop_is_refused(tokenizer, recipe):
+        episodes = [
+            build_episode(tokenizer, recipe, 1, text="short", finish_reason="length"),
+            build_episode(tokenizer, recipe, 2),
+        ]
+        with pytest.raises(ValueError, match="fill.*cap"):
+>           build_group(episodes, [1, 0], tokenizer, recipe)
+
+tests/cpu/competition/test_rlvr_first_action.py:160: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, completion_ids=[82, 71, 78, 81, 83], text='short', seed=1, finish_reason='length')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_short_length_stop_is_refused(tokenizer, recipe):
+        episodes = [
+            build_episode(tokenizer, recipe, 1, text="short", finish_reason="length"),
+            build_episode(tokenizer, recipe, 2),
+        ]
+>       with pytest.raises(ValueError, match="fill.*cap"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'fill.*cap'
+E         Actual message: 'Invalid prompt_ids: expected 1..512 nonnegative integer token IDs'
+
+tests/cpu/competition/test_rlvr_first_action.py:159: AssertionError
+___________ test_template_suffix_cannot_create_unsampled_targets[\n] ___________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+suffix = '\n'
+
+    @pytest.mark.parametrize("suffix", ["\n", "<|im_end|>"])
+    def test_template_suffix_cannot_create_unsampled_targets(tokenizer, recipe, suffix):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "{%- if message.get('sampled_completion', false) %}",
+            "{%- if message.get('sampled_completion', false) %}{{ " + repr(suffix) + " }}",
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+        with pytest.raises(ValueError, match="completion tokens differ"):
+>           build_group(episodes, [1, 0], tokenizer, recipe)
+
+tests/cpu/competition/test_rlvr_first_action.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 71, 78, 220, 71, 68, 75, 75, 78, 198, 63, 63, 63, 258], text='```bash\necho hello\n```', seed=1, finish_reason='eos')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+suffix = '\n'
+
+    @pytest.mark.parametrize("suffix", ["\n", "<|im_end|>"])
+    def test_template_suffix_cannot_create_unsampled_targets(tokenizer, recipe, suffix):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "{%- if message.get('sampled_completion', false) %}",
+            "{%- if message.get('sampled_completion', false) %}{{ " + repr(suffix) + " }}",
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+>       with pytest.raises(ValueError, match="completion tokens differ"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'completion tokens differ'
+E         Actual message: 'Invalid prompt_ids: expected 1..512 nonnegative integer token IDs'
+
+tests/cpu/competition/test_rlvr_first_action.py:188: AssertionError
+_______ test_template_suffix_cannot_create_unsampled_targets[<|im_end|>] _______
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+suffix = '<|im_end|>'
+
+    @pytest.mark.parametrize("suffix", ["\n", "<|im_end|>"])
+    def test_template_suffix_cannot_create_unsampled_targets(tokenizer, recipe, suffix):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "{%- if message.get('sampled_completion', false) %}",
+            "{%- if message.get('sampled_completion', false) %}{{ " + repr(suffix) + " }}",
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+        with pytest.raises(ValueError, match="completion tokens differ"):
+>           build_group(episodes, [1, 0], tokenizer, recipe)
+
+tests/cpu/competition/test_rlvr_first_action.py:189: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 71, 78, 220, 71, 68, 75, 75, 78, 198, 63, 63, 63, 258], text='```bash\necho hello\n```', seed=1, finish_reason='eos')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+suffix = '<|im_end|>'
+
+    @pytest.mark.parametrize("suffix", ["\n", "<|im_end|>"])
+    def test_template_suffix_cannot_create_unsampled_targets(tokenizer, recipe, suffix):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "{%- if message.get('sampled_completion', false) %}",
+            "{%- if message.get('sampled_completion', false) %}{{ " + repr(suffix) + " }}",
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+>       with pytest.raises(ValueError, match="completion tokens differ"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'completion tokens differ'
+E         Actual message: 'Invalid prompt_ids: expected 1..512 nonnegative integer token IDs'
+
+tests/cpu/competition/test_rlvr_first_action.py:188: AssertionError
+_________ test_missing_assistant_header_cannot_enter_training_targets __________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_missing_assistant_header_cannot_enter_training_targets(tokenizer, recipe):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "messages[-1]['role'] == 'user' or add_generation_prompt", "add_generation_prompt"
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+        with pytest.raises(ValueError, match="prompt tokens differ"):
+>           build_group(episodes, [1, 0], tokenizer, recipe)
+
+tests/cpu/competition/test_rlvr_first_action.py:200: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ..., 71, 78, 220, 71, 68, 75, 75, 78, 198, 63, 63, 63, 258], text='```bash\necho hello\n```', seed=1, finish_reason='eos')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_missing_assistant_header_cannot_enter_training_targets(tokenizer, recipe):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        tokenizer.chat_template = tokenizer.chat_template.replace(
+            "messages[-1]['role'] == 'user' or add_generation_prompt", "add_generation_prompt"
+        )
+        for evidence in episodes:
+            evidence.episode["policy"]["tokenizer_sha256"] = tokenizer_fingerprint(tokenizer)
+>       with pytest.raises(ValueError, match="prompt tokens differ"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'prompt tokens differ'
+E         Actual message: 'Invalid prompt_ids: expected 1..512 nonnegative integer token IDs'
+
+tests/cpu/competition/test_rlvr_first_action.py:199: AssertionError
+____________ test_nonroundtripping_sample_is_refused_without_repair ____________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_nonroundtripping_sample_is_refused_without_repair(tokenizer, recipe):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        first = episodes[0].episode["turns"][0]
+        # One byte of a multibyte UTF-8 sequence decodes as replacement text, which cannot re-encode to that byte.
+        first["completion_ids"] = [tokenizer.convert_tokens_to_ids("Ã"), tokenizer.eos_token_id]
+        first["text"] = tokenizer.decode(
+            first["completion_ids"], skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )
+        recorded = copy.deepcopy(first["completion_ids"])
+        with pytest.raises(ValueError, match="completion tokens differ"):
+>           build_group(episodes, [1, 0], tokenizer, recipe)
+
+tests/cpu/competition/test_rlvr_first_action.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:104: in build_group
+    return build_first_action_group(
+competition/rlvr/first_action.py:145: in build_first_action_group
+    checked = [_validate_episode(episode, tokenizer, recipe, fingerprint, eos_token_ids) for episode in episodes]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+competition/rlvr/first_action.py:107: in _validate_episode
+    first.validate(budget, episode["seed"])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ActionSample(prompt_ids={'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, ... 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}, completion_ids=[127, 258], text='�', seed=1, finish_reason='eos')
+budget = EpisodeBudget(actions=6, prompt_tokens=512, action_tokens=64, wall_seconds=1800, observation_chars=4000)
+expected_seed = 1
+
+    def validate(self, budget: EpisodeBudget, expected_seed: int) -> None:
+        """Raise on invalid samples without changing, truncating or retokenizing them."""
+        for name, cap in (("prompt_ids", budget.prompt_tokens), ("completion_ids", budget.action_tokens)):
+            values = getattr(self, name)
+            if not values or len(values) > cap or any(type(item) is not int or item < 0 for item in values):
+>               raise ValueError(f"Invalid {name}: expected 1..{cap} nonnegative integer token IDs")
+E               ValueError: Invalid prompt_ids: expected 1..512 nonnegative integer token IDs
+
+competition/rlvr/mini_agent.py:45: ValueError
+
+During handling of the above exception, another exception occurred:
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+
+    def test_nonroundtripping_sample_is_refused_without_repair(tokenizer, recipe):
+        episodes = [build_episode(tokenizer, recipe, 1), build_episode(tokenizer, recipe, 2)]
+        first = episodes[0].episode["turns"][0]
+        # One byte of a multibyte UTF-8 sequence decodes as replacement text, which cannot re-encode to that byte.
+        first["completion_ids"] = [tokenizer.convert_tokens_to_ids("Ã"), tokenizer.eos_token_id]
+        first["text"] = tokenizer.decode(
+            first["completion_ids"], skip_special_tokens=True, clean_up_tokenization_spaces=False
+        )
+        recorded = copy.deepcopy(first["completion_ids"])
+>       with pytest.raises(ValueError, match="completion tokens differ"):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'completion tokens differ'
+E         Actual message: 'Invalid prompt_ids: expected 1..512 nonnegative integer token IDs'
+
+tests/cpu/competition/test_rlvr_first_action.py:212: AssertionError
+________________________ test_evidence_files_must_agree ________________________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+tmp_path = PosixPath('/tmp/halo-rlvr/tmp/pytest-of-root/pytest-0/test_evidence_files_must_agree0')
+
+    def test_evidence_files_must_agree(tokenizer, recipe, tmp_path):
+>       path = write_episode(tmp_path / "episode", build_episode(tokenizer, recipe, 1))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/competition/test_rlvr_first_action.py:224: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:112: in write_episode
+    path.write_text(json.dumps(evidence.episode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:231: in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f9d8d0f5220>
+o = {'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, 258, 198, 257, 84, 82, 6..., 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type BatchEncoding is not JSON serializable
+
+/usr/lib/python3.12/json/encoder.py:180: TypeError
+______ test_stock_jsonl_reload_and_accumulation_exclude_whole_tied_groups ______
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+recipe = {'advantage_method': 'z_norm', 'best_completion_emphasis': 0.0, 'drop_degenerate_groups': True, 'loss_type': 'grpo', ...}
+tmp_path = PosixPath('/tmp/halo-rlvr/tmp/pytest-of-root/pytest-0/test_stock_jsonl_reload_and_ac0')
+
+    def test_stock_jsonl_reload_and_accumulation_exclude_whole_tied_groups(tokenizer, recipe, tmp_path):
+>       paths = [write_episode(tmp_path / str(seed), build_episode(tokenizer, recipe, seed)) for seed in range(4)]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/competition/test_rlvr_first_action.py:234: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:112: in write_episode
+    path.write_text(json.dumps(evidence.episode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:231: in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f9d8d0f5220>
+o = {'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, 258, 198, 257, 84, 82, 6..., 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type BatchEncoding is not JSON serializable
+
+/usr/lib/python3.12/json/encoder.py:180: TypeError
+_________ test_generated_recipe_parses_with_stock_entrypoint_arguments _________
+
+tokenizer = TokenizersBackend(name_or_path='', vocab_size=260, model_max_length=1000000000000000019884624838656, padding_side='rig...),
+	259: AddedToken("<|endoftext|>", rstrip=False, lstrip=False, single_word=False, normalized=False, special=True),
+})
+tmp_path = PosixPath('/tmp/halo-rlvr/tmp/pytest-of-root/pytest-0/test_generated_recipe_parses_w0')
+
+    def test_generated_recipe_parses_with_stock_entrypoint_arguments(tokenizer, tmp_path):
+        recipe = YAML(typ="safe").load(RECIPE)
+        recipe.update(max_prompt_length=512, max_completion_length=64, chat_template=str(TEMPLATE))
+>       paths = [write_episode(tmp_path / str(seed), build_episode(tokenizer, recipe, seed)) for seed in (1, 2)]
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/cpu/competition/test_rlvr_first_action.py:264: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/cpu/competition/test_rlvr_first_action.py:112: in write_episode
+    path.write_text(json.dumps(evidence.episode))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/__init__.py:231: in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:200: in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.12/json/encoder.py:258: in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <json.encoder.JSONEncoder object at 0x7f9d8d0f5220>
+o = {'input_ids': [257, 82, 88, 82, 83, 68, 76, 198, 54, 81, 72, 83, 68, 220, 34, 52, 35, 32, 13, 258, 198, 257, 84, 82, 6..., 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]}
+
+    def default(self, o):
+        """Implement this method in a subclass such that it returns
+        a serializable object for ``o``, or calls the base implementation
+        (to raise a ``TypeError``).
+    
+        For example, to support arbitrary iterators, you could
+        implement default like this::
+    
+            def default(self, o):
+                try:
+                    iterable = iter(o)
+                except TypeError:
+                    pass
+                else:
+                    return list(iterable)
+                # Let the base class default method raise the TypeError
+                return super().default(o)
+    
+        """
+>       raise TypeError(f'Object of type {o.__class__.__name__} '
+                        f'is not JSON serializable')
+E       TypeError: Object of type BatchEncoding is not JSON serializable
+
+/usr/lib/python3.12/json/encoder.py:180: TypeError
+=============================== warnings summary ===============================
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_stock_mapping_keeps_first_tokens_only_including_malformed_actions
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_capped_first_action_gets_no_unsampled_eos
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_short_length_stop_is_refused
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_template_suffix_cannot_create_unsampled_targets[\n]
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_template_suffix_cannot_create_unsampled_targets[<|im_end|>]
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_missing_assistant_header_cannot_enter_training_targets
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_nonroundtripping_sample_is_refused_without_repair
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_evidence_files_must_agree
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_stock_jsonl_reload_and_accumulation_exclude_whole_tied_groups
+FAILED tests/cpu/competition/test_rlvr_first_action.py::test_generated_recipe_parses_with_stock_entrypoint_arguments
+================= 10 failed, 96 passed, 17 warnings in 23.93s ==================
