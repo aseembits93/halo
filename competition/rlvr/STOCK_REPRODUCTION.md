@@ -46,12 +46,14 @@ This check validates training reproduction; the
 
 ## Validation status
 
-The new source passes host Ruff and formatting checks. Four bounded subprocess
-lifecycle probes [passed locally](artifacts/reproduction-local-review/report.json),
-including signals during process startup and cleanup. Linux subreaping, the
-focused CPU tests, image downloads and complete
-base/head training remain unmeasured. They must pass in the Halo image before the
-manifest's reproduce command is marked complete.
+Source `98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe` passed Ruff, formatting,
+768 conventions tests and 824 competition CPU tests in the pinned Halo image.
+All four bounded subprocess lifecycle probes passed on Linux, including signals
+during process startup and cleanup; the
+[validation audit](artifacts/artifact-transport-validation/audit.json) binds the
+exact command and probe bytes. Complete training on the fresh base and head
+checkouts remains unmeasured. Both runs must pass before the manifest's
+reproduce command is marked complete.
 
 [`validate_public_scoring.sh`](validate_public_scoring.sh) separately exercises
 the [public scoring procedure](PUBLIC_SCORING.md) for all six base trials and all

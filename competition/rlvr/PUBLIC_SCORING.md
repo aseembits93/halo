@@ -6,11 +6,12 @@ with all three frozen seeds and the existing protected mini-swe-agent/Harbor
 runner. It does not select checkpoints, train, launch paid jobs, request tokens,
 or upload anything.
 
-The proposed adapter repository is
-`codecodes123/halo-cuda-first-action-qwen2.5-coder-7b`. It has **not been published
-or assigned a release revision**. The adapter command below is a template until
-the actual trained artifact is published. No fresh-image end-to-end scoring
-result is claimed yet.
+The selected adapter is public at
+`codecodes123/halo-cuda-first-action-qwen2.5-coder-7b`, revision
+`95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5`. Its
+[publication receipt](artifacts/public-training-release/anonymous-verification.json)
+verifies both PEFT files against the completed training artifact. Full scoring
+from a fresh image remains pending.
 
 ## Runtime patch, once per fresh container
 
@@ -71,14 +72,13 @@ python -m competition.rlvr.public_score score \
 `--model base` is equivalent. The base revision is always
 `c03e6d358207e414f1eca0bb1891e29f1db0e242`; a different revision is refused.
 
-After the actual adapter is public, replace `ADAPTER_COMMIT_SHA` with its exact
-40-character immutable Hub commit and use a fresh output directory:
+Score the published selected adapter in a fresh output directory:
 
 ```bash
 python -m competition.rlvr.public_score score \
   --runtime /scratch/halo-score-work/runtime/runtime.json \
   --model codecodes123/halo-cuda-first-action-qwen2.5-coder-7b \
-  --revision ADAPTER_COMMIT_SHA \
+  --revision 95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5 \
   --output /scratch/halo-score-work/trained-score
 ```
 
