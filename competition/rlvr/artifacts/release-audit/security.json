@@ -9,10 +9,10 @@
   },
   "source_history": {
     "base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
-    "head_commit": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+    "head_commit": "72971721766dca1ebc19f2c23540c3a354b20a52",
     "exit_code": 0,
-    "findings": 2,
-    "false_positives": "Both Circle detector matches are the public Halo base commit SHA in provenance.json",
+    "findings": 3,
+    "false_positives": "All Circle detector matches are the public Halo base commit SHA in provenance.json or NOTICE",
     "unresolved_findings": 0
   },
   "stopped_pilot_raw_files": {

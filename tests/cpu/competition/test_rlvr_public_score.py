@@ -330,6 +330,7 @@ def test_explicit_provisioning_installs_only_pinned_separate_targets(tmp_path, m
         assert result["image"] == "public.ecr.aws/whitecircle/halo:hopper-1.3.0"
         assert result["image_distributions"] == after and (root / "runtime.json").exists()
     assert len(commands) == 4 and "--no-deps" in commands[0] and "--no-deps" in commands[1]
+    assert "--break-system-packages" in commands[0]
     assert "mini-swe-agent==2.4.6" in commands[0]
     assert commands[1][commands[1].index("--target") + 1] == str(root / "harbor")
     assert commands[-1][commands[-1].index("--target") + 1] == str(public)

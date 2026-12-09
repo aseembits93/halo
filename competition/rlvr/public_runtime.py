@@ -140,6 +140,7 @@ def provision(runtime_root, public_target, *, runner=run_command):
                 "install",
                 "--python",
                 sys.executable,
+                "--break-system-packages",
                 "--no-deps",
                 "--index-url",
                 "https://pypi.org/simple",

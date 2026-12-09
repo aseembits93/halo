@@ -35,7 +35,8 @@ python -m competition.rlvr.public_score provision \
 ```
 
 Both target paths must be new. Provisioning installs `mini-swe-agent==2.4.6`
-with `--no-deps`, the complete pinned Harbor closure into its separate target,
+with `--no-deps --break-system-packages` (the NGC image's system Python requires
+the explicit PEP 668 override), the complete pinned Harbor closure into its separate target,
 and the existing hash-checked reference/OpenCV wheel targets. Harbor and
 reference targets never enter the model interpreter's import path. It refuses
 any image-distribution change other than adding the declared mini package.
