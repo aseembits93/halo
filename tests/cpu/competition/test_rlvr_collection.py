@@ -11,14 +11,23 @@ import pytest
 from competition.rlvr import collection
 from competition.rlvr.mini_agent import MINI_VERSION, ActionSample, EpisodeBudget
 from competition.rlvr.policy_config import MODEL, REVISION, settings_fingerprint
-from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, score_report, stage_training_tasks
+from competition.rlvr.training_tasks import (
+    SEED_OFFSETS,
+    VERSION,
+    cases,
+    score_report,
+    stage_training_tasks,
+    task_set,
+)
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
 
 
 @pytest.fixture
-def collection_run(monkeypatch, tmp_path):
+def collection_run(monkeypatch, tmp_path, request):
+    profile = getattr(request, "param", "original-v1")
+    tasks_by_id = task_set(profile)
     tasks = tmp_path / "tasks"
-    stage_training_tasks(tasks)
+    stage_training_tasks(tasks, profile=profile)
     cache = tmp_path / "cache"
     cache.mkdir()
     config = {
@@ -32,6 +41,9 @@ def collection_run(monkeypatch, tmp_path):
             {"task_id": "train-cross-dilation", "seeds": [301, 401], "input_seed": 50101},
         ],
     }
+    if profile == "scaffolded-v1":
+        plan = json.loads(Path(collection.__file__).with_name("training_plan_scaffolded.json").read_text())
+        config.update(schema=2, task_profile=profile, budget=plan["budget"], groups=plan["groups"])
     state = {"episodes": [], "grades": [], "missing_action": None, "infra_at": None, "tamper_at": None}
 
     class Policy:
@@ -100,7 +112,7 @@ def collection_run(monkeypatch, tmp_path):
         captured = {
             "status": "eligible",
             "path": str(directory / "submission.py"),
-            "entrypoint": TASKS[request["task_id"]],
+            "entrypoint": tasks_by_id[request["task_id"]],
             "bytes": len(source),
             "sha256": hashlib.sha256(source).hexdigest(),
         }
@@ -271,6 +283,113 @@ def test_collection_refuses_generation_until_protected_grader_provider_validates
         collection.run(config)
     assert state["episodes"] == []
     assert (Path(config["output_directory"]) / "incomplete.json").exists()
+
+
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+def test_scaffolded_collection_binds_all_sixteen_episodes_and_canonical_task_profile(collection_run):
+    config, state = collection_run
+    result = collection.run(config)
+    root = Path(config["output_directory"])
+    frozen = json.loads((root / "plan.json").read_text())
+    assert result["episodes"] == 16 and result["groups"] == 4
+    assert frozen["schema"] == 1 and frozen["config"] == config
+    assert frozen["config"]["schema"] == 2 and frozen["config"]["task_profile"] == "scaffolded-v1"
+    assert [row["seed"] for row in state["episodes"]] == [
+        seed for group in config["groups"] for seed in group["seeds"]
+    ]
+    assert [row["seed"] for row in state["grades"]] == [
+        group["input_seed"] for group in config["groups"] for _ in range(4)
+    ]
+    assert all(row["policy"]["adapter"] is None for row in state["episodes"])
+    manifest = json.loads((root / "manifest.json").read_text())
+    assert [len(group["episodes"]) for group in manifest["groups"]] == [4, 4, 4, 4]
+    assert all([row["reward"] for row in group["episodes"]] == [0.0, 0.8, 0.0, 0.8] for group in manifest["groups"])
+    assert str(Path(config["tasks_directory"]) / "training-plan.json") in frozen["artifacts"]
+    assert str(Path(collection.__file__).with_name("eval_plan.json")) in frozen["artifacts"]
+
+
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize(
+    "change",
+    [
+        "missing-profile",
+        "wrong-profile",
+        "legacy-schema",
+        "original-task",
+        "missing-sample",
+        "missing-group",
+        "original-seed",
+        "eval-turn-seed",
+        "overlapping-turn-seed",
+        "original-hidden-seed",
+        "changed-budget",
+    ],
+)
+def test_scaffolded_collection_rejects_profile_scope_seed_or_budget_drift(collection_run, change):
+    config, state = collection_run
+    if change == "missing-profile":
+        del config["task_profile"]
+    elif change == "wrong-profile":
+        config["task_profile"] = "original-v1"
+    elif change == "legacy-schema":
+        config["schema"] = 1
+    elif change == "original-task":
+        config["groups"][0]["task_id"] = "train-row-sum"
+    elif change == "missing-sample":
+        config["groups"][0]["seeds"].pop()
+    elif change == "missing-group":
+        config["groups"].pop()
+    elif change == "original-seed":
+        config["groups"][0]["seeds"][0] = 310001
+    elif change == "eval-turn-seed":
+        config["groups"][0]["seeds"][0] = 410006
+    elif change == "overlapping-turn-seed":
+        config["groups"][1]["seeds"][0] = config["groups"][0]["seeds"][0] + 5
+    elif change == "original-hidden-seed":
+        config["groups"][0]["input_seed"] = 610001
+    else:
+        config["budget"]["observation_chars"] -= 1
+    with pytest.raises(ValueError):
+        collection.run(config)
+    assert not state["episodes"] and not state["grades"]
+
+
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+def test_self_consistent_forged_scaffolded_prompt_cannot_replace_canonical_source(collection_run):
+    config, state = collection_run
+    tasks = Path(config["tasks_directory"])
+    task = config["groups"][0]["task_id"]
+    instruction = tasks / task / "instruction.md"
+    instruction.write_text(instruction.read_text() + "\nUnapproved instruction.\n")
+    metadata_path = tasks / task / "rlvr.json"
+    metadata = json.loads(metadata_path.read_text())
+    metadata["instruction_sha256"] = collection._digest(instruction)
+    metadata_path.write_text(json.dumps(metadata))
+    manifest_path = tasks / "training-plan.json"
+    manifest = json.loads(manifest_path.read_text())
+    manifest["tasks"][task]["instruction_sha256"] = metadata["instruction_sha256"]
+    for path in (instruction, metadata_path):
+        manifest["files"][path.relative_to(tasks).as_posix()] = collection._digest(path)
+    manifest["fingerprint"] = hashlib.sha256(
+        collection._encoded({key: value for key, value in manifest.items() if key != "fingerprint"})
+    ).hexdigest()
+    manifest_path.write_text(json.dumps(manifest))
+    with pytest.raises(ValueError, match="canonical sources"):
+        collection.run(config)
+    assert not state["episodes"] and not state["grades"]
+
+
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+def test_scaffolded_missing_action_preserves_all_sixteen_outcomes_without_export(collection_run):
+    config, state = collection_run
+    state["missing_action"] = 5
+    with pytest.raises(collection.IncompleteCorpus, match="missing first actions"):
+        collection.run(config)
+    root = Path(config["output_directory"])
+    incomplete = json.loads((root / "incomplete.json").read_text())
+    assert len(state["episodes"]) == len(state["grades"]) == len(incomplete["completed_episodes"]) == 16
+    assert incomplete["completed_episodes"][4]["has_first_action"] is False
+    assert not (root / "manifest.json").exists()
 
 
 if __name__ == "__main__":

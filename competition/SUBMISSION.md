@@ -6,32 +6,34 @@
 - Target model: `Qwen/Qwen2.5-Coder-7B-Instruct`.
 - Team lead: @aseembits93.
 - Best-use tracks: none selected.
-- Planned public submission branch: `work`; competition changes are not yet published there.
+- Public fork: `aseembits93/halo`, branch `work`; release preparation is underway.
 
 ## What changed and why
 
-The experiment will train a CUDA coding agent with Halo and graded verifier
-rewards. Private source staging, a shared compute-budget ledger, real mini-swe-agent
+The prototype connects a CUDA coding agent to Halo and graded verifier
+rewards. Source staging, a shared compute-budget ledger, real mini-swe-agent
 action recording and paired evaluation accounting are implemented. The revised
 [first-action method](rlvr/FIRST_ACTION_DESIGN.md) uses stock Halo offline GRPO:
 each full episode's graded reward trains its initial action. Later actions affect
 the reward but receive no direct gradient. Halo's trainer code is unchanged.
-The [training pilot](rlvr/TRAINING_PLAN.md) and
-[paired Harbor evaluation](rlvr/EVAL_PLAN.md) are frozen before task outcomes.
+The [scaffolded training study](rlvr/SCAFFOLDED_STUDY.md) supplies CUDA build and
+binding code for easier integer kernels. The
+[paired Harbor evaluation](rlvr/EVAL_PLAN.md) retains its original tasks and budgets.
 
 ## Result
 
 Synthetic Halo training, exact checkpoint resume and adapter reload passed on
 the target model. The participant stopped the task pilot after eight of sixteen
 episodes completed, all with zero reward. Its corpus is incomplete; no task
-training updates or model evaluation ran. The manifest's result fields are
-empty. Private [model, dataset and writeup drafts](rlvr/drafts/WRITEUP.md) record
-the method and pending release fields.
+training updates or model evaluation ran. A new scaffolded study is declared;
+its image validation and task outcomes remain pending. The manifest's result
+fields are empty. The [technical report](rlvr/drafts/WRITEUP.md) records the method,
+observed failures and missing post-training results.
 
 ## How to reproduce
 
-Private job commands are `bash competition/rlvr/run_training.sh` and
-`bash competition/rlvr/run_eval.sh`. The target is one H200 on Hugging Face Jobs
+Private job commands are `bash competition/rlvr/run_scaffolded_training.sh` and
+`bash competition/rlvr/run_scaffolded_eval.sh`. The target is one H200 on Hugging Face Jobs
 under `codecodes123`, with USD 75 total, a USD 70 compute cap and USD 5 reserve.
 All jobs are recorded in [the budget ledger](rlvr/budget.json).
 The [validation record](rlvr/VALIDATION.md) covers confined CUDA execution,
@@ -44,8 +46,9 @@ dependencies. Final token-free, fresh-image reproduce commands remain pending.
 ## What it builds on
 
 The [provenance inventory](rlvr/provenance.json) records Halo, Qwen, mini-swe-agent,
-Harbor and the verifier references. The original complete verifier and task
-sources are privately ported; attribution confirmation remains pending.
+Harbor, FlashInfer, OpenCV and the prior T4 verifier/task sources. The participant
+confirmed publication rights for the reused sources and the complete attribution
+list on December 9.
 
 ## Limits
 
@@ -53,7 +56,8 @@ The T4 custom trainer is not a Halo result. The fixed-corpus protocol uses Halo'
 offline GRPO objective without T4's PPO importance ratios. Original tasks remain
 separate from the new [training contracts](rlvr/TRAINING_CONTRACTS.md).
 Evaluation requires both complete original reference decks to pass first.
-No task improvement is claimed; publication remains unauthorized.
+No task improvement is claimed. Public release and resumed training/evaluation
+were requested on December 9; post-training deliverables remain unfinished.
 
 ## Acknowledgment
 

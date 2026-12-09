@@ -1,6 +1,7 @@
 """Verify bootstrap-downloaded training provenance and the fixed final adapter before evaluation."""
 
 import json
+import math
 import os
 import re
 import stat
@@ -12,6 +13,7 @@ from competition.rlvr.collection import _digest
 from competition.rlvr.grading import _read_regular
 from competition.rlvr.job_inputs import validate_inputs
 from competition.rlvr.policy_config import MODEL, REVISION
+from competition.rlvr.training_tasks import training_manifest
 
 REQUIRED_FILES = (
     "plan.json",
@@ -25,6 +27,15 @@ REQUIRED_FILES = (
     "prepared/checkpoints/checkpoint-3/adapter_model.safetensors",
 )
 COLLECTION_FILES = ("plan.json", "evidence.json")
+SCAFFOLDED_FILES = (
+    "protocol.json",
+    "tasks/training-plan.json",
+    *(
+        f"collection/group-{group:03d}/episode-{episode:03d}/binding.json"
+        for group in range(4)
+        for episode in range(4)
+    ),
+)
 
 
 def _private_file(root, relative, expected):
@@ -114,6 +125,104 @@ def _verify_collection(root, training_plan, completed, audit):
         )
     if any(group.get("sources") != sources[index * 4 : index * 4 + 4] for index, group in enumerate(audit["groups"])):
         raise ValueError("First-action audit source hashes differ from the complete collected evidence")
+    return plan, entries, directory
+
+
+def _verify_scaffolded(root, training_plan, collection_plan, entries, directory, remote_root, repo_id):
+    """Bind the imported successor to canonical contracts and every protected episode binding."""
+    local = Path(__file__).parent
+    if training_plan != json.loads((local / "training_plan_scaffolded.json").read_text()):
+        raise ValueError("Only the canonical predeclared scaffolded training plan can feed evaluation")
+    profile = training_plan["task_profile"]
+    manifest_path = root / "tasks/training-plan.json"
+    manifest = json.loads(manifest_path.read_text())
+    if manifest != training_manifest(profile):
+        raise ValueError("Staged training manifest differs from the canonical source, contracts or complete decks")
+    protocol = json.loads((root / "protocol.json").read_text())
+    config = protocol.get("config", {})
+    config_keys = {"schema", "plan", "cache_dir", "output_directory", "launch_record"}
+    if set(config) != config_keys or type(config["schema"]) is not int or config["schema"] != 1:
+        raise ValueError("Expected the original path-only training pipeline configuration")
+    for name in config_keys - {"schema"}:
+        path = PurePosixPath(config[name])
+        if not path.is_absolute() or str(path) != config[name] or ".." in path.parts:
+            raise ValueError("Imported pipeline paths must remain canonical absolute paths")
+    source_plan = PurePosixPath(config["plan"])
+    if source_plan.parts[-3:] != ("competition", "rlvr", "training_plan_scaffolded.json"):
+        raise ValueError("The training pipeline must use its canonical source plan")
+    source = source_plan.parents[2]
+    tasks = directory.parent / "tasks"
+    expected_config = {
+        "schema": 2,
+        "task_profile": profile,
+        "cache_dir": config["cache_dir"],
+        "tasks_directory": str(tasks),
+        "output_directory": str(directory),
+        "budget": training_plan["budget"],
+        "groups": training_plan["groups"],
+    }
+    launch = protocol.get("launch", {})
+    if (
+        set(protocol)
+        != {
+            "schema",
+            "config",
+            "plan",
+            "launch",
+            "maximum_cost_micro_usd",
+            "artifacts",
+            "task_profile",
+            "task_manifest_sha256",
+        }
+        or type(protocol["schema"]) is not int
+        or protocol["schema"] != 2
+        or protocol["plan"] != training_plan
+        or protocol["task_profile"] != profile
+        or protocol["task_manifest_sha256"] != _digest(manifest_path)
+        or protocol["maximum_cost_micro_usd"]
+        != training_plan["limits"]["job_timeout_minutes"] * training_plan["limits"]["rate_micro_usd_per_minute"]
+        or config["output_directory"] != str(directory.parent)
+        or collection_plan["config"] != expected_config
+        or launch.get("reservation_id") != PurePosixPath(remote_root).parts[1]
+        or launch.get("repo") != repo_id
+        or not re.fullmatch(r"[0-9a-f]{40}", launch.get("source_revision", ""))
+    ):
+        raise ValueError("The pipeline protocol differs from the complete frozen successor collection")
+    expected = {str(tasks / name): digest for name, digest in manifest["files"].items()}
+    expected[str(tasks / "training-plan.json")] = _digest(manifest_path)
+    expected[str(source / "competition/rlvr/training_tasks.py")] = manifest["generator_sha256"]
+    if any(
+        document.get("artifacts", {}).get(name) != digest
+        for document in (protocol, collection_plan)
+        for name, digest in expected.items()
+    ):
+        raise ValueError("Pipeline and collection must freeze every canonical staged task artifact")
+    for relative in (
+        "competition/rlvr/training_plan_scaffolded.json",
+        "competition/rlvr/eval_plan.json",
+        training_plan["predecessor"]["plan"],
+        training_plan["predecessor"]["evidence"],
+        training_plan["recipe"],
+    ):
+        if protocol["artifacts"].get(str(source / relative)) != _digest(local.parents[1] / relative):
+            raise ValueError("Pipeline provenance changed its recipe, predecessor or original evaluation declaration")
+    for index, row in enumerate(entries):
+        relative = f"group-{index // 4:03d}/episode-{index % 4:03d}"
+        binding = json.loads((root / "collection" / relative / "binding.json").read_text())
+        reward = row.get("reward")
+        if (
+            binding != row
+            or row["path"] != f"{relative}/episode/episode.json"
+            or type(reward) not in (int, float)
+            or not math.isfinite(reward)
+            or not 0 <= reward <= 0.8
+        ):
+            raise ValueError("Every one of the 16 imported protected bindings must equal its complete evidence row")
+    return {
+        "task_profile": profile,
+        "pipeline_protocol_sha256": _digest(root / "protocol.json"),
+        "task_manifest_sha256": _digest(manifest_path),
+    }
 
 
 def verify_training_inputs(record_path, training_plan):
@@ -141,6 +250,8 @@ def verify_training_inputs(record_path, training_plan):
         inventory[destination] = item
         _private_file(root, destination, item)
     required = {f"training/{name}" for name in REQUIRED_FILES} | {f"collection/{name}" for name in COLLECTION_FILES}
+    if training_plan.get("schema") == 2:
+        required.update(SCAFFOLDED_FILES)
     if not required <= inventory.keys():
         raise ValueError("Evaluation needs the complete fixed-checkpoint training provenance file set")
     remote_roots = set()
@@ -189,7 +300,12 @@ def verify_training_inputs(record_path, training_plan):
         "manifest_sha256"
     ):
         raise ValueError("Token audit and training completion refer to different complete corpora")
-    _verify_collection(root, training_plan, completed, audit)
+    collection_plan, entries, directory = _verify_collection(root, training_plan, completed, audit)
+    successor = {}
+    if training_plan.get("schema") == 2:
+        successor = _verify_scaffolded(
+            root, training_plan, collection_plan, entries, directory, next(iter(remote_roots)), record["repo_id"]
+        )
     if _digest(training / "predeclared.yaml") != training_plan["recipe_sha256"]:
         raise ValueError("The trained adapter used a recipe different from the pre-outcome training plan")
     recipe = YAML(typ="safe").load(training / "predeclared.yaml")
@@ -221,6 +337,7 @@ def verify_training_inputs(record_path, training_plan):
     ):
         raise ValueError("The selected adapter lacks its finite pinned-BF16 production reload evidence")
     return {
+        **successor,
         "adapter": str(adapter),
         "adapter_files_sha256": hashes,
         "input_record_sha256": _digest(record_path),

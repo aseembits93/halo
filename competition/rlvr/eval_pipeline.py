@@ -19,12 +19,51 @@ from competition.rlvr.policy_config import InferenceSettings, clean_environment
 from competition.rlvr.staging import TASKS, stage_tasks
 from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_pipeline import launch_phase, phase_timeout, verify_launch
+from competition.rlvr.training_pipeline import validate_plan as validate_training_plan
 from competition.rlvr.verifier_sources.bench_common import isolation
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def validate_plan(plan):
+def _selected_training(plan, selection):
+    directory = Path(__file__).parent
+    if selection is None:
+        return json.loads((directory / "training_plan.json").read_text())
+    canonical = json.loads((directory / "eval_training_selection.json").read_text())
+    if selection != canonical or set(selection) != {
+        "schema",
+        "evaluation_plan_sha256",
+        "predecessor_training_plan_sha256",
+        "training_plan",
+        "training_plan_sha256",
+        "task_profile",
+        "checkpoint",
+    }:
+        raise ValueError("Use the exact predeclared training-selection sidecar")
+    if (
+        type(selection["schema"]) is not int
+        or selection["schema"] != 1
+        or selection["task_profile"] != "scaffolded-v1"
+        or selection["training_plan"] != "training_plan_scaffolded.json"
+        or selection["checkpoint"] != "checkpoint-3"
+        or selection["evaluation_plan_sha256"] != _digest(directory / "eval_plan.json")
+        or plan != json.loads((directory / "eval_plan.json").read_text())
+        or selection["predecessor_training_plan_sha256"] != plan["training_plan_sha256"]
+        or selection["training_plan_sha256"] != _digest(directory / selection["training_plan"])
+    ):
+        raise ValueError("The sidecar must preserve original evaluation bytes and bind the declared successor")
+    training = json.loads((directory / selection["training_plan"]).read_text())
+    validate_training_plan(training)
+    if (
+        training["schema"] != 2
+        or training["task_profile"] != selection["task_profile"]
+        or training["predecessor"]["plan_sha256"] != selection["predecessor_training_plan_sha256"]
+    ):
+        raise ValueError("Selected training differs from the sidecar's source profile or predecessor")
+    return training
+
+
+def validate_plan(plan, selection=None):
     """Require three predeclared pairs per original task with the training budget and fixed final checkpoint."""
     required = {
         "schema",
@@ -53,7 +92,7 @@ def validate_plan(plan):
     ):
         if _digest(Path(__file__).with_name(relative)) != plan[field]:
             raise ValueError("Evaluation changed a predeclared training, dependency or original-deck manifest")
-    training = json.loads(Path(__file__).with_name("training_plan.json").read_text())
+    training = _selected_training(plan, selection)
     if asdict(EpisodeBudget(**plan["budget"])) != plan["budget"] or plan["budget"] != training["budget"]:
         raise ValueError("Base and trained evaluation must use the exact predeclared training episode budget")
     seeds = plan["seeds"]
@@ -217,6 +256,8 @@ def run(config, *, phase_runner=launch_phase):
         "runtime_directory",
         "public_python_target",
     }
+    if "training_selection" in config:
+        keys.add("training_selection")
     if set(config) != keys or type(config["schema"]) is not int or config["schema"] != 1:
         raise ValueError("Expected the complete schema-1 path-only evaluation pipeline configuration")
     paths = {name: Path(config[name]) for name in keys - {"schema"}}
@@ -239,7 +280,14 @@ def run(config, *, phase_runner=launch_phase):
     ):
         raise ValueError("Use a new private dependency directory separate from source, artifacts and model cache")
     plan = json.loads(_read_regular(paths["plan"], 65536))
-    training, cost = validate_plan(plan)
+    selection = None
+    if "training_selection" in paths:
+        if paths["training_selection"] != Path(__file__).with_name("eval_training_selection.json"):
+            raise ValueError("Explicit successor evaluation requires the canonical training-selection sidecar")
+        selection = json.loads(_read_regular(paths["training_selection"], 65536))
+        if _digest(paths["plan"]) != selection.get("evaluation_plan_sha256"):
+            raise ValueError("Successor evaluation must preserve the original evaluation plan byte for byte")
+    training, cost = validate_plan(plan, selection)
     inputs = verify_training_inputs(paths["input_record"], training)
     if inputs["repo_id"] != launch.get("repo"):
         raise ValueError("Training inputs must use this reservation's authorized private artifact repository")
@@ -256,10 +304,15 @@ def run(config, *, phase_runner=launch_phase):
         for relative in ("harbor-requirements.txt", "grader_sources.json", "training_plan.json"):
             path = Path(__file__).with_name(relative)
             artifacts[str(path)] = _digest(path)
+        if selection is not None:
+            for relative in ("eval_training_selection.json", selection["training_plan"]):
+                path = Path(__file__).with_name(relative)
+                artifacts[str(path)] = _digest(path)
         _write(
             output / "protocol.json",
             {
-                "schema": 1,
+                "schema": 1 if selection is None else 2,
+                **({"training_selection": selection} if selection is not None else {}),
                 "config": config,
                 "plan": plan,
                 "launch": launch,

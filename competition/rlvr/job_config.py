@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+MODES = ("training", "eval", "training-scaffolded", "eval-scaffolded")
 
 
 def _private_directory(path):
@@ -42,11 +43,21 @@ def _read_config(path):
 
 def prepare_config(mode, explicit=None):
     """Return an explicit config unchanged, or create one from private HF bootstrap directories."""
-    if mode not in {"training", "eval"} or os.geteuid() != 0:
+    if mode not in MODES or os.geteuid() != 0:
         raise ValueError("The training and eval job entry points require the root Halo image")
     if explicit is not None:
         path = Path(explicit)
-        return path, _read_config(path)
+        config = _read_config(path)
+        if mode == "training-scaffolded" and config.get("plan") != str(
+            ROOT / "competition/rlvr/training_plan_scaffolded.json"
+        ):
+            raise ValueError("The scaffolded training entry point requires its canonical separate plan")
+        if mode == "eval-scaffolded" and (
+            config.get("plan") != str(ROOT / "competition/rlvr/eval_plan.json")
+            or config.get("training_selection") != str(ROOT / "competition/rlvr/eval_training_selection.json")
+        ):
+            raise ValueError("Scaffolded evaluation requires the original eval plan and explicit training selection")
+        return path, config
     output = _private_directory(Path(os.environ["RLVR_OUTPUT_DIR"]))
     launch = output / "launch.json"
     _read_config(launch)
@@ -57,18 +68,29 @@ def prepare_config(mode, explicit=None):
     if not home.exists():
         home.mkdir(mode=0o700)
     _private_directory(home)
+    pipeline = mode.split("-", 1)[0]
     config = {
         "schema": 1,
-        "plan": str(ROOT / "competition/rlvr" / f"{mode}_plan.json"),
+        "plan": str(ROOT / "competition/rlvr" / f"{pipeline}_plan.json"),
         "cache_dir": str(home / "hub"),
         "output_directory": str(output / f"{mode}-pilot"),
         "launch_record": str(launch),
     }
-    if mode == "eval":
+    if mode == "training-scaffolded":
+        config.update(
+            plan=str(ROOT / "competition/rlvr/training_plan_scaffolded.json"),
+            output_directory=str(output / "scaffolded-pilot"),
+        )
+    if pipeline == "eval":
         config.update(
             input_record=str(output / "inputs.json"),
             runtime_directory=str(home.parent / "evaluation-runtime"),
             public_python_target="/tmp/halo-public-opencv",
+        )
+    if mode == "eval-scaffolded":
+        config.update(
+            training_selection=str(ROOT / "competition/rlvr/eval_training_selection.json"),
+            output_directory=str(output / "eval-scaffolded"),
         )
     path = output / f"{mode}-config.json"
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)
@@ -106,12 +128,13 @@ def run(mode, explicit=None):
         check=True,
     )
     os.chdir(ROOT)
-    os.execv(sys.executable, [sys.executable, "-m", f"competition.rlvr.{mode}_pipeline", "--config", str(path)])
+    pipeline = mode.split("-", 1)[0]
+    os.execv(sys.executable, [sys.executable, "-m", f"competition.rlvr.{pipeline}_pipeline", "--config", str(path)])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("training", "eval"))
+    parser.add_argument("mode", choices=MODES)
     parser.add_argument("config", type=Path, nargs="?", help="Optional existing private absolute configuration")
     args = parser.parse_args()
     run(args.mode, args.config)

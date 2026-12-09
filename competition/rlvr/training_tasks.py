@@ -7,7 +7,6 @@ agent workspace or the untrusted endpoint's readable module bundle.
 import argparse
 import hashlib
 import json
-import shutil
 import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
@@ -19,6 +18,7 @@ import torch
 VERSION = "training-correctness-family-v1"
 SEED_OFFSETS = (0, 7919)
 TASKS = {"train-row-sum": "row_sum", "train-cross-dilation": "cross_dilate"}
+CURRICULUM_TASKS = {"train-affine-int": "affine_transform", "train-row-total": "row_total"}
 SOURCE_ROOT = Path(__file__).with_name("task_sources")
 
 
@@ -120,11 +120,85 @@ DILATION_CASES = (
 )
 
 
+def task_set(profile="original-v1"):
+    """Return the two declared contracts for one explicit training profile."""
+    if profile == "original-v1":
+        return dict(TASKS)
+    if profile == "scaffolded-v1":
+        return dict(CURRICULUM_TASKS)
+    raise ValueError("Unknown training task profile")
+
+
+def entrypoint(task_id):
+    if task_id in TASKS:
+        return TASKS[task_id]
+    if task_id in CURRICULUM_TASKS:
+        return CURRICULUM_TASKS[task_id]
+    raise ValueError("Unknown separate training task")
+
+
+def _curriculum_cases(prefix):
+    families = (
+        (
+            "shape_edges",
+            (
+                ((1, 1), "positive"),
+                ((1, 7), "negative"),
+                ((9, 1), "small"),
+                ((2, 3), "wide"),
+                ((3, 17), "small"),
+                ((7, 31), "cancellation"),
+                ((17, 9), "sparse"),
+                ((33, 65), "wide"),
+            ),
+        ),
+        (
+            "integer_values",
+            (
+                ((2, 33), "maximum"),
+                ((3, 65), "minimum"),
+                ((7, 127), "alternating_extremes"),
+                ((11, 63), "wide"),
+                ((13, 128), "cancellation"),
+                ((19, 97), "sparse"),
+                ((23, 129), "negative"),
+                ((31, 67), "small"),
+            ),
+        ),
+        (
+            "rectangular_shapes",
+            (
+                ((16, 127), "wide"),
+                ((64, 33), "small"),
+                ((5, 257), "maximum"),
+                ((17, 511), "minimum"),
+                ((63, 129), "alternating_extremes"),
+                ((97, 47), "sparse"),
+                ((127, 255), "cancellation"),
+                ((128, 512), "wide"),
+            ),
+        ),
+    )
+    return tuple(
+        Case(f"{prefix}-{family}-{index}", family, shape, "contiguous", distribution)
+        for family, rows in families
+        for index, (shape, distribution) in enumerate(rows)
+    )
+
+
+AFFINE_CASES = _curriculum_cases("affine")
+ROW_TOTAL_CASES = _curriculum_cases("total")
+
+
 def cases(task_id):
     if task_id == "train-row-sum":
         return ROW_SUM_CASES
     if task_id == "train-cross-dilation":
         return DILATION_CASES
+    if task_id == "train-affine-int":
+        return AFFINE_CASES
+    if task_id == "train-row-total":
+        return ROW_TOTAL_CASES
     raise ValueError("Unknown separate training task")
 
 
@@ -181,7 +255,7 @@ def _mask_values(case, generator, seed):
 
 
 def reference(task_id, values):
-    """Exact trusted Torch reference, usable on CPU and never supplied to the candidate."""
+    """Trusted exact references; the scaffolded contracts use independent CPU integer arithmetic."""
     if values.ndim != 2:
         raise ValueError("Training task inputs must be two-dimensional")
     if task_id == "train-row-sum" and values.dtype == torch.int32:
@@ -194,6 +268,13 @@ def reference(task_id, values):
         output[:, 1:] |= foreground[:, :-1]
         output[:, :-1] |= foreground[:, 1:]
         return output.to(torch.uint8).contiguous()
+    if task_id in CURRICULUM_TASKS and values.dtype == torch.int32:
+        if values.device.type != "cpu" or not values.is_contiguous() or not values.numel():
+            raise ValueError("Scaffolded references require a nonempty contiguous CPU int32 input")
+        rows = values.tolist()
+        if task_id == "train-affine-int":
+            return torch.tensor([[3 * value - 7 for value in row] for row in rows], dtype=torch.int64)
+        return torch.tensor([sum(row) for row in rows], dtype=torch.int64)
     raise ValueError("Unknown task or incorrect input dtype")
 
 
@@ -210,7 +291,11 @@ def prepare_case(task_id, case, seed, *, device="cpu"):
     if case not in cases(task_id) or type(seed) is not int or not 0 <= seed < 2**63:
         raise ValueError("Expected a declared case and an integer seed in [0, 2**63)")
     generator = torch.Generator(device="cpu").manual_seed(seed)
-    values = _sum_values(case, generator, seed) if task_id == "train-row-sum" else _mask_values(case, generator, seed)
+    values = (
+        _mask_values(case, generator, seed)
+        if task_id == "train-cross-dilation"
+        else _sum_values(case, generator, seed)
+    )
     rows, columns = case.shape
     strides, offset = {
         "contiguous": ((max(columns, 1), 1), 0),
@@ -280,35 +365,32 @@ def score_report(report):
     }
 
 
-def stage_training_tasks(output: Path):
-    """Stage contracts and unfinished starters, while keeping all hidden decks outside task packages."""
-    output = Path(output).resolve()
-    if output.is_relative_to(Path(__file__).resolve().parents[2]):
-        raise ValueError("Training task packages must be staged outside the repository")
-    output.mkdir(mode=0o700, parents=True, exist_ok=False)
+def _training_artifacts(profile):
+    selected = task_set(profile)
+    artifacts = {}
     manifest = {"schema": 1, "version": VERSION, "split": "train", "speed_bonus": False, "tasks": {}}
-    for task_id, entrypoint in TASKS.items():
-        source, target = SOURCE_ROOT / task_id, output / task_id
-        (target / "environment").mkdir(parents=True)
-        (target / "tests").mkdir()
+    if profile != "original-v1":
+        manifest.update(schema=2, task_profile=profile)
+    for task_id, function in selected.items():
+        source = SOURCE_ROOT / task_id
         for original, destination in (
             ("instruction.md", "instruction.md"),
             ("starter.py.txt", "starter.py"),
             ("task.toml", "task.toml"),
         ):
-            shutil.copyfile(source / original, target / destination)
-        (target / "tests/test.sh").write_text(
-            "#!/usr/bin/env bash\nset -euo pipefail\n"
-            'echo "Training grading requires the protected native Harbor bridge." >&2\nexit 2\n'
+            artifacts[f"{task_id}/{destination}"] = (source / original).read_bytes()
+        artifacts[f"{task_id}/tests/test.sh"] = (
+            b"#!/usr/bin/env bash\nset -euo pipefail\n"
+            b'echo "Training grading requires the protected native Harbor bridge." >&2\nexit 2\n'
         )
         metadata = {
             "schema": 1,
             "task_id": task_id,
-            "entrypoint": entrypoint,
-            "instruction_sha256": hashlib.sha256((target / "instruction.md").read_bytes()).hexdigest(),
-            "starter_sha256": hashlib.sha256((target / "starter.py").read_bytes()).hexdigest(),
+            "entrypoint": function,
+            "instruction_sha256": hashlib.sha256(artifacts[f"{task_id}/instruction.md"]).hexdigest(),
+            "starter_sha256": hashlib.sha256(artifacts[f"{task_id}/starter.py"]).hexdigest(),
         }
-        (target / "rlvr.json").write_text(json.dumps(metadata, indent=2) + "\n")
+        artifacts[f"{task_id}/rlvr.json"] = (json.dumps(metadata, indent=2) + "\n").encode()
         manifest["tasks"][task_id] = {
             **metadata,
             "cases": [asdict(case) for case in cases(task_id)],
@@ -316,14 +398,31 @@ def stage_training_tasks(output: Path):
             "checks": len(cases(task_id)) * len(SEED_OFFSETS),
         }
     manifest["generator_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    manifest["files"] = {
-        str(path.relative_to(output)): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in sorted(output.rglob("*"))
-        if path.is_file()
-    }
+    manifest["files"] = {name: hashlib.sha256(content).hexdigest() for name, content in sorted(artifacts.items())}
     manifest["fingerprint"] = hashlib.sha256(
         json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
     ).hexdigest()
+    return artifacts, manifest
+
+
+def training_manifest(profile="original-v1"):
+    """Return the canonical serialized task manifest, including source, assets, and complete case decks."""
+    _, manifest = _training_artifacts(profile)
+    return json.loads(json.dumps(manifest))
+
+
+def stage_training_tasks(output: Path, profile="original-v1"):
+    """Stage contracts and unfinished starters, while keeping all hidden decks outside task packages."""
+    artifacts, manifest = _training_artifacts(profile)
+    output = Path(output).resolve()
+    if output.is_relative_to(Path(__file__).resolve().parents[2]):
+        raise ValueError("Training task packages must be staged outside the repository")
+    output.mkdir(mode=0o700, parents=True, exist_ok=False)
+    for task_id in manifest["tasks"]:
+        (output / task_id / "environment").mkdir(parents=True)
+        (output / task_id / "tests").mkdir()
+    for name, content in artifacts.items():
+        (output / name).write_bytes(content)
     (output / "training-plan.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
 
@@ -331,8 +430,9 @@ def stage_training_tasks(output: Path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profile", choices=("original-v1", "scaffolded-v1"), default="original-v1")
     args = parser.parse_args()
-    sys.stdout.write(json.dumps(stage_training_tasks(args.output), indent=2) + "\n")
+    sys.stdout.write(json.dumps(stage_training_tasks(args.output, profile=args.profile), indent=2) + "\n")
 
 
 if __name__ == "__main__":

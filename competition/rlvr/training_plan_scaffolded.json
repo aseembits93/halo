@@ -1,0 +1,39 @@
+{
+  "schema": 2,
+  "task_profile": "scaffolded-v1",
+  "method": "first-action-only-stock-offline-grpo",
+  "predecessor": {
+    "plan": "competition/rlvr/training_plan.json",
+    "plan_sha256": "b025d173274de96ed1d6bf56f488c156fa4caeecb4507a4a5eb587a4919d7bb7",
+    "evidence": "competition/rlvr/artifacts/training-pilot-1/source.json",
+    "evidence_sha256": "9cd0c3149c671386a2bb73edbae3bc6a0b289435e6c4916ff372869b2bec6527",
+    "source_revision": "fbbead71a7f9a806515e17f7cb9867101b6a41b6",
+    "artifact_revision": "ced29c68df1017833aba71a39a7ddae902808003"
+  },
+  "recipe": "examples/grpo/offline/qwen2/offline-grpo-qwen2.5-coder-cuda.yaml",
+  "recipe_sha256": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+  "budget": {
+    "actions": 6,
+    "prompt_tokens": 8192,
+    "action_tokens": 4096,
+    "wall_seconds": 600,
+    "observation_chars": 4000
+  },
+  "groups": [
+    {"task_id": "train-affine-int", "seeds": [510001, 510101, 510201, 510301], "input_seed": 710001},
+    {"task_id": "train-row-total", "seeds": [520001, 520101, 520201, 520301], "input_seed": 720001},
+    {"task_id": "train-affine-int", "seeds": [511001, 511101, 511201, 511301], "input_seed": 730001},
+    {"task_id": "train-row-total", "seeds": [521001, 521101, 521201, 521301], "input_seed": 740001}
+  ],
+  "limits": {
+    "prepare_seconds": 600,
+    "collection_seconds": 10800,
+    "training_seconds": 2400,
+    "finalization_seconds": 600,
+    "cleanup_grace_seconds": 120,
+    "job_timeout_minutes": 240,
+    "rate_micro_usd_per_minute": 83333,
+    "maximum_micro_usd": 20000000,
+    "evaluation_reserve_micro_usd": 40000000
+  }
+}

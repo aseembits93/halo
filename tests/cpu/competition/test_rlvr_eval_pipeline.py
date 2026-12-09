@@ -14,9 +14,10 @@ from competition.rlvr.policy_config import MODEL, REVISION
 
 
 @pytest.fixture
-def plans():
+def plans(request):
     root = eval_pipeline.ROOT / "competition/rlvr"
-    return json.loads((root / "eval_plan.json").read_text()), json.loads((root / "training_plan.json").read_text())
+    name = "training_plan_scaffolded.json" if getattr(request, "param", None) == "scaffolded" else "training_plan.json"
+    return json.loads((root / "eval_plan.json").read_text()), json.loads((root / name).read_text())
 
 
 def write_private(path, value):
@@ -35,18 +36,58 @@ def input_record(tmp_path, plans):
     original = Path("/previous-job/training/prepared")
     collection = root / "collection"
     original_collection = original.parent.parent / "collection"
-    write_private(
-        collection / "plan.json",
-        {
-            "schema": 1,
-            "split": "train",
-            "config": {
-                "groups": training_plan["groups"],
-                "budget": training_plan["budget"],
-                "output_directory": str(original_collection),
-            },
+    collection_plan = {
+        "schema": 1,
+        "split": "train",
+        "config": {
+            "groups": training_plan["groups"],
+            "budget": training_plan["budget"],
+            "output_directory": str(original_collection),
         },
-    )
+    }
+    if training_plan["schema"] == 2:
+        profile = training_plan["task_profile"]
+        manifest = eval_inputs.training_manifest(profile)
+        write_private(root / "tasks/training-plan.json", manifest)
+        artifacts = {f"/previous-job/tasks/{name}": value for name, value in manifest["files"].items()}
+        artifacts["/previous-job/tasks/training-plan.json"] = _digest(root / "tasks/training-plan.json")
+        artifacts["/previous-source/competition/rlvr/training_tasks.py"] = manifest["generator_sha256"]
+        collection_plan["artifacts"] = artifacts.copy()
+        collection_plan["config"].update(
+            schema=2, task_profile=profile, cache_dir="/previous-cache", tasks_directory="/previous-job/tasks"
+        )
+        for relative in (
+            "competition/rlvr/training_plan_scaffolded.json",
+            "competition/rlvr/eval_plan.json",
+            training_plan["predecessor"]["plan"],
+            training_plan["predecessor"]["evidence"],
+            training_plan["recipe"],
+        ):
+            artifacts[f"/previous-source/{relative}"] = _digest(eval_pipeline.ROOT / relative)
+        write_private(
+            root / "protocol.json",
+            {
+                "schema": 2,
+                "task_profile": profile,
+                "task_manifest_sha256": _digest(root / "tasks/training-plan.json"),
+                "config": {
+                    "schema": 1,
+                    "plan": "/previous-source/competition/rlvr/training_plan_scaffolded.json",
+                    "cache_dir": "/previous-cache",
+                    "output_directory": "/previous-job",
+                    "launch_record": "/launch.json",
+                },
+                "plan": training_plan,
+                "launch": {
+                    "reservation_id": "b" * 32,
+                    "source_revision": "f" * 40,
+                    "repo": "codecodes123/halo-rlvr-private",
+                },
+                "maximum_cost_micro_usd": 19_999_920,
+                "artifacts": artifacts,
+            },
+        )
+    write_private(collection / "plan.json", collection_plan)
     entries, sources = [], []
     for group_index, group in enumerate(training_plan["groups"]):
         group_sources = []
@@ -61,9 +102,12 @@ def input_record(tmp_path, plans):
                     "input_seed": group["input_seed"],
                     "path": str(relative),
                     "has_first_action": True,
+                    "reward": 0.4,
                     "files": {str(relative): episode_hash, str(relative.with_name("action-000.json")): action_hash},
                 }
             )
+            if training_plan["schema"] == 2:
+                write_private(collection / relative.parent.parent / "binding.json", entries[-1])
             group_sources.append(
                 {
                     "path": str(original_collection / relative),
@@ -172,6 +216,8 @@ def input_record(tmp_path, plans):
     }
     files = [f"training/{name}" for name in eval_inputs.REQUIRED_FILES]
     files += [f"collection/{name}" for name in eval_inputs.COLLECTION_FILES]
+    if training_plan["schema"] == 2:
+        files += list(eval_inputs.SCAFFOLDED_FILES)
     for relative in files:
         path = root / relative
         record["files"].append(
@@ -189,7 +235,7 @@ def input_record(tmp_path, plans):
 
 def mutate_input(record_path, relative, edit):
     record = json.loads(record_path.read_text())
-    if not relative.startswith(("training/", "collection/")):
+    if not relative.startswith(("training/", "collection/")) and relative not in eval_inputs.SCAFFOLDED_FILES:
         relative = "training/" + relative
     path = Path(record["input_root"]) / relative
     value = json.loads(path.read_text())
@@ -409,10 +455,10 @@ def configured(tmp_path, monkeypatch, plans, input_record):
             "repo": "codecodes123/halo-rlvr-private",
         },
     )
-    _write(tmp_path / "plan.json", plans[0])
+    (tmp_path / "plan.json").write_bytes((eval_pipeline.ROOT / "competition/rlvr/eval_plan.json").read_bytes())
     monkeypatch.setattr(eval_pipeline.time, "time", lambda: 1000)
     monkeypatch.setattr(eval_pipeline.isolation, "ENDPOINT_READY", True)
-    return {
+    config = {
         "schema": 1,
         "plan": str(tmp_path / "plan.json"),
         "input_record": str(job / "inputs.json"),
@@ -422,6 +468,9 @@ def configured(tmp_path, monkeypatch, plans, input_record):
         "runtime_directory": str(tmp_path / "runtime"),
         "public_python_target": str(tmp_path / "public-opencv"),
     }
+    if plans[1]["schema"] == 2:
+        config["training_selection"] = str(eval_pipeline.ROOT / "competition/rlvr/eval_training_selection.json")
+    return config
 
 
 def fake_phases(calls, fail_at=None):
@@ -453,6 +502,7 @@ def fake_phases(calls, fail_at=None):
     return run
 
 
+@pytest.mark.parametrize("plans", ["original", "scaffolded"], indirect=True)
 def test_pipeline_freezes_inputs_before_reference_preflight_and_native_pairs(monkeypatch, configured):
     calls = []
     original = copy.deepcopy(configured)
@@ -495,6 +545,155 @@ def test_smoke_only_reference_evidence_cannot_start_model_evaluation(tmp_path):
     )
     with pytest.raises(ValueError, match="complete trusted reference"):
         eval_pipeline.verify_preflight(tmp_path)
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+def test_successor_sidecar_preserves_original_evaluation_and_stopped_predecessor(plans):
+    directory = eval_pipeline.ROOT / "competition/rlvr"
+    selection = json.loads((directory / "eval_training_selection.json").read_text())
+    training, cost = eval_pipeline.validate_plan(plans[0], selection)
+    assert training == plans[1] and cost == 24_999_900
+    assert selection["evaluation_plan_sha256"] == "38ba60abdb9f4d5adf1b8b7b3977e14355fbddf050dc7d99f11c9208e2cda1fc"
+    assert selection["predecessor_training_plan_sha256"] == plans[0]["training_plan_sha256"]
+    evidence = json.loads((eval_pipeline.ROOT / training["predecessor"]["evidence"]).read_text())
+    assert evidence["run_status"] == "incomplete_stopped_by_user"
+    assert sum(name.endswith("/binding.json") for name in evidence["sha256"]) == 8
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("mutation", ["evaluation-seed", "sidecar-plan", "sidecar-checkpoint", "sidecar-eval"])
+def test_successor_selection_cannot_retune_evaluation_or_checkpoint(plans, mutation):
+    selection = json.loads((eval_pipeline.ROOT / "competition/rlvr/eval_training_selection.json").read_text())
+    if mutation == "evaluation-seed":
+        plans[0]["seeds"][0] += 1
+    else:
+        field = {
+            "sidecar-plan": "training_plan_sha256",
+            "sidecar-checkpoint": "checkpoint",
+            "sidecar-eval": "evaluation_plan_sha256",
+        }[mutation]
+        selection[field] = "changed"
+    with pytest.raises(ValueError):
+        eval_pipeline.validate_plan(plans[0], selection)
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+def test_scaffolded_inputs_require_all_29_bound_files(input_record, plans):
+    record = json.loads(input_record.read_text())
+    assert len(record["files"]) == 29
+    result = eval_inputs.verify_training_inputs(input_record, plans[1])
+    root = Path(record["input_root"])
+    assert result["task_profile"] == "scaffolded-v1"
+    assert result["pipeline_protocol_sha256"] == _digest(root / "protocol.json")
+    assert result["task_manifest_sha256"] == _digest(root / "tasks/training-plan.json")
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("relative", eval_inputs.SCAFFOLDED_FILES)
+def test_successor_provenance_cannot_omit_any_protocol_manifest_or_binding(input_record, plans, relative):
+    record = json.loads(input_record.read_text())
+    record["files"] = [row for row in record["files"] if row["destination"] != relative]
+    write_private(input_record, record)
+    with pytest.raises(ValueError, match="complete fixed-checkpoint"):
+        eval_inputs.verify_training_inputs(input_record, plans[1])
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize(
+    "mutation",
+    [
+        "protocol-plan",
+        "protocol-profile",
+        "manifest",
+        "generator",
+        "pipeline-artifact",
+        "collection-artifact",
+        "recipe",
+        "binding",
+        "collection-profile",
+        "pipeline-root",
+        "reservation",
+    ],
+)
+def test_successor_source_and_bindings_refuse_rebound_input_hashes(input_record, plans, mutation):
+    record = json.loads(input_record.read_text())
+    root = Path(record["input_root"])
+    if mutation == "protocol-plan":
+        mutate_input(input_record, "protocol.json", lambda value: value["plan"]["groups"][0]["seeds"].reverse())
+    elif mutation == "protocol-profile":
+        mutate_input(input_record, "protocol.json", lambda value: value.update(task_profile="original-v1"))
+    elif mutation in ("manifest", "generator"):
+
+        def change_manifest(value):
+            if mutation == "manifest":
+                value["tasks"]["train-affine-int"]["checks"] = 47
+            else:
+                value["generator_sha256"] = "0" * 64
+
+        mutate_input(input_record, "tasks/training-plan.json", change_manifest)
+        digest = _digest(root / "tasks/training-plan.json")
+        for name in ("protocol.json", "collection/plan.json"):
+            mutate_input(
+                input_record,
+                name,
+                lambda value: value["artifacts"].update({"/previous-job/tasks/training-plan.json": digest}),
+            )
+        mutate_input(input_record, "protocol.json", lambda value: value.update(task_manifest_sha256=digest))
+    elif mutation in ("pipeline-artifact", "collection-artifact", "recipe"):
+        name = "collection/plan.json" if mutation == "collection-artifact" else "protocol.json"
+        artifact = (
+            f"/previous-source/{plans[1]['recipe']}"
+            if mutation == "recipe"
+            else "/previous-job/tasks/train-affine-int/starter.py"
+        )
+        mutate_input(input_record, name, lambda value: value["artifacts"].update({artifact: "0" * 64}))
+    elif mutation == "binding":
+        mutate_input(
+            input_record, "collection/group-003/episode-003/binding.json", lambda value: value.update(reward=0.8)
+        )
+    elif mutation == "collection-profile":
+        mutate_input(
+            input_record, "collection/plan.json", lambda value: value["config"].update(task_profile="original-v1")
+        )
+    elif mutation == "pipeline-root":
+        mutate_input(
+            input_record, "protocol.json", lambda value: value["config"].update(output_directory="/different-job")
+        )
+    else:
+        mutate_input(input_record, "protocol.json", lambda value: value["launch"].update(reservation_id="c" * 32))
+    mutate_input(
+        input_record,
+        "collection/evidence.json",
+        lambda value: value.update(plan_sha256=_digest(root / "collection/plan.json")),
+    )
+    mutate_input(
+        input_record,
+        "training/plan.json",
+        lambda value: value["collection"].update(
+            plan_sha256=_digest(root / "collection/plan.json"),
+            evidence_sha256=_digest(root / "collection/evidence.json"),
+        ),
+    )
+    with pytest.raises(ValueError):
+        eval_inputs.verify_training_inputs(input_record, plans[1])
+
+
+@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("mutation", ["implicit-selection", "different-sidecar", "reformatted-eval"])
+def test_successor_runtime_requires_explicit_sidecar_and_byte_identical_eval(configured, mutation, tmp_path):
+    if mutation == "implicit-selection":
+        configured.pop("training_selection")
+    elif mutation == "different-sidecar":
+        alternate = tmp_path / "selection.json"
+        alternate.write_bytes(Path(configured["training_selection"]).read_bytes())
+        configured["training_selection"] = str(alternate)
+    else:
+        path = Path(configured["plan"])
+        path.write_text(json.dumps(json.loads(path.read_text())))
+    calls = []
+    with pytest.raises(ValueError):
+        eval_pipeline.run(configured, phase_runner=fake_phases(calls))
+    assert not calls
 
 
 if __name__ == "__main__":

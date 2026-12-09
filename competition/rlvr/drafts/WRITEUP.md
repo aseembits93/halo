@@ -1,97 +1,67 @@
-# Halo RLVR for CUDA coding agents
+# A stopped Halo RLVR prototype for CUDA coding agents
 
-Private writeup draft for the White Circle Halo Competition, track `ft-hf`.
-Team lead: @aseembits93. We are testing whether graded execution rewards on
-two CUDA training contracts improve a complete coding agent on separate
-original TopK and contour tasks. Model-quality results remain pending.
+Team lead: @aseembits93
 
-## Method
+This project built and validated infrastructure for training a CUDA coding agent with execution rewards and unchanged Halo trainers. Eight of sixteen planned episodes completed, all with reward zero; the ninth was partial when the participant stopped collection. No task-training update, task-trained adapter, or base-versus-trained model evaluation exists. We report the prototype and its unsuccessful partial collection without claiming improved coding ability or a completed `ft-hf` result.
 
-The experiment uses `Qwen/Qwen2.5-Coder-7B-Instruct` at revision
-`c03e6d358207e414f1eca0bb1891e29f1db0e242`. Real mini-swe-agent 2.4.6 collects
-complete episodes under fixed action, token and wall-time budgets. A protected
-verifier checks submitted code and provides the final reward.
+This report describes source `ed801666b719348b5d2e72b86232be6991f0342d`. The linked records preserve the measurements and source hashes.
 
-The [frozen training pilot](../TRAINING_PLAN.md) plans all 16 episodes in four
-groups, three stock Halo offline-GRPO updates and the last `checkpoint-3`.
-Those counts are requirements, not completed-run claims. Each episode's first
-sampled assistant action receives its final reward; later actions receive no
-direct gradient. Halo's trainer, objective implementation and checkpoint
-machinery remain unchanged. The
-[first-action method](../FIRST_ACTION_DESIGN.md) preserves sampled token arrays
-through the stock data path and trains BF16 LoRA on `q_proj` and `v_proj`.
+## Method implemented
 
-All planned episodes belong in the raw corpus. Tied groups remain available
-even though stock Halo drops their zero-advantage rows from optimization.
-Missing evidence or an all-tied corpus stops training. The protocol collects
-no replacements and chooses no checkpoint from evaluation outcomes.
+The policy is `Qwen/Qwen2.5-Coder-7B-Instruct`, pinned to revision `c03e6d358207e414f1eca0bb1891e29f1db0e242`, served in BF16 on one H200. Real mini-swe-agent 2.4.6 controls the episode. The model must issue a bash action that edits the submitted file; producing Python in a chat response does not execute it. Each planned episode has six actions, an 8,192-token prompt cap, a 4,096-token action cap, and a 600-second wall budget.
 
-Training uses integer row sums and binary cross-dilation. Evaluation retains
-the original FP32 TopK and exact OpenCV contour contracts. Their functions,
-outputs and decks differ; both sets still concern CUDA programming, and
-morphology is related to contour processing. The
-[dataset card](DATASET_CARD.md) records full inclusion and release fields.
+Submitted code runs under a leased UID with per-UID filesystem ACL restrictions and seccomp. This is the [portable boundary](../CONFINEMENT.md) validated on HF Jobs. The trusted supervisor retains hidden input generators, references and reward computation. CUDA IPC supplies input tensors; a bounded transport returns metadata and raw tensor bytes for the supervisor to assess. Capture hashes bind the graded file to the episode. Infrastructure failures abort corpus preparation. A candidate execution deadline produces zero only after verified process cleanup and a trusted CUDA health check. The [execution notes](../EXECUTION_LIMITS.md) describe the remaining IPC bookkeeping constraint.
 
-## Evaluation and current evidence
+The separate training contracts are exact int32-to-int64 row sums and binary cross-dilation. Each has three equally weighted families, 24 cases and two seeded checks per case. Eligible reward is `0.8 × mean(family correctness)`, with no speed bonus. Policy violations receive zero. The original TopK and contour tasks were reserved for evaluation; their full 196- and 1,156-check protocols, respectively, retain original timing and graded-reward rules. Training and evaluation share the CUDA domain, and morphology is related to contour processing; different contracts alone do not prove broad generalization.
 
-The [paired plan](../EVAL_PLAN.md) uses native Harbor 0.27.0 for 12 complete
-trials: base and selected adapter, both original tasks, three seeds each. Both
-models receive the same instructions, generation settings, hardware and episode
-budgets. Protected grading preserves the full original correctness decks and
-timing protocol. Both complete trusted-reference decks must pass before model
-evaluation; infrastructure failures prevent an aggregate result.
+The planned learning method assigns each complete episode's final reward to only its first sampled assistant action. Observations and later actions stay in the trajectory but receive no direct loss. The converter checks raw sampled token IDs against Halo's actual rendering, tokenization and dataset-loading path, including EOS boundaries. A mismatch stops preparation; the sampled actions remain in the evidence.
 
-| Model-quality result | Base | Trained | Paired difference |
-| --- | --- | --- | --- |
-| TopK family-balanced score | Pending | Pending | Pending |
-| Contour family-balanced score | Pending | Pending | Pending |
-| Mean across both tasks | Pending | Pending | Pending |
+Training uses stock Halo offline GRPO with BF16 rank-8 q/v LoRA, base-policy KL, and full-corpus gradient accumulation. Four fixed groups of four episodes would support at most three optimizer updates; the plan selects final checkpoint 3 before evaluation. Tied groups are retained in raw evidence and removed from optimization by stock preprocessing. The earlier T4 custom PPO-style trainer was not copied into Halo. See [the method](../FIRST_ACTION_DESIGN.md) and [frozen plan](../training_plan.json).
 
-Uncertainty, per-seed records, runtime and immutable report hashes are pending.
-The [validation record](../VALIDATION.md) establishes stock Halo
-training/resume/reload, confined CUDA execution, verifier fixtures, mini-swe and
-native Harbor integration. Its accepted H200 stack run passed 561 competition
-CPU tests. HF reported a provider timeout while the uploaded completion record
-reported script exit zero; both records are preserved. These checks do not
-measure task improvement.
+## What was measured
 
-The method assigns delayed rewards to the first action and has at most four
-nondegenerate training groups. Later stochastic actions add reward noise.
-Original T4 results and its custom PPO-style trainer are outside the Halo result.
+| Evidence | Observed result | Scope |
+| --- | --- | --- |
+| Synthetic stock-Halo training | Nonzero gradients; resumed and uninterrupted step-3 adapters matched exactly; 112 adapter tensors changed on the resumed step; production reload changed logits | Validates training, resume and export mechanics using synthetic data, not task learning |
+| Two real generation samples | Stock prompt and completion arrays matched sampled arrays exactly, with zero mismatches | A tokenizer-interface diagnostic; neither sample was executed or rewarded |
+| H200 integration | 561 competition CPU tests, 21 real mini boundary tests and 16 native Harbor tests passed; confined CUDA/IPC, privacy and deadline recovery checks passed | Framework and boundary validation, not a Harbor model comparison |
+| Training verifier fixtures | Six authored correct/wrong/mutating variants each assessed all 48 checks; correct variants scored 0.8; mutations scored zero | Trusted validation fixtures were excluded from model prompts and training data |
+| Task pilot | Four row-sum and four dilation episodes completed; all eight rewards were zero | Incomplete collection, not a full-corpus result |
+
+Primary records are the [synthetic trainer report](../artifacts/stock-training-validation/stock-training-smoke/validation.json), [token diagnostic](../artifacts/bind-validation/policy-probe/report.json), [validation account](../VALIDATION.md), and [partial pilot inventory](../artifacts/training-pilot-1/source.json). The inventory records source revisions, immutable artifact revisions and file hashes.
+
+The accepted stack-validation job has a reporting discrepancy: HF recorded `ERROR / Job timeout`, while its uploaded completion record reports script exit zero. Successful individual phase reports and both terminal records are preserved. Reference smoke checks passed; the full original reference decks and timing preflight required for evaluation were not completed as a model-evaluation run.
+
+In the task pilot, six completed episodes left the starter unchanged, one depended on external CUDA files despite the single-file contract, and one produced invalid Python. All eight were ineligible before CUDA correctness cases were assessed. The trajectories include prose or Python-only responses that did not make the required shell edits. These remain recorded candidate failures. They do not isolate whether the model could solve the underlying algorithms with different scaffolding or instructions.
+
+The participant requested a stop; HF confirmed `CANCELED`. The partial ninth episode and remaining planned outcomes are unmeasured, not zero. There is no complete-corpus token audit, no result that all sixteen episodes tied, and no basis for reporting the eight observed zeros as a held-out base-model score.
+
+## Evaluation and reproduction limits
+
+The unchanged paired protocol specifies both original tasks, three paired seeds, identical prompts and budgets for base and adapter, and alternating arm order. It was not run. Neither a trained-model score nor an improvement estimate is available.
+
+The implemented single-model command is:
+
+```bash
+python -m competition.rlvr.score_model --config /absolute/score.json
+```
+
+It requires an offline pinned model cache and already provisioned mini-swe, Harbor and reference runtimes. It installs nothing, requests no credentials and does not require HF Jobs. It stages canonical tasks, requires complete reference preflight, and writes a summary only after all six model trials finish. Its in-image startup tests passed; a complete model-scoring invocation was not measured. [Scoring documentation](../SCORING_REPRODUCTION.md) describes the requirements.
+
+End-to-end scoring from a fresh public image remains unvalidated. The [post-training guidance](https://whitecircle.notion.site/426c3dbe9790812fb3bdc4af48a98549#426c3dbe979081cf9bd9f9d50eece257) says: "A patched image is OK if the patch can be applied without a restart or rebuild, and you leave clear instructions." The repository's general [rerun instructions](../../../AGENTS.md#the-reproduce-command) also say the command "installs nothing." A complete provisioning and scoring procedure under those instructions has not been demonstrated. The missing evidence is fresh-image execution; dependency provisioning is not categorically prohibited by the quoted post-training guidance. A task-trained checkpoint and complete training dataset are also absent.
 
 ## Platforms used
 
-Hugging Face Jobs account `codecodes123` runs validation, collection and stock
-Halo training on one H200 at a time, using
-`public.ecr.aws/whitecircle/halo:hopper-1.3.0`. Hugging Face private dataset
-storage holds staged source and artifacts. GitHub holds the private competition
-copy; Codex with GPT-6 assists implementation. Halo supplies training, and
-mini-swe-agent and Harbor supply the agent and evaluation frameworks. No
-partner best-use track is selected.
+Hugging Face Jobs account `codecodes123` ran twelve validation and collection jobs, with one H200 at a time, using `public.ecr.aws/whitecircle/halo:hopper-1.3.0`. HF dataset storage held source snapshots and artifacts; GitHub held the private competition checkout. Codex with GPT-6 assisted implementation. No partner best-use track was selected.
 
-The shared authorization is USD 75 total, with USD 70 for compute and USD 5
-reserved. The frozen training job reserves at most USD 19.999920 and the paired
-evaluation at most USD 24.999900 at the recorded rate. These are reservation
-limits, not bills. Completed GPU hours, diagnostic costs, storage costs and
-final billed spend remain pending reconciliation.
+The recorded GPU-cost upper bound is USD 7.833302 across those twelve terminal jobs; invoiced spend and other charges are not reconciled. The authorization was USD 75 total, including a USD 5 reserve. The ledger records no active jobs.
 
-## Reproduction and third-party materials
+## Reused materials and release gaps
 
-Private execution uses the [training](../TRAINING_PLAN.md) and
-[evaluation](../EVAL_PLAN.md) commands. The
-[standalone scoring entry point](../SCORING_REPRODUCTION.md) installs nothing
-but requires existing dependency targets and an offline model cache. Fresh-image
-provisioning, final manifest commands and eligibility remain unresolved; the
-rules do not expressly forbid dependency bundling, and prior provisioning is
-not claimed to satisfy them.
+The [provenance inventory](../provenance.json) records Halo at `d18283633f241412d888c2d9a3c3858698be38bd`, the Qwen revision above, mini-swe-agent 2.4.6, Harbor 0.27.0, FlashInfer 0.7.6 and OpenCV 4.12.0.88. The [reference runtime record](../artifacts/stack-validation-3/reference-runtime.json) separately pins OpenCV headless 4.12.0.88 and NumPy 2.2.6 in isolated targets. The verifier, reward protocol, task instructions and starters were adapted from `aseembits93/final-diffuselabs` at `d10fbfc1f0aa69b39f095973ac82700f1852cf74`; [the source manifest](../grader_sources.json) records original hashes and adaptations. Existing T4/Jetson experiments and their results are not Halo results.
 
-The [provenance inventory](../provenance.json) credits Halo, Qwen,
-mini-swe-agent, Harbor, FlashInfer, OpenCV and the pinned T4 verifier/task source.
-The T4 checkout has no repository licence at the reused revision. Final
-attribution and licences require participant confirmation before release.
+The reused experiment checkout has no repository license at that revision. The participant confirmed publication rights for those exact sources and the complete attribution list on December 9. The incomplete archive remains a partial collection; the synthetic validation adapter is not a CUDA-task-trained model.
 
-Adapter and corpus repository IDs, immutable revisions, final file hashes,
-resolved recipe, public source branch and writeup URL are pending verified
-artifacts and publication authorization. Full data, including failures, and
-every planned paired result must remain available. The study and final
-submission are incomplete.
+## Resumed study
+
+On December 9 the participant authorized training and evaluation within the original total budget and requested public submission. The [new study](../SCAFFOLDED_STUDY.md) supplies extension-build and binding code for smaller affine-transform and row-total kernels. It retains the stock Halo recipe, shared system prompt and episode budgets. The original held-out evaluation plan remains byte-identical. This separate study has no measured outcomes yet; the partial pilot remains preserved and does not establish `ft-hf` eligibility.

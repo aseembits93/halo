@@ -22,7 +22,7 @@ from competition.rlvr.mini_agent import EpisodeBudget
 from competition.rlvr.model_cache import pinned_snapshot
 from competition.rlvr.policy_config import InferenceSettings, clean_environment
 from competition.rlvr.termination import cleanup_on_termination
-from competition.rlvr.training_tasks import SEED_OFFSETS, SOURCE_ROOT, TASKS, cases, stage_training_tasks
+from competition.rlvr.training_tasks import SEED_OFFSETS, SOURCE_ROOT, cases, stage_training_tasks, task_set
 from competition.rlvr.verifier_sources.bench_common import isolation
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -32,16 +32,58 @@ class UnverifiedPhaseCleanup(RuntimeError):
     """Forced supervisor termination leaves candidate isolation unverified; stop the whole job."""
 
 
+def verify_predecessor(plan):
+    """Bind the successor to the unchanged original plan and immutable participant-stopped archive."""
+    previous = plan["predecessor"]
+    required = {"plan", "plan_sha256", "evidence", "evidence_sha256", "source_revision", "artifact_revision"}
+    if (
+        not isinstance(previous, dict)
+        or set(previous) != required
+        or previous["plan"] != "competition/rlvr/training_plan.json"
+        or previous["evidence"] != "competition/rlvr/artifacts/training-pilot-1/source.json"
+    ):
+        raise ValueError("The scaffolded predecessor must name the original plan and stopped-pilot evidence")
+    artifacts = {}
+    for name in ("plan", "evidence"):
+        path = ROOT / previous[name]
+        if path.is_symlink() or _digest(path) != previous[f"{name}_sha256"]:
+            raise ValueError("The scaffolded predecessor bytes differ from their recorded digest")
+        artifacts[str(path)] = previous[f"{name}_sha256"]
+    original = json.loads(_read_regular(ROOT / previous["plan"], 65536))
+    evidence = json.loads(_read_regular(ROOT / previous["evidence"], 4 * 1024**2))
+    if (
+        evidence.get("run_status") != "incomplete_stopped_by_user"
+        or evidence.get("terminal_stage") != "CANCELED"
+        or evidence.get("planned_episodes") != 16
+        or evidence.get("final_completion_present") is not False
+        or evidence.get("source_revision") != previous["source_revision"]
+        or evidence.get("revision") != previous["artifact_revision"]
+        or any(plan[key] != original[key] for key in ("budget", "recipe", "recipe_sha256", "limits", "method"))
+    ):
+        raise ValueError("The new study must preserve its stopped predecessor, recipe and resource protocol")
+    path = Path(__file__).with_name("eval_plan.json")
+    evaluation = json.loads(_read_regular(path, 65536))
+    if evaluation["training_plan_sha256"] != previous["plan_sha256"]:
+        raise ValueError("Original evaluation no longer binds the predecessor training plan")
+    artifacts[str(path)] = _digest(path)
+    return artifacts
+
+
 def validate_plan(plan):
     """Require the fixed 16-episode pilot and bounded budget; do not normalize its values."""
-    if set(plan) != {"schema", "method", "recipe", "recipe_sha256", "budget", "groups", "limits"}:
+    required = {"schema", "method", "recipe", "recipe_sha256", "budget", "groups", "limits"}
+    if isinstance(plan, dict) and plan.get("schema") == 2:
+        required.update(("task_profile", "predecessor"))
+    if not isinstance(plan, dict) or set(plan) != required:
         raise ValueError("Expected the complete frozen training plan")
     if (
         type(plan["schema"]) is not int
-        or plan["schema"] != 1
+        or plan["schema"] not in (1, 2)
         or plan["method"] != "first-action-only-stock-offline-grpo"
+        or (plan["schema"] == 2 and plan["task_profile"] != "scaffolded-v1")
     ):
         raise ValueError("Only the predeclared first-action stock Halo method is supported")
+    tasks = task_set(plan.get("task_profile", "original-v1"))
     budget = EpisodeBudget(**plan["budget"])
     if asdict(budget) != plan["budget"] or (budget.actions, budget.prompt_tokens, budget.action_tokens) != (
         6,
@@ -52,7 +94,7 @@ def validate_plan(plan):
     if budget.wall_seconds != 600:
         raise ValueError("The fixed pilot uses a 600-second episode wall budget")
     groups = plan["groups"]
-    if len(groups) != 4 or Counter(group["task_id"] for group in groups) != Counter(dict.fromkeys(TASKS, 2)):
+    if len(groups) != 4 or Counter(group["task_id"] for group in groups) != Counter(dict.fromkeys(tasks, 2)):
         raise ValueError("The pilot requires exactly two complete groups for each separate training task")
     action_seeds, input_seeds = set(), set()
     for group in groups:
@@ -73,6 +115,11 @@ def validate_plan(plan):
         if input_seeds.intersection(deck_seeds):
             raise ValueError("Different reward groups must have disjoint hidden input-seed decks")
         input_seeds.update(deck_seeds)
+    if plan["schema"] == 2:
+        if [group["task_id"] for group in groups] != list(tasks) * 2:
+            raise ValueError("The scaffolded plan must alternate the two contracts in its four fixed groups")
+        verify_predecessor(plan)
+        collection.validate_scaffolded_seeds(groups, plan["budget"])
     limits = plan["limits"]
     expected = {
         "prepare_seconds",
@@ -177,9 +224,16 @@ def launch_phase(command, output, phase, environment, timeout, cleanup_seconds):
 
 
 def prepare(config):
+    required = {"cache_dir", "tasks_directory"}
+    if "task_profile" in config:
+        required.add("task_profile")
+        if config["task_profile"] != "scaffolded-v1":
+            raise ValueError("Only the named scaffolded profile may extend original task preparation")
+    if set(config) != required:
+        raise ValueError("Task preparation requires cache and task paths plus an optional scaffolded profile")
     cache = Path(config["cache_dir"])
     cache.mkdir(parents=True, mode=0o700, exist_ok=True)
-    manifest = stage_training_tasks(Path(config["tasks_directory"]))
+    manifest = stage_training_tasks(Path(config["tasks_directory"]), profile=config.get("task_profile", "original-v1"))
     snapshot = pinned_snapshot(cache, local_files_only=False)
     return {"schema": 1, "status": "complete", "task_fingerprint": manifest["fingerprint"], "snapshot": snapshot}
 
@@ -203,6 +257,7 @@ def run(config, *, phase_runner=launch_phase):
         raise ValueError("Model cache and pipeline output must occupy separate directories")
     plan = json.loads(_read_regular(paths["plan"], 65536))
     cost = validate_plan(plan)
+    profile = plan.get("task_profile", "original-v1")
     launch = verify_launch(paths["launch_record"])
     output.mkdir(mode=0o700)
     phase = "preflight"
@@ -216,21 +271,26 @@ def run(config, *, phase_runner=launch_phase):
             str(paths["plan"]): _digest(paths["plan"]),
             str(ROOT / plan["recipe"]): plan["recipe_sha256"],
         }
-        for task_id in TASKS:
-            for path in (SOURCE_ROOT / task_id).iterdir():
+        if plan["schema"] == 2:
+            artifacts.update(verify_predecessor(plan))
+        for task_id in task_set(profile):
+            for path in sorted((SOURCE_ROOT / task_id).rglob("*")):
+                if path.is_symlink():
+                    raise ValueError("Canonical task sources cannot contain symlinks")
                 if path.is_file():
                     artifacts[str(path)] = _digest(path)
-        _write(
-            output / "protocol.json",
-            {
-                "schema": 1,
-                "config": config,
-                "plan": plan,
-                "launch": launch,
-                "maximum_cost_micro_usd": cost,
-                "artifacts": artifacts,
-            },
-        )
+        protocol = {
+            "schema": plan["schema"],
+            "config": config,
+            "plan": plan,
+            "launch": launch,
+            "maximum_cost_micro_usd": cost,
+            "artifacts": artifacts,
+        }
+        if plan["schema"] == 2:
+            protocol["task_profile"] = profile
+        declaration = output / ("declaration.json" if plan["schema"] == 2 else "protocol.json")
+        _write(declaration, protocol)
         recipe = output / "predeclared.yaml"
         recipe.write_bytes((ROOT / plan["recipe"]).read_bytes())
         configurations = {
@@ -252,6 +312,9 @@ def run(config, *, phase_runner=launch_phase):
                 "timeout_seconds": plan["limits"]["training_seconds"],
             },
         }
+        if plan["schema"] == 2:
+            configurations["prepare"]["task_profile"] = profile
+            configurations["collection"].update(schema=2, task_profile=profile)
         for name, value in configurations.items():
             path = output / f"{name}-config.json"
             _write(path, value)
@@ -290,6 +353,12 @@ def run(config, *, phase_runner=launch_phase):
                 phase_timeout(launch["cancel_at_unix"], plan["limits"], phase),
                 plan["limits"]["cleanup_grace_seconds"],
             )
+            if phase == "prepare" and plan["schema"] == 2:
+                artifacts.update(collection._task_artifacts(output / "tasks", profile))
+                artifacts[str(declaration)] = _digest(declaration)
+                protocol["task_manifest_sha256"] = _digest(output / "tasks/training-plan.json")
+                _write(output / "protocol.json", protocol)
+                artifacts[str(output / "protocol.json")] = _digest(output / "protocol.json")
             if phase == "collection":
                 _, observed = train_corpus.validate_collection(output / "collection")
                 if observed["config"] != configurations["collection"]:

@@ -122,5 +122,57 @@ def test_probe_precedes_mini_install_and_pipeline_exec(bootstrap, monkeypatch, f
     ]
 
 
+@pytest.mark.parametrize("mode", ["training-scaffolded", "eval-scaffolded"])
+def test_scaffolded_entry_points_select_new_study_without_changing_original_defaults(bootstrap, mode):
+    output, home = bootstrap
+    path, config = job_config.prepare_config(mode)
+    assert path == output / f"{mode}-config.json"
+    assert config["schema"] == 1 and config["cache_dir"] == str(home / "hub")
+    assert config["launch_record"] == str(output / "launch.json")
+    if mode == "training-scaffolded":
+        assert config["plan"] == str(job_config.ROOT / "competition/rlvr/training_plan_scaffolded.json")
+        assert config["output_directory"] == str(output / "scaffolded-pilot")
+        assert "training_selection" not in config
+    else:
+        assert config["plan"] == str(job_config.ROOT / "competition/rlvr/eval_plan.json")
+        assert config["training_selection"] == str(job_config.ROOT / "competition/rlvr/eval_training_selection.json")
+        assert config["output_directory"] == str(output / "eval-scaffolded")
+        assert config["input_record"] == str(output / "inputs.json")
+    assert json.loads(path.read_text()) == config
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert job_config.prepare_config(mode, path) == (path, config)
+    legacy_mode = mode.split("-", 1)[0]
+    _, original = job_config.prepare_config(legacy_mode)
+    assert original["plan"] == str(job_config.ROOT / "competition/rlvr" / f"{legacy_mode}_plan.json")
+    assert original["output_directory"] == str(output / f"{legacy_mode}-pilot")
+    assert "training_selection" not in original
+
+
+@pytest.mark.parametrize("mode", ["training-scaffolded", "eval-scaffolded"])
+def test_scaffolded_wrapper_rejects_an_explicit_original_study_configuration(bootstrap, mode):
+    original_mode = mode.split("-", 1)[0]
+    path, _ = job_config.prepare_config(original_mode)
+    with pytest.raises(ValueError, match="scaffolded|Scaffolded"):
+        job_config.prepare_config(mode, path)
+
+
+@pytest.mark.parametrize("mode", ["training-scaffolded", "eval-scaffolded"])
+def test_scaffolded_modes_reuse_the_existing_pipeline_modules(bootstrap, monkeypatch, mode):
+    output, _ = bootstrap
+    events = []
+    monkeypatch.setattr(job_config.subprocess, "run", lambda command, **kwargs: events.append(command))
+    monkeypatch.setattr(job_config.os, "chdir", lambda path: None)
+    monkeypatch.setattr(job_config.os, "execv", lambda executable, command: events.append(command))
+    job_config.run(mode)
+    assert events[-1] == [
+        job_config.sys.executable,
+        "-m",
+        f"competition.rlvr.{mode.split('-', 1)[0]}_pipeline",
+        "--config",
+        str(output / f"{mode}-config.json"),
+    ]
+    assert events[0][2] == "competition.rlvr.runtime_probe"
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

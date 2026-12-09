@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "evaluation_plan_sha256": "38ba60abdb9f4d5adf1b8b7b3977e14355fbddf050dc7d99f11c9208e2cda1fc",
+  "predecessor_training_plan_sha256": "b025d173274de96ed1d6bf56f488c156fa4caeecb4507a4a5eb587a4919d7bb7",
+  "training_plan": "training_plan_scaffolded.json",
+  "training_plan_sha256": "8b41a0e6e996ab01e6acfee07428ffc03b6cd5e70b647003b4d68cae4b5bb9ad",
+  "task_profile": "scaffolded-v1",
+  "checkpoint": "checkpoint-3"
+}

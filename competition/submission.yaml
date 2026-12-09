@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Halo RLVR for CUDA coding agents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "In-progress Halo post-training of Qwen2.5-Coder with real mini-swe-agent and graded CUDA rewards. Stock offline GRPO trains each episode's first action; Halo trainer code is unchanged. Synthetic training/resume/reload, confined execution, complete training-grader fixtures and reference smoke checks passed on H200. Task fine-tuning and paired Harbor model evaluation remain unmeasured."
+description: "A CUDA coding-agent study using real mini-swe-agent, protected graded rewards and unchanged stock Halo offline GRPO. A new scaffolded integer-kernel study is declared after the participant stopped the original pilot at eight of sixteen completed episodes, all reward zero. The original held-out Harbor evaluation remains unchanged. Synthetic training/resume/reload passed; no task-trained model or comparative evaluation result is available yet."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,7 +57,7 @@ run:
   command: ""       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H200"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -107,8 +107,8 @@ finetune:
   recipe: ""            # path of the Halo config you trained with
   command: ""           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  dataset_code: "competition/rlvr/collection.py"      # path of the code that generated it
+  generated_with: ["HuggingFace Jobs: Qwen/Qwen2.5-Coder-7B-Instruct"]    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -149,7 +149,7 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["White Circle Halo: https://github.com/whitecircle/halo", "Qwen2.5-Coder: https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct", "mini-swe-agent: https://github.com/SWE-agent/mini-swe-agent", "Harbor: https://pypi.org/project/harbor/0.27.0/", "FlashInfer: https://github.com/flashinfer-ai/flashinfer", "OpenCV: https://github.com/opencv/opencv", "Aseem Saxena's prior T4 experiment, commit d10fbfc1f0aa69b39f095973ac82700f1852cf74; reused source inventory in competition/rlvr/grader_sources.json"]
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
@@ -157,8 +157,8 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2", "competition/rlvr/artifacts/training-attempt-1", "competition/rlvr/artifacts/stock-training-validation", "competition/rlvr/artifacts/boundary-validation", "competition/rlvr/artifacts/bind-validation", "competition/rlvr/artifacts/portable-validation", "competition/rlvr/artifacts/stack-validation", "competition/rlvr/artifacts/stack-validation-2", "competition/rlvr/artifacts/stack-validation-3", "competition/rlvr/artifacts/training-pilot-1"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Synthetic stock Halo training passed exact resume and adapter reload; both sampled actions matched stock Halo token arrays exactly. Job11 passed 561 competition tests, corrected conventions, confined CUDA/IPC/privacy/cleanup, 21 mini-sandbox and 16 native Harbor tests, deadline recovery, all six complete training-grader fixtures and reference smoke checks. HF reports ERROR/Job timeout; uploaded completion reports script exit 0. Both records are preserved. The participant stopped job 6b178842d4e4160c762048f2 after 8 of 16 episodes completed, all reward 0; HF reports CANCELED and no active jobs. No task-training updates ran. Twelve jobs have a conservative USD 7.833302 cost upper bound; billed spend remains pending. The USD 75 limit retains USD 5 reserve. Work is paused at the participant's request; original tasks remain eval-only. Attribution confirmation is pending."
-limitations: "The user-stopped task pilot has an incomplete corpus; remaining episodes are unmeasured, not zero outcomes. No task fine-tuning or Harbor model comparison is measured. Full original reference decks remain mandatory before evaluation episodes. Initial-action offline GRPO differs from the T4 custom PPO-style update. The standalone scorer requires pre-provisioned dependencies; its 58 scorer/endpoint startup tests passed, while fresh-image reproduction eligibility remains pending. Final publication remains unauthorized."
+notes: "Synthetic stock Halo training passed exact resume and adapter reload; both sampled actions matched stock Halo token arrays exactly. Job11 passed 561 competition tests, corrected conventions, confined CUDA/IPC/privacy/cleanup, 21 mini-sandbox and 16 native Harbor tests, deadline recovery, all six complete training-grader fixtures and reference smoke checks. HF reports ERROR/Job timeout; uploaded completion reports script exit 0. Both records are preserved. The participant stopped job 6b178842d4e4160c762048f2 after 8 of 16 episodes completed, all reward 0; HF reports CANCELED and no active jobs. No task-training updates ran. Twelve jobs have a conservative USD 7.833302 cost upper bound; billed spend remains pending. The USD 75 limit retains USD 5 reserve. Public-release preparation was requested on 2026-12-09; training and evaluation were reauthorized within the original USD 75 total; original tasks remain eval-only. Publication rights and attribution were confirmed by the participant on 2026-12-09."
+limitations: "The user-stopped task pilot has an incomplete corpus; remaining episodes are unmeasured, not zero outcomes. No task fine-tuning or Harbor model comparison is measured. Full original reference decks remain mandatory before evaluation episodes. Initial-action offline GRPO differs from the T4 custom PPO-style update. The standalone scorer requires pre-provisioned dependencies; its 58 scorer/endpoint startup tests passed, while fresh-image reproduction eligibility remains pending. Public release was requested on 2026-12-09; source rights are confirmed and required post-training deliverables remain unfinished."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

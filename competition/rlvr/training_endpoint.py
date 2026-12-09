@@ -13,7 +13,7 @@ from bench_common.policy import SubmissionPolicyError, submission_guard
 from bench_common.tensors import tensor_from_description
 from bench_common.wire import receive, send
 
-ENTRYPOINTS = frozenset({"row_sum", "cross_dilate"})
+ENTRYPOINTS = frozenset({"row_sum", "cross_dilate", "affine_transform", "row_total"})
 MAX_OUTPUT_BYTES = 4 * 1024**2
 
 

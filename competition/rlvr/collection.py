@@ -26,7 +26,15 @@ from competition.rlvr.policy_config import (
 )
 from competition.rlvr.termination import cleanup_on_termination
 from competition.rlvr.training_grading import grade_training_submission
-from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, score_report
+from competition.rlvr.training_tasks import (
+    SEED_OFFSETS,
+    SOURCE_ROOT,
+    VERSION,
+    cases,
+    score_report,
+    task_set,
+    training_manifest,
+)
 from competition.rlvr.verifier_sources.bench_common import isolation
 
 WORKSPACE = Path("/tmp/halo-agent-workspace")
@@ -58,15 +66,56 @@ def _write(path, value):
     os.replace(temporary, path)
 
 
+def validate_scaffolded_seeds(groups, budget):
+    """Reject reused action ranges or hidden input decks; preserve the original episode budget."""
+    source = Path(__file__).resolve().parent
+    original = json.loads(_read_regular(source / "training_plan.json", 65536))
+    evaluation = json.loads(_read_regular(source / "eval_plan.json", 65536))
+    if budget != original["budget"] or budget != evaluation["budget"]:
+        raise ValueError("The scaffolded study must preserve the original training and evaluation episode budget")
+    previous_actions = {
+        value
+        for group in original["groups"]
+        for seed in group["seeds"]
+        for value in range(seed, seed + budget["actions"])
+    } | {value for seed in evaluation["seeds"] for value in range(seed, seed + budget["actions"])}
+    previous_inputs = {
+        group["input_seed"] + index + offset
+        for group in original["groups"]
+        for index in range(len(cases(group["task_id"])))
+        for offset in SEED_OFFSETS
+    }
+    action_seeds, input_seeds = set(), set()
+    for group in groups:
+        for seed in group["seeds"]:
+            values = set(range(seed, seed + budget["actions"]))
+            if values.intersection(action_seeds | previous_actions):
+                raise ValueError("Scaffolded action seeds must be disjoint from each other and both frozen studies")
+            action_seeds.update(values)
+        values = {
+            group["input_seed"] + index + offset
+            for index in range(len(cases(group["task_id"])))
+            for offset in SEED_OFFSETS
+        }
+        if values.intersection(input_seeds | previous_inputs):
+            raise ValueError("Scaffolded hidden decks must be disjoint from each other and the original training")
+        input_seeds.update(values)
+
+
 def normalize_config(config):
     required = {"schema", "cache_dir", "tasks_directory", "output_directory", "budget", "groups"}
+    if isinstance(config, dict) and config.get("schema") == 2:
+        required.add("task_profile")
     if (
         not isinstance(config, dict)
         or set(config) != required
         or type(config["schema"]) is not int
-        or config["schema"] != 1
+        or config["schema"] not in (1, 2)
+        or (config["schema"] == 2 and config["task_profile"] != "scaffolded-v1")
     ):
-        raise ValueError("Expected the complete schema-1 collection configuration")
+        raise ValueError("Expected a schema-1 original or schema-2 scaffolded collection configuration")
+    profile = config.get("task_profile", "original-v1")
+    tasks = task_set(profile)
     budget = EpisodeBudget(**config["budget"])
     groups = config["groups"]
     if not isinstance(groups, list) or not groups:
@@ -76,7 +125,7 @@ def normalize_config(config):
         if (
             not isinstance(group, dict)
             or set(group) != {"task_id", "seeds", "input_seed"}
-            or group["task_id"] not in TASKS
+            or group["task_id"] not in tasks
         ):
             raise ValueError("Groups must name only the separate training tasks, episode seeds and hidden input seed")
         seeds = group["seeds"]
@@ -95,8 +144,14 @@ def normalize_config(config):
             raise ValueError("Hidden input seed exceeds the full training-deck range")
         used.update(seeds)
         present.add(group["task_id"])
-    if present != set(TASKS):
+    if present != set(tasks):
         raise ValueError("The frozen collection must include both separate training tasks")
+    if config["schema"] == 2:
+        if [group["task_id"] for group in groups] != list(tasks) * 2 or any(
+            len(group["seeds"]) != 4 for group in groups
+        ):
+            raise ValueError("The scaffolded study requires four alternating complete groups of four episodes")
+        validate_scaffolded_seeds(groups, asdict(budget))
     paths = {name: Path(config[name]) for name in ("cache_dir", "tasks_directory", "output_directory")}
     if any(not path.is_absolute() or path != path.resolve() for path in paths.values()):
         raise ValueError("Collection paths must be absolute and canonical")
@@ -113,12 +168,22 @@ def normalize_config(config):
     return {**json.loads(json.dumps(config)), "budget": asdict(budget)}
 
 
-def _task_artifacts(directory):
+def _task_artifacts(directory, profile="original-v1"):
     manifest_path = directory / "training-plan.json"
     manifest = json.loads(manifest_path.read_text())
-    if manifest.get("schema") != 1 or manifest.get("version") != VERSION or manifest.get("split") != "train":
+    tasks = task_set(profile)
+    schema = 1 if profile == "original-v1" else 2
+    if (
+        manifest.get("schema") != schema
+        or manifest.get("version") != VERSION
+        or manifest.get("split") != "train"
+        or (schema == 1 and "task_profile" in manifest)
+        or (schema == 2 and manifest.get("task_profile") != profile)
+    ):
         raise ValueError("Expected the staged separate training-task manifest")
-    if set(manifest["tasks"]) != set(TASKS):
+    if schema == 2 and manifest != training_manifest(profile):
+        raise ValueError("Scaffolded task manifest differs from its canonical sources and case deck")
+    if set(manifest["tasks"]) != set(tasks):
         raise ValueError("Staged tasks differ from the two training contracts")
     unsigned = {name: value for name, value in manifest.items() if name != "fingerprint"}
     if hashlib.sha256(_encoded(unsigned)).hexdigest() != manifest.get("fingerprint"):
@@ -137,7 +202,7 @@ def _task_artifacts(directory):
     for name, digest in manifest["files"].items():
         if _digest(files[name]) != digest:
             raise ValueError("Staged training-task bytes changed")
-    for task_id, entrypoint in TASKS.items():
+    for task_id, entrypoint in tasks.items():
         metadata, _, _ = load_task(directory / task_id, task_id)
         item = manifest["tasks"][task_id]
         if metadata != {name: item[name] for name in metadata} or metadata["entrypoint"] != entrypoint:
@@ -263,7 +328,18 @@ def run(config):
     try:
         if not isolation.ENDPOINT_READY:
             raise RuntimeError("Protected grading endpoint is not validated; training collection remains disabled")
-        artifacts = {**_task_artifacts(Path(config["tasks_directory"])), **_source_artifacts()}
+        profile = config.get("task_profile", "original-v1")
+        artifacts = {**_task_artifacts(Path(config["tasks_directory"]), profile), **_source_artifacts()}
+        if config["schema"] == 2:
+            for name in ("training_plan.json", "eval_plan.json", "training_plan_scaffolded.json"):
+                path = Path(__file__).with_name(name)
+                artifacts[str(path)] = _digest(path)
+            for task_id in task_set(profile):
+                for path in sorted((SOURCE_ROOT / task_id).rglob("*")):
+                    if path.is_symlink():
+                        raise ValueError("Canonical training sources cannot contain symlinks")
+                    if path.is_file():
+                        artifacts[str(path)] = _digest(path)
         settings = InferenceSettings(
             cache_dir=config["cache_dir"],
             max_prompt_tokens=config["budget"]["prompt_tokens"],

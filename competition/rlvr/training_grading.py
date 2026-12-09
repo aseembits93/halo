@@ -21,7 +21,7 @@ from competition.rlvr.grading import (
     _read_regular,
 )
 from competition.rlvr.policy_config import InferenceSettings, clean_environment
-from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, prepare_case, score_report
+from competition.rlvr.training_tasks import SEED_OFFSETS, VERSION, cases, entrypoint, prepare_case, score_report
 from competition.rlvr.verifier_sources.bench_common import isolation
 from competition.rlvr.verifier_sources.bench_common.policy import SubmissionPolicyError, check_source
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
@@ -107,11 +107,8 @@ class TrainingClient(isolation.IsolatedExecutor):
 
 
 def _validate_identity(task_id, seed):
-    if (
-        task_id not in TASKS
-        or type(seed) is not int
-        or not 0 <= seed < 2**63 - max(SEED_OFFSETS) - len(cases(task_id))
-    ):
+    entrypoint(task_id)
+    if type(seed) is not int or not 0 <= seed < 2**63 - max(SEED_OFFSETS) - len(cases(task_id)):
         raise ValueError("Expected a known training task and an integer seed within the full-deck range")
 
 
@@ -211,7 +208,7 @@ def _evaluate_deck(task_id, seed, implementation, source, *, device, client_fact
                     if client is None:
                         client = client_factory(implementation)
                     if prepared_client is not client:
-                        client.prepare(x, TASKS[task_id])
+                        client.prepare(x, entrypoint(task_id))
                         prepared_client = client
                     if x.is_cuda:
                         torch.cuda.synchronize(x.device)
@@ -362,7 +359,7 @@ def grade_training_submission(request: dict) -> dict:
     capture = json.loads(_read_regular(output / "captured.json", MAX_SUBMISSION_BYTES))
     submission, source = output / "submission.py", None
     if capture.get("status") == "eligible":
-        if capture.get("path") != str(submission) or capture.get("entrypoint") != TASKS[task_id]:
+        if capture.get("path") != str(submission) or capture.get("entrypoint") != entrypoint(task_id):
             raise ValueError("Capture path or entrypoint differs from the training task")
         source = _read_regular(submission, MAX_SUBMISSION_BYTES)
         if type(capture.get("bytes")) is not int or len(source) != capture["bytes"]:

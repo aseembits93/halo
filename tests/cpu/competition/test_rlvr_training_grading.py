@@ -11,7 +11,16 @@ import pytest
 import torch
 
 from competition.rlvr import training_grading as grading
-from competition.rlvr.training_tasks import SEED_OFFSETS, TASKS, VERSION, cases, reference, score_report
+from competition.rlvr.training_tasks import (
+    CURRICULUM_TASKS,
+    SEED_OFFSETS,
+    TASKS,
+    VERSION,
+    cases,
+    entrypoint,
+    reference,
+    score_report,
+)
 from competition.rlvr.verifier_sources.bench_common.reporting import write_report
 from competition.rlvr.verifier_sources.bench_common.wire import read_exact
 
@@ -28,7 +37,7 @@ class FakeClients:
 
         class Client:
             def prepare(self, x, entrypoint):
-                assert entrypoint == TASKS[owner.task_id]
+                assert entrypoint == {**TASKS, **CURRICULUM_TASKS}[owner.task_id]
                 self.x = x
                 owner.preparations.append((tuple(x.shape), entrypoint))
 
@@ -77,7 +86,7 @@ def evaluate_cpu(task_id, mode="correct"):
     return report, clients, persisted
 
 
-@pytest.mark.parametrize("task_id", TASKS)
+@pytest.mark.parametrize("task_id", {**TASKS, **CURRICULUM_TASKS})
 def test_protected_deck_checks_all_seeds_and_reuses_inputs_without_exposing_references(task_id):
     report, clients, persisted = evaluate_cpu(task_id)
     expected = [
@@ -218,7 +227,7 @@ def test_output_transport_compares_bytes_and_handles_empty_tensors():
         receiver.close()
 
 
-def captured_episode(tmp_path):
+def captured_episode(tmp_path, task_id="train-row-sum"):
     episode = tmp_path / "episode"
     episode.mkdir(mode=0o700)
     submission = episode / "submission.py"
@@ -226,7 +235,7 @@ def captured_episode(tmp_path):
     captured = {
         "status": "eligible",
         "path": str(submission),
-        "entrypoint": "row_sum",
+        "entrypoint": entrypoint(task_id),
         "bytes": len(SOURCE),
         "sha256": hashlib.sha256(SOURCE).hexdigest(),
     }
@@ -234,29 +243,30 @@ def captured_episode(tmp_path):
     return episode, {
         "schema": 1,
         "operation": "grade",
-        "task_id": "train-row-sum",
+        "task_id": task_id,
         "episode_directory": str(episode),
         "seed": 71,
     }
 
 
-def complete_report(seed):
-    report = grading._report("train-row-sum", seed, SOURCE)
+def complete_report(seed, task_id="train-row-sum"):
+    report = grading._report(task_id, seed, SOURCE)
     report.update(version=VERSION, status="complete", policy_eligible=True)
     report["cases"] = [
         {"id": case.id, "seed": seed + index + offset, "passed": True, "policy_violation": False}
-        for index, case in enumerate(cases("train-row-sum"))
+        for index, case in enumerate(cases(task_id))
         for offset in SEED_OFFSETS
     ]
     return report
 
 
-def test_grade_response_binds_complete_raw_report_to_exact_captured_digest(monkeypatch, tmp_path):
-    episode, request = captured_episode(tmp_path)
+@pytest.mark.parametrize("task", {**TASKS, **CURRICULUM_TASKS})
+def test_grade_response_binds_complete_raw_report_to_exact_captured_digest(monkeypatch, tmp_path, task):
+    episode, request = captured_episode(tmp_path, task)
 
     def grader(task_id, seed, submission, directory):
-        assert task_id == "train-row-sum" and submission == episode / "submission.py"
-        write_report(directory / "result.json", complete_report(seed))
+        assert task_id == task and submission == episode / "submission.py"
+        write_report(directory / "result.json", complete_report(seed, task))
 
     monkeypatch.setattr(grading, "_run_grader", grader)
     response = grading.grade_training_submission(request)

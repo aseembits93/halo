@@ -1,12 +1,53 @@
 {
-  "status": "participant attribution confirmation pending",
+  "status": "publication rights and attribution confirmed by participant on 2026-12-09",
   "sources": [
-    {"name": "Halo", "url": "https://github.com/whitecircle/halo", "revision": "d18283633f241412d888c2d9a3c3858698be38bd", "license": "LicenseRef-Halo; see repository LICENSE and APACHE-2.0.txt"},
-    {"name": "Qwen2.5-Coder-7B-Instruct", "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct", "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242", "license": "Apache-2.0; verified from the pinned model card"},
-    {"name": "mini-swe-agent", "url": "https://github.com/SWE-agent/mini-swe-agent", "version": "2.4.6", "license": "MIT; verified from PyPI metadata"},
-    {"name": "Harbor", "url": "https://pypi.org/project/harbor/0.27.0/", "version": "0.27.0", "license": "Apache-2.0; verified from PyPI metadata"},
-    {"name": "Existing T4 experiment", "revision": "d10fbfc1f0aa69b39f095973ac82700f1852cf74", "reused": "private adaptation of the complete verifier, rewards, task instructions and starters; source hashes recorded in grader_sources.json; custom trainer not copied", "license": "source checkout has no repository license; participant confirmation pending before public release"},
-    {"name": "FlashInfer", "version": "0.7.6", "role": "planned TopK performance reference", "license": "Apache-2.0; verified from flashinfer-python PyPI metadata"},
-    {"name": "OpenCV", "version": "4.12.0.88", "role": "planned exact contour reference", "license": "Apache-2.0; verified from opencv-python PyPI metadata"}
+    {
+      "name": "Halo",
+      "url": "https://github.com/whitecircle/halo",
+      "revision": "d18283633f241412d888c2d9a3c3858698be38bd",
+      "license": "LicenseRef-Halo; see repository LICENSE and APACHE-2.0.txt"
+    },
+    {
+      "name": "Qwen2.5-Coder-7B-Instruct",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+      "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+      "license": "Apache-2.0; verified from the pinned model card"
+    },
+    {
+      "name": "mini-swe-agent",
+      "url": "https://github.com/SWE-agent/mini-swe-agent",
+      "version": "2.4.6",
+      "license": "MIT; verified from PyPI metadata"
+    },
+    {
+      "name": "Harbor",
+      "url": "https://pypi.org/project/harbor/0.27.0/",
+      "version": "0.27.0",
+      "license": "Apache-2.0; verified from PyPI metadata"
+    },
+    {
+      "name": "Existing T4 experiment",
+      "revision": "d10fbfc1f0aa69b39f095973ac82700f1852cf74",
+      "reused": "adaptation of the complete verifier, rewards, task instructions and starters; source hashes recorded in grader_sources.json; custom trainer not copied",
+      "license": "No repository license at the pinned source revision; participant confirmed publication rights for the Halo Competition on 2026-12-09"
+    },
+    {
+      "name": "FlashInfer",
+      "version": "0.7.6",
+      "role": "TopK reference; smoke validated, complete evaluation preflight pending",
+      "license": "Apache-2.0; verified from flashinfer-python PyPI metadata"
+    },
+    {
+      "name": "OpenCV",
+      "version": "4.12.0.88",
+      "role": "exact contour reference; smoke validated, complete evaluation preflight pending",
+      "license": "Apache-2.0; verified from opencv-python PyPI metadata"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.2.6",
+      "role": "direct reference-runtime dependency",
+      "license": "BSD-3-Clause; verified from pinned PyPI metadata"
+    }
   ]
 }
