@@ -22,7 +22,10 @@ arithmetic. The protected grader awards `0.8 * C_family`, rejects input mutation
 and framework arithmetic, and awards no speed credit. The
 [fixed-fixture probe](curriculum_probe.py) checks correct, untouched, wrong and
 input-mutating kernels through the enabled production endpoint before model
-collection. GPU validation is pending.
+collection. All eight fixtures passed their expected outcomes in the
+[H200 validation run](artifacts/curriculum-validation/source.json), covering
+384 case/seed checks. Both correct kernels earned 0.8; all negative fixtures
+earned zero, and every mutation was detected.
 
 The study retains the original model, sampling settings, system prompt, episode
 budgets, reward formula and stock Halo recipe. Four groups alternate the two

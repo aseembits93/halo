@@ -1,5 +1,8 @@
 # Fixed training pilot
 
+This page describes the original, participant-stopped pilot. The separately
+declared successor is the [scaffolded study](SCAFFOLDED_STUDY.md).
+
 [training_plan.json](training_plan.json) freezes the choices before collecting
 task outcomes. It contains two groups per task, four complete mini-swe-agent
 episodes per group, and the generation and hidden-input seeds. The task order
@@ -14,7 +17,7 @@ deck. Halo keeps separate dataset rows as separate reward groups even when
 their prompts are identical. All action-seed ranges and hidden case-seed decks
 are disjoint. Seeds were chosen explicitly without task-result feedback.
 
-The unchanged [collection driver](collection.py) records every planned episode
+The [collection driver](collection.py) records every planned episode
 and its protected grade/capture bindings. Missing first actions, infrastructure
 failures or incomplete groups prevent corpus export. The
 [stock training runner](train_corpus.py) audits every first-action token array,

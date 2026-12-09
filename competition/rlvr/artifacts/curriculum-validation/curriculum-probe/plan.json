@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "kind": "fixed_trusted_curriculum_grader_validation",
+  "task_profile": "scaffolded-v1",
+  "status": "running",
+  "provenance": {
+    "source_revision": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+    "reservation_id": "8db8991352eb452399798aa76b48a77b",
+    "sha256": {
+      "launch.json": "05e7fc776466c765c4acfbbdcc9ba6fc3aa9392a9e1a83be05475be9957a08ad",
+      "runtime-probe.json": "5a3804add8b336f59af016c68bb60fa4cbc8073a86a59f3324db80dde5d26d2a"
+    }
+  },
+  "training_manifest_sha256": "7cc8f9b26674f51fc3ef8f7f65994957bb1756362c01dd43281ad171087dd3ce",
+  "fixture_sha256": {
+    "correct": "1652e57aff8d549d685e1ec51347c743a34661328fbab324b357f072aa6fe6a3",
+    "wrong": "165ffec578ff48cc1d7b7a9fd7031a53513aba4d09e6c92bacca6b1b9ea561d2",
+    "mutation": "3167d05d1273b3764d07fbbc280d13062c1bab87f68a53d1960e8f5c9ab07d91"
+  },
+  "starter_sha256": {
+    "train-affine-int": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e",
+    "train-row-total": "877d49f5c8ca87732e3c0d1e8b29da0877ce3ea34d67b68283b9049d752ef6ca"
+  },
+  "seeds": {
+    "train-affine-int": 93001,
+    "train-row-total": 93002
+  },
+  "model_prompts_created": false,
+  "training_corpus_created": false,
+  "production_endpoint_enabled": true,
+  "results": []
+}

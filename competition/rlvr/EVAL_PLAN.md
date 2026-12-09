@@ -17,6 +17,13 @@ the protected verifier supplies rewards. The comparison includes every planned
 base/trained pair and reports its paired differences and uncertainty. A failed
 infrastructure check or missing trial prevents an aggregate result.
 
+The explicit `run_scaffolded_eval.sh` mode selects the
+[scaffolded successor](SCAFFOLDED_STUDY.md) through a separate
+[training-selection sidecar](eval_training_selection.json). It keeps
+`eval_plan.json` byte-identical and requires that study's 29 provenance files,
+including all sixteen episode bindings. The default path below retains the
+original pilot's eleven-file input contract.
+
 [eval_pipeline.py](eval_pipeline.py) accepts only the third, final checkpoint
 from the frozen stock-Halo training pilot. It verifies the bootstrap-staged
 private input record through [eval_inputs.py](eval_inputs.py). Required files

@@ -1,72 +1,116 @@
+---
+license: apache-2.0
+language:
+  - en
+tags:
+  - halo
+  - offline-grpo
+  - cuda
+  - synthetic
+  - white-circle-halo-competition
+---
+
 # Halo first-action CUDA corpus
 
-Private dataset-card draft for the White Circle Halo Competition, track
-`ft-hf`. Team lead: @aseembits93. The corpus plans 16 episodes; its completion,
-release identifiers and licence remain pending.
+Private release draft for the White Circle Halo Competition, track `ft-hf`.
+Team lead: @aseembits93. The scaffolded study plans 16 episodes; verified
+completion, training statistics and public artifact revisions remain pending.
+The proposed dataset ID is `codecodes123/halo-cuda-first-action-rlvr`; no public
+release is established by this draft.
 
 ## Scope and generation
 
-The [training plan](../training_plan.json) fixes four groups of four complete
-episodes, with two groups per training task. Generation uses
+The [scaffolded training plan](../training_plan_scaffolded.json) fixes four
+groups of four episodes, alternating two groups per task. The unadapted
 `Qwen/Qwen2.5-Coder-7B-Instruct` at revision
-`c03e6d358207e414f1eca0bb1891e29f1db0e242`, without an adapter, through real
-mini-swe-agent 2.4.6. The plan fixes generation seeds, hidden-input seeds and
-budgets before task outcomes. The model runs locally on one H200 through
-Hugging Face Jobs account `codecodes123`.
+`c03e6d358207e414f1eca0bb1891e29f1db0e242` generates them through real
+mini-swe-agent 2.4.6 on one H200. Generation seeds and hidden-input seeds are
+fixed before sampling and disjoint from the predecessor study.
 
 | Split | Contracts | Planned use |
 | --- | --- | --- |
-| Training | CUDA int32 row sums with exact int64 output; uint8 orthogonal cross-dilation | All 16 episodes; four stock offline-GRPO groups |
-| Evaluation | FP32 TopK selection; exact OpenCV external contours, ordering, offsets and hierarchy | Separate original decks; no evaluation examples in training rows |
+| `train`, scaffolded-v1 | Exact int64 affine transform `3 * x - 7` and row totals from contiguous, nonempty int32 CUDA matrices | All 16 episodes in four stock offline-GRPO groups |
+| Evaluation evidence only | Original FP32 TopK and exact OpenCV contours, including ordering, offsets and hierarchy | Unchanged original decks; no evaluation rows in training |
+| Incomplete predecessor only | Earlier integer row sums and binary cross-dilation | Historical record, excluded from the new training split |
 
-Each training contract has 24 cases and two seeded checks per case. Its reward
-is `0.8 * C_family`, the equally weighted mean of three correctness-family
-rates scaled by 0.8. Full correctness earns 0.8; training has no speed bonus.
-Eligibility and mutation checks remain active. The
-[training contracts](../training_tasks.py) differ in required functions and
-outputs from the original evaluation tasks. Morphology and contours still
-share an image-processing domain, so this is a test of transfer between related
-CUDA skills.
+Both new training contracts accept 1–128 rows and 1–512 columns. Their starters
+supply extension building, bindings, allocation and current-stream launches,
+with unfinished kernels that write incorrect sentinels. Each episode has six
+actions, an 8,192-token prompt cap, a 4,096-token action cap and a 600-second wall
+budget. Sampling uses temperature 0.8, top-p 1 and top-k 0.
+
+Each contract declares three equally weighted families of eight cases, each
+checked with two input seeds. The protected reward is `0.8 * C_family`; full
+correctness earns 0.8, with no speed bonus. Independent CPU integer references
+check exact outputs. Policy eligibility and input-mutation checks remain
+active. The [task sources](../training_tasks.py) and staged manifest bind these
+contracts and all 48 declared checks. These are protocol counts, not observed
+pass counts.
 
 ## Contents and inclusion
 
-The planned release includes every collected training episode, its initial
-messages, recorded action tokens and text, subsequent observations, final
-artifact status, protected grade and hash-linked provenance. Exact file
-inventories will come from the collection's completion and evidence records.
-The converted training JSONL has `prompt`, `completions` and `rewards` fields;
-each completion is the episode's first sampled assistant action, labelled with
-its final episode reward. Later actions remain audit data. The
-[converter](../first_action.py) requires exact agreement with stock Halo's
-prompt and completion token arrays.
+The planned release preserves all collected episodes, initial messages,
+sampled action tokens and text, later actions and observations, captures,
+protected grades and hash-linked provenance. Failed episodes, policy failures
+and tied groups remain included. The collection's actual completion and
+evidence records will determine the released inventory.
 
-Unsuccessful episodes, policy failures and tied groups remain in the full raw
-dataset. Halo's configured tied-group removal affects optimization only.
-Missing first actions, token mismatches, incomplete groups or infrastructure
-failures prevent export; there is no selective replacement or resampling. An
-all-tied corpus cannot support the planned three updates. Actual episode,
-action-token and retained-group counts remain pending completion evidence.
+The planned converted JSONL has four complete rows with `prompt`, `completions`
+and `rewards`: four first-action completions per group, each labelled with its
+final episode reward. Stock Halo offline GRPO directly trains these first
+actions only. The [converter](../first_action.py) audits exact agreement with
+Halo's token arrays before stock preprocessing removes tied groups. Later
+actions remain raw audit data. Missing first actions, token mismatches,
+incomplete groups or infrastructure failures stop export; an entirely tied
+corpus stops training. There is no replacement sampling.
+
+The proposed train split selects only
+`training/scaffolded-v1/training/prepared/groups.jsonl`. Raw trajectories,
+protected reward evidence and evaluation records are separate audit assets.
+The planned linked adapter is
+`codecodes123/halo-cuda-first-action-qwen2.5-coder-7b`, selected at the
+predeclared final `checkpoint-3` if all three training updates complete.
+
+The predecessor belongs under `predecessor/original-v1-stopped/`, outside the
+new train split. Its status is `incomplete_stopped_by_user`: eight completed
+episodes with zero reward, a partial ninth, no complete 16-episode corpus,
+no corpus-training updates and no paired result. Its
+[immutable source inventory](../artifacts/training-pilot-1/source.json) is
+preserved. Missing episodes are not fabricated, and predecessor rows are never
+merged into this scaffolded corpus.
 
 ## Provenance and release fields
 
 | Field | Value |
 | --- | --- |
-| Dataset repository and immutable revision | Pending complete corpus and publication authorization |
+| Scaffolded generation source | `1cfebf268e9c773f8de4e16200a5ce7418f23ff2` |
+| Training job / reservation | `6b19bccd521aa6716e04f375` / `4d0330e7b9484f84856a199eb5c2b1a3` |
+| Public dataset commit and release inventory SHA-256 | Pending complete, reviewed release |
 | Raw manifest, plan and evidence SHA-256 | Pending verified collection completion |
-| Converted JSONL and token-audit SHA-256 | Pending full-corpus conversion |
-| Completed episode and retained-group counts | Pending; planned 16 episodes in four groups |
-| Linked adapter repository and revision | Pending three-update completion and final `checkpoint-3` |
-| Dataset licence, attribution and redaction review | Pending participant confirmation and source-rights review |
+| Completed episodes, reward distribution and action-token counts | Pending; planned 16 episodes in four groups |
+| Converted JSONL, token-audit hashes and retained rows/groups | Pending full-corpus conversion |
+| Selected adapter hashes and public model commit | Pending task-training completion and publication |
+| Complete paired evaluation evidence | Pending original-task evaluation |
+| Public code commit and writeup URL | Pending final release; proposed Space `codecodes123/halo-cuda-rlvr` |
 
-[Source provenance](../provenance.json) and the
-[verifier source inventory](../grader_sources.json) identify reused materials.
-The pinned T4 source has no repository licence; this card does not assign one.
-Inspect the complete release for credentials and sensitive paths before public
-distribution, and preserve outcome coverage when recording any redactions.
+## Licence, attribution and limits
 
-The shared project limit is USD 75 total, including a USD 70 compute ceiling
-and USD 5 reserve. Actual billed spend remains pending. Native Harbor evaluates
-the resulting models under the separate [paired plan](../EVAL_PLAN.md).
-[Validation](../VALIDATION.md) is infrastructure evidence; corpus completion
-and model-quality improvement are not established by this draft. Public
-publication and final reproduction eligibility remain pending.
+The separate dataset and trajectory assets are intended for Apache-2.0 release
+under section 6.2(b) of the accepted competition terms. See [LICENSE](../LICENSE),
+[NOTICE](../NOTICE), [source provenance](../provenance.json) and the
+[verifier inventory](../grader_sources.json). Halo retains its root licence,
+and existing third-party notices remain applicable.
+
+The participant confirmed publication rights and the attribution list on
+December 9, 2026, including the adapted prior T4 materials. The pinned
+historical source had no repository licence; the current release grant does
+not imply that it already carried Apache-2.0. Scanning and redaction review of
+the assembled new release remain pending. Any redaction must be recorded while
+preserving episode coverage and measured outcomes.
+
+Hugging Face Jobs account `codecodes123` supplies one H200 at a time. The shared
+USD 75 authorization is a budget, not measured spend; actual cumulative billed
+cost remains pending. This small, scaffolded corpus does not establish general
+coding ability or improvement on the held-out tasks. Completed training,
+model-quality results and anonymous fresh-image reproduction remain unverified
+in this draft.

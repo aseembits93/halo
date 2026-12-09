@@ -64,4 +64,6 @@ The reused experiment checkout has no repository license at that revision. The p
 
 ## Resumed study
 
-On December 9 the participant authorized training and evaluation within the original total budget and requested public submission. The [new study](../SCAFFOLDED_STUDY.md) supplies extension-build and binding code for smaller affine-transform and row-total kernels. It retains the stock Halo recipe, shared system prompt and episode budgets. The original held-out evaluation plan remains byte-identical. This separate study has no measured outcomes yet; the partial pilot remains preserved and does not establish `ft-hf` eligibility.
+On December 9 the participant authorized training and evaluation within the original total budget and requested public submission. The [new study](../SCAFFOLDED_STUDY.md) supplies extension-build and binding code for smaller affine-transform and row-total kernels. It retains the stock Halo recipe, shared system prompt and episode budgets. The original held-out evaluation plan remains byte-identical.
+
+The new [H200 validation](../artifacts/curriculum-validation/source.json) passed all eight fixed fixtures and 384 case/seed checks. Both correct kernels earned 0.8; untouched starters, wrong kernels and input mutations earned zero. The full conventions suite passed 768 tests and 4,236 subtests; the competition CPU suite passed 691 tests. HF reported `COMPLETED` and the script exited zero. The separate sixteen-episode collection is now running; task-training and model-quality outcomes remain unmeasured.

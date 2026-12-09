@@ -25,8 +25,8 @@ binding code for easier integer kernels. The
 Synthetic Halo training, exact checkpoint resume and adapter reload passed on
 the target model. The participant stopped the task pilot after eight of sixteen
 episodes completed, all with zero reward. Its corpus is incomplete; no task
-training updates or model evaluation ran. A new scaffolded study is declared;
-its image validation and task outcomes remain pending. The manifest's result
+training updates or model evaluation ran. The new scaffolded study passed its
+image validation and is collecting its fixed corpus. The manifest's result
 fields are empty. The [technical report](rlvr/drafts/WRITEUP.md) records the method,
 observed failures and missing post-training results.
 

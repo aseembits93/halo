@@ -1,10 +1,14 @@
 # Separate CUDA training contracts
 
 The original complete TopK and contour tasks are reserved for evaluation.
-[training_tasks.py](training_tasks.py) defines two separate training tasks. Their
+[training_tasks.py](training_tasks.py) defines the original profile's two tasks. Their
 prompts contain the contracts and unfinished entrypoints, with no implementation
 or reference answers. The existing episode worker supplies the same system
 prompt, inference settings and action budgets used for evaluation.
+
+The separate `scaffolded-v1` profile and its smaller contracts are described in
+the [scaffolded study](SCAFFOLDED_STUDY.md). The default stager retains the
+original contracts below.
 
 | Training task | Input and required output | Case families |
 |---|---|---|

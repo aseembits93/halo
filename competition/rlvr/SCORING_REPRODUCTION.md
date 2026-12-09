@@ -1,5 +1,9 @@
 # Standalone private model scoring
 
+The [public front end](PUBLIC_SCORING.md) adds explicit runtime provisioning
+and anonymous pinned model downloads before invoking this unchanged scorer.
+Its full fresh-image validation remains pending.
+
 `python -m competition.rlvr.score_model --config /absolute/private-score.json`
 scores either the pinned base model or one explicitly selected local adapter. It
 does not install packages, download models, request credentials, upload results,
@@ -106,13 +110,12 @@ not explicitly create an installation exception. Its separate
 `finetune.eval_command` scores the base and trained models with three seeds.
 We conservatively apply the no-install requirement to that scoring command too.
 
-The rules do **not expressly prohibit bundling runtime dependency artifacts**.
-Whether unpacking or provisioning such artifacts counts as installation is an
-interpretation that is not settled by the quoted text. An already provisioned
-private target is therefore not evidence that the untouched public image can
-reproduce this evaluator. The real mini/Harbor harness and reference parity
-must be retained when resolving that provisioning issue; the evaluation must
-not be changed in response to observed model outcomes.
+The current [post-training instructions](https://whitecircle.notion.site/426c3dbe9790812fb3bdc4af48a98549#426c3dbe979081cf9bd9f9d50eece257)
+allow a public-image patch that requires no restart or rebuild. The public
+front end documents that patch separately from scoring; its score command
+installs nothing. A pre-provisioned private runtime alone does not establish
+fresh-image reproduction. The real mini/Harbor harness, reference parity and
+fixed evaluation remain required.
 
 A distinct possible `run.command` can use stock Halo's offline training script
 over a frozen public corpus and resolved recipe, without mini, Harbor, or the

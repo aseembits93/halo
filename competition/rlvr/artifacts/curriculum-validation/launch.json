@@ -1,0 +1,16 @@
+{
+  "archive": "sources/1cfebf268e9c773f8de4e16200a5ce7418f23ff2.tar.gz",
+  "sha256": "05f63f6c908a3ef2dd43a5533688c3d1970bbaf35b73700fc083b467be5558e7",
+  "staging_revision": "093150c6c0b634dc92363b3f74a702e187d30147",
+  "source_revision": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+  "reservation_id": "8db8991352eb452399798aa76b48a77b",
+  "cancel_at_unix": 1796848901.8381171,
+  "scratch": "/tmp/halo-rlvr",
+  "inputs": null,
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/validate_curriculum.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/1cfebf268e9c773f8de4e16200a5ce7418f23ff2/halo/__init__.py"
+}

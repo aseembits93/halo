@@ -76,3 +76,27 @@ optimizer update or model evaluation ran, and no complete-corpus token audit
 or all-sixteen-ties result is claimed. Raw trajectories remain at their recorded
 immutable private paths. No final job-completion upload was present in this
 snapshot.
+
+## Scaffolded contracts
+
+The new [scaffolded study](SCAFFOLDED_STUDY.md) passed validation on one H200
+using source `1cfebf268e9c773f8de4e16200a5ce7418f23ff2`. HF job
+`codecodes123/6b19b85527757469b97061d9` ran
+`bash competition/rlvr/validate_curriculum.sh` in the same pinned image and
+reported `COMPLETED`. Its script exited zero. The
+[archive](artifacts/curriculum-validation/source.json) binds 24 retained files
+to immutable private artifact revision `8d74a26c3636195f36b27695d3feea4d45d473fb`.
+
+Ruff passed. The complete conventions suite passed 768 tests and 4,236
+subtests, with four missing-tokenizer-cache skips. The competition CPU suite
+passed 691 tests with 24 explicit integration skips. This run did not repeat
+the separately enabled mini/Harbor boundary tests recorded above.
+
+The [GPU report](artifacts/curriculum-validation/curriculum-probe/report.json)
+uses the enabled production endpoint without changing its gate. Correct,
+untouched, wrong-output and mutating fixtures for each new task completed all
+48 checks. Both correct fixtures passed 48/48 and earned 0.8. Untouched and
+wrong-output fixtures passed 0/48 while remaining policy-eligible. Mutation
+fixtures passed 0/48, became policy-ineligible, and recorded input changes in
+every check. All negative fixtures earned zero. These 384 checks created no
+model prompts or training corpus.
