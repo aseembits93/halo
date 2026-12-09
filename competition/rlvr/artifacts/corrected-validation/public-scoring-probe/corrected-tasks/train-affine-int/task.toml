@@ -1,0 +1,26 @@
+schema_version = "1.4"
+artifacts = ["/app/submission.py"]
+
+[task]
+name = "halo-training-scaffolded-v1/affine-int"
+description = "Exact integer affine transform using a custom CUDA kernel."
+
+[metadata]
+split = "train"
+contract = "training-correctness-family-v1"
+
+[agent]
+timeout_sec = 1820.0
+network_mode = "no-network"
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "shared"
+network_mode = "no-network"
+
+[environment]
+gpus = 1
+cpus = 4
+memory_mb = 16384
+storage_mb = 40960
+network_mode = "no-network"

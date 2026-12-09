@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "task_id": "train-affine-int",
+  "entrypoint": "affine_transform",
+  "instruction_sha256": "544ca1c8a589158785e9f79a5b7f6b54aa3f8ecbb92fa8033e58cd855d694649",
+  "starter_sha256": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e"
+}

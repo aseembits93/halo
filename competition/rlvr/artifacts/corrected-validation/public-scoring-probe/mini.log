@@ -1,0 +1,5 @@
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 15ms
+Prepared 1 package in 20ms
+Installed 1 package in 5ms
+ + mini-swe-agent==2.4.6

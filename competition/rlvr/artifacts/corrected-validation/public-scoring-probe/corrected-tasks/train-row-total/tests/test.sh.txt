@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+echo "Training grading requires the protected native Harbor bridge." >&2
+exit 2

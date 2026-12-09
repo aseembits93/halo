@@ -1,0 +1,61 @@
+{
+  "errors": [],
+  "files": {
+    "bfbed1d021824becb23c9a026ea291cf-download.json": {
+      "original_bytes": 292,
+      "original_sha256": "90f116f5fc0ed92db8b1c5f6bed002b734ecbbbe2feebf81edbb44013be812bc",
+      "retained_bytes": 292,
+      "retained_sha256": "90f116f5fc0ed92db8b1c5f6bed002b734ecbbbe2feebf81edbb44013be812bc",
+      "truncated_prefix_bytes": 0
+    },
+    "bfbed1d021824becb23c9a026ea291cf-download.log": {
+      "original_bytes": 798,
+      "original_sha256": "5ead91a94d5d6f60b124a2debb39486526e76d1b9dc345eb985c76c549a611da",
+      "retained_bytes": 798,
+      "retained_sha256": "5ead91a94d5d6f60b124a2debb39486526e76d1b9dc345eb985c76c549a611da",
+      "truncated_prefix_bytes": 0
+    },
+    "bfbed1d021824becb23c9a026ea291cf-public-model.json": {
+      "original_bytes": 392,
+      "original_sha256": "018be14fdd06c92f4a3a17a44a4bfc8aef114d0e78a42f8058fbcac066974c81",
+      "retained_bytes": 392,
+      "retained_sha256": "018be14fdd06c92f4a3a17a44a4bfc8aef114d0e78a42f8058fbcac066974c81",
+      "truncated_prefix_bytes": 0
+    },
+    "bfbed1d021824becb23c9a026ea291cf-score.json": {
+      "original_bytes": 401,
+      "original_sha256": "05b832ae3fb48a6cb3e59d417661da826a4354915fb492f6fec29663e9add656",
+      "retained_bytes": 401,
+      "retained_sha256": "05b832ae3fb48a6cb3e59d417661da826a4354915fb492f6fec29663e9add656",
+      "truncated_prefix_bytes": 0
+    },
+    "harbor.log": {
+      "original_bytes": 3278,
+      "original_sha256": "2d44b4dc5490e5105f30940281608c03e536ce4adca0bfee5517286155e4174a",
+      "retained_bytes": 3278,
+      "retained_sha256": "2d44b4dc5490e5105f30940281608c03e536ce4adca0bfee5517286155e4174a",
+      "truncated_prefix_bytes": 0
+    },
+    "install-public.log": {
+      "original_bytes": 572,
+      "original_sha256": "0398c10157ff91a63c303a8d64c6141f4ce44ef6efd5ab610c27b29cde6787fa",
+      "retained_bytes": 572,
+      "retained_sha256": "0398c10157ff91a63c303a8d64c6141f4ce44ef6efd5ab610c27b29cde6787fa",
+      "truncated_prefix_bytes": 0
+    },
+    "install.log": {
+      "original_bytes": 2411,
+      "original_sha256": "cc3fd5f3f4913586357d7a99937cc16887a0188408e57f0abe4f3e478a5cb2be",
+      "retained_bytes": 2411,
+      "retained_sha256": "cc3fd5f3f4913586357d7a99937cc16887a0188408e57f0abe4f3e478a5cb2be",
+      "truncated_prefix_bytes": 0
+    },
+    "mini.log": {
+      "original_bytes": 147,
+      "original_sha256": "9c61421cd1dd89fb568acc3b0ad43c3213969eed500dac4f7ac312acaaa0ecf3",
+      "retained_bytes": 147,
+      "retained_sha256": "9c61421cd1dd89fb568acc3b0ad43c3213969eed500dac4f7ac312acaaa0ecf3",
+      "truncated_prefix_bytes": 0
+    }
+  }
+}

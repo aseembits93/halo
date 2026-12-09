@@ -27,7 +27,8 @@ the target model. The participant stopped the task pilot after eight of sixteen
 episodes completed, all with zero reward. Its corpus is incomplete; no task
 training updates or model evaluation ran. The first scaffolded attempt stopped
 after five zero-reward episodes because its instructions named a missing starter
-file. The corrected study is declared; image validation is pending. The manifest's result
+file. The corrected study's image and prompt-fit validation passed; collection is
+running from that validated source. The manifest's result
 fields are empty. The [technical report](rlvr/drafts/WRITEUP.md) records the method,
 observed failures and missing post-training results.
 
@@ -42,8 +43,8 @@ privacy and cleanup, real mini/Harbor integration, complete training-grader
 fixtures and reference smoke checks. HF marked the stack validation job as timed
 out while the uploaded script record reports exit zero; both are preserved.
 The [public scoring front end](rlvr/PUBLIC_SCORING.md) separates runtime
-provisioning from anonymous model downloads and scoring. Its fresh-image
-validation and final reproduce commands remain pending.
+provisioning from anonymous model downloads and scoring. Fresh-image provisioning
+and the base-model handoff passed; full scoring and final reproduction remain pending.
 
 ## What it builds on
 

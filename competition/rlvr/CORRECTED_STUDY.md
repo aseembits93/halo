@@ -34,9 +34,14 @@ corpus still stops training.
 Before sampling, the corrected preparation checks both complete initial
 prompts with the pinned tokenizer. Each must fit the unchanged 8,192-token
 prompt limit without truncation. Staging and worker-handoff tests also compare
-the embedded source with the actual prefilled workspace file. The next image
-validation exercises real anonymous base-model setup and this prompt check,
-then runs the conventions and competition CPU suites. Validation is pending.
+the embedded source with the actual prefilled workspace file. The
+[image validation](artifacts/corrected-validation/source.json) passed real
+anonymous base-model setup and this production prompt check. The two prompts
+contain 1,035 and 1,056 tokens, respectively, without truncation. Ruff, 768
+conventions tests and 806 competition CPU tests passed. No task action or model
+score was produced by this setup check. Corrected collection now runs in HF
+job `codecodes123/6b19c739521aa6716e050f33` from that same validated source; its
+outcomes are pending.
 
 Inside the private HF Jobs bootstrap, the commands are:
 
@@ -47,8 +52,8 @@ bash competition/rlvr/run_corrected_eval.sh
 
 The training reservation remains one H200 for at most 240 minutes, costing at
 most USD 19.999920 at the recorded rate. The launcher reserves the full timeout
-against the cumulative budget before launch. All fourteen terminal jobs so far
-have a recorded compute-cost upper estimate of USD 10.999956; this is not an
+against the cumulative budget before launch. All fifteen terminal jobs so far
+have a recorded compute-cost upper estimate of USD 11.833286; this is not an
 invoice. The user's total limit remains USD 75, including USD 5 reserve.
 
 The [new selection sidecar](eval_training_selection_corrected.json) selects

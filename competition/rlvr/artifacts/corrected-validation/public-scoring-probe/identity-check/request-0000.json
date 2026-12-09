@@ -1,0 +1,1 @@
+{"mode": "identity", "settings": {"cache_dir": "/tmp/halo-rlvr/public-scoring-runtime/hub", "adapter": null, "template_path": "/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60/competition/rlvr/qwen_action.jinja", "max_prompt_tokens": 8192, "max_new_tokens": 4096, "temperature": 0.8, "top_p": 1.0, "top_k": 0}, "expected_identity": null}

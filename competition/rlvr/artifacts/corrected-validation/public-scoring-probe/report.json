@@ -1,0 +1,16 @@
+{
+  "kind": "public_provisioning_and_anonymous_base_handoff",
+  "model_score_computed": false,
+  "provenance": {
+    "reservation_id": "58772a9a652e4bffb69822f37ab8a4ae",
+    "sha256": {
+      "launch.json": "81b89088c49895b950e070eadc2681a0d1c18fcd9d1eb9c62c2160580091e049",
+      "runtime-probe.json": "51098aedecf12e1477426230b0b235779c735da3fb1c26b024086d3821d0aa9a"
+    },
+    "source_revision": "457dc991819b938edd88d6eeb20d3a10ac6eac60"
+  },
+  "public_base_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "schema": 1,
+  "status": "passed",
+  "task_actions_sampled": 0
+}

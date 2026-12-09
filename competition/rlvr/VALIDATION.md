@@ -100,3 +100,25 @@ wrong-output fixtures passed 0/48 while remaining policy-eligible. Mutation
 fixtures passed 0/48, became policy-ineligible, and recorded input changes in
 every check. All negative fixtures earned zero. These 384 checks created no
 model prompts or training corpus.
+
+## Corrected prompts and public setup
+
+HF job `codecodes123/6b19c498521aa6716e0507bf` ran
+`bash competition/rlvr/validate_corrected.sh` from source
+`457dc991819b938edd88d6eeb20d3a10ac6eac60` on one H200 in the same pinned
+image. The provider reported `COMPLETED`, and the script exited zero without
+upload errors. The [archive](artifacts/corrected-validation/source.json)
+preserves the exact reports and logs.
+
+Real public runtime provisioning and anonymous download of the pinned base
+model passed. A clean offline child used the production identity and prompt
+paths. The corrected affine and row-total prompts contained 1,035 and 1,056
+tokens, respectively, with no omitted exchanges or truncation. The probe
+sampled no task actions and computed no model score. Its runtime receipt binds
+the separate reference-runtime record by hash; the separate record's body was
+outside the uploaded output directory.
+
+Ruff passed. The conventions suite passed 768 tests and 4,237 subtests, with
+four tokenizer-cache skips. The competition CPU suite passed 806 tests and two
+subtests, with 24 explicit integration skips. This run did not repeat the
+unchanged grader fixtures or the separately enabled boundary integration tests.
