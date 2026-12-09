@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "plan": "/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60/competition/rlvr/training_plan_corrected.json",
+  "cache_dir": "/tmp/halo-rlvr/hf/hub",
+  "output_directory": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot",
+  "launch_record": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/launch.json"
+}

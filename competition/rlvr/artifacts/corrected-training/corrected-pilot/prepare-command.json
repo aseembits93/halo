@@ -1,0 +1,1 @@
+{"command":["/usr/bin/python","-m","competition.rlvr.training_pipeline","--prepare","/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/prepare-config.json"],"cwd":"/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60","timeout_seconds":600}

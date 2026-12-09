@@ -56,8 +56,8 @@ reports do not replace it.
 
 Earlier [stock Halo training evidence](artifacts/stock-training-validation/source.json)
 established optimizer updates, exact resume and finite adapter reload on the
-pinned target model. No task fine-tuning, paired model comparison or model-quality
-improvement has yet been measured.
+pinned target model. The completed corrected task-training run is recorded below;
+paired model comparison and model-quality improvement remain unmeasured.
 
 ## Participant-stopped training pilot
 
@@ -122,3 +122,31 @@ Ruff passed. The conventions suite passed 768 tests and 4,237 subtests, with
 four tokenizer-cache skips. The competition CPU suite passed 806 tests and two
 subtests, with 24 explicit integration skips. This run did not repeat the
 unchanged grader fixtures or the separately enabled boundary integration tests.
+
+## Completed corrected training
+
+HF job `codecodes123/6b19c739521aa6716e050f33` completed from the same validated
+source `457dc991819b938edd88d6eeb20d3a10ac6eac60`. The script exited zero
+without upload errors. The [archive](artifacts/corrected-training/source.json)
+binds its records to immutable artifact revision
+`8a419550b58ef4440fe38f4f0fc8bc5f2a3b336e`.
+
+All sixteen episodes and four groups completed. Eight episodes earned 0.8,
+one earned 0.33333333333333337 and seven earned zero. These rewards describe
+collection by the unadapted base model. The exact-token audit covered all
+sixteen first actions before stock preprocessing removed one tied group.
+Halo trained the remaining twelve rows for the three predeclared full-corpus
+updates and selected checkpoint 3. Its three gradient norms were finite and
+nonzero; 112 adapter tensors changed between checkpoints 1 and 3. Production
+reload and sampling passed with finite logits.
+
+The [validation record](artifacts/corrected-training/validation.json) retains
+each bound outcome, the gradients and selected adapter hashes. Raw task
+trajectories and model tensors are being prepared for the public dataset and
+model repositories. The compact archive's [secret scan](artifacts/corrected-training/secret-scan.json)
+found no secrets. Full original-task Harbor evaluation remains pending.
+
+The converter in this run queried vocabulary size for every recorded token.
+The later source reads it once per episode, preserving the same bounds check.
+Its focused regression tests and the new public reproduction runners still
+require image validation; host Ruff and formatting checks passed.

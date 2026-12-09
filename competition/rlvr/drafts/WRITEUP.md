@@ -1,10 +1,10 @@
-# A stopped Halo RLVR prototype for CUDA coding agents
+# Historical pilot report and resumed Halo RLVR study
 
 Team lead: @aseembits93
 
-This project built and validated infrastructure for training a CUDA coding agent with execution rewards and unchanged Halo trainers. Eight of sixteen planned episodes completed, all with reward zero; the ninth was partial when the participant stopped collection. No task-training update, task-trained adapter, or base-versus-trained model evaluation exists. We report the prototype and its unsuccessful partial collection without claiming improved coding ability or a completed `ft-hf` result.
+The corrected study has completed sixteen episodes, exact-token validation and three stock Halo updates. Its selected checkpoint 3 passed production reload. The fixed original-task comparison is running; no held-out improvement is claimed. The [current validation record](../VALIDATION.md#completed-corrected-training) binds those results to the completed job.
 
-This report describes source `ed801666b719348b5d2e72b86232be6991f0342d`. The linked records preserve the measurements and source hashes.
+The sections through "Reused materials and release gaps" below describe the earlier participant-stopped pilot at source `ed801666b719348b5d2e72b86232be6991f0342d`. Statements of missing results and costs in those sections apply to that historical stop. The resumed-study section records subsequent work. This draft will be replaced by the final public writeup after evaluation and reproduction.
 
 ## Method implemented
 
@@ -70,4 +70,6 @@ The new [H200 validation](../artifacts/curriculum-validation/source.json) passed
 
 The separate sixteen-episode collection stopped after a task setup defect was confirmed. Its instructions promised `starter.py`, but the harness provided the unfinished source only as `submission.py`. The [archive](../artifacts/scaffolded-attempt-1/source.json) preserves five completed episodes at reward zero and a partial sixth. One trajectory records two failed attempts to copy the missing file. Other failures include malformed actions and invented external CUDA sources; correcting the filename alone does not establish success.
 
-The [corrected study](../CORRECTED_STUDY.md) uses a separate declared plan, new seeds and the same graders, rewards and Halo recipe. Its instructions name the real file and include the exact unfinished starter bytes before the first action. The original evaluation remains unchanged. Fresh-image public provisioning and the anonymous base-model handoff passed, as did the production prompt-fit check, 768 conventions tests and 806 competition CPU tests. Task-training outcomes remain pending. Across fifteen terminal jobs, the recorded compute-cost upper estimate is USD 11.833286; actual invoiced spend has not been reconciled.
+The [corrected study](../CORRECTED_STUDY.md) uses a separate declared plan, new seeds and the same graders, rewards and Halo recipe. Its instructions name the real file and include the exact unfinished starter bytes before the first action. The original evaluation remains unchanged. Fresh-image public provisioning and the anonymous base-model handoff passed, as did the production prompt-fit check, 768 conventions tests and 806 competition CPU tests.
+
+Corrected training subsequently completed all sixteen episodes in four groups. Exact-token auditing passed before stock tied-group removal retained twelve rows. Halo completed three full-corpus updates; 112 adapter tensors changed between checkpoints 1 and 3, and the selected final adapter passed production reload. The [training archive](../artifacts/corrected-training/source.json) preserves these measurements. Paired Harbor evaluation is active. Sixteen terminal jobs have a cumulative compute-cost upper estimate of USD 17.416597, and evaluation has a USD 24.999900 maximum reservation. Actual invoiced charges have not been reconciled.

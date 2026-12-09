@@ -151,6 +151,36 @@ def test_capped_first_action_gets_no_unsampled_eos(tokenizer, recipe):
     assert audit["stock_token_arrays_equal"]
 
 
+def test_vocabulary_size_is_read_once_per_episode(tokenizer, recipe, monkeypatch):
+    episodes = [build_episode(tokenizer, recipe, seed, text="x" * 64, finish_reason="length") for seed in (1, 2)]
+    recorded = copy.deepcopy(episodes)
+    original_len = type(tokenizer).__len__
+    calls = []
+
+    def counted_len(instance):
+        calls.append(instance)
+        return original_len(instance)
+
+    monkeypatch.setattr(type(tokenizer), "__len__", counted_len)
+    row, audit = build_group(episodes, [0.8, 0.0], tokenizer, recipe)
+    assert calls == [tokenizer] * len(episodes)
+    assert row["rewards"] == [0.8, 0.0]
+    assert audit["stock_token_arrays_equal"] is True
+    assert episodes == recorded
+
+
+def test_out_of_vocabulary_prompt_and_completion_tokens_are_refused(tokenizer, recipe, subtests):
+    invalid_token = len(tokenizer)
+    for column in ("prompt_ids", "completion_ids"):
+        with subtests.test(column=column):
+            episodes = [build_episode(tokenizer, recipe, seed) for seed in (1, 2)]
+            episodes[1].episode["turns"][0][column][-1] = invalid_token
+            recorded = copy.deepcopy(episodes)
+            with pytest.raises(ValueError, match="outside the tokenizer vocabulary"):
+                build_group(episodes, [1.0, 0.0], tokenizer, recipe)
+            assert episodes == recorded
+
+
 def test_short_length_stop_is_refused(tokenizer, recipe):
     episodes = [
         build_episode(tokenizer, recipe, 1, text="short", finish_reason="length"),

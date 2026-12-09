@@ -105,7 +105,8 @@ def _validate_episode(evidence, tokenizer, recipe, fingerprint, eos_token_ids):
         raise ValueError("Episode token budgets differ from the stock training caps")
     first = ActionSample(**episode["turns"][0])
     first.validate(budget, episode["seed"])
-    if any(token >= len(tokenizer) for token in first.prompt_ids + first.completion_ids):
+    vocabulary_size = len(tokenizer)
+    if any(token >= vocabulary_size for token in first.prompt_ids + first.completion_ids):
         raise ValueError("Recorded action contains a token outside the tokenizer vocabulary")
     if first.finish_reason == "length" and len(first.completion_ids) != budget.action_tokens:
         raise ValueError("A length-stopped first action must fill the configured completion cap exactly")

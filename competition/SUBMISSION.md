@@ -22,15 +22,16 @@ binding code for easier integer kernels in both the workspace and prompt. The
 
 ## Result
 
-Synthetic Halo training, exact checkpoint resume and adapter reload passed on
-the target model. The participant stopped the task pilot after eight of sixteen
-episodes completed, all with zero reward. Its corpus is incomplete; no task
-training updates or model evaluation ran. The first scaffolded attempt stopped
-after five zero-reward episodes because its instructions named a missing starter
-file. The corrected study's image and prompt-fit validation passed; collection is
-running from that validated source. The manifest's result
-fields are empty. The [technical report](rlvr/drafts/WRITEUP.md) records the method,
-observed failures and missing post-training results.
+The [corrected study](rlvr/artifacts/corrected-training/source.json) completed all
+sixteen episodes and exact-token validation. Stock Halo retained twelve rows
+after tied-group removal and completed three full-corpus updates. The selected
+checkpoint 3 passed production reload; 112 adapter tensors changed between
+checkpoints 1 and 3. The fixed paired Harbor comparison is running. Its scores
+remain unmeasured, so the manifest's result fields are empty.
+
+Both stopped predecessors remain separate incomplete experiments: the
+participant-stopped original pilot and the first scaffolded attempt with a
+missing-starter instruction. Neither supplied corrected training rows.
 
 ## How to reproduce
 
@@ -45,6 +46,7 @@ out while the uploaded script record reports exit zero; both are preserved.
 The [public scoring front end](rlvr/PUBLIC_SCORING.md) separates runtime
 provisioning from anonymous model downloads and scoring. Fresh-image provisioning
 and the base-model handoff passed; full scoring and final reproduction remain pending.
+The actual executed training recipe and command are recorded in the manifest.
 
 ## What it builds on
 
@@ -60,7 +62,9 @@ offline GRPO objective without T4's PPO importance ratios. Original tasks remain
 separate from the new [training contracts](rlvr/TRAINING_CONTRACTS.md).
 Evaluation requires both complete original reference decks to pass first.
 No task improvement is claimed. Public release and resumed training/evaluation
-were requested on December 9; post-training deliverables remain unfinished.
+were requested on December 9; model, dataset and writeup publication are being
+prepared. The later converter cache fix and public reproduction runners still
+require image validation.
 
 ## Acknowledgment
 

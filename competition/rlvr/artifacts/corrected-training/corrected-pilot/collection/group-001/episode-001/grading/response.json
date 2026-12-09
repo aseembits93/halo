@@ -1,0 +1,58 @@
+{
+  "rewards": {
+    "reward": 0.0
+  },
+  "graded_result": {
+    "schema": 1,
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "seed": 820001,
+    "created_at": "2026-12-09T21:47:48.298847+00:00",
+    "source_sha256": null,
+    "source_bytes": null,
+    "generator_sha256": "d437791e1e30759ed0b1a273f80d3111886b2fd2b306eae0d84970658bc7014f",
+    "endpoint_sha256": "80d64943731f61e2481eaff98b141fb8b1d69a7cd0620059bd501cfd1099329f",
+    "status": "complete",
+    "policy_eligible": false,
+    "policy": {
+      "version": "training-cuda-only-v1",
+      "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+      "error": "submission_is_not_valid_python"
+    },
+    "cases": [],
+    "checks_total": 48,
+    "timing_complete": false,
+    "speed_bonus": 0.0,
+    "isolation": "fresh-exec-leased-uid-v3",
+    "artifact_valid": false
+  },
+  "family_score": {
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "reward": 0.0,
+    "C_family": null,
+    "speed_bonus": 0.0,
+    "policy_eligible": false,
+    "correctness_complete": false,
+    "full_correctness": false,
+    "families": {
+      "shape_edges": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "integer_values": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "rectangular_shapes": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      }
+    },
+    "protected_report_sha256": "0c6360ef7aab242e4978ba26eff0a0dd9b81e7313dd127a98fd58ae7a4fa3e23"
+  },
+  "captured_sha256": null
+}

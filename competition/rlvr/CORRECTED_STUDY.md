@@ -39,9 +39,14 @@ the embedded source with the actual prefilled workspace file. The
 anonymous base-model setup and this production prompt check. The two prompts
 contain 1,035 and 1,056 tokens, respectively, without truncation. Ruff, 768
 conventions tests and 806 competition CPU tests passed. No task action or model
-score was produced by this setup check. Corrected collection now runs in HF
-job `codecodes123/6b19c739521aa6716e050f33` from that same validated source; its
-outcomes are pending.
+score was produced by this setup check.
+
+The subsequent corrected training job
+`codecodes123/6b19c739521aa6716e050f33` completed all sixteen episodes and
+three stock Halo updates. Its [archive](artifacts/corrected-training/source.json)
+records twelve retained training rows, final checkpoint 3 and a finite production
+reload. [Validation](VALIDATION.md#completed-corrected-training) reports the
+collection rewards separately from the pending held-out model scores.
 
 Inside the private HF Jobs bootstrap, the commands are:
 
@@ -52,14 +57,17 @@ bash competition/rlvr/run_corrected_eval.sh
 
 The training reservation remains one H200 for at most 240 minutes, costing at
 most USD 19.999920 at the recorded rate. The launcher reserves the full timeout
-against the cumulative budget before launch. All fifteen terminal jobs so far
-have a recorded compute-cost upper estimate of USD 11.833286; this is not an
-invoice. The user's total limit remains USD 75, including USD 5 reserve.
+against the cumulative budget before launch. The completed training job used
+67 observed wall-clock minutes at most, giving a compute upper estimate of
+USD 5.583311. Sixteen terminal jobs total USD 17.416597 by that estimate;
+this is not an invoice. Paired evaluation job `codecodes123/6b19d82b521aa6716e053d2f`
+has a separate USD 24.999900 maximum reservation. The user's total limit remains
+USD 75, including USD 5 reserve.
 
 The [new selection sidecar](eval_training_selection_corrected.json) selects
 only the corrected study's final checkpoint for the unchanged
 [original evaluation](eval_plan.json). It retains both full original tasks,
 three paired seeds, alternating base/trained order, complete reference checks
 and equal episode budgets. The extra training scaffold is a disclosed prompt
-difference between training and evaluation. Correcting it establishes neither
-reward variation nor improvement on the harder held-out tasks.
+difference between training and evaluation. The collected rewards vary;
+improvement on the harder held-out tasks remains unmeasured.

@@ -1,0 +1,200 @@
+{
+  "status": "passed",
+  "validator_sha256": "7421cb9498a20a58814355e1f2b3ca03b666c5003898897133a75eafb71b2122",
+  "episodes": 16,
+  "groups": 4,
+  "retained_training_rows": 12,
+  "optimizer_updates": 3,
+  "selected_checkpoint": 3,
+  "gradient_norms": [
+    0.009521484375,
+    0.00933837890625,
+    0.00933837890625
+  ],
+  "changed_adapter_tensors": 112,
+  "adapter_files_sha256": {
+    "adapter_config.json": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed",
+    "adapter_model.safetensors": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc"
+  },
+  "finite_production_reload": true,
+  "pipeline_completed_sha256": "c1a73b8846c74111b3e06627323534fba8f733ec375590b2c492eca109abff83",
+  "bound_episodes": [
+    {
+      "binding_path": "corrected-pilot/collection/group-000/episode-000/binding.json",
+      "binding_sha256": "3f1fa0575e2978540d4dcebf339803a351952f9ef741c9e2815c4e706f20b730",
+      "task_id": "train-affine-int",
+      "generation_seed": 610001,
+      "input_seed": 810001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 3
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-000/episode-001/binding.json",
+      "binding_sha256": "c161394c99a414ffd32a67afcda96e01114a9f9f5de71837f0be45251c7f90b3",
+      "task_id": "train-affine-int",
+      "generation_seed": 610101,
+      "input_seed": 810001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "LimitsExceeded",
+      "recorded_actions": 6
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-000/episode-002/binding.json",
+      "binding_sha256": "9ecad14c43939f680c22bb7d13c1fdafc31b8c4215af63252b9f7ee63346dcf8",
+      "task_id": "train-affine-int",
+      "generation_seed": 610201,
+      "input_seed": 810001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "Submitted",
+      "recorded_actions": 2
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-000/episode-003/binding.json",
+      "binding_sha256": "b7d00056a8aa9b6eaecb44eed5ef730a5c255b3fc861dea1b79d01266fc022fd",
+      "task_id": "train-affine-int",
+      "generation_seed": 610301,
+      "input_seed": 810001,
+      "reward": 0.33333333333333337,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 3
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-001/episode-000/binding.json",
+      "binding_sha256": "4ee2da48c19cea361eb477e1b7821f8c6570fe1621aef35f1e238acb038fd775",
+      "task_id": "train-row-total",
+      "generation_seed": 620001,
+      "input_seed": 820001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 3
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-001/episode-001/binding.json",
+      "binding_sha256": "da489918ceedbe15d80bf68f97dd36d421013f08ad6cd491e8d3f84ce344e6c2",
+      "task_id": "train-row-total",
+      "generation_seed": 620101,
+      "input_seed": 820001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "Submitted",
+      "recorded_actions": 4
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-001/episode-002/binding.json",
+      "binding_sha256": "eaca835e6901e303bbdbeb1a72fdc9090035a1a6c479074576e9c739c3eadfeb",
+      "task_id": "train-row-total",
+      "generation_seed": 620201,
+      "input_seed": 820001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "RepeatedFormatError",
+      "recorded_actions": 4
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-001/episode-003/binding.json",
+      "binding_sha256": "9f5aaffcf9f15cc0940e2fa19c412ef6a43bf932e9486f956bebf21161daba82",
+      "task_id": "train-row-total",
+      "generation_seed": 620301,
+      "input_seed": 820001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "Submitted",
+      "recorded_actions": 3
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-002/episode-000/binding.json",
+      "binding_sha256": "f4fee6a8e3c7e993973bbdd0745f290ed08bbbe99048f11ea7cfce210cd236e9",
+      "task_id": "train-affine-int",
+      "generation_seed": 611001,
+      "input_seed": 830001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 2
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-002/episode-001/binding.json",
+      "binding_sha256": "5b4589a0cf50c7bc92c80836015c0bb3243ffea08367e77a1163bb80dffdd2fb",
+      "task_id": "train-affine-int",
+      "generation_seed": 611101,
+      "input_seed": 830001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "RepeatedFormatError",
+      "recorded_actions": 4
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-002/episode-002/binding.json",
+      "binding_sha256": "7978170602d4b96330dbdf2e17b30a57eef64b21297f718d00c9d4e85cd6b23e",
+      "task_id": "train-affine-int",
+      "generation_seed": 611201,
+      "input_seed": 830001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 5
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-002/episode-003/binding.json",
+      "binding_sha256": "294d2f7cf32d8566f9f927517ec605173e5c5050422d568e7aa1ef1119967c0f",
+      "task_id": "train-affine-int",
+      "generation_seed": 611301,
+      "input_seed": 830001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 2
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-003/episode-000/binding.json",
+      "binding_sha256": "945d926bc00910f6321a209fa98460eea0ecb8bcb957ee04a045ea04c26add04",
+      "task_id": "train-row-total",
+      "generation_seed": 621001,
+      "input_seed": 840001,
+      "reward": 0.8,
+      "policy_eligible": true,
+      "exit_status": "LimitsExceeded",
+      "recorded_actions": 6
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-003/episode-001/binding.json",
+      "binding_sha256": "30b41d77087858492fe2164ed524e86ef3d5500072c266687c3acac068b8d267",
+      "task_id": "train-row-total",
+      "generation_seed": 621101,
+      "input_seed": 840001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "LimitsExceeded",
+      "recorded_actions": 6
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-003/episode-002/binding.json",
+      "binding_sha256": "fa830a5d6788cec1812c06605890594f53ae6b444dbe083dc57620325f2627d1",
+      "task_id": "train-row-total",
+      "generation_seed": 621201,
+      "input_seed": 840001,
+      "reward": 0.0,
+      "policy_eligible": true,
+      "exit_status": "Submitted",
+      "recorded_actions": 1
+    },
+    {
+      "binding_path": "corrected-pilot/collection/group-003/episode-003/binding.json",
+      "binding_sha256": "9e56903d7a6ae5bcc678807fb44ac628341a026b6dcd3a58803757ebc49c7308",
+      "task_id": "train-row-total",
+      "generation_seed": 621301,
+      "input_seed": 840001,
+      "reward": 0.0,
+      "policy_eligible": false,
+      "exit_status": "Submitted",
+      "recorded_actions": 4
+    }
+  ],
+  "scope": "Source/JSON/hash/full-deck arithmetic and safe-tensor numeric validation only; no artifact execution, Halo, Torch, or task evaluation"
+}

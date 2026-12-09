@@ -1,0 +1,7 @@
+{
+  "status": "eligible",
+  "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-003/submission.py",
+  "sha256": "c199e18981e4cef2eaa122b8615a88c2422edcafa0fe944f1e0848bc5049a176",
+  "bytes": 2033,
+  "entrypoint": "affine_transform"
+}

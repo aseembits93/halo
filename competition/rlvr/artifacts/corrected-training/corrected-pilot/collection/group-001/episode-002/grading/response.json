@@ -1,0 +1,73 @@
+{
+  "rewards": {
+    "reward": 0.0
+  },
+  "graded_result": {
+    "schema": 1,
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "seed": 820001,
+    "created_at": "2026-12-09T21:50:05.718759+00:00",
+    "source_sha256": "f36a0857418938a745562d2d54bec4ba1cdf69ca227af4d4cfa981da85f43465",
+    "source_bytes": 1913,
+    "generator_sha256": "d437791e1e30759ed0b1a273f80d3111886b2fd2b306eae0d84970658bc7014f",
+    "endpoint_sha256": "80d64943731f61e2481eaff98b141fb8b1d69a7cd0620059bd501cfd1099329f",
+    "status": "complete",
+    "policy_eligible": false,
+    "policy": {
+      "version": "training-cuda-only-v1",
+      "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+      "cuda_source_evidence": [
+        "cuda_cpp"
+      ],
+      "error": "Candidate initialization failed: CandidateRequestError: RuntimeError: Error building extension 'halo_row_total_starter_v1': [1/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=halo_row_total_starter_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O2 -std=c++17 -c /tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu -o cuda.cuda.o \nFAILED: [code=2] cuda.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=halo_row_total_starter_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O2 -std=c++17 -c /tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu -o cuda.cuda.o \n/tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu(24): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&shared_sum[threadIdx.x], shared_sum[threadIdx.x + s]);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3896): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  stati"
+    },
+    "cases": [
+      {
+        "id": "total-shape_edges-0",
+        "seed": 820001,
+        "passed": false,
+        "policy_violation": false,
+        "input_backing_sha256": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+        "expected_sha256": "aae89fc0f03e2959ae4d701a80cc3915918c950b159f6abb6c92c1433b1a8534",
+        "actual_sha256": null,
+        "error": "CandidateRequestError: RuntimeError: Error building extension 'halo_row_total_starter_v1': [1/3] /usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=halo_row_total_starter_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O2 -std=c++17 -c /tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu -o cuda.cuda.o \nFAILED: [code=2] cuda.cuda.o \n/usr/local/cuda/bin/nvcc -MD -MF cuda.cuda.o.d -DTORCH_EXTENSION_NAME=halo_row_total_starter_v1 -DTORCH_API_INCLUDE_EXTENSION_H -isystem /usr/local/lib/python3.12/dist-packages/torch/include -isystem /usr/local/lib/python3.12/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.12 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_90,code=sm_90 --compiler-options '-fPIC' -O2 -std=c++17 -c /tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu -o cuda.cuda.o \n/tmp/halo-verifier-endpoint-ezwozaya/cache/.cache/torch_extensions/halo_row_total_starter_v1/cuda.cu(24): error: no instance of overloaded function \"atomicAdd\" matches the argument list\n            argument types are: (int64_t *, int64_t)\n              atomicAdd(&shared_sum[threadIdx.x], shared_sum[threadIdx.x + s]);\n              ^\n/usr/local/cuda/include/cuda_bf16.hpp(3896): note #3326-D: function \"atomicAdd(__nv_bfloat16 *, __nv_bfloat16)\" does not match because argument #1 does not match parameter\n  stati",
+        "error_origin": "candidate",
+        "input_unchanged": true
+      }
+    ],
+    "checks_total": 48,
+    "timing_complete": false,
+    "speed_bonus": 0.0,
+    "isolation": "fresh-exec-leased-uid-v3"
+  },
+  "family_score": {
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "reward": 0.0,
+    "C_family": null,
+    "speed_bonus": 0.0,
+    "policy_eligible": false,
+    "correctness_complete": false,
+    "full_correctness": false,
+    "families": {
+      "shape_edges": {
+        "passed": 0,
+        "assessed": 1,
+        "total": 16
+      },
+      "integer_values": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "rectangular_shapes": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      }
+    },
+    "protected_report_sha256": "f54cf1bf55a8ee9d901786b83c17f53a14bd389c4a73992e9891aae6af87b80d"
+  },
+  "captured_sha256": "f36a0857418938a745562d2d54bec4ba1cdf69ca227af4d4cfa981da85f43465"
+}

@@ -1,0 +1,1 @@
+{"command":["/usr/bin/python","scripts/training/grpo/offline.py","/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/training.yaml"],"cwd":"/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60","phase":"train","timeout_seconds":1913.618766055908}

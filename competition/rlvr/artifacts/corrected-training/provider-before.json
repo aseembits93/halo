@@ -1,0 +1,11 @@
+{
+  "job_id": "6b19c739521aa6716e050f33",
+  "namespace": "codecodes123",
+  "terminal_stage": "COMPLETED",
+  "labels": {
+    "project": "halo-rlvr",
+    "reservation": "d8869aac1d234aa08e5dd0c2eca0165b",
+    "source": "457dc991819b938edd88d6eeb20d3a10ac6eac60"
+  },
+  "provider_observed_at": "2026-12-09T22:35:21.896305+00:00"
+}

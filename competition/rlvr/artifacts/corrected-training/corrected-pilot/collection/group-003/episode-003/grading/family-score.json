@@ -1,0 +1,28 @@
+{
+  "version": "training-correctness-family-v1",
+  "task_id": "train-row-total",
+  "reward": 0.0,
+  "C_family": null,
+  "speed_bonus": 0.0,
+  "policy_eligible": false,
+  "correctness_complete": false,
+  "full_correctness": false,
+  "families": {
+    "shape_edges": {
+      "passed": 0,
+      "assessed": 1,
+      "total": 16
+    },
+    "integer_values": {
+      "passed": 0,
+      "assessed": 0,
+      "total": 16
+    },
+    "rectangular_shapes": {
+      "passed": 0,
+      "assessed": 0,
+      "total": 16
+    }
+  },
+  "protected_report_sha256": "9a73dc414815ffa4dc0c2573b64327da0f78548571ef708cf454bca2b792f18a"
+}

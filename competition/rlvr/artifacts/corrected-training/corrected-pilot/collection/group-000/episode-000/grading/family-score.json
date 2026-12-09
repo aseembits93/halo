@@ -1,0 +1,28 @@
+{
+  "version": "training-correctness-family-v1",
+  "task_id": "train-affine-int",
+  "reward": 0.8,
+  "C_family": 1.0,
+  "speed_bonus": 0.0,
+  "policy_eligible": true,
+  "correctness_complete": true,
+  "full_correctness": true,
+  "families": {
+    "shape_edges": {
+      "passed": 16,
+      "assessed": 16,
+      "total": 16
+    },
+    "integer_values": {
+      "passed": 16,
+      "assessed": 16,
+      "total": 16
+    },
+    "rectangular_shapes": {
+      "passed": 16,
+      "assessed": 16,
+      "total": 16
+    }
+  },
+  "protected_report_sha256": "640267dc16f3ff24976ee07a32acc6d53e028456ccb4c992fe40df5a4a6c9351"
+}

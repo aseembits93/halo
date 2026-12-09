@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "method": "first-action-only-stock-offline-grpo",
+  "manifest_sha256": "14abeeb3508b4136ea9c86148d8ab7ad7154f4830096c1374cab3246197d8e14",
+  "dataset_sha256": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+  "retained_rows": 12,
+  "groups": [
+    {
+      "task_id": "train-affine-int",
+      "episodes": 4,
+      "retained_rows": 4,
+      "first_action_tokens": [
+        489,
+        625,
+        1120,
+        810
+      ],
+      "full_episode_action_tokens": [
+        512,
+        4283,
+        1690,
+        1552
+      ],
+      "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+      "stock_token_arrays_equal": true,
+      "sources": [
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-000/episode/episode.json",
+          "episode_sha256": "5925b506da82675d3962678919a6f25e6c510395e512a9d0228a513dfe8dbb66",
+          "action_sha256": "b8643c51092232cd2ae4e49bd9f01c1339d8ac76c48ae3d08534cbbea3a61d27"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-001/episode/episode.json",
+          "episode_sha256": "de973970ea98eaf5c8b77e3733a3763f7b3f45f92ac1d86b037a6344a63b15ab",
+          "action_sha256": "558c339b55ded7b395faa517ef9c07c165e1c69c0883bdbb542fa8a0b38edde9"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-002/episode/episode.json",
+          "episode_sha256": "966c9d2a16ea182c61b2fe80a8489f88f679502dc1406f046468544983d8312e",
+          "action_sha256": "4cdddb7c56f3ee7d7eb190399e9b0ad5c4be68a257e93c4214cd5a6c67bacddb"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-003/episode/episode.json",
+          "episode_sha256": "c09ce1a61261f1b90ea81d781a35ff7d58ddf09652e004a3919cfe9d3b2ecfbc",
+          "action_sha256": "812a9f6845fed944960b5243a2c263c3e3b0152af2cd0f9ba5ada26bf6cd688d"
+        }
+      ]
+    },
+    {
+      "task_id": "train-row-total",
+      "episodes": 4,
+      "retained_rows": 4,
+      "first_action_tokens": [
+        514,
+        897,
+        617,
+        779
+      ],
+      "full_episode_action_tokens": [
+        537,
+        949,
+        690,
+        824
+      ],
+      "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+      "stock_token_arrays_equal": true,
+      "sources": [
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-000/episode/episode.json",
+          "episode_sha256": "0bffe4ca66896bbc5cbef7f0aa39b85f16ae9ed6ef7ca1878db02b9240d658bc",
+          "action_sha256": "f3c76fcc234ab12937ca7112c81e4fdd5025f1221e5d64a0b7968c0ff512fca4"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-001/episode/episode.json",
+          "episode_sha256": "29138992ff3701f80d5d7a3d89bd50afb9523886f39e036ef58b0d7adf02f22c",
+          "action_sha256": "18bdc15812772396fe597054f459e8fbf4c1c3df48bafbca677218181df5bb93"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-002/episode/episode.json",
+          "episode_sha256": "e832c1981aff0cd3cbdb368a884ffdc6ab3176e11e45011e713313877f1d599c",
+          "action_sha256": "520de02dd6568eda2d4f2fab43ef8718c7d7cf86363089d38b6233d2efe54648"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-003/episode/episode.json",
+          "episode_sha256": "4126b9cf4db5a72012722ea481d84bbabd9afa48196eb9c84e00d5503ac7e2e7",
+          "action_sha256": "68f15c5ad9616fd28048655c12cd5f0fa5ded4635ab6317c0f6bcc4935bfdb90"
+        }
+      ]
+    },
+    {
+      "task_id": "train-affine-int",
+      "episodes": 4,
+      "retained_rows": 0,
+      "first_action_tokens": [
+        603,
+        487,
+        503,
+        562
+      ],
+      "full_episode_action_tokens": [
+        617,
+        987,
+        1036,
+        576
+      ],
+      "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+      "stock_token_arrays_equal": true,
+      "sources": [
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-000/episode/episode.json",
+          "episode_sha256": "c8e1a724b1cab2d797bdc524d22848097ba50257045c3af558f156a46c095dff",
+          "action_sha256": "21ba90b63ebb51c0720feff6e13533fec9e66cc1897bac1fda7372ebd2168cc2"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-001/episode/episode.json",
+          "episode_sha256": "15c9b1ee28d76e656aa4b043fea0e4258e0cd002b8ace63d46f7877a66b0d09c",
+          "action_sha256": "e5973a037ead32fd91a8af6f59a7f8369d0c7f409fd214b0832035cdcaddc753"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-002/episode/episode.json",
+          "episode_sha256": "00888fba3adc34c2e2a9fc125b3aa9794c9d2446cd55ace19c7160e3cf30d7d4",
+          "action_sha256": "439d1d09c81596fc1d5fa9f0dc901d2036ae6104888beb0ac9bd008d1e93fca5"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-003/episode/episode.json",
+          "episode_sha256": "bdc769b41b962e15b63479539e2d5a69b476cd696e8eecc1b8c64536563d5400",
+          "action_sha256": "c7df216147f8e834745312c844ba42680b857908522bc228e7a9b423608eae17"
+        }
+      ]
+    },
+    {
+      "task_id": "train-row-total",
+      "episodes": 4,
+      "retained_rows": 4,
+      "first_action_tokens": [
+        507,
+        537,
+        598,
+        766
+      ],
+      "full_episode_action_tokens": [
+        552,
+        3440,
+        598,
+        1406
+      ],
+      "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+      "stock_token_arrays_equal": true,
+      "sources": [
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-000/episode/episode.json",
+          "episode_sha256": "054cb1825ce4dcaec1934d7605e5a698b72fff954550b93fc184bc9361ede0a5",
+          "action_sha256": "28f212737bbdb8dcd2f95f6a5963da5ef6bae7cbe1048ba3c3cc5b68f86d5bb3"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-001/episode/episode.json",
+          "episode_sha256": "bd7969d15a9d25dd0ceeb46828726528632715aa0f2653c0301d73e4e961b300",
+          "action_sha256": "b31ff2db61df5dab8951eb19c5d38299426343f1dcaae43362545453f3dca402"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-002/episode/episode.json",
+          "episode_sha256": "76eaa31e1856114b3192efa8a39efb14afe08a472345ad3a38cba4e98b89987c",
+          "action_sha256": "94c2da66ec5ee6e0f4a136bb636daaa7537ccdff8e4e887d01a2ca1a309c15e4"
+        },
+        {
+          "path": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-003/episode/episode.json",
+          "episode_sha256": "73bcdc932e5efefefa04a6c4d9015038219ba52a10f058fa09d9de913ef9719f",
+          "action_sha256": "3eda7aa748fe2beacedb3a43a35e61ca4de7f2aef88659a41901eb581bdb63e6"
+        }
+      ]
+    }
+  ],
+  "training_config": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/training.yaml"
+}
