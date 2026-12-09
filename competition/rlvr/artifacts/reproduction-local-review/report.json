@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "alarm-during-timeout-cleanup",
+      "passed": true,
+      "observed": {
+        "type": "TimeoutExpired",
+        "notes": [
+          "Cleanup also failed: RuntimeError: Forced kill required; abort both-run validation"
+        ]
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.8584943330206443,
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "linux_subreaper_exercised": false,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "leader-exit-with-lingering-descendant",
+      "passed": true,
+      "observed": {
+        "type": "RuntimeError",
+        "message": "Forced kill required; abort both-run validation"
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.8413330840121489,
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "linux_subreaper_exercised": false,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "normal-exit-retains-deadline",
+      "passed": true,
+      "observed": {
+        "remaining_alarm_seconds": 2.958029
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.04209775000344962,
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "linux_subreaper_exercised": false,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "signal-during-process-startup",
+      "passed": true,
+      "observed": [
+        {
+          "signal": "SIGALRM",
+          "original_error": "TimeoutError",
+          "child_managed_mask_clear": true,
+          "group_gone": true
+        },
+        {
+          "signal": "SIGTERM",
+          "original_error": "SystemExit",
+          "child_managed_mask_clear": true,
+          "group_gone": true
+        }
+      ],
+      "group_gone": true,
+      "elapsed_seconds": 0.17318745801458135,
+      "platform": "macOS-27.2.1-arm64-arm-64bit",
+      "linux_subreaper_exercised": false,
+      "halo_or_torch_modules": []
+    }
+  ],
+  "draft_sha256": "3d633e31d4651b94efa6e3b0ea462c14a0a908da329992cafadbb16414494d1b",
+  "probe_sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "linux_subreaper_validated": false,
+  "scope": "stdlib subprocess lifecycle only; no Halo, Torch, model, training, or GPU execution"
+}

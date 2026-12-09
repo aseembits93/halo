@@ -1,0 +1,57 @@
+# Stock training reproduction
+
+The reproduction command trains the complete corrected corpus through unchanged
+Halo on both the competition base and the submission commit. It uses the same
+literal Python body on each checkout, with all outputs outside the repository.
+The public dataset revision and measured input hashes are pending. The command
+refuses to run until those values are filled from the completed study.
+
+[`stock_reproduce.py`](stock_reproduce.py) downloads the pinned public base model
+and five corpus files anonymously. It checks all sixteen first-action token
+arrays before stock preprocessing drops tied groups. Only dataset, template and
+output paths change in the measured recipe. Three full-corpus updates must
+produce finite gradients, changed adapter tensors and a reloadable checkpoint 3.
+It installs nothing, uses no token and uploads nothing.
+
+The final manifest will inline that exact body so it also runs from the unmodified
+base, which has no `competition.rlvr` package. `RLVR_REPRO_SCRATCH` selects an
+existing external scratch directory. Both cold and warm invocations record their
+cache state and download time. Each invocation has a 45-minute limit, including
+one minute reserved for cleanup and evidence.
+
+## Clean-checkout validation
+
+[`stock_reproduction.py`](stock_reproduction.py) validates the identical command
+on fresh public base and head checkouts inside the pinned Halo 1.3.0 image. Its
+data-only job configuration binds the actual commits, corpus hashes and authored
+source files. The existing private HF bootstrap supplies this configuration;
+the driver downloads source through anonymous public Git.
+
+One 120-minute reservation covers preparation, base, head and finalization, with
+20/45/45/10-minute allocations. Preparation runs full Ruff and conventions, the
+explicitly selected competition CPU tests and all four
+[`stock_reproduction_cleanup_probes.py`](stock_reproduction_cleanup_probes.py)
+cases. It cannot prefetch model or corpus data. The base must start cold, and head
+uses its public cache. A failed phase, forced kill or surviving descendant aborts
+the pair without a retry.
+
+Successful evidence retains commands, source and input hashes, exact token
+audits, gradients, all three safe adapter checkpoints and reload reports.
+Optimizer and RNG pickle files remain outside the retained release evidence.
+This check validates training reproduction; the
+[paired Harbor evaluation](EVAL_PLAN.md) measures model quality.
+
+## Validation status
+
+The new source passes host Ruff and formatting checks. Four bounded subprocess
+lifecycle probes [passed locally](artifacts/reproduction-local-review/report.json),
+including signals during process startup and cleanup. Linux subreaping, the
+focused CPU tests, public downloads and complete
+base/head training remain unmeasured. They must pass in the Halo image before the
+manifest's reproduce command is marked complete.
+
+[`validate_public_scoring.sh`](validate_public_scoring.sh) separately exercises
+the [public scoring procedure](PUBLIC_SCORING.md) for all six base trials and all
+six trials of an actual immutable public adapter. It preserves runtime receipts
+and both complete scores, and stops if the base run is incomplete. Its full
+execution is also pending.
