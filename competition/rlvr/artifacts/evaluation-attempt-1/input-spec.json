@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "revision": "8a419550b58ef4440fe38f4f0fc8bc5f2a3b336e",
+  "files": [
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/plan.json",
+      "destination": "training/plan.json",
+      "sha256": "e644418f011aae451bb4b6f1b121c9afa3743fc6c1be79f895bc37edd44d929b",
+      "bytes": 1284
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/completed.json",
+      "destination": "training/completed.json",
+      "sha256": "73e5d90b69aeb6b1ef5ff48b229464ac2f9779f0bbae49cb3174bb228a4b98da",
+      "bytes": 2158
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/selection-plan.json",
+      "destination": "training/selection-plan.json",
+      "sha256": "3bbbe26298be4a59dcf4bba2cc2c1b110fa2b11936d89cf98274aa9f1f970949",
+      "bytes": 136
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/predeclared.yaml",
+      "destination": "training/predeclared.yaml",
+      "sha256": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+      "bytes": 1455
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/validation.json",
+      "destination": "training/prepared/validation.json",
+      "sha256": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+      "bytes": 7933
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/training.yaml",
+      "destination": "training/prepared/training.yaml",
+      "sha256": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+      "bytes": 1477
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/groups.jsonl",
+      "destination": "training/prepared/groups.jsonl",
+      "sha256": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+      "bytes": 55483
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/checkpoints/checkpoint-3/adapter_config.json",
+      "destination": "training/prepared/checkpoints/checkpoint-3/adapter_config.json",
+      "sha256": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed",
+      "bytes": 1169
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "destination": "training/prepared/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "sha256": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc",
+      "bytes": 5061096
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/plan.json",
+      "destination": "collection/plan.json",
+      "sha256": "5fffb3480a88a5eaabebb0a5204e799d1ac95a15b3525053cfdeb1b42ebcb652",
+      "bytes": 20794
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/evidence.json",
+      "destination": "collection/evidence.json",
+      "sha256": "e15978b6c4ca91b16bd9749fb163b6443fd1c04fa37198cc5bacef9e46b9e6cd",
+      "bytes": 24730
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/protocol.json",
+      "destination": "protocol.json",
+      "sha256": "63f4f4abc26dbeddd9eb3f7516276a5ec3b195a1090ac60c852981f098e7556f",
+      "bytes": 22608
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/tasks/training-plan.json",
+      "destination": "tasks/training-plan.json",
+      "sha256": "acd9027b57c67505fd5a544819b178a8a2a4113165cb3ff293a612003355e6e6",
+      "bytes": 13627
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-000/binding.json",
+      "destination": "collection/group-000/episode-000/binding.json",
+      "sha256": "3f1fa0575e2978540d4dcebf339803a351952f9ef741c9e2815c4e706f20b730",
+      "bytes": 1484
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-001/binding.json",
+      "destination": "collection/group-000/episode-001/binding.json",
+      "sha256": "c161394c99a414ffd32a67afcda96e01114a9f9f5de71837f0be45251c7f90b3",
+      "bytes": 1829
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-002/binding.json",
+      "destination": "collection/group-000/episode-002/binding.json",
+      "sha256": "9ecad14c43939f680c22bb7d13c1fdafc31b8c4215af63252b9f7ee63346dcf8",
+      "bytes": 1369
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-000/episode-003/binding.json",
+      "destination": "collection/group-000/episode-003/binding.json",
+      "sha256": "b7d00056a8aa9b6eaecb44eed5ef730a5c255b3fc861dea1b79d01266fc022fd",
+      "bytes": 1500
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-000/binding.json",
+      "destination": "collection/group-001/episode-000/binding.json",
+      "sha256": "4ee2da48c19cea361eb477e1b7821f8c6570fe1621aef35f1e238acb038fd775",
+      "bytes": 1483
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-001/binding.json",
+      "destination": "collection/group-001/episode-001/binding.json",
+      "sha256": "da489918ceedbe15d80bf68f97dd36d421013f08ad6cd491e8d3f84ce344e6c2",
+      "bytes": 1319
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-002/binding.json",
+      "destination": "collection/group-001/episode-002/binding.json",
+      "sha256": "eaca835e6901e303bbdbeb1a72fdc9090035a1a6c479074576e9c739c3eadfeb",
+      "bytes": 1598
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-001/episode-003/binding.json",
+      "destination": "collection/group-001/episode-003/binding.json",
+      "sha256": "9f5aaffcf9f15cc0940e2fa19c412ef6a43bf932e9486f956bebf21161daba82",
+      "bytes": 1483
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-000/binding.json",
+      "destination": "collection/group-002/episode-000/binding.json",
+      "sha256": "f4fee6a8e3c7e993973bbdd0745f290ed08bbbe99048f11ea7cfce210cd236e9",
+      "bytes": 1369
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-001/binding.json",
+      "destination": "collection/group-002/episode-001/binding.json",
+      "sha256": "5b4589a0cf50c7bc92c80836015c0bb3243ffea08367e77a1163bb80dffdd2fb",
+      "bytes": 1599
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-002/binding.json",
+      "destination": "collection/group-002/episode-002/binding.json",
+      "sha256": "7978170602d4b96330dbdf2e17b30a57eef64b21297f718d00c9d4e85cd6b23e",
+      "bytes": 1714
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-002/episode-003/binding.json",
+      "destination": "collection/group-002/episode-003/binding.json",
+      "sha256": "294d2f7cf32d8566f9f927517ec605173e5c5050422d568e7aa1ef1119967c0f",
+      "bytes": 1369
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-000/binding.json",
+      "destination": "collection/group-003/episode-000/binding.json",
+      "sha256": "945d926bc00910f6321a209fa98460eea0ecb8bcb957ee04a045ea04c26add04",
+      "bytes": 1828
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-001/binding.json",
+      "destination": "collection/group-003/episode-001/binding.json",
+      "sha256": "30b41d77087858492fe2164ed524e86ef3d5500072c266687c3acac068b8d267",
+      "bytes": 1828
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-002/binding.json",
+      "destination": "collection/group-003/episode-002/binding.json",
+      "sha256": "fa830a5d6788cec1812c06605890594f53ae6b444dbe083dc57620325f2627d1",
+      "bytes": 1253
+    },
+    {
+      "path": "runs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/collection/group-003/episode-003/binding.json",
+      "destination": "collection/group-003/episode-003/binding.json",
+      "sha256": "9e56903d7a6ae5bcc678807fb44ac628341a026b6dcd3a58803757ebc49c7308",
+      "bytes": 1598
+    }
+  ]
+}

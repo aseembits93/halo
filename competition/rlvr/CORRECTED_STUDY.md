@@ -59,9 +59,10 @@ The training reservation remains one H200 for at most 240 minutes, costing at
 most USD 19.999920 at the recorded rate. The launcher reserves the full timeout
 against the cumulative budget before launch. The completed training job used
 67 observed wall-clock minutes at most, giving a compute upper estimate of
-USD 5.583311. Sixteen terminal jobs total USD 17.416597 by that estimate;
-this is not an invoice. Paired evaluation job `codecodes123/6b19d82b521aa6716e053d2f`
-has a separate USD 24.999900 maximum reservation. The user's total limit remains
+USD 5.583311. Seventeen terminal jobs total USD 18.166594 by the recorded upper estimates;
+this is not an invoice. The first paired evaluation job
+`codecodes123/6b19d82b521aa6716e053d2f` was canceled after persistent upload
+failures, with no durable trial records. Its executed trial count is unknown. The user's total limit remains
 USD 75, including USD 5 reserve.
 
 The [new selection sidecar](eval_training_selection_corrected.json) selects

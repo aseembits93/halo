@@ -3,8 +3,11 @@
 The reproduction command trains the complete corrected corpus through unchanged
 Halo on both the competition base and the submission commit. It uses the same
 literal Python body on each checkout, with all outputs outside the repository.
-The public dataset revision and measured input hashes are pending. The command
-refuses to run until those values are filled from the completed study.
+The command pins public dataset revision
+`24cb5d55bf413e1109a68b35b1a8cfdca7c78559` and its measured input hashes.
+The [publication record](artifacts/public-training-release/anonymous-verification.json)
+confirms anonymous downloads of all five reproduction files and both adapter
+files, plus every uploaded payload's remote hash.
 
 [`stock_reproduce.py`](stock_reproduce.py) downloads the pinned public base model
 and five corpus files anonymously. It checks all sixteen first-action token
@@ -46,7 +49,7 @@ This check validates training reproduction; the
 The new source passes host Ruff and formatting checks. Four bounded subprocess
 lifecycle probes [passed locally](artifacts/reproduction-local-review/report.json),
 including signals during process startup and cleanup. Linux subreaping, the
-focused CPU tests, public downloads and complete
+focused CPU tests, image downloads and complete
 base/head training remain unmeasured. They must pass in the Halo image before the
 manifest's reproduce command is marked complete.
 

@@ -1,0 +1,184 @@
+
+sources/457dc991819b938edd88d6eeb20d3a10(…): reconstructing file:   0%|          |  0.00B / 26.2MB            [Asources/457dc991819b938edd88d6eeb20d3a10(…): downloading bytes:           |  0.00B            sources/457dc991819b938edd88d6eeb20d3a10(…): downloading bytes: ██████████| 26.2MB, 2.56MB/s  sources/457dc991819b938edd88d6eeb20d3a10(…): downloading bytes: ██████████| 26.2MB, 2.56MB/s  
+sources/457dc991819b938edd88d6eeb20d3a10(…): reconstructing file: 100%|██████████| 26.2MB / 26.2MB, 2.57MB/s  
+{"source_revision": "457dc991819b938edd88d6eeb20d3a10ac6eac60", "halo_source": "/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60/halo/__init__.py", "outputs": "/tmp/halo-rlvr/outputs/08e899a0701442fea13d5c158df730d4"}
+
+plan.json:   0%|          | 0.00/1.28k [00:00<?, ?B/s][Aplan.json: 100%|██████████| 1.28k/1.28k [00:00<00:00, 7.22MB/s]
+
+completed.json:   0%|          | 0.00/2.16k [00:00<?, ?B/s][Acompleted.json: 100%|██████████| 2.16k/2.16k [00:00<00:00, 11.8MB/s]
+
+selection-plan.json:   0%|          | 0.00/136 [00:00<?, ?B/s][Aselection-plan.json: 100%|██████████| 136/136 [00:00<00:00, 1.33MB/s]
+
+predeclared.yaml:   0%|          | 0.00/1.46k [00:00<?, ?B/s][Apredeclared.yaml: 100%|██████████| 1.46k/1.46k [00:00<00:00, 10.2MB/s]
+
+validation.json:   0%|          | 0.00/7.93k [00:00<?, ?B/s][Avalidation.json: 100%|██████████| 7.93k/7.93k [00:00<00:00, 37.5MB/s]
+
+training.yaml:   0%|          | 0.00/1.48k [00:00<?, ?B/s][Atraining.yaml: 100%|██████████| 1.48k/1.48k [00:00<00:00, 10.6MB/s]
+
+groups.jsonl:   0%|          | 0.00/55.5k [00:00<?, ?B/s][Agroups.jsonl: 100%|██████████| 55.5k/55.5k [00:00<00:00, 168MB/s]
+
+adapter_config.json:   0%|          | 0.00/1.17k [00:00<?, ?B/s][Aadapter_config.json: 100%|██████████| 1.17k/1.17k [00:00<00:00, 8.34MB/s]
+
+runs/d8869aac1d234aa08e5dd0c2eca0165b/co(…): reconstructing file:   0%|          |  0.00B / 5.06MB            [Aruns/d8869aac1d234aa08e5dd0c2eca0165b/co(…): downloading bytes:           |  0.00B            runs/d8869aac1d234aa08e5dd0c2eca0165b/co(…): downloading bytes: ██████████| 4.06MB,  399kB/s  runs/d8869aac1d234aa08e5dd0c2eca0165b/co(…): downloading bytes: ██████████| 4.06MB,  399kB/s  
+runs/d8869aac1d234aa08e5dd0c2eca0165b/co(…): reconstructing file: 100%|██████████| 5.06MB / 5.06MB,  497kB/s  
+
+plan.json:   0%|          | 0.00/20.8k [00:00<?, ?B/s][Aplan.json: 100%|██████████| 20.8k/20.8k [00:00<00:00, 79.8MB/s]
+
+evidence.json:   0%|          | 0.00/24.7k [00:00<?, ?B/s][Aevidence.json: 100%|██████████| 24.7k/24.7k [00:00<00:00, 22.6MB/s]
+
+protocol.json:   0%|          | 0.00/22.6k [00:00<?, ?B/s][Aprotocol.json: 100%|██████████| 22.6k/22.6k [00:00<00:00, 81.3MB/s]
+
+training-plan.json:   0%|          | 0.00/13.6k [00:00<?, ?B/s][Atraining-plan.json: 100%|██████████| 13.6k/13.6k [00:00<00:00, 49.2MB/s]
+
+binding.json:   0%|          | 0.00/1.48k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.48k/1.48k [00:00<00:00, 9.96MB/s]
+
+binding.json:   0%|          | 0.00/1.83k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.83k/1.83k [00:00<00:00, 11.2MB/s]
+
+binding.json:   0%|          | 0.00/1.37k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.37k/1.37k [00:00<00:00, 9.63MB/s]
+
+binding.json:   0%|          | 0.00/1.50k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.50k/1.50k [00:00<00:00, 10.5MB/s]
+
+binding.json:   0%|          | 0.00/1.48k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.48k/1.48k [00:00<00:00, 7.41MB/s]
+
+binding.json:   0%|          | 0.00/1.32k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.32k/1.32k [00:00<00:00, 8.51MB/s]
+
+binding.json:   0%|          | 0.00/1.60k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.60k/1.60k [00:00<00:00, 11.7MB/s]
+
+binding.json:   0%|          | 0.00/1.48k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.48k/1.48k [00:00<00:00, 11.1MB/s]
+
+binding.json:   0%|          | 0.00/1.37k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.37k/1.37k [00:00<00:00, 8.97MB/s]
+
+binding.json:   0%|          | 0.00/1.60k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.60k/1.60k [00:00<00:00, 10.0MB/s]
+
+binding.json:   0%|          | 0.00/1.71k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.71k/1.71k [00:00<00:00, 9.98MB/s]
+
+binding.json:   0%|          | 0.00/1.37k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.37k/1.37k [00:00<00:00, 8.89MB/s]
+
+binding.json:   0%|          | 0.00/1.83k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.83k/1.83k [00:00<00:00, 11.7MB/s]
+
+binding.json:   0%|          | 0.00/1.83k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.83k/1.83k [00:00<00:00, 11.7MB/s]
+
+binding.json:   0%|          | 0.00/1.25k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.25k/1.25k [00:00<00:00, 8.20MB/s]
+
+binding.json:   0%|          | 0.00/1.60k [00:00<?, ?B/s][Abinding.json: 100%|██████████| 1.60k/1.60k [00:00<00:00, 11.9MB/s]
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b19d82b521aa6716e053d2f-o8zym97x-20dbf-j8l96",
+    "release": "6.18.55+",
+    "version": "#1 SMP Wed Nov  4 17:25:08 UTC 2026",
+    "machine": "x86_64"
+  },
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr/hf",
+  "disk_free_bytes": 10304469983232,
+  "disk_total_bytes": 12777882288128,
+  "memory_bytes": {
+    "MemTotal": 3119975202816,
+    "MemAvailable": 3028695240704,
+    "SwapFree": 0,
+    "cgroup_limit": 360000000000,
+    "cgroup_current": 202510336,
+    "available_for_job": 359797489664
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143156, 1\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay  9.4T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 13ms
+Prepared 1 package in 21ms
+Installed 1 package in 11ms
+ + mini-swe-agent==2.4.6
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError
+Artifact upload retry needed: ValueError

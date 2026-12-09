@@ -152,7 +152,11 @@ def prepare(config):
     cache.mkdir(mode=0o700, parents=True, exist_ok=True)
     deadline = time.monotonic() + config["timeout_seconds"]
     snapshot = pinned_snapshot(cache, local_files_only=False)
-    environment = {**clean_environment(InferenceSettings(cache_dir=str(cache)), home), "PYTHONPATH": str(ROOT)}
+    environment = {
+        **clean_environment(InferenceSettings(cache_dir=str(cache)), home),
+        "PYTHONPATH": str(ROOT),
+        "UV_CACHE_DIR": str(runtime / "uv-cache"),
+    }
     environment.pop("HF_HUB_OFFLINE")
     environment.pop("TRANSFORMERS_OFFLINE")
     manifest = output / "reference-runtime.json"

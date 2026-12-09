@@ -1,0 +1,11 @@
+{
+  "repo_id": "codecodes123/halo-cuda-first-action-qwen2.5-coder-7b",
+  "repo_type": "model",
+  "revision": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
+  "url": "https://huggingface.co/codecodes123/halo-cuda-first-action-qwen2.5-coder-7b",
+  "public": true,
+  "published_at": "2026-12-09T22:51:26.199489+00:00",
+  "payload_checksums_sha256": "079adefdc4a5c9173cfcfab38bef1ce39f9ae27bc58b899ba8435da4603a0b33",
+  "release_inventory_sha256": "8ade6a63f5b589432bb89560ac7bcba0abaca117fc197b90a458e1e2ae3c0aea",
+  "status": "interim_training_release_evaluation_and_reproduction_pending"
+}

@@ -84,15 +84,18 @@ upload_errors = []
 def persist():
     api.upload_folder(repo_id=spec["repo"], repo_type="dataset", folder_path=outputs,
         path_in_repo="runs/" + spec["reservation_id"],
-        ignore_patterns=["*.lock", "*.tmp", ".env", "**/.env", "**/token"],
+        ignore_patterns=["*.lock", "*.tmp", ".env", "**/.env", "**/token", ".cache/**", "**/.cache/**"],
         commit_message="Persist private Halo run artifacts")
+def upload_error_message(error):
+    return json.dumps({"type": type(error).__name__,
+        "message": str(error).replace(token, "[REDACTED_HF_TOKEN]")[:512]})
 def periodic_upload():
     while not stop.wait(60):
         try:
             persist()
         except Exception as error:
             upload_errors.append(type(error).__name__)
-            print("Artifact upload retry needed:", type(error).__name__, flush=True)
+            print("Artifact upload retry needed:", upload_error_message(error), flush=True)
 sync = threading.Thread(target=periodic_upload, daemon=True)
 sync.start()
 print(json.dumps({"source_revision": spec["source_revision"], "halo_source": str(origin),
@@ -116,7 +119,10 @@ finally:
     sync.join()
     (outputs / "completion.json").write_text(json.dumps({"exit_code": status,
         "completed_at_unix": time.time(), "periodic_upload_errors": upload_errors}) + "\n")
-    persist()
+    try:
+        persist()
+    except Exception as error:
+        raise RuntimeError("Final artifact upload failed: " + upload_error_message(error)) from None
 raise SystemExit(status)
 """
 

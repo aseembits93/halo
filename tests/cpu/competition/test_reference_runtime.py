@@ -27,6 +27,34 @@ def test_numpy_and_cutlass_are_isolated_when_pinned_reference_versions_differ():
     )
 
 
+@pytest.mark.parametrize("public", [False, True])
+def test_reference_install_preserves_explicit_outer_uv_cache(monkeypatch, tmp_path, public):
+    if sys.platform != "linux" or sys.version_info[:2] != (3, 12):
+        pytest.skip("Reference installation requires the Linux Python3.12 image")
+    target, output, manifest = tmp_path / "target", tmp_path / "output", tmp_path / "manifest.json"
+    cache = tmp_path / "private-runtime/uv-cache"
+    monkeypatch.setenv("UV_CACHE_DIR", str(cache))
+    monkeypatch.setattr(runtime.os, "geteuid", lambda: 0)
+    monkeypatch.setattr(runtime, "image_inventory", lambda: {})
+    monkeypatch.setattr(runtime, "choose_provider", lambda *args: ("image", "synthetic-version"))
+    if public:
+        manifest.write_text('{"public":null}')
+        monkeypatch.setattr(runtime, "load_reference_runtime", lambda manifest: {})
+
+    def installer(command, **options):
+        assert command[:3] == ["uv", "pip", "install"]
+        assert options.get("env", os.environ)["UV_CACHE_DIR"] == str(cache)
+        raise RuntimeError("Stop before executing the synthetic installer")
+
+    monkeypatch.setattr(runtime.subprocess, "run", installer)
+    previous = os.umask(0o077)
+    try:
+        with pytest.raises(RuntimeError, match="synthetic installer"):
+            runtime.install(target, output, manifest, public=public)
+    finally:
+        os.umask(previous)
+
+
 @pytest.mark.parametrize("requirement", ["torch>=2.12", "transformers>=99", "cuda-bindings>=99"])
 def test_unreviewed_training_stack_replacement_is_refused(requirement):
     with pytest.raises(RuntimeError, match="no reviewed wheel"):

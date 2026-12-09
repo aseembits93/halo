@@ -19,13 +19,13 @@ from importlib import metadata
 from pathlib import Path
 
 PUBLIC_REPO = "codecodes123/halo-cuda-first-action-rlvr"
-PUBLIC_REVISION = "PENDING_PUBLIC_DATASET_40_HEX_REVISION"
+PUBLIC_REVISION = "24cb5d55bf413e1109a68b35b1a8cfdca7c78559"
 EXPECTED = {
-    "groups.jsonl": "PENDING_MEASURED_SHA256",
-    "training.yaml": "PENDING_MEASURED_SHA256",
-    "validation.json": "PENDING_MEASURED_SHA256",
+    "groups.jsonl": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+    "training.yaml": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+    "validation.json": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
     "qwen_action.jinja": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
-    "first-action-tokens.json": "PENDING_MEASURED_SHA256",
+    "first-action-tokens.json": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495",
 }
 PLAN_SHA256 = "7164c8de02af6c24dac39dd757785eaa2e8387fb120b6d2138cc0685a2d3f4b9"
 TASK_PROFILE = "scaffolded-v2"
@@ -36,7 +36,7 @@ CORRECTED_SEEDS = [
     [621001, 621101, 621201, 621301],
 ]
 CORRECTED_TASKS = ["train-affine-int", "train-row-total", "train-affine-int", "train-row-total"]
-TOKEN_ARRAYS_SHA256 = "PENDING_MEASURED_TOKEN_ARRAYS_SHA256"
+TOKEN_ARRAYS_SHA256 = "53cd41df7333e8eb158ca592c16bcbca90124d0f3c251a79737ee85e412b788b"
 BASE_COMMIT = "d18283633f241412d888c2d9a3c3858698be38bd"
 SCRIPT_SHA256 = "71656a9f07ff5f86b98cae045a0fef5268fa0d46d244a9d3ba568c800159c937"
 MODEL = "Qwen/Qwen2.5-Coder-7B-Instruct"

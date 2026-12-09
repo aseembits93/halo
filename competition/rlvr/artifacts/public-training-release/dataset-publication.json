@@ -1,0 +1,11 @@
+{
+  "repo_id": "codecodes123/halo-cuda-first-action-rlvr",
+  "repo_type": "dataset",
+  "revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "url": "https://huggingface.co/datasets/codecodes123/halo-cuda-first-action-rlvr",
+  "public": true,
+  "published_at": "2026-12-09T22:51:23.698588+00:00",
+  "payload_checksums_sha256": "b0c176b00db84a295a270313435a715e40e20fe811a467409f91826bdd422cb7",
+  "release_inventory_sha256": "8bda0801826ac99175f82894cbe7ec7f75852432b2e1a7198145c886c7a022a4",
+  "status": "interim_training_release_evaluation_and_reproduction_pending"
+}

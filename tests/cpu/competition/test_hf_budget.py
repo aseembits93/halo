@@ -1,13 +1,17 @@
 """Authorization, full-attempt budget bounds, and ambiguous-launch protection."""
 
+import ast
 import copy
 import json
+import traceback
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from huggingface_hub import HfApi
 
 from competition.rlvr.hf_jobs import (
+    BOOTSTRAP,
     encode_launch_spec,
     refresh_jobs,
     reserve_cost,
@@ -15,6 +19,89 @@ from competition.rlvr.hf_jobs import (
     validate_account,
     validate_ledger,
 )
+
+
+def build_bootstrap_namespace(**values):
+    tree = ast.parse(BOOTSTRAP)
+    functions = [node for node in tree.body if isinstance(node, ast.FunctionDef)]
+    namespace = {"json": json, **values}
+    exec(compile(ast.Module(body=functions, type_ignores=[]), "<job-bootstrap>", "exec"), namespace)
+    return namespace
+
+
+def test_upload_excludes_cache_trees_without_losing_raw_evidence(tmp_path):
+    retained = {
+        "launch.json",
+        "eval-corrected/prepare.log",
+        "eval-corrected/evaluation/trial-0000/worker/episode/trajectory.json",
+        "eval-corrected/evaluation/trial-0000/worker/grading/result.json",
+        "eval-corrected/evaluation/trial-0000/worker/submission.py",
+        "eval-corrected/.cache-name/record.json",
+    }
+    excluded = {
+        ".cache/uv/CACHEDIR.TAG",
+        "eval-corrected/worker-home/.cache/uv/CACHEDIR.TAG",
+        "eval-corrected/worker-home/.cache/uv/.gitignore",
+        "eval-corrected/worker-home/.cache/uv/archive-v0/package.py",
+        "eval-corrected/worker-home/hf/token",
+        "eval-corrected/pending.tmp",
+    }
+    for name in retained | excluded:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("synthetic upload fixture")
+    calls = []
+    namespace = build_bootstrap_namespace(
+        api=SimpleNamespace(upload_folder=lambda **options: calls.append(options)),
+        spec={"repo": "codecodes123/halo-rlvr-private", "reservation_id": "r"},
+        outputs=tmp_path,
+    )
+    namespace["persist"]()
+    assert len(calls) == 1 and calls[0]["repo_type"] == "dataset"
+    operations = HfApi(token=False)._prepare_upload_folder_additions(
+        folder_path=tmp_path,
+        path_in_repo=calls[0]["path_in_repo"],
+        ignore_patterns=calls[0]["ignore_patterns"],
+    )
+    assert {operation.path_in_repo for operation in operations} == {"runs/r/" + name for name in retained}
+
+
+def test_periodic_upload_logs_bounded_redacted_details(capsys):
+    secret = "synthetic-bootstrap-secret"
+    failure = ValueError("Rejected " + secret + "\n" + "x" * 1000 + secret)
+    waits = iter((False, True))
+    errors = []
+
+    def fail():
+        raise failure
+
+    namespace = build_bootstrap_namespace(
+        token=secret, stop=SimpleNamespace(wait=lambda seconds: next(waits)), upload_errors=errors
+    )
+    namespace["persist"] = fail
+    namespace["periodic_upload"]()
+    logged = capsys.readouterr().out
+    assert secret not in logged and len(logged.splitlines()) == 1
+    detail = json.loads(logged.removeprefix("Artifact upload retry needed: "))
+    assert detail["type"] == "ValueError" and len(detail["message"]) == 512
+    assert "[REDACTED_HF_TOKEN]" in detail["message"]
+    assert errors == ["ValueError"]
+
+
+def test_final_upload_error_suppresses_unredacted_exception_context():
+    secret = "synthetic-bootstrap-secret"
+
+    def fail():
+        raise ValueError(secret)
+
+    namespace = build_bootstrap_namespace(token=secret)
+    namespace["persist"] = fail
+    cleanup = next(node.finalbody for node in ast.parse(BOOTSTRAP).body if isinstance(node, ast.Try))
+    final_upload = cleanup[-1]
+    with pytest.raises(RuntimeError, match="Final artifact upload failed") as caught:
+        exec(compile(ast.Module(body=[final_upload], type_ignores=[]), "<job-bootstrap>", "exec"), namespace)
+    assert secret not in "".join(traceback.format_exception(caught.value))
+    assert caught.value.__suppress_context__ is True
 
 
 def build_ledger():

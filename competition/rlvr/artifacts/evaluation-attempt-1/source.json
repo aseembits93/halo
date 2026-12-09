@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "job_id": "6b19d82b521aa6716e053d2f",
+  "reservation_id": "08e899a0701442fea13d5c158df730d4",
+  "source_revision": "457dc991819b938edd88d6eeb20d3a10ac6eac60",
+  "terminal_stage": "CANCELED",
+  "provider_labels": {
+    "project": "halo-rlvr",
+    "reservation": "08e899a0701442fea13d5c158df730d4",
+    "source": "457dc991819b938edd88d6eeb20d3a10ac6eac60"
+  },
+  "provider_observed_at": "2026-12-09T22:47:52.709541+00:00",
+  "private_repository": "codecodes123/halo-rlvr-private",
+  "repository_revision_observed": "8a419550b58ef4440fe38f4f0fc8bc5f2a3b336e",
+  "run_prefix": "runs/08e899a0701442fea13d5c158df730d4",
+  "uploaded_run_subtree_present": false,
+  "durable_trial_records": 0,
+  "trials_executed": null,
+  "model_quality_score": null,
+  "stop_reason": "Canceled by assistant after repeated artifact-upload ValueErrors. Exact SDK1.33 path reproduction and source layout show uv cache under uploaded worker-home is rejected; the remote error message and cache filename were not observable. No evaluation score was persisted.",
+  "upload_error_lines": 7,
+  "provider_log_exact_token_redactions": 0,
+  "file_sha256": {
+    "provider.log": "bf6f28732809cf38e954ef19354e3f480c1af2d4a3ac9ddba9cc99001abd2829",
+    "input-spec.json": "03b08edc4aaa54a2a9efe60d302a95fd2a24be15d25029e99105ca5f798e422d",
+    "sdk-path-reproduction.json": "36e876b84a0be1eb6d08937cd84862fc9de72dbcbb06977c25fb8e155f26ddd1",
+    "provider-lines.json": "05ca0a9f21d645f77e77b6a32d093fade14df5c883cb41fa00d668c186e8a4c6",
+    "input-validation.json": "05117b8a360933bdf5cb7e91879d234021f83657621fcef8f8e2cb33d711744c"
+  }
+}

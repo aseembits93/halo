@@ -26,8 +26,9 @@ The [corrected study](rlvr/artifacts/corrected-training/source.json) completed a
 sixteen episodes and exact-token validation. Stock Halo retained twelve rows
 after tied-group removal and completed three full-corpus updates. The selected
 checkpoint 3 passed production reload; 112 adapter tensors changed between
-checkpoints 1 and 3. The fixed paired Harbor comparison is running. Its scores
-remain unmeasured, so the manifest's result fields are empty.
+checkpoints 1 and 3. The first paired Harbor attempt was canceled for an
+artifact-upload fault; it persisted no trial results. Its scores remain
+unmeasured, so the manifest's result fields are empty.
 
 Both stopped predecessors remain separate incomplete experiments: the
 participant-stopped original pilot and the first scaffolded attempt with a
@@ -62,9 +63,9 @@ offline GRPO objective without T4's PPO importance ratios. Original tasks remain
 separate from the new [training contracts](rlvr/TRAINING_CONTRACTS.md).
 Evaluation requires both complete original reference decks to pass first.
 No task improvement is claimed. Public release and resumed training/evaluation
-were requested on December 9; model, dataset and writeup publication are being
-prepared. The later converter cache fix and public reproduction runners still
-require image validation.
+were requested on December 9. The interim model and full dataset are public,
+with anonymous downloads verified; the writeup remains pending. The upload-cache fix, later converter cache fix and
+public reproduction runners still require image validation.
 
 ## Acknowledgment
 

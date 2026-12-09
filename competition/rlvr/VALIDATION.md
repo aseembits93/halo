@@ -150,3 +150,20 @@ The converter in this run queried vocabulary size for every recorded token.
 The later source reads it once per episode, preserving the same bounds check.
 Its focused regression tests and the new public reproduction runners still
 require image validation; host Ruff and formatting checks passed.
+
+## Evaluation artifact upload failure
+
+HF job `codecodes123/6b19d82b521aa6716e053d2f` was canceled after seven
+periodic artifact-upload failures. Its [archive](artifacts/evaluation-attempt-1/source.json)
+preserves provider logs and the actual canceled status. Runtime preflight passed,
+but no run subtree, trial record or model score reached the private artifact
+repository. The number of executed trials is unknown.
+
+The job's SDK 1.33.0 refuses upload paths containing a `.cache` component.
+Evaluation preparation ran UV with its home inside the uploaded worker folder,
+so its default cache could not be persisted. An
+[SDK path fixture](artifacts/evaluation-attempt-1/sdk-path-reproduction.json)
+reproduces the refusal; the remote exception message and exact rejected filename
+were unavailable. The revised uploader excludes cache trees and reports bounded,
+token-redacted error details. Evaluation installers use an explicit cache outside
+the artifact folder. Image validation must pass before another evaluation run.

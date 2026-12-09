@@ -1,0 +1,10 @@
+{
+  "scope": "Exact SDK1.33.0 pure path validation; local fixture, not current job filesystem observation",
+  "fixture_relative_path": "eval-corrected/worker-home/.cache/uv/CACHEDIR.TAG",
+  "excluded_by_bootstrap_or_sdk_default_patterns": false,
+  "sdk_error_type": "ValueError",
+  "sdk_error": "Invalid `path_in_repo` in CommitOperation: cannot update files under a '.cache/' folder (path: 'runs/08e899a0701442fea13d5c158df730d4/eval-corrected/worker-home/.cache/uv/CACHEDIR.TAG').",
+  "successful_training_inventory_cache_paths": [],
+  "current_job_exception_message": "unavailable: bootstrap prints only class",
+  "deduction": "Any regular uv cache file retained under eval worker-home causes every upload including final persist to raise before commit."
+}

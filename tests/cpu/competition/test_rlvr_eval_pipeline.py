@@ -513,6 +513,42 @@ def fake_phases(calls, fail_at=None):
     return run
 
 
+def test_preparation_keeps_all_install_caches_outside_uploaded_outputs(monkeypatch, tmp_path):
+    output, runtime, cache = (tmp_path / name for name in ("outputs", "runtime", "cache"))
+    output.mkdir()
+    home = output / "worker-home"
+    (home / "hf").mkdir(parents=True)
+    monkeypatch.setenv("UV_CACHE_DIR", str(output / "ambient-cache"))
+    monkeypatch.setenv("HF_TOKEN", "synthetic-not-a-credential")
+    monkeypatch.setattr(eval_pipeline, "pinned_snapshot", lambda *args, **kwargs: "/synthetic-snapshot")
+    monkeypatch.setattr(eval_pipeline, "stage_tasks", lambda *args, **kwargs: {"synthetic_task_manifest": True})
+    phases = []
+
+    def phase(command, directory, name, environment, timeout, cleanup):
+        phases.append(name)
+        assert directory == output and timeout > 0
+        assert environment["HOME"] == str(home) and "HF_TOKEN" not in environment
+        assert environment["UV_CACHE_DIR"] == str(runtime / "uv-cache")
+        assert not Path(environment["UV_CACHE_DIR"]).is_relative_to(output)
+        if name == "reference-install":
+            (output / "reference-runtime.json").write_text("{}")
+
+    monkeypatch.setattr(eval_pipeline, "launch_phase", phase)
+    eval_pipeline.prepare(
+        {
+            "output_directory": str(output),
+            "runtime_directory": str(runtime),
+            "cache_dir": str(cache),
+            "home": str(home),
+            "timeout_seconds": 1500,
+            "cleanup_grace_seconds": 30,
+            "public_python_target": str(tmp_path / "public"),
+        }
+    )
+    assert phases == ["harbor-install", "reference-install", "public-install"]
+    assert json.loads((output / "preparation.json").read_text())["status"] == "complete"
+
+
 @pytest.mark.parametrize("plans", ["original", "scaffolded", "corrected"], indirect=True)
 def test_pipeline_freezes_inputs_before_reference_preflight_and_native_pairs(monkeypatch, configured):
     calls = []
