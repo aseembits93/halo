@@ -1,0 +1,9 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-c",
+    "pass"
+  ],
+  "cwd": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "timeout_seconds": 2
+}

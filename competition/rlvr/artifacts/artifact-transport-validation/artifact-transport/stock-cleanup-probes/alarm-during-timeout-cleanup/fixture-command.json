@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-c",
+    "\nimport json, os, signal, sys, time\nfrom pathlib import Path\nsignal.signal(signal.SIGTERM, signal.SIG_IGN)\nPath(sys.argv[1]).write_text(json.dumps({'pid': os.getpid(), 'pgid': os.getpgrp()}))\ntime.sleep(60)\n",
+    "/tmp/halo-rlvr/outputs/2962083a44a545b29660704e27fac53d/artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/child.json"
+  ],
+  "cwd": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "timeout_seconds": 0.15
+}

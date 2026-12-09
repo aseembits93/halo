@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "revision": "69cc04d788b9d38335e508a85f8dec6796b059ee",
+  "job_id": "6b19dc18521aa6716e054627",
+  "reservation_id": "2962083a44a545b29660704e27fac53d",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "terminal_stage": "COMPLETED",
+  "script_exit_code": 0,
+  "purpose": "synthetic transport and lifecycle validation; no model score",
+  "remote_files": 42,
+  "remote_bytes": 48646,
+  "inventory_sha256": "aa236f2a9cf7b31017fe36b97a471500144000d7d23ad8421cee8159673d7459",
+  "audit_sha256": "cf6985679b0a19d0ba174082f897ace09e37f48f16c049b70a4a9f46bd9e50b2",
+  "model_training_performed": false,
+  "model_evaluation_performed": false
+}

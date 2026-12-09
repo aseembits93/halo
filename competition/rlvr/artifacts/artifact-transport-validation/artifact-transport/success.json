@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "scope": "synthetic artifact transport and process lifecycle validation",
+  "status": "local_checks_passed",
+  "remote_cache_exclusion": "pending_final_artifact_inventory",
+  "model_score": null,
+  "model_training_performed": false,
+  "model_evaluation_performed": false,
+  "receipts": {
+    "runtime-probe.json": "6bcbf007664eae62e187d02717aded99a9f1e741b344d1a44894c162e85eae95",
+    "artifact-transport/sentinels.json": "738a664fc0802e0ae8076817cda1c7521269bd7680fa14feb0ae90ec05b79c22",
+    "artifact-transport/stock-cleanup-probes/report.json": "a6222282b5a73d3822ef43dd76f7f5f2022d7c097f71bd1ae87dfae639689452"
+  }
+}

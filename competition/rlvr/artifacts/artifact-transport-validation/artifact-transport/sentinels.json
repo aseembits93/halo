@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "scope": "synthetic artifact transport validation",
+  "expected_remote_presence": false,
+  "sentinels": [
+    {
+      "path": ".cache/artifact-transport-sentinel.txt",
+      "bytes": 75,
+      "sha256": "4db97b11200f41ce161b588fbe201a28259881a951a00d594e04cf187e48793a"
+    },
+    {
+      "path": "artifact-transport/nested/.cache/artifact-transport-sentinel.txt",
+      "bytes": 101,
+      "sha256": "f2f4b5062eb25c24ffc961a53f0a442adc0ebf991be202d80bc6f4fc5f0f886a"
+    }
+  ]
+}

@@ -141,15 +141,16 @@ nonzero; 112 adapter tensors changed between checkpoints 1 and 3. Production
 reload and sampling passed with finite logits.
 
 The [validation record](artifacts/corrected-training/validation.json) retains
-each bound outcome, the gradients and selected adapter hashes. Raw task
-trajectories and model tensors are being prepared for the public dataset and
-model repositories. The compact archive's [secret scan](artifacts/corrected-training/secret-scan.json)
+each bound outcome, the gradients and selected adapter hashes. The full raw task
+trajectories and selected adapter are public; the
+[release receipts](artifacts/public-training-release/anonymous-verification.json)
+verify anonymous access. The compact archive's [secret scan](artifacts/corrected-training/secret-scan.json)
 found no secrets. Full original-task Harbor evaluation remains pending.
 
 The converter in this run queried vocabulary size for every recorded token.
 The later source reads it once per episode, preserving the same bounds check.
-Its focused regression tests and the new public reproduction runners still
-require image validation; host Ruff and formatting checks passed.
+Its focused regression tests passed in the image validation below. Complete
+training reproduction on clean base and submitted checkouts remains pending.
 
 ## Evaluation artifact upload failure
 
@@ -166,4 +167,26 @@ so its default cache could not be persisted. An
 reproduces the refusal; the remote exception message and exact rejected filename
 were unavailable. The revised uploader excludes cache trees and reports bounded,
 token-redacted error details. Evaluation installers use an explicit cache outside
-the artifact folder. Image validation must pass before another evaluation run.
+the artifact folder.
+
+## Artifact transport and Linux cleanup
+
+HF job `codecodes123/6b19dc18521aa6716e054627` completed from source
+`98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe` on one H200 in the pinned image.
+The [archive](artifacts/artifact-transport-validation/source.json) binds 42
+uploaded files to immutable revision `69cc04d788b9d38335e508a85f8dec6796b059ee`.
+The provider reported `COMPLETED`; the script exited zero with no upload errors.
+Both synthetic cache sentinels were absent from the remote inventory, while
+their hash-bound receipts were present.
+
+Ruff passed and 2,691 files passed formatting. Conventions passed 768 tests and
+4,238 subtests, with four skips. Competition CPU tests passed 824 tests and 43
+subtests, with 24 explicit integration skips. All four Linux cleanup probes
+passed against the finalized stock reproduction command, including SIGALRM
+and SIGTERM during process startup. Their child process groups were gone.
+These were synthetic lifecycle checks; the job trained and scored no model.
+
+The fixed Harbor evaluation restarted as job `6b19de99521aa6716e054c3b` from
+the validated source. Its 29 input files are byte-identical to the first
+attempt's inputs. The checkpoint, original tasks, prompts, seeds, rewards and
+12-trial schedule remain unchanged. Completed comparison evidence is pending.

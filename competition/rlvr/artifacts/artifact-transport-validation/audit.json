@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "scope": "synthetic transport and lifecycle validation; no model score",
+  "observed_at": "2026-12-09T23:03:54.658723+00:00",
+  "job_id": "6b19dc18521aa6716e054627",
+  "reservation_id": "2962083a44a545b29660704e27fac53d",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "artifact_revision": "69cc04d788b9d38335e508a85f8dec6796b059ee",
+  "provider_stage": "COMPLETED",
+  "files": 42,
+  "bytes": 48646,
+  "ruff_check_passed": true,
+  "ruff_format_lines": [
+    "2691 files already formatted"
+  ],
+  "pytest_summaries": [
+    "= 768 passed, 4 skipped, 38 warnings, 4238 subtests passed in 441.69s (0:07:21) =",
+    "====== 824 passed, 24 skipped, 19 warnings, 43 subtests passed in 28.66s ======="
+  ],
+  "cache_paths_uploaded": [],
+  "upload_errors": [],
+  "status": "verified_complete",
+  "completion": {
+    "exit_code": 0,
+    "completed_at_unix": 1796857370.868942,
+    "periodic_upload_errors": []
+  },
+  "probe_code": {
+    "draft_sha256": "ae70fe7592fcec8199fe282c6965c75bf45f7a36e34d1a4bf975e6a6b3980871",
+    "probe_sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6"
+  },
+  "linux_cases": [
+    {
+      "case": "alarm-during-timeout-cleanup",
+      "passed": true,
+      "group_gone": true,
+      "linux_subreaper_exercised": true
+    },
+    {
+      "case": "leader-exit-with-lingering-descendant",
+      "passed": true,
+      "group_gone": true,
+      "linux_subreaper_exercised": true
+    },
+    {
+      "case": "normal-exit-retains-deadline",
+      "passed": true,
+      "group_gone": true,
+      "linux_subreaper_exercised": true
+    },
+    {
+      "case": "signal-during-process-startup",
+      "passed": true,
+      "group_gone": true,
+      "linux_subreaper_exercised": true
+    }
+  ],
+  "startup_signal_evidence": [
+    {
+      "signal": "SIGALRM",
+      "original_error": "TimeoutError",
+      "child_managed_mask_clear": true,
+      "group_gone": true
+    },
+    {
+      "signal": "SIGTERM",
+      "original_error": "SystemExit",
+      "child_managed_mask_clear": true,
+      "group_gone": true
+    }
+  ],
+  "provider_log_sha256": "d7978fd9bdea0a456d1a23d1f2b7527f00b609072fe5f8e0b4116497d952ec2a"
+}

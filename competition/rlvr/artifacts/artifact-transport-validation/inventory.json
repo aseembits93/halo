@@ -1,0 +1,254 @@
+[
+  {
+    "path": "artifact-transport/sentinels.json",
+    "bytes": 499,
+    "sha256": "738a664fc0802e0ae8076817cda1c7521269bd7680fa14feb0ae90ec05b79c22",
+    "blob_id": "53519c970a70863b217f37207feceed7e56bb6e1"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+    "bytes": 27,
+    "sha256": "be511131c6ddece4b4e3ce47d7a047f279f21b327778a264e6f5dffcbaf7ed02",
+    "blob_id": "3eb105c2a39b4b5d660b527817dd75645570d880"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+    "bytes": 236,
+    "sha256": "58d9e340e964009b29d0cae6977a2cc81491442549e865ce556ef9f5b4ca2503",
+    "blob_id": "6b8c82d8b5874ef66b02548d19906e796f113ebf"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+    "bytes": 521,
+    "sha256": "58b8936c896cdfa4871033353eee703edc22d110b4fa625bf53cd0f45ca7d967",
+    "blob_id": "3304040b078dd588dd784e197487925efb9a721a"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+    "bytes": 524,
+    "sha256": "e55b72d47eb2ac37dd1392d9ca100f88190a181165c5d0a314ef0a81c27714a7",
+    "blob_id": "b9d3352e6a201d4a34cbec97683639da1504c80e"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+    "bytes": 57,
+    "sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff",
+    "blob_id": "18b3af2a80802bd896b9484f227dba2ac61b7615"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+    "bytes": 411,
+    "sha256": "bd2d88409e6dcd62801f9bba41482820b92cc5dba65f719ef38996704d2e62f8",
+    "blob_id": "0b62d251690fe23ecab3ac190cd98e9e4fd7e319"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+    "bytes": 27,
+    "sha256": "e25684ceaf97eb92eb59550ec958c626d50af21146780a64abe59f8e3de2cb84",
+    "blob_id": "c81c0cb5e4fa06ef070e925ff76c7e5f07d38324"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+    "bytes": 226,
+    "sha256": "a69d482260841b5d00acddc698055e2dd2c5de67e110f537f012a5b274e2244c",
+    "blob_id": "4af2c3f4455fc42dae8fa995810678927cf41dbe"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+    "bytes": 1106,
+    "sha256": "e9ccfa59a82482ef07fc5af218789c315d8e5b023260fb13107370b226f7d27a",
+    "blob_id": "400f7c202856e4f6893d36136ba92636b2508f5f"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+    "bytes": 81,
+    "sha256": "df8a941739139cc56fd455ff59ce2396e9e58cfb6f0f43ac4864d130741693db",
+    "blob_id": "9096e252dbeb5d79d67375b543b0cd2f090617ee"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+    "bytes": 57,
+    "sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff",
+    "blob_id": "18b3af2a80802bd896b9484f227dba2ac61b7615"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+    "bytes": 27,
+    "sha256": "c5c81db297eed037c58727ffb3e1b4c35d297d427d1029e35c968eb222d4bffd",
+    "blob_id": "b58ae2a48ec6ed8636dbf04203e9cf6b7ed913d0"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+    "bytes": 371,
+    "sha256": "002aa85d0c16e1c1573a41a4f3538b2ca2a336f4d10a909483f6ce1bc78af6d7",
+    "blob_id": "eafe567910bd50146182dde60bc752fec0d195be"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+    "bytes": 168,
+    "sha256": "6a204f999d767e8306df6e4d939d32ddd18b417b798c4d7632c0750034f6e65c",
+    "blob_id": "430e3135e997908f409823f549e5d0368229a2d8"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+    "bytes": 166,
+    "sha256": "0e78af5efcc443b71524dda38ec2eb1689616c0775b947312b147f03b3b5180d",
+    "blob_id": "345ee984d3c67d3dcf152671b9799de9c6b08923"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+    "bytes": 82,
+    "sha256": "343e471293241bdba6f1e0c883001ba1d39d8b48038bf21557e07a78629a6287",
+    "blob_id": "18a975226ff7dd9882ae236c237285d9bc6abbb6"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/result.json",
+    "bytes": 321,
+    "sha256": "be6941b6536379afd93d4e6d6c9ef5f8fd4665519426c5cc78a29ab6bcbcc772",
+    "blob_id": "04341f4747ed98459b1f4714824a9f246df43ee3"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/report.json",
+    "bytes": 2316,
+    "sha256": "a6222282b5a73d3822ef43dd76f7f5f2022d7c097f71bd1ae87dfae639689452",
+    "blob_id": "029a9f64728e5b9a106acc5b64dddb1b15ef4083"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+    "bytes": 58,
+    "sha256": "8886f1368e3473dc0be931bf1056dd09549818683514183d1fc395f76750452a",
+    "blob_id": "f7bb5cdebc1b4d6128a7ac610cb7dae1feaf2a8e"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+    "bytes": 168,
+    "sha256": "8ab204a8b7d0297e102b321d0964cd75b89a18b3bf0f4a1f7fec60d9104606a7",
+    "blob_id": "3190066657cf0c8f8413866de2788db73ad3c6a7"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+    "bytes": 690,
+    "sha256": "c5cbc68d91e12c92242057f2740c023035b22cb7419de49c53af4cd6f89c71ad",
+    "blob_id": "2933758f1526e503c6bfe9b9ffaf7e7a9c4f4861"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+    "bytes": 186,
+    "sha256": "f1c0559cad54d9d7647ccb32805202305cccc1a6af45773d88fdaa72b343bb78",
+    "blob_id": "720cf7077a9cbf4c7314ff4d11c03ea7f920d715"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+    "bytes": 58,
+    "sha256": "1031f90fed5a95cecb454a64b5be8832b454d6804b53d79ded117769ebb17e8a",
+    "blob_id": "4e0bea457891bc7fbaebf71114e293a40fe6fd7f"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+    "bytes": 168,
+    "sha256": "5088a2076499755127801814bff43011a588e38a4725034445845f90fff250fa",
+    "blob_id": "dec7ac72f8792a37df5fde80dc6eeb8ec407065f"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+    "bytes": 690,
+    "sha256": "8b46c38ef03abcaa95dd26e481e66cc8d03695b4a9ed6d80eabff266e195265f",
+    "blob_id": "85f36e6109f99c3a0bae01947cf8670ba441664f"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+    "bytes": 97,
+    "sha256": "76afd5cfe1bbfc3ddb9d151af6ccd7e98b29dc9a27d552d7c4cf0b3cde556cc1",
+    "blob_id": "59ed6312df272984ed29a19b861dae1264fa8699"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/result.json",
+    "bytes": 558,
+    "sha256": "4ca4314773f6bdba07ab663090213d7d54eccbd792797bdc93e6a5d580922002",
+    "blob_id": "debe2b0f4097878e1b3e77f65d142a539e33a44a"
+  },
+  {
+    "path": "artifact-transport/stock-cleanup-probes/signal-during-process-startup/supervisor.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+  },
+  {
+    "path": "artifact-transport/success.json",
+    "bytes": 642,
+    "sha256": "223b6cfee54d2d9eba0f54a0a18fa01161eb30986ec10f265d935b2573419395",
+    "blob_id": "848072f7674bb0bd0ba1df8a98d583c9c2d84baa"
+  },
+  {
+    "path": "completion.json",
+    "bytes": 87,
+    "sha256": "7fad887024a321d3d7f251ff7cb932903b22efe9b12445638cb3c17246990d6e",
+    "blob_id": "45a22cf4d3353154163097701f78ec59c37bccd2"
+  },
+  {
+    "path": "console.log",
+    "bytes": 34569,
+    "sha256": "5c8efba6fc5a7acc7849de09900480f7f6055ebedf414b766e22966c954018e3",
+    "blob_id": "a7529d9afa914740083d7de2a14fc6234872b4b2"
+  },
+  {
+    "path": "launch.json",
+    "bytes": 660,
+    "sha256": "436abe6138fc084bdee2ea7ad11ff632935e9f27e76c7395036d8bb40c820fda",
+    "blob_id": "2b0b9d027e5b6fc0d37baac3d6dcbcf4dcbdd4a1"
+  },
+  {
+    "path": "runtime-probe.json",
+    "bytes": 2792,
+    "sha256": "6bcbf007664eae62e187d02717aded99a9f1e741b344d1a44894c162e85eae95",
+    "blob_id": "4742b1c713c56f08bb23ef13a1f7170ef6ee46b5"
+  }
+]

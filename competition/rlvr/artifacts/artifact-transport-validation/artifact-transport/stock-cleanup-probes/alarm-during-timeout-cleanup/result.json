@@ -1,0 +1,15 @@
+{
+  "case": "alarm-during-timeout-cleanup",
+  "passed": true,
+  "observed": {
+    "type": "TimeoutExpired",
+    "notes": [
+      "Cleanup also failed: RuntimeError: Forced kill required; abort both-run validation"
+    ]
+  },
+  "group_gone": true,
+  "elapsed_seconds": 0.8527065911330283,
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "linux_subreaper_exercised": true,
+  "halo_or_torch_modules": []
+}
