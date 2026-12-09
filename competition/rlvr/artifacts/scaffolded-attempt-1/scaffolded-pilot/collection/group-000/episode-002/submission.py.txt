@@ -1,0 +1,61 @@
+import torch
+from torch.utils.cpp_extension import load
+
+# Define the CUDA kernel
+cuda_code = """
+__global__ void affine_transform_kernel(int* x_data, int64_t* y_data, int rows, int columns) {
+    int row = blockIdx.y * blockDim.y + threadIdx.y;
+    int col = blockIdx.x * blockDim.x + threadIdx.x;
+
+    if (row < rows && col < columns) {
+        int64_t result = static_cast<int64_t>(x_data[row * columns + col]) * 3LL - 7LL;
+        y_data[row * columns + col] = result;
+    }
+}
+"""
+
+# Build the CUDA extension
+def build_extension():
+    import os
+    os.system("mkdir -p /tmp/halo-agent-workspace/build")
+    with open("/tmp/halo-agent-workspace/build/extension.cpp", "w") as f:
+        f.write(cuda_code)
+    
+    # Compile the CUDA code
+    os.system('nvcc -shared -o /tmp/halo-agent-workspace/build/extension.so /tmp/halo-agent-workspace/build/extension.cpp --extra-cflags="-fPIC"')
+
+# Load the CUDA extension
+ext = load(name='extension', sources=[])
+
+# Define the Python function
+def affine_transform(x):
+    # Ensure the input is a contiguous CUDA tensor
+    assert isinstance(x, torch.Tensor) and x.is_cuda and x.dtype == torch.int32
+    
+    # Allocate the output tensor
+    y = torch.empty_like(x, dtype=torch.int64)
+    
+    # Launch the kernel
+    grid_size = (x.size(1) + 255) // 256, (x.size(0) + 255) // 256
+    block_size = 256, 1, 1
+    
+    ext.affine_transform_kernel(
+        x.contiguous().data_ptr(),
+        y.data_ptr(),
+        x.size(0),
+        x.size(1),
+        block=block_size,
+        grid=grid_size
+    )
+    
+    return y
+
+# Build the extension
+build_extension()
+
+# Test the function
+if __name__ == "__main__":
+    x = torch.randint(-100000, 100000, (10, 20), device="cuda", dtype=torch.int32)
+    y = affine_transform(x)
+    expected = 3 * x.long() - 7
+    print(torch.equal(y, expected))  # Should print True if everything is correct

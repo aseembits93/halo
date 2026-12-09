@@ -1,0 +1,73 @@
+{
+  "rewards": {
+    "reward": 0.0
+  },
+  "graded_result": {
+    "schema": 1,
+    "version": "training-correctness-family-v1",
+    "task_id": "train-affine-int",
+    "seed": 710001,
+    "created_at": "2026-12-09T20:54:37.517052+00:00",
+    "source_sha256": "62c86fa0ae4e51976a93c6a90fbaca9f378aa7acdf058831c942ebde9cdbd025",
+    "source_bytes": 2079,
+    "generator_sha256": "23190d4867f38c5ddfc9e0fe8f1e6b706557ccf1914c1da89ee411ce69384a02",
+    "endpoint_sha256": "80d64943731f61e2481eaff98b141fb8b1d69a7cd0620059bd501cfd1099329f",
+    "status": "complete",
+    "policy_eligible": false,
+    "policy": {
+      "version": "training-cuda-only-v1",
+      "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+      "cuda_source_evidence": [
+        "cuda_cpp"
+      ],
+      "error": "Candidate initialization failed: CandidateRequestError: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/halo-agent-workspace/starter.cu'"
+    },
+    "cases": [
+      {
+        "id": "affine-shape_edges-0",
+        "seed": 710001,
+        "passed": false,
+        "policy_violation": false,
+        "input_backing_sha256": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+        "expected_sha256": "18d8d609947c6b82b9607704ae40d3317038e709238514de750b5c7411ba4c20",
+        "actual_sha256": null,
+        "error": "CandidateRequestError: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/halo-agent-workspace/starter.cu'",
+        "error_origin": "candidate",
+        "input_unchanged": true
+      }
+    ],
+    "checks_total": 48,
+    "timing_complete": false,
+    "speed_bonus": 0.0,
+    "isolation": "fresh-exec-leased-uid-v3"
+  },
+  "family_score": {
+    "version": "training-correctness-family-v1",
+    "task_id": "train-affine-int",
+    "reward": 0.0,
+    "C_family": null,
+    "speed_bonus": 0.0,
+    "policy_eligible": false,
+    "correctness_complete": false,
+    "full_correctness": false,
+    "families": {
+      "shape_edges": {
+        "passed": 0,
+        "assessed": 1,
+        "total": 16
+      },
+      "integer_values": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "rectangular_shapes": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      }
+    },
+    "protected_report_sha256": "7a31b57372180feca37e197b6c35e76b5a6362362acbeec63714ab2fa03daaed"
+  },
+  "captured_sha256": "62c86fa0ae4e51976a93c6a90fbaca9f378aa7acdf058831c942ebde9cdbd025"
+}

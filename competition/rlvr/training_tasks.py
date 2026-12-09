@@ -124,7 +124,7 @@ def task_set(profile="original-v1"):
     """Return the two declared contracts for one explicit training profile."""
     if profile == "original-v1":
         return dict(TASKS)
-    if profile == "scaffolded-v1":
+    if profile in ("scaffolded-v1", "scaffolded-v2"):
         return dict(CURRICULUM_TASKS)
     raise ValueError("Unknown training task profile")
 
@@ -374,11 +374,16 @@ def _training_artifacts(profile):
     for task_id, function in selected.items():
         source = SOURCE_ROOT / task_id
         for original, destination in (
-            ("instruction.md", "instruction.md"),
+            ("instruction_scaffolded_v2.md" if profile == "scaffolded-v2" else "instruction.md", "instruction.md"),
             ("starter.py.txt", "starter.py"),
             ("task.toml", "task.toml"),
         ):
             artifacts[f"{task_id}/{destination}"] = (source / original).read_bytes()
+        if profile == "scaffolded-v2":
+            starter = artifacts[f"{task_id}/starter.py"]
+            if not starter.endswith(b"\n") or b"```" in starter:
+                raise ValueError("Embedded starter source must end with a newline and contain no Markdown fence")
+            artifacts[f"{task_id}/instruction.md"] += b"\n```python\n" + starter + b"```\n"
         artifacts[f"{task_id}/tests/test.sh"] = (
             b"#!/usr/bin/env bash\nset -euo pipefail\n"
             b'echo "Training grading requires the protected native Harbor bridge." >&2\nexit 2\n'
@@ -430,7 +435,7 @@ def stage_training_tasks(output: Path, profile="original-v1"):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=("original-v1", "scaffolded-v1"), default="original-v1")
+    parser.add_argument("--profile", choices=("original-v1", "scaffolded-v1", "scaffolded-v2"), default="original-v1")
     args = parser.parse_args()
     sys.stdout.write(json.dumps(stage_training_tasks(args.output, profile=args.profile), indent=2) + "\n")
 

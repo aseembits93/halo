@@ -10,6 +10,7 @@ import pytest
 from competition.rlvr import episode_worker as worker
 from competition.rlvr.mini_agent import EpisodeBudget
 from competition.rlvr.policy_config import InferenceSettings
+from competition.rlvr.training_tasks import CURRICULUM_TASKS, stage_training_tasks
 
 
 @pytest.fixture
@@ -98,6 +99,34 @@ def test_complete_artifact_is_captured_after_cleanup_and_workspace_is_removed(ep
         result["episode"]["task"]["mapped_instruction_sha256"]
         == hashlib.sha256(runtime["instruction"].encode()).hexdigest()
     )
+
+
+@pytest.mark.parametrize("task_id", CURRICULUM_TASKS)
+def test_corrected_first_action_prompt_matches_the_actual_prefilled_workspace_file(
+    episode_request, runtime, monkeypatch, tmp_path, task_id
+):
+    staged = tmp_path / "corrected-tasks"
+    stage_training_tasks(staged, profile="scaffolded-v2")
+    episode_request.update(task_id=task_id, task_directory=str(staged / task_id))
+    starter = (staged / task_id / "starter.py").read_bytes()
+
+    def inspect_initial_episode(**kwargs):
+        workspace = worker.Path(episode_request["workspace"])
+        assert (workspace / "submission.py").read_bytes() == starter
+        instruction = kwargs["instruction"]
+        assert f"already exists at `{workspace}/submission.py`" in instruction
+        assert "/app/submission.py" not in instruction and "starter.py" not in instruction
+        embedded = instruction.split("```python\n", 1)[1].split("```\n", 1)[0]
+        assert embedded.encode() == starter
+        assert str(workspace / "submission.py") in kwargs["system_prompt"]
+        kwargs["output"].mkdir()
+        return {"seed": kwargs["seed"], "turns": [], "budget": asdict(kwargs["budget"])}
+
+    monkeypatch.setattr(worker, "run_episode", inspect_initial_episode)
+    result = worker.collect_episode(episode_request)
+    assert result["submission"]["status"] == "eligible"
+    assert (worker.Path(episode_request["output_directory"]) / "submission.py").read_bytes() == starter
+    assert runtime["cleaned"]
 
 
 @pytest.mark.parametrize("filename", ["instruction.md", "starter.py"])

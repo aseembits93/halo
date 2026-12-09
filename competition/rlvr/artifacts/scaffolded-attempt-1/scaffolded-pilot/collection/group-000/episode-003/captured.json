@@ -1,0 +1,7 @@
+{
+  "status": "eligible",
+  "path": "/tmp/halo-rlvr/outputs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/submission.py",
+  "sha256": "62c86fa0ae4e51976a93c6a90fbaca9f378aa7acdf058831c942ebde9cdbd025",
+  "bytes": 2079,
+  "entrypoint": "affine_transform"
+}

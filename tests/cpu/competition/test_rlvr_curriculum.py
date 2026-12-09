@@ -12,6 +12,7 @@ import torch
 from competition.rlvr.training_tasks import (
     CURRICULUM_TASKS,
     SEED_OFFSETS,
+    SOURCE_ROOT,
     TASKS,
     VERSION,
     cases,
@@ -30,6 +31,7 @@ def test_profile_selection_preserves_original_default_and_rejects_unlisted_profi
     assert TASKS == {"train-row-sum": "row_sum", "train-cross-dilation": "cross_dilate"}
     assert task_set() == TASKS
     assert task_set("scaffolded-v1") == CURRICULUM_TASKS
+    assert task_set("scaffolded-v2") == CURRICULUM_TASKS
     selected = task_set("scaffolded-v1")
     selected.clear()
     assert len(task_set("scaffolded-v1")) == 2
@@ -77,7 +79,7 @@ def test_curriculum_cpu_reference_rejects_inputs_outside_its_contract(task_id):
             reference(task_id, values)
 
 
-@pytest.mark.parametrize("profile", ["original-v1", "scaffolded-v1"])
+@pytest.mark.parametrize("profile", ["original-v1", "scaffolded-v1", "scaffolded-v2"])
 def test_canonical_manifest_matches_exact_staged_bytes_and_contains_no_fixture_solutions(tmp_path, profile):
     output = tmp_path / "tasks"
     stage_training_tasks(output, profile=profile)
@@ -98,12 +100,40 @@ def test_canonical_manifest_matches_exact_staged_bytes_and_contains_no_fixture_s
         task = output / task_id
         assert manifest["tasks"][task_id]["checks"] == 48
         assert not any((task / "environment").iterdir())
-        if profile == "scaffolded-v1":
+        if profile != "original-v1":
             starter = (task / "starter.py").read_text()
             assert check_source(starter) == ["cuda_cpp"]
             assert "INT64_MIN" in starter and "getCurrentCUDAStream" in starter
             assert "cat > /app/submission.py <<'PY'" in (task / "instruction.md").read_text()
             assert manifest["tasks"][task_id]["entrypoint"] == CURRICULUM_TASKS[task_id]
+
+
+def test_corrected_staging_changes_only_instructions_and_embeds_exact_unfinished_source(tmp_path, subtests):
+    original, corrected = tmp_path / "v1", tmp_path / "v2"
+    before = stage_training_tasks(original, profile="scaffolded-v1")
+    after = stage_training_tasks(corrected, profile="scaffolded-v2")
+    assert before["version"] == after["version"] == VERSION
+    assert before["files"].keys() == after["files"].keys()
+    for task_id in CURRICULUM_TASKS:
+        with subtests.test(task_id=task_id):
+            source = SOURCE_ROOT / task_id
+            assert (original / task_id / "instruction.md").read_bytes() == (source / "instruction.md").read_bytes()
+            starter = (source / "starter.py.txt").read_bytes()
+            assert (corrected / task_id / "starter.py").read_bytes() == starter
+            instruction = (corrected / task_id / "instruction.md").read_bytes()
+            assert b"already exists at `/app/submission.py`" in instruction
+            assert b"starter.py" not in instruction and b"starter.cu" not in instruction
+            prose, separator, fenced = instruction.partition(b"```python\n")
+            embedded, closing, remainder = fenced.partition(b"```\n")
+            assert separator and closing and not remainder
+            assert embedded == starter
+            assert prose == (source / "instruction_scaffolded_v2.md").read_bytes() + b"\n"
+            old, new = before["tasks"][task_id].copy(), after["tasks"][task_id].copy()
+            assert old.pop("instruction_sha256") != new.pop("instruction_sha256")
+            assert old == new
+    for name in before["files"]:
+        if Path(name).name not in {"instruction.md", "rlvr.json"}:
+            assert (original / name).read_bytes() == (corrected / name).read_bytes()
 
 
 @pytest.mark.parametrize("task_id", CURRICULUM_TASKS)

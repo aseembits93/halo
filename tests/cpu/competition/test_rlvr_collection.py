@@ -41,8 +41,9 @@ def collection_run(monkeypatch, tmp_path, request):
             {"task_id": "train-cross-dilation", "seeds": [301, 401], "input_seed": 50101},
         ],
     }
-    if profile == "scaffolded-v1":
-        plan = json.loads(Path(collection.__file__).with_name("training_plan_scaffolded.json").read_text())
+    if profile in ("scaffolded-v1", "scaffolded-v2"):
+        filename = "training_plan_corrected.json" if profile == "scaffolded-v2" else "training_plan_scaffolded.json"
+        plan = json.loads(Path(collection.__file__).with_name(filename).read_text())
         config.update(schema=2, task_profile=profile, budget=plan["budget"], groups=plan["groups"])
     state = {"episodes": [], "grades": [], "missing_action": None, "infra_at": None, "tamper_at": None}
 
@@ -285,7 +286,7 @@ def test_collection_refuses_generation_until_protected_grader_provider_validates
     assert (Path(config["output_directory"]) / "incomplete.json").exists()
 
 
-@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 def test_scaffolded_collection_binds_all_sixteen_episodes_and_canonical_task_profile(collection_run):
     config, state = collection_run
     result = collection.run(config)
@@ -293,7 +294,7 @@ def test_scaffolded_collection_binds_all_sixteen_episodes_and_canonical_task_pro
     frozen = json.loads((root / "plan.json").read_text())
     assert result["episodes"] == 16 and result["groups"] == 4
     assert frozen["schema"] == 1 and frozen["config"] == config
-    assert frozen["config"]["schema"] == 2 and frozen["config"]["task_profile"] == "scaffolded-v1"
+    assert frozen["config"]["schema"] == 2 and frozen["config"]["task_profile"] == config["task_profile"]
     assert [row["seed"] for row in state["episodes"]] == [
         seed for group in config["groups"] for seed in group["seeds"]
     ]
@@ -308,7 +309,7 @@ def test_scaffolded_collection_binds_all_sixteen_episodes_and_canonical_task_pro
     assert str(Path(collection.__file__).with_name("eval_plan.json")) in frozen["artifacts"]
 
 
-@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 @pytest.mark.parametrize(
     "change",
     [
@@ -354,7 +355,7 @@ def test_scaffolded_collection_rejects_profile_scope_seed_or_budget_drift(collec
     assert not state["episodes"] and not state["grades"]
 
 
-@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 def test_self_consistent_forged_scaffolded_prompt_cannot_replace_canonical_source(collection_run):
     config, state = collection_run
     tasks = Path(config["tasks_directory"])
@@ -379,7 +380,7 @@ def test_self_consistent_forged_scaffolded_prompt_cannot_replace_canonical_sourc
     assert not state["episodes"] and not state["grades"]
 
 
-@pytest.mark.parametrize("collection_run", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("collection_run", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 def test_scaffolded_missing_action_preserves_all_sixteen_outcomes_without_export(collection_run):
     config, state = collection_run
     state["missing_action"] = 5
@@ -390,6 +391,19 @@ def test_scaffolded_missing_action_preserves_all_sixteen_outcomes_without_export
     assert len(state["episodes"]) == len(state["grades"]) == len(incomplete["completed_episodes"]) == 16
     assert incomplete["completed_episodes"][4]["has_first_action"] is False
     assert not (root / "manifest.json").exists()
+
+
+@pytest.mark.parametrize("collection_run", ["scaffolded-v2"], indirect=True)
+@pytest.mark.parametrize("seed_domain", ["generation", "hidden-input"])
+def test_corrected_collection_refuses_seeds_from_canceled_scaffolded_attempt(collection_run, seed_domain):
+    config, state = collection_run
+    if seed_domain == "generation":
+        config["groups"][0]["seeds"][0] = 510005
+    else:
+        config["groups"][0]["input_seed"] = 710001 + 7919
+    with pytest.raises(ValueError, match="disjoint"):
+        collection.run(config)
+    assert not state["episodes"] and not state["grades"]
 
 
 if __name__ == "__main__":

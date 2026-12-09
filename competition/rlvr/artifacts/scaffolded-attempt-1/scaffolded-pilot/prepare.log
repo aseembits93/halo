@@ -1,0 +1,11 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/worker
+-home/.config/mini-swe-agent/.env'
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/09/2026 20:41:35 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+12/09/2026 20:41:35 - WARNING - huggingface_hub.utils._http - Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+Fetching 14 files:  43%|████▎     | 6/14 [00:00<00:00, 59.87it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:12<00:02,  1.27s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:15<00:01,  1.47s/it]Fetching 14 files: 100%|██████████| 14/14 [00:16<00:00,  1.20s/it]
+{"schema": 1, "snapshot": "/tmp/halo-rlvr/hf/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242", "status": "complete", "task_fingerprint": "00fa0dcd2c4a09765798b4ca4401c8455b12b7dccb71b1fcc2362c678470be62"}

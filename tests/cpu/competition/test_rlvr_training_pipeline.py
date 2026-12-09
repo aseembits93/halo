@@ -23,8 +23,10 @@ def scaffolded_plan():
 
 @pytest.fixture
 def configured(monkeypatch, tmp_path, plan, request):
-    if getattr(request, "param", "original-v1") == "scaffolded-v1":
-        plan = json.loads((pipeline.ROOT / "competition/rlvr/training_plan_scaffolded.json").read_text())
+    profile = getattr(request, "param", "original-v1")
+    if profile in ("scaffolded-v1", "scaffolded-v2"):
+        filename = "training_plan_corrected.json" if profile == "scaffolded-v2" else "training_plan_scaffolded.json"
+        plan = json.loads((pipeline.ROOT / "competition/rlvr" / filename).read_text())
     job = tmp_path / "job"
     job.mkdir(mode=0o700)
     launch = {
@@ -95,7 +97,7 @@ def fake_runner(calls, *, fail_at=None, mutate=None):
         config = json.loads(Path(command[-1]).read_text())
         if phase == fail_at:
             raise TimeoutError("injected phase deadline")
-        if phase == "prepare" and config.get("task_profile") == "scaffolded-v1":
+        if phase == "prepare" and config.get("task_profile") in ("scaffolded-v1", "scaffolded-v2"):
             pipeline.stage_training_tasks(Path(config["tasks_directory"]), profile=config["task_profile"])
         elif phase == "collection":
             complete_corpus(config)
@@ -343,7 +345,7 @@ def test_scaffolded_plan_refuses_profile_history_seed_or_scope_changes(scaffolde
         pipeline.validate_plan(scaffolded_plan)
 
 
-@pytest.mark.parametrize("configured", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("configured", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 def test_scaffolded_pipeline_seals_canonical_staging_before_collection(configured):
     calls = []
     result = pipeline.run(configured, phase_runner=fake_runner(calls))
@@ -353,19 +355,19 @@ def test_scaffolded_pipeline_seals_canonical_staging_before_collection(configure
     staged = output / "tasks/training-plan.json"
     collection_config = json.loads((output / "collection-config.json").read_text())
     assert [call["phase"] for call in calls] == ["prepare", "collection", "training"]
-    assert protocol["schema"] == 2 and protocol["task_profile"] == "scaffolded-v1"
+    assert protocol["schema"] == 2 and protocol["task_profile"] == protocol["plan"]["task_profile"]
     assert protocol["plan"] == declaration["plan"]
     assert protocol["task_manifest_sha256"] == pipeline._digest(staged)
     assert protocol["artifacts"][str(staged)] == pipeline._digest(staged)
     assert protocol["artifacts"][str(output / "declaration.json")] == pipeline._digest(output / "declaration.json")
     assert "task_manifest_sha256" not in declaration
-    for name, digest in pipeline.collection._task_artifacts(output / "tasks", "scaffolded-v1").items():
+    for name, digest in pipeline.collection._task_artifacts(output / "tasks", protocol["task_profile"]).items():
         assert protocol["artifacts"][name] == digest
-    assert collection_config["schema"] == 2 and collection_config["task_profile"] == "scaffolded-v1"
+    assert collection_config["schema"] == 2 and collection_config["task_profile"] == protocol["task_profile"]
     assert result["planned_episodes"] == 16 and result["selected_adapter"].endswith("checkpoint-3")
 
 
-@pytest.mark.parametrize("configured", ["scaffolded-v1"], indirect=True)
+@pytest.mark.parametrize("configured", ["scaffolded-v1", "scaffolded-v2"], indirect=True)
 def test_scaffolded_pipeline_requires_valid_staging_before_sampling(configured):
     calls = []
 
@@ -389,6 +391,135 @@ def test_prepare_uses_only_the_explicit_scaffolded_task_profile(monkeypatch, tmp
     manifest = json.loads((tasks / "training-plan.json").read_text())
     assert manifest["schema"] == 2 and manifest["task_profile"] == "scaffolded-v1"
     assert result["task_fingerprint"] == manifest["fingerprint"] and result["snapshot"] == "pinned-snapshot"
+
+
+@pytest.fixture
+def corrected_plan():
+    return json.loads((pipeline.ROOT / "competition/rlvr/training_plan_corrected.json").read_text())
+
+
+def test_corrected_plan_binds_setup_defect_and_preserves_both_previous_studies(corrected_plan, scaffolded_plan):
+    assert pipeline.validate_plan(corrected_plan) == 19_999_920
+    assert corrected_plan["task_profile"] == "scaffolded-v2"
+    for name in ("budget", "recipe", "recipe_sha256", "limits", "method", "predecessor"):
+        assert corrected_plan[name] == scaffolded_plan[name]
+    previous = corrected_plan["supersedes"]
+    assert previous["plan_sha256"] == pipeline._digest(pipeline.ROOT / previous["plan"])
+    assert previous["evidence_sha256"] == pipeline._digest(pipeline.ROOT / previous["evidence"])
+    evidence = json.loads((pipeline.ROOT / previous["evidence"]).read_text())
+    assert evidence["run_status"] == "stopped_by_agent_for_setup_defect"
+    assert evidence["terminal_stage"] == "CANCELED" and evidence["training_completed"] is False
+    assert sum(len(group["seeds"]) for group in corrected_plan["groups"]) == 16
+    assert corrected_plan["groups"][0]["seeds"] == [610001, 610101, 610201, 610301]
+
+
+@pytest.mark.parametrize(
+    "mutation", ["missing", "path", "digest", "source", "revision", "generation-seed", "hidden-seed"]
+)
+def test_corrected_plan_refuses_lost_history_or_reused_attempt_seeds(corrected_plan, mutation):
+    if mutation == "missing":
+        del corrected_plan["supersedes"]
+    elif mutation in ("path", "digest", "source", "revision"):
+        field = {
+            "path": "evidence",
+            "digest": "evidence_sha256",
+            "source": "source_revision",
+            "revision": "artifact_revision",
+        }[mutation]
+        corrected_plan["supersedes"][field] = "changed"
+    elif mutation == "generation-seed":
+        corrected_plan["groups"][0]["seeds"][0] = 510005
+    else:
+        corrected_plan["groups"][0]["input_seed"] = 710001 + 7919
+    with pytest.raises(ValueError):
+        pipeline.validate_plan(corrected_plan)
+
+
+@pytest.fixture
+def corrected_prompt_audit(monkeypatch, tmp_path):
+    tasks = tmp_path / "corrected-tasks"
+    cache = tmp_path / "cache"
+    pipeline.stage_training_tasks(tasks, profile="scaffolded-v2")
+    calls = []
+
+    class Tokenizer:
+        chat_template = None
+        size = 123
+
+        def apply_chat_template(self, messages, **kwargs):
+            assert kwargs == {"tokenize": True, "add_generation_prompt": True, "return_dict": False}
+            calls.append(copy.deepcopy(messages))
+            return list(range(self.size))
+
+    tokenizer = Tokenizer()
+
+    def load(snapshot, **kwargs):
+        assert snapshot == "pinned-offline-snapshot"
+        assert kwargs == {"local_files_only": True, "trust_remote_code": False}
+        return tokenizer
+
+    def snapshot(path, *, local_files_only):
+        assert Path(path) == cache and local_files_only is True
+        return "pinned-offline-snapshot"
+
+    monkeypatch.setattr(pipeline, "pinned_snapshot", snapshot)
+    monkeypatch.setattr(pipeline.AutoTokenizer, "from_pretrained", load)
+    monkeypatch.setattr(pipeline, "tokenizer_fingerprint", lambda value: "f" * 64)
+    return tasks, cache, tokenizer, calls
+
+
+def test_corrected_prompt_audit_preserves_the_entire_starter_and_exact_initial_context(corrected_prompt_audit):
+    tasks, cache, tokenizer, calls = corrected_prompt_audit
+    report = pipeline.audit_corrected_prompts(tasks, cache)
+    assert report["status"] == "passed" and report["generation_performed"] is False
+    assert report["task_profile"] == "scaffolded-v2" and report["prompt_tokens_cap"] == 8192
+    assert report["tokenizer_sha256"] == "f" * 64
+    assert report["task_manifest_sha256"] == pipeline._digest(tasks / "training-plan.json")
+    assert report["template_sha256"] == pipeline._digest(pipeline.ROOT / "competition/rlvr/qwen_action.jinja")
+    assert {row["task_id"] for row in report["tasks"]} == {"train-affine-int", "train-row-total"}
+    for row in report["tasks"]:
+        starter = (tasks / row["task_id"] / "starter.py").read_text()
+        assert starter in row["messages"][1]["content"]
+        assert "/app/submission.py" not in row["messages"][1]["content"]
+        assert str(pipeline.collection.WORKSPACE / "submission.py") in row["messages"][1]["content"]
+        assert "starter.py" not in row["messages"][1]["content"]
+        assert row["messages"] in calls and row["prompt_ids"] == list(range(tokenizer.size))
+        assert row["token_count"] == tokenizer.size and row["omitted_exchanges"] == 0 and row["truncated"] is False
+
+
+def test_corrected_prompt_audit_refuses_a_full_task_over_the_cap(corrected_prompt_audit):
+    tasks, cache, tokenizer, _ = corrected_prompt_audit
+    tokenizer.size = 8193
+    with pytest.raises(ValueError, match="8193 tokens; cap is 8192"):
+        pipeline.audit_corrected_prompts(tasks, cache)
+
+
+def test_corrected_prepare_requires_prompt_audit_and_keeps_old_profile_unchanged(monkeypatch, tmp_path):
+    calls = []
+    monkeypatch.setattr(pipeline, "pinned_snapshot", lambda *args, **kwargs: "pinned-snapshot")
+
+    def refuse(tasks, cache):
+        assert (tasks / "training-plan.json").exists()
+        calls.append((tasks, cache))
+        raise ValueError("injected prompt audit failure")
+
+    monkeypatch.setattr(pipeline, "audit_corrected_prompts", refuse)
+    with pytest.raises(ValueError, match="prompt audit failure"):
+        pipeline.prepare(
+            {
+                "cache_dir": str(tmp_path / "cache"),
+                "tasks_directory": str(tmp_path / "v2"),
+                "task_profile": "scaffolded-v2",
+            }
+        )
+    old = pipeline.prepare(
+        {
+            "cache_dir": str(tmp_path / "cache"),
+            "tasks_directory": str(tmp_path / "v1"),
+            "task_profile": "scaffolded-v1",
+        }
+    )
+    assert len(calls) == 1 and "prompt_audit" not in old
 
 
 if __name__ == "__main__":

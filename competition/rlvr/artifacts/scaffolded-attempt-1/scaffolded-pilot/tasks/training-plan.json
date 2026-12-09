@@ -1,0 +1,531 @@
+{
+  "schema": 2,
+  "version": "training-correctness-family-v1",
+  "split": "train",
+  "speed_bonus": false,
+  "tasks": {
+    "train-affine-int": {
+      "schema": 1,
+      "task_id": "train-affine-int",
+      "entrypoint": "affine_transform",
+      "instruction_sha256": "a7e8580b7410d7090f8267906a705875835bb7d5f91047e3a0242da2647c076a",
+      "starter_sha256": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e",
+      "cases": [
+        {
+          "id": "affine-shape_edges-0",
+          "family": "shape_edges",
+          "shape": [
+            1,
+            1
+          ],
+          "layout": "contiguous",
+          "distribution": "positive"
+        },
+        {
+          "id": "affine-shape_edges-1",
+          "family": "shape_edges",
+          "shape": [
+            1,
+            7
+          ],
+          "layout": "contiguous",
+          "distribution": "negative"
+        },
+        {
+          "id": "affine-shape_edges-2",
+          "family": "shape_edges",
+          "shape": [
+            9,
+            1
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "affine-shape_edges-3",
+          "family": "shape_edges",
+          "shape": [
+            2,
+            3
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "affine-shape_edges-4",
+          "family": "shape_edges",
+          "shape": [
+            3,
+            17
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "affine-shape_edges-5",
+          "family": "shape_edges",
+          "shape": [
+            7,
+            31
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "affine-shape_edges-6",
+          "family": "shape_edges",
+          "shape": [
+            17,
+            9
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "affine-shape_edges-7",
+          "family": "shape_edges",
+          "shape": [
+            33,
+            65
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "affine-integer_values-0",
+          "family": "integer_values",
+          "shape": [
+            2,
+            33
+          ],
+          "layout": "contiguous",
+          "distribution": "maximum"
+        },
+        {
+          "id": "affine-integer_values-1",
+          "family": "integer_values",
+          "shape": [
+            3,
+            65
+          ],
+          "layout": "contiguous",
+          "distribution": "minimum"
+        },
+        {
+          "id": "affine-integer_values-2",
+          "family": "integer_values",
+          "shape": [
+            7,
+            127
+          ],
+          "layout": "contiguous",
+          "distribution": "alternating_extremes"
+        },
+        {
+          "id": "affine-integer_values-3",
+          "family": "integer_values",
+          "shape": [
+            11,
+            63
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "affine-integer_values-4",
+          "family": "integer_values",
+          "shape": [
+            13,
+            128
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "affine-integer_values-5",
+          "family": "integer_values",
+          "shape": [
+            19,
+            97
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "affine-integer_values-6",
+          "family": "integer_values",
+          "shape": [
+            23,
+            129
+          ],
+          "layout": "contiguous",
+          "distribution": "negative"
+        },
+        {
+          "id": "affine-integer_values-7",
+          "family": "integer_values",
+          "shape": [
+            31,
+            67
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "affine-rectangular_shapes-0",
+          "family": "rectangular_shapes",
+          "shape": [
+            16,
+            127
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "affine-rectangular_shapes-1",
+          "family": "rectangular_shapes",
+          "shape": [
+            64,
+            33
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "affine-rectangular_shapes-2",
+          "family": "rectangular_shapes",
+          "shape": [
+            5,
+            257
+          ],
+          "layout": "contiguous",
+          "distribution": "maximum"
+        },
+        {
+          "id": "affine-rectangular_shapes-3",
+          "family": "rectangular_shapes",
+          "shape": [
+            17,
+            511
+          ],
+          "layout": "contiguous",
+          "distribution": "minimum"
+        },
+        {
+          "id": "affine-rectangular_shapes-4",
+          "family": "rectangular_shapes",
+          "shape": [
+            63,
+            129
+          ],
+          "layout": "contiguous",
+          "distribution": "alternating_extremes"
+        },
+        {
+          "id": "affine-rectangular_shapes-5",
+          "family": "rectangular_shapes",
+          "shape": [
+            97,
+            47
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "affine-rectangular_shapes-6",
+          "family": "rectangular_shapes",
+          "shape": [
+            127,
+            255
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "affine-rectangular_shapes-7",
+          "family": "rectangular_shapes",
+          "shape": [
+            128,
+            512
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        }
+      ],
+      "seed_offsets": [
+        0,
+        7919
+      ],
+      "checks": 48
+    },
+    "train-row-total": {
+      "schema": 1,
+      "task_id": "train-row-total",
+      "entrypoint": "row_total",
+      "instruction_sha256": "2fd72e4a7f2e473b18db77a35d5f68eef181ad3cfe1d308a3ac1a0bc29cb2459",
+      "starter_sha256": "877d49f5c8ca87732e3c0d1e8b29da0877ce3ea34d67b68283b9049d752ef6ca",
+      "cases": [
+        {
+          "id": "total-shape_edges-0",
+          "family": "shape_edges",
+          "shape": [
+            1,
+            1
+          ],
+          "layout": "contiguous",
+          "distribution": "positive"
+        },
+        {
+          "id": "total-shape_edges-1",
+          "family": "shape_edges",
+          "shape": [
+            1,
+            7
+          ],
+          "layout": "contiguous",
+          "distribution": "negative"
+        },
+        {
+          "id": "total-shape_edges-2",
+          "family": "shape_edges",
+          "shape": [
+            9,
+            1
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "total-shape_edges-3",
+          "family": "shape_edges",
+          "shape": [
+            2,
+            3
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "total-shape_edges-4",
+          "family": "shape_edges",
+          "shape": [
+            3,
+            17
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "total-shape_edges-5",
+          "family": "shape_edges",
+          "shape": [
+            7,
+            31
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "total-shape_edges-6",
+          "family": "shape_edges",
+          "shape": [
+            17,
+            9
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "total-shape_edges-7",
+          "family": "shape_edges",
+          "shape": [
+            33,
+            65
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "total-integer_values-0",
+          "family": "integer_values",
+          "shape": [
+            2,
+            33
+          ],
+          "layout": "contiguous",
+          "distribution": "maximum"
+        },
+        {
+          "id": "total-integer_values-1",
+          "family": "integer_values",
+          "shape": [
+            3,
+            65
+          ],
+          "layout": "contiguous",
+          "distribution": "minimum"
+        },
+        {
+          "id": "total-integer_values-2",
+          "family": "integer_values",
+          "shape": [
+            7,
+            127
+          ],
+          "layout": "contiguous",
+          "distribution": "alternating_extremes"
+        },
+        {
+          "id": "total-integer_values-3",
+          "family": "integer_values",
+          "shape": [
+            11,
+            63
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "total-integer_values-4",
+          "family": "integer_values",
+          "shape": [
+            13,
+            128
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "total-integer_values-5",
+          "family": "integer_values",
+          "shape": [
+            19,
+            97
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "total-integer_values-6",
+          "family": "integer_values",
+          "shape": [
+            23,
+            129
+          ],
+          "layout": "contiguous",
+          "distribution": "negative"
+        },
+        {
+          "id": "total-integer_values-7",
+          "family": "integer_values",
+          "shape": [
+            31,
+            67
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "total-rectangular_shapes-0",
+          "family": "rectangular_shapes",
+          "shape": [
+            16,
+            127
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        },
+        {
+          "id": "total-rectangular_shapes-1",
+          "family": "rectangular_shapes",
+          "shape": [
+            64,
+            33
+          ],
+          "layout": "contiguous",
+          "distribution": "small"
+        },
+        {
+          "id": "total-rectangular_shapes-2",
+          "family": "rectangular_shapes",
+          "shape": [
+            5,
+            257
+          ],
+          "layout": "contiguous",
+          "distribution": "maximum"
+        },
+        {
+          "id": "total-rectangular_shapes-3",
+          "family": "rectangular_shapes",
+          "shape": [
+            17,
+            511
+          ],
+          "layout": "contiguous",
+          "distribution": "minimum"
+        },
+        {
+          "id": "total-rectangular_shapes-4",
+          "family": "rectangular_shapes",
+          "shape": [
+            63,
+            129
+          ],
+          "layout": "contiguous",
+          "distribution": "alternating_extremes"
+        },
+        {
+          "id": "total-rectangular_shapes-5",
+          "family": "rectangular_shapes",
+          "shape": [
+            97,
+            47
+          ],
+          "layout": "contiguous",
+          "distribution": "sparse"
+        },
+        {
+          "id": "total-rectangular_shapes-6",
+          "family": "rectangular_shapes",
+          "shape": [
+            127,
+            255
+          ],
+          "layout": "contiguous",
+          "distribution": "cancellation"
+        },
+        {
+          "id": "total-rectangular_shapes-7",
+          "family": "rectangular_shapes",
+          "shape": [
+            128,
+            512
+          ],
+          "layout": "contiguous",
+          "distribution": "wide"
+        }
+      ],
+      "seed_offsets": [
+        0,
+        7919
+      ],
+      "checks": 48
+    }
+  },
+  "task_profile": "scaffolded-v1",
+  "generator_sha256": "23190d4867f38c5ddfc9e0fe8f1e6b706557ccf1914c1da89ee411ce69384a02",
+  "files": {
+    "train-affine-int/instruction.md": "a7e8580b7410d7090f8267906a705875835bb7d5f91047e3a0242da2647c076a",
+    "train-affine-int/rlvr.json": "20714f52bdd2d712dfa11b6f67c5658ca29ccc11b048a8bcb32520b2410016c7",
+    "train-affine-int/starter.py": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e",
+    "train-affine-int/task.toml": "bdf16c9803082da85a86932726c72e7da681fa5115a1d9cfc2a6d005e11949fb",
+    "train-affine-int/tests/test.sh": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f",
+    "train-row-total/instruction.md": "2fd72e4a7f2e473b18db77a35d5f68eef181ad3cfe1d308a3ac1a0bc29cb2459",
+    "train-row-total/rlvr.json": "34037f22bff727d3148ad601a335d5257186d6d56cc35f2bb46cfda07bc7f8f7",
+    "train-row-total/starter.py": "877d49f5c8ca87732e3c0d1e8b29da0877ce3ea34d67b68283b9049d752ef6ca",
+    "train-row-total/task.toml": "83d2d4a2e083c111789de1e02d7b0eee4c816a81ea312cdafd7bc0ce91578fcb",
+    "train-row-total/tests/test.sh": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f"
+  },
+  "fingerprint": "00fa0dcd2c4a09765798b4ca4401c8455b12b7dccb71b1fcc2362c678470be62"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "version": "training-correctness-family-v1",
+  "task_id": "train-affine-int",
+  "seed": 710001,
+  "created_at": "2026-12-09T20:49:49.090112+00:00",
+  "source_sha256": "a02c6e66b7acb052efb6ce4cfb63fba9bf2de4a5494995a444645823db0595e5",
+  "source_bytes": 1871,
+  "generator_sha256": "23190d4867f38c5ddfc9e0fe8f1e6b706557ccf1914c1da89ee411ce69384a02",
+  "endpoint_sha256": "80d64943731f61e2481eaff98b141fb8b1d69a7cd0620059bd501cfd1099329f",
+  "status": "complete",
+  "policy_eligible": false,
+  "policy": {
+    "version": "training-cuda-only-v1",
+    "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+    "cuda_source_evidence": [
+      "cuda_cpp"
+    ],
+    "error": "Candidate initialization failed: CandidateRequestError: AssertionError: At least one source is required to build a library"
+  },
+  "cases": [
+    {
+      "id": "affine-shape_edges-0",
+      "seed": 710001,
+      "passed": false,
+      "policy_violation": false,
+      "input_backing_sha256": "e8613f5a5bc9f9feeda32a8e7c80b69dd4878e47b6a91723fb15eb84236b6a2b",
+      "expected_sha256": "18d8d609947c6b82b9607704ae40d3317038e709238514de750b5c7411ba4c20",
+      "actual_sha256": null,
+      "error": "CandidateRequestError: AssertionError: At least one source is required to build a library",
+      "error_origin": "candidate",
+      "input_unchanged": true
+    }
+  ],
+  "checks_total": 48,
+  "timing_complete": false,
+  "speed_bonus": 0.0,
+  "isolation": "fresh-exec-leased-uid-v3"
+}

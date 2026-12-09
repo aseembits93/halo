@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "plan": "/tmp/halo-rlvr/source/1cfebf268e9c773f8de4e16200a5ce7418f23ff2/competition/rlvr/training_plan_scaffolded.json",
+  "cache_dir": "/tmp/halo-rlvr/hf/hub",
+  "output_directory": "/tmp/halo-rlvr/outputs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot",
+  "launch_record": "/tmp/halo-rlvr/outputs/4d0330e7b9484f84856a199eb5c2b1a3/launch.json"
+}

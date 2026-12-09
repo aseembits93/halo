@@ -66,22 +66,29 @@ def _write(path, value):
     os.replace(temporary, path)
 
 
-def validate_scaffolded_seeds(groups, budget):
+def validate_scaffolded_seeds(groups, budget, profile="scaffolded-v1"):
     """Reject reused action ranges or hidden input decks; preserve the original episode budget."""
     source = Path(__file__).resolve().parent
     original = json.loads(_read_regular(source / "training_plan.json", 65536))
+    previous = [original]
+    if profile == "scaffolded-v2":
+        previous.append(json.loads(_read_regular(source / "training_plan_scaffolded.json", 65536)))
+    elif profile != "scaffolded-v1":
+        raise ValueError("Only the explicit scaffolded training profiles may use this seed protocol")
     evaluation = json.loads(_read_regular(source / "eval_plan.json", 65536))
     if budget != original["budget"] or budget != evaluation["budget"]:
         raise ValueError("The scaffolded study must preserve the original training and evaluation episode budget")
     previous_actions = {
         value
-        for group in original["groups"]
+        for declaration in previous
+        for group in declaration["groups"]
         for seed in group["seeds"]
         for value in range(seed, seed + budget["actions"])
     } | {value for seed in evaluation["seeds"] for value in range(seed, seed + budget["actions"])}
     previous_inputs = {
         group["input_seed"] + index + offset
-        for group in original["groups"]
+        for declaration in previous
+        for group in declaration["groups"]
         for index in range(len(cases(group["task_id"])))
         for offset in SEED_OFFSETS
     }
@@ -90,7 +97,7 @@ def validate_scaffolded_seeds(groups, budget):
         for seed in group["seeds"]:
             values = set(range(seed, seed + budget["actions"]))
             if values.intersection(action_seeds | previous_actions):
-                raise ValueError("Scaffolded action seeds must be disjoint from each other and both frozen studies")
+                raise ValueError("Scaffolded action seeds must be disjoint from each other and all earlier studies")
             action_seeds.update(values)
         values = {
             group["input_seed"] + index + offset
@@ -98,7 +105,9 @@ def validate_scaffolded_seeds(groups, budget):
             for offset in SEED_OFFSETS
         }
         if values.intersection(input_seeds | previous_inputs):
-            raise ValueError("Scaffolded hidden decks must be disjoint from each other and the original training")
+            raise ValueError(
+                "Scaffolded hidden decks must be disjoint from each other and all earlier training studies"
+            )
         input_seeds.update(values)
 
 
@@ -111,7 +120,7 @@ def normalize_config(config):
         or set(config) != required
         or type(config["schema"]) is not int
         or config["schema"] not in (1, 2)
-        or (config["schema"] == 2 and config["task_profile"] != "scaffolded-v1")
+        or (config["schema"] == 2 and config["task_profile"] not in ("scaffolded-v1", "scaffolded-v2"))
     ):
         raise ValueError("Expected a schema-1 original or schema-2 scaffolded collection configuration")
     profile = config.get("task_profile", "original-v1")
@@ -151,7 +160,7 @@ def normalize_config(config):
             len(group["seeds"]) != 4 for group in groups
         ):
             raise ValueError("The scaffolded study requires four alternating complete groups of four episodes")
-        validate_scaffolded_seeds(groups, asdict(budget))
+        validate_scaffolded_seeds(groups, asdict(budget), profile)
     paths = {name: Path(config[name]) for name in ("cache_dir", "tasks_directory", "output_directory")}
     if any(not path.is_absolute() or path != path.resolve() for path in paths.values()):
         raise ValueError("Collection paths must be absolute and canonical")
@@ -331,7 +340,10 @@ def run(config):
         profile = config.get("task_profile", "original-v1")
         artifacts = {**_task_artifacts(Path(config["tasks_directory"]), profile), **_source_artifacts()}
         if config["schema"] == 2:
-            for name in ("training_plan.json", "eval_plan.json", "training_plan_scaffolded.json"):
+            declarations = ["training_plan.json", "eval_plan.json", "training_plan_scaffolded.json"]
+            if profile == "scaffolded-v2":
+                declarations.append("training_plan_corrected.json")
+            for name in declarations:
                 path = Path(__file__).with_name(name)
                 artifacts[str(path)] = _digest(path)
             for task_id in task_set(profile):

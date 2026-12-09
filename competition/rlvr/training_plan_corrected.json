@@ -1,0 +1,83 @@
+{
+  "schema": 2,
+  "task_profile": "scaffolded-v2",
+  "method": "first-action-only-stock-offline-grpo",
+  "predecessor": {
+    "plan": "competition/rlvr/training_plan.json",
+    "plan_sha256": "b025d173274de96ed1d6bf56f488c156fa4caeecb4507a4a5eb587a4919d7bb7",
+    "evidence": "competition/rlvr/artifacts/training-pilot-1/source.json",
+    "evidence_sha256": "9cd0c3149c671386a2bb73edbae3bc6a0b289435e6c4916ff372869b2bec6527",
+    "source_revision": "fbbead71a7f9a806515e17f7cb9867101b6a41b6",
+    "artifact_revision": "ced29c68df1017833aba71a39a7ddae902808003"
+  },
+  "recipe": "examples/grpo/offline/qwen2/offline-grpo-qwen2.5-coder-cuda.yaml",
+  "recipe_sha256": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+  "budget": {
+    "actions": 6,
+    "prompt_tokens": 8192,
+    "action_tokens": 4096,
+    "wall_seconds": 600,
+    "observation_chars": 4000
+  },
+  "groups": [
+    {
+      "task_id": "train-affine-int",
+      "seeds": [
+        610001,
+        610101,
+        610201,
+        610301
+      ],
+      "input_seed": 810001
+    },
+    {
+      "task_id": "train-row-total",
+      "seeds": [
+        620001,
+        620101,
+        620201,
+        620301
+      ],
+      "input_seed": 820001
+    },
+    {
+      "task_id": "train-affine-int",
+      "seeds": [
+        611001,
+        611101,
+        611201,
+        611301
+      ],
+      "input_seed": 830001
+    },
+    {
+      "task_id": "train-row-total",
+      "seeds": [
+        621001,
+        621101,
+        621201,
+        621301
+      ],
+      "input_seed": 840001
+    }
+  ],
+  "limits": {
+    "prepare_seconds": 600,
+    "collection_seconds": 10800,
+    "training_seconds": 2400,
+    "finalization_seconds": 600,
+    "cleanup_grace_seconds": 120,
+    "job_timeout_minutes": 240,
+    "rate_micro_usd_per_minute": 83333,
+    "maximum_micro_usd": 20000000,
+    "evaluation_reserve_micro_usd": 40000000
+  },
+  "supersedes": {
+    "plan": "competition/rlvr/training_plan_scaffolded.json",
+    "plan_sha256": "8b41a0e6e996ab01e6acfee07428ffc03b6cd5e70b647003b4d68cae4b5bb9ad",
+    "evidence": "competition/rlvr/artifacts/scaffolded-attempt-1/source.json",
+    "evidence_sha256": "b5e2b7f7cf613845e7a9436b7226b100fdb4d2f17e25ac11b39738d1f6f670ee",
+    "source_revision": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+    "artifact_revision": "99ff5dcb2c00b548ad67d0001d34e5b0f6574732"
+  }
+}

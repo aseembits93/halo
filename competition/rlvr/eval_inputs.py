@@ -131,9 +131,13 @@ def _verify_collection(root, training_plan, completed, audit):
 def _verify_scaffolded(root, training_plan, collection_plan, entries, directory, remote_root, repo_id):
     """Bind the imported successor to canonical contracts and every protected episode binding."""
     local = Path(__file__).parent
-    if training_plan != json.loads((local / "training_plan_scaffolded.json").read_text()):
+    profile = training_plan.get("task_profile")
+    filenames = {"scaffolded-v1": "training_plan_scaffolded.json", "scaffolded-v2": "training_plan_corrected.json"}
+    if profile not in filenames:
+        raise ValueError("Only explicitly declared scaffolded profiles can feed evaluation")
+    filename = filenames[profile]
+    if training_plan != json.loads((local / filename).read_text()):
         raise ValueError("Only the canonical predeclared scaffolded training plan can feed evaluation")
-    profile = training_plan["task_profile"]
     manifest_path = root / "tasks/training-plan.json"
     manifest = json.loads(manifest_path.read_text())
     if manifest != training_manifest(profile):
@@ -148,7 +152,7 @@ def _verify_scaffolded(root, training_plan, collection_plan, entries, directory,
         if not path.is_absolute() or str(path) != config[name] or ".." in path.parts:
             raise ValueError("Imported pipeline paths must remain canonical absolute paths")
     source_plan = PurePosixPath(config["plan"])
-    if source_plan.parts[-3:] != ("competition", "rlvr", "training_plan_scaffolded.json"):
+    if source_plan.parts[-3:] != ("competition", "rlvr", filename):
         raise ValueError("The training pipeline must use its canonical source plan")
     source = source_plan.parents[2]
     tasks = directory.parent / "tasks"
@@ -197,13 +201,16 @@ def _verify_scaffolded(root, training_plan, collection_plan, entries, directory,
         for name, digest in expected.items()
     ):
         raise ValueError("Pipeline and collection must freeze every canonical staged task artifact")
-    for relative in (
-        "competition/rlvr/training_plan_scaffolded.json",
+    declarations = [
+        f"competition/rlvr/{filename}",
         "competition/rlvr/eval_plan.json",
         training_plan["predecessor"]["plan"],
         training_plan["predecessor"]["evidence"],
         training_plan["recipe"],
-    ):
+    ]
+    if profile == "scaffolded-v2":
+        declarations.extend(training_plan["supersedes"][key] for key in ("plan", "evidence"))
+    for relative in declarations:
         if protocol["artifacts"].get(str(source / relative)) != _digest(local.parents[1] / relative):
             raise ValueError("Pipeline provenance changed its recipe, predecessor or original evaluation declaration")
     for index, row in enumerate(entries):

@@ -1,0 +1,16 @@
+{
+  "archive": "sources/1cfebf268e9c773f8de4e16200a5ce7418f23ff2.tar.gz",
+  "sha256": "05f63f6c908a3ef2dd43a5533688c3d1970bbaf35b73700fc083b467be5558e7",
+  "staging_revision": "8d74a26c3636195f36b27695d3feea4d45d473fb",
+  "source_revision": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+  "reservation_id": "4d0330e7b9484f84856a199eb5c2b1a3",
+  "cancel_at_unix": 1796863245.444265,
+  "scratch": "/tmp/halo-rlvr",
+  "inputs": null,
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/run_scaffolded_training.sh"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/1cfebf268e9c773f8de4e16200a5ce7418f23ff2/halo/__init__.py"
+}

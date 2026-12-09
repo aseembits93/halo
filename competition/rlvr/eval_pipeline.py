@@ -25,11 +25,22 @@ from competition.rlvr.verifier_sources.bench_common import isolation
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def _selection_files(profile):
+    declarations = {
+        "scaffolded-v1": ("training_plan_scaffolded.json", "eval_training_selection.json"),
+        "scaffolded-v2": ("training_plan_corrected.json", "eval_training_selection_corrected.json"),
+    }
+    if profile not in declarations:
+        raise ValueError("Use one explicitly declared successor training profile")
+    return declarations[profile]
+
+
 def _selected_training(plan, selection):
     directory = Path(__file__).parent
     if selection is None:
         return json.loads((directory / "training_plan.json").read_text())
-    canonical = json.loads((directory / "eval_training_selection.json").read_text())
+    training_file, selection_file = _selection_files(selection.get("task_profile"))
+    canonical = json.loads((directory / selection_file).read_text())
     if selection != canonical or set(selection) != {
         "schema",
         "evaluation_plan_sha256",
@@ -43,8 +54,7 @@ def _selected_training(plan, selection):
     if (
         type(selection["schema"]) is not int
         or selection["schema"] != 1
-        or selection["task_profile"] != "scaffolded-v1"
-        or selection["training_plan"] != "training_plan_scaffolded.json"
+        or selection["training_plan"] != training_file
         or selection["checkpoint"] != "checkpoint-3"
         or selection["evaluation_plan_sha256"] != _digest(directory / "eval_plan.json")
         or plan != json.loads((directory / "eval_plan.json").read_text())
@@ -282,9 +292,14 @@ def run(config, *, phase_runner=launch_phase):
     plan = json.loads(_read_regular(paths["plan"], 65536))
     selection = None
     if "training_selection" in paths:
-        if paths["training_selection"] != Path(__file__).with_name("eval_training_selection.json"):
+        if paths["training_selection"] not in {
+            Path(__file__).with_name("eval_training_selection.json"),
+            Path(__file__).with_name("eval_training_selection_corrected.json"),
+        }:
             raise ValueError("Explicit successor evaluation requires the canonical training-selection sidecar")
         selection = json.loads(_read_regular(paths["training_selection"], 65536))
+        if paths["training_selection"].name != _selection_files(selection.get("task_profile"))[1]:
+            raise ValueError("Training profile differs from the explicit canonical sidecar path")
         if _digest(paths["plan"]) != selection.get("evaluation_plan_sha256"):
             raise ValueError("Successor evaluation must preserve the original evaluation plan byte for byte")
     training, cost = validate_plan(plan, selection)
@@ -305,9 +320,14 @@ def run(config, *, phase_runner=launch_phase):
             path = Path(__file__).with_name(relative)
             artifacts[str(path)] = _digest(path)
         if selection is not None:
-            for relative in ("eval_training_selection.json", selection["training_plan"]):
+            for relative in (paths["training_selection"].name, selection["training_plan"]):
                 path = Path(__file__).with_name(relative)
                 artifacts[str(path)] = _digest(path)
+            for name in ("predecessor", "supersedes"):
+                if name in training:
+                    for key in ("plan", "evidence"):
+                        path = ROOT / training[name][key]
+                        artifacts[str(path)] = _digest(path)
         _write(
             output / "protocol.json",
             {

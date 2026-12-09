@@ -9,7 +9,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MODES = ("training", "eval", "training-scaffolded", "eval-scaffolded")
+MODES = ("training", "eval", "training-scaffolded", "eval-scaffolded", "training-corrected", "eval-corrected")
+TRAINING_PLANS = {
+    "training-scaffolded": "training_plan_scaffolded.json",
+    "training-corrected": "training_plan_corrected.json",
+}
+EVAL_SELECTIONS = {
+    "eval-scaffolded": "eval_training_selection.json",
+    "eval-corrected": "eval_training_selection_corrected.json",
+}
 
 
 def _private_directory(path):
@@ -48,13 +56,11 @@ def prepare_config(mode, explicit=None):
     if explicit is not None:
         path = Path(explicit)
         config = _read_config(path)
-        if mode == "training-scaffolded" and config.get("plan") != str(
-            ROOT / "competition/rlvr/training_plan_scaffolded.json"
-        ):
+        if mode in TRAINING_PLANS and config.get("plan") != str(ROOT / "competition/rlvr" / TRAINING_PLANS[mode]):
             raise ValueError("The scaffolded training entry point requires its canonical separate plan")
-        if mode == "eval-scaffolded" and (
+        if mode in EVAL_SELECTIONS and (
             config.get("plan") != str(ROOT / "competition/rlvr/eval_plan.json")
-            or config.get("training_selection") != str(ROOT / "competition/rlvr/eval_training_selection.json")
+            or config.get("training_selection") != str(ROOT / "competition/rlvr" / EVAL_SELECTIONS[mode])
         ):
             raise ValueError("Scaffolded evaluation requires the original eval plan and explicit training selection")
         return path, config
@@ -76,10 +82,10 @@ def prepare_config(mode, explicit=None):
         "output_directory": str(output / f"{mode}-pilot"),
         "launch_record": str(launch),
     }
-    if mode == "training-scaffolded":
+    if mode in TRAINING_PLANS:
         config.update(
-            plan=str(ROOT / "competition/rlvr/training_plan_scaffolded.json"),
-            output_directory=str(output / "scaffolded-pilot"),
+            plan=str(ROOT / "competition/rlvr" / TRAINING_PLANS[mode]),
+            output_directory=str(output / ("corrected-pilot" if mode == "training-corrected" else "scaffolded-pilot")),
         )
     if pipeline == "eval":
         config.update(
@@ -87,10 +93,10 @@ def prepare_config(mode, explicit=None):
             runtime_directory=str(home.parent / "evaluation-runtime"),
             public_python_target="/tmp/halo-public-opencv",
         )
-    if mode == "eval-scaffolded":
+    if mode in EVAL_SELECTIONS:
         config.update(
-            training_selection=str(ROOT / "competition/rlvr/eval_training_selection.json"),
-            output_directory=str(output / "eval-scaffolded"),
+            training_selection=str(ROOT / "competition/rlvr" / EVAL_SELECTIONS[mode]),
+            output_directory=str(output / mode),
         )
     path = output / f"{mode}-config.json"
     descriptor = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW, 0o600)

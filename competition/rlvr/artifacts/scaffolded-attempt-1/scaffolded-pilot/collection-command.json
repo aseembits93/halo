@@ -1,0 +1,1 @@
+{"command":["/usr/bin/python","-m","competition.rlvr.collection","--config","/tmp/halo-rlvr/outputs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection-config.json"],"cwd":"/tmp/halo-rlvr/source/1cfebf268e9c773f8de4e16200a5ce7418f23ff2","timeout_seconds":10800}

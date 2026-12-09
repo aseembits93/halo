@@ -1,0 +1,114 @@
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b19bccd521aa6716e04f375-vcyhr5i7-ad7dd-9fj5s",
+    "release": "6.18.55+",
+    "version": "#1 SMP Wed Nov  4 17:25:08 UTC 2026",
+    "machine": "x86_64"
+  },
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr/hf",
+  "disk_free_bytes": 9818504638464,
+  "disk_total_bytes": 12777882288128,
+  "memory_bytes": {
+    "MemTotal": 3119975161856,
+    "MemAvailable": 3040562601984,
+    "SwapFree": 0,
+    "cgroup_limit": 360000000000,
+    "cgroup_current": 209690624,
+    "available_for_job": 359790309376
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143156, 2\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay  8.9T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/1cfebf268e9c773f8de4e16200a5ce7418f23ff2/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 17ms
+Prepared 1 package in 20ms
+Installed 1 package in 10ms
+ + mini-swe-agent==2.4.6
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'

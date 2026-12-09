@@ -1,5 +1,11 @@
 # Scaffolded CUDA study
 
+This attempt stopped after a confirmed starter-filename mismatch. Five
+episodes completed at zero reward; the sixth was partial. The
+[archive](artifacts/scaffolded-attempt-1/source.json) preserves the exact run.
+The separate [corrected study](CORRECTED_STUDY.md) fixes the instructions and
+includes the unfinished starter in its initial prompt.
+
 The participant authorized another training and evaluation attempt on December 9
 within the original USD 75 total budget. The [first pilot](TRAINING_PLAN.md)
 remains an incomplete, user-stopped experiment: eight of sixteen episodes
@@ -63,6 +69,5 @@ bindings, and runs through native Harbor:
 bash competition/rlvr/run_scaffolded_eval.sh
 ```
 
-No task-training or comparative evaluation result is available for this study
-yet. Easier training tasks may produce usable reward differences; they do not
-establish improvement on the held-out tasks.
+This incomplete attempt produced no task-training or comparative evaluation
+result. Its completed outcomes are diagnostic evidence for the recorded setup.

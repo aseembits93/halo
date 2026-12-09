@@ -16,8 +16,8 @@ action recording and paired evaluation accounting are implemented. The revised
 [first-action method](rlvr/FIRST_ACTION_DESIGN.md) uses stock Halo offline GRPO:
 each full episode's graded reward trains its initial action. Later actions affect
 the reward but receive no direct gradient. Halo's trainer code is unchanged.
-The [scaffolded training study](rlvr/SCAFFOLDED_STUDY.md) supplies CUDA build and
-binding code for easier integer kernels. The
+The [corrected scaffolded study](rlvr/CORRECTED_STUDY.md) supplies CUDA build and
+binding code for easier integer kernels in both the workspace and prompt. The
 [paired Harbor evaluation](rlvr/EVAL_PLAN.md) retains its original tasks and budgets.
 
 ## Result
@@ -25,15 +25,16 @@ binding code for easier integer kernels. The
 Synthetic Halo training, exact checkpoint resume and adapter reload passed on
 the target model. The participant stopped the task pilot after eight of sixteen
 episodes completed, all with zero reward. Its corpus is incomplete; no task
-training updates or model evaluation ran. The new scaffolded study passed its
-image validation and is collecting its fixed corpus. The manifest's result
+training updates or model evaluation ran. The first scaffolded attempt stopped
+after five zero-reward episodes because its instructions named a missing starter
+file. The corrected study is declared; image validation is pending. The manifest's result
 fields are empty. The [technical report](rlvr/drafts/WRITEUP.md) records the method,
 observed failures and missing post-training results.
 
 ## How to reproduce
 
-Private job commands are `bash competition/rlvr/run_scaffolded_training.sh` and
-`bash competition/rlvr/run_scaffolded_eval.sh`. The target is one H200 on Hugging Face Jobs
+Private job commands are `bash competition/rlvr/run_corrected_training.sh` and
+`bash competition/rlvr/run_corrected_eval.sh`. The target is one H200 on Hugging Face Jobs
 under `codecodes123`, with USD 75 total, a USD 70 compute cap and USD 5 reserve.
 All jobs are recorded in [the budget ledger](rlvr/budget.json).
 The [validation record](rlvr/VALIDATION.md) covers confined CUDA execution,

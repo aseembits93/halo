@@ -1,0 +1,9 @@
+import torch
+from torch.utils.cpp_extension import load
+
+# Load the CUDA extension
+module = load(name="affine_transform_ext", sources=["affine_transform.cu"])
+
+def affine_transform(x):
+    # Call the CUDA function
+    return module.affine_transform(x)

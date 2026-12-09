@@ -1,0 +1,22 @@
+import torch
+
+from torch.utils.cpp_extension import load
+
+# Load the CUDA extension module
+module = load(name='row_total_cuda', sources=['kernel.cu'])
+
+def row_total(x):
+    return module.row_total_cuda(x)
+
+def check_row_total():
+    x = torch.randint(-1000, 1000, (32, 128), device='cuda')
+    y = row_total(x)
+    
+    # Calculate expected results on the CPU
+    expected = x.cpu().sum(dim=1)
+    
+    # Verify that the results match the expected values
+    assert torch.equal(y, expected.to('cuda')), "Row sums do not match expected values"
+
+check_row_total()
+print("All tests passed!")

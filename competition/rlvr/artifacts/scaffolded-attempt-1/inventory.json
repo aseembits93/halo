@@ -1,0 +1,2690 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "99ff5dcb2c00b548ad67d0001d34e5b0f6574732",
+  "prefix": "runs/4d0330e7b9484f84856a199eb5c2b1a3/",
+  "all_downloaded_bytes_verified": true,
+  "files": [
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/console.log",
+      "relative_path": "console.log",
+      "bytes": 3115,
+      "sha256": "90f48f8e5d5e05e5233942e6d6f4bf100985f26da6ada9cf388509f2dacccd02",
+      "git_blob_id": "8ae5574dab6dd3372e82be1e21f33f3c651e0c68",
+      "remote_lfs_sha256": null,
+      "archive_path": "console.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/launch.json",
+      "relative_path": "launch.json",
+      "bytes": 656,
+      "sha256": "e0cb13c6b6d502bcec46ab132fce4ecd1fbfebe08f2dbb331b6499efc29b7d91",
+      "git_blob_id": "8dbce907c294e7eb4a2c1a6addd0d2407d074a8b",
+      "remote_lfs_sha256": null,
+      "archive_path": "launch.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/runtime-probe.json",
+      "relative_path": "runtime-probe.json",
+      "bytes": 2791,
+      "sha256": "d3422dc78a59c8299a83aa6e06a26c7490260bdbe5e08805e30cc03a2db2b5dd",
+      "git_blob_id": "65b0d2e48ce71b1dbab43b057067eca8d8c33860",
+      "remote_lfs_sha256": null,
+      "archive_path": "runtime-probe.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection-command.json",
+      "relative_path": "scaffolded-pilot/collection-command.json",
+      "bytes": 271,
+      "sha256": "f96385a5bf03a25f3576e5f95727e9cd0594cd83cfd65d9023f8d8621914b5cd",
+      "git_blob_id": "92a47f8d8f60c9d5a2d45a49cb01ce9b06a0c5dd",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection-command.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection-config.json",
+      "relative_path": "scaffolded-pilot/collection-config.json",
+      "bytes": 758,
+      "sha256": "ef898e37e1ed171944e2b9e4ed42a91911e502b50efe96212aee17c92a353313",
+      "git_blob_id": "1b8e02abf4af7577f7deb4d8ba949c331c887ceb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection-config.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection.log",
+      "relative_path": "scaffolded-pilot/collection.log",
+      "bytes": 405,
+      "sha256": "d093a50e1505d908f1bd52e363816f30c78f253b198140df9d05b04cb58f00b2",
+      "git_blob_id": "f090ffcb7104ccd6b3fd928fe6612cf1cb18ba00",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/config.json",
+      "relative_path": "scaffolded-pilot/collection/config.json",
+      "bytes": 758,
+      "sha256": "ef898e37e1ed171944e2b9e4ed42a91911e502b50efe96212aee17c92a353313",
+      "git_blob_id": "1b8e02abf4af7577f7deb4d8ba949c331c887ceb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/config.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/binding.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/binding.json",
+      "bytes": 1369,
+      "sha256": "2e5ac01e93a53cef579f3b1f1265f38e32d579fa86ccdb76198572c562d05a2f",
+      "git_blob_id": "23399f3a38d2ca729f7da6a1d0d0b55db3d52488",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/binding.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/captured.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/captured.json",
+      "bytes": 293,
+      "sha256": "99ffc7055127dab825f8c2ac6c9bcdb3c3fdd5208f2c6730e71830ced0c3be79",
+      "git_blob_id": "0a511cfc913cc8a286d21c9030f5e141d6c4dd1b",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/captured.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/episode/action-000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/episode/action-000.json",
+      "bytes": 11163,
+      "sha256": "17373316ba422d84b05cce7fb55613b373b760a2f73d95f74579163b8a2199fc",
+      "git_blob_id": "aef7a4256431e66534c8e9deb10a590f80cd163d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/episode/action-000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/episode/action-001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/episode/action-001.json",
+      "bytes": 14020,
+      "sha256": "0ab880a71ddf04ab01aa6f183ae38d489cd97e8ef0ebb347bd0bf94fa85e5da1",
+      "git_blob_id": "1fcee993a1fa550aaf18ea2558bfca40a920baf3",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/episode/action-001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/episode/episode.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/episode/episode.json",
+      "bytes": 16594,
+      "sha256": "774a1a09671a293eee0ead2f3244fa0a51c96d7d9d681282937387da8fcdb540",
+      "git_blob_id": "931e1f62f245d8b937f4973193b0ba022de59642",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/episode/episode.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/episode/trajectory.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/episode/trajectory.json",
+      "bytes": 9513,
+      "sha256": "ce322409f70aa239e94dd9c851651e6578904ae7026d2536aa5fa5c4aba75070",
+      "git_blob_id": "4ffc25df3fc08ffd135d236f47c90cdcc2961e56",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/episode/trajectory.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/grading/family-score.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/grading/family-score.json",
+      "bytes": 617,
+      "sha256": "7e1d759bd846de356516bdadce98497a9d36ebee9f768a8df300db500ad207f0",
+      "git_blob_id": "230a64ccf244de897003b765461effcb98f8d4a3",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/grading/family-score.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/grading/grader.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/grading/grader.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/grading/grader.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/grading/request.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/grading/request.json",
+      "bytes": 327,
+      "sha256": "e0a47b672b471399a7deaf9b62583f25d942423e4004586d8d94e6f8a0f033d7",
+      "git_blob_id": "316ee62645b9832af6f4e49f94930b2a5663f50d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/grading/request.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/grading/response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/grading/response.json",
+      "bytes": 29791,
+      "sha256": "54590391bb538daf9fac67e1038b57a6db7a483c03e6e1f39860bf62e73db276",
+      "git_blob_id": "881cd2a313f1a4df2e39f899e8ee5b6437b9967c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/grading/response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/grading/result.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/grading/result.json",
+      "bytes": 27749,
+      "sha256": "21e92774bb69dca9b31956684a1cffe7d6a19dbd7da6267fcb8ba0f0d67018b5",
+      "git_blob_id": "40f0c3012025511df0262a026a684925f9097bd3",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/grading/result.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.log",
+      "bytes": 4178,
+      "sha256": "726c5bd02afa32807bef77613821291a22c8d56108aacf61e5b4b405f9c62b26",
+      "git_blob_id": "bf60384ba76dd3ba4191beea35166f68a3edb526",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.json",
+      "bytes": 3365,
+      "sha256": "9c0e39a8c8a90cac5a881132508ccd9767fdace19b9d7c4aad791896f7f496b3",
+      "git_blob_id": "c8ac893a2bca9c173adb00f2ad7991df24a18434",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.log",
+      "bytes": 8595,
+      "sha256": "3a29e790f7178e2373139ad1cd4eaeb6a9bd912d6a25b3513b1c1ee962649151",
+      "git_blob_id": "bd7b67d6a68bd61ed8dec98c4a4242a35da03fa8",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.response.json",
+      "bytes": 9696,
+      "sha256": "77268d073f04257521c8446b10d28c3ea15d26ab09b484da47dab8da0bc3d193",
+      "git_blob_id": "8b9f6cfc54fb9503a581cbfd2485211c0a83287d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0001.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.json",
+      "bytes": 8216,
+      "sha256": "e67ba69bdbfc8eaf626dcb50ea02fb7307fb18e98aec05b489b5019f52a64009",
+      "git_blob_id": "2f21ecdcf0ad02952ac0a65348b192e172c68452",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.log",
+      "bytes": 8602,
+      "sha256": "95272377c2ac707090ca231d853d1da5c36aa6b66c47e2021ce95c819ce228e9",
+      "git_blob_id": "68d2fbcafddc0068fde4adb2fef0add99b602799",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.response.json",
+      "bytes": 7702,
+      "sha256": "37b33fd7f12b445fabf63c5cc32e84528d2376b2a833606a864a751e744523cf",
+      "git_blob_id": "64ce82f2c3e3ffcbff23b8e9b7a27983eaf7ccc0",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/policy/request-0002.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "bytes": 126353,
+      "sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "git_blob_id": "64192e82c9f134f53bf052ff988ac2189536c926",
+      "remote_lfs_sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "bytes": 127781,
+      "sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "git_blob_id": "0fd488beebd729a1c2fa05edc83babb4d27c789a",
+      "remote_lfs_sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "bytes": 187149,
+      "sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "git_blob_id": "5339c4b72cf10bec491ece932c6e4f584caddc99",
+      "remote_lfs_sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "bytes": 3956,
+      "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15",
+      "git_blob_id": "02eb0029a51ce561daf75fe4254fe8d4328f945e",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "bytes": 187149,
+      "sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "git_blob_id": "68e50c7625497af02d594d70daa105b2ede79da3",
+      "remote_lfs_sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "bytes": 205322,
+      "sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "git_blob_id": "562103a2c1881f9bed9462efd497d11023664fbe",
+      "remote_lfs_sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "bytes": 126353,
+      "sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "git_blob_id": "421747644d9846f0d72705e5026590e68b03f361",
+      "remote_lfs_sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "bytes": 147987,
+      "sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "git_blob_id": "6c625205df4c355d18a5e409e8a284111cbefd5c",
+      "remote_lfs_sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "bytes": 127781,
+      "sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "git_blob_id": "cbba3f11f96321fb7e2e93e0065c8ba2e457ec28",
+      "remote_lfs_sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "bytes": 184984,
+      "sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "git_blob_id": "8266c3724724314bf0df7970e3d186d36d617360",
+      "remote_lfs_sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "bytes": 184984,
+      "sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "git_blob_id": "d041821b02110ecc2d34d68fa2eeeb9c4f3df254",
+      "remote_lfs_sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "sha256": "f7c41d306ffcadca0fef4104a232f2e9d9b98e22e987cad0e7daa7ed864b0997",
+      "git_blob_id": "ba54a85bc69f53d9ce32d23e88888f6a892718d0",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "63cb23787fe700fcb22424b8d510fa9d495c19b20252945dd47b62f9be778353",
+      "git_blob_id": "61ec29bde6cf984aca59f8450d2ef0db9d062eb2",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-000/submission.py",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-000/submission.py",
+      "bytes": 1537,
+      "sha256": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e",
+      "git_blob_id": "bde2f103609873c8cd220142a4ee7a312ad2ae88",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-000/submission.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/binding.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/binding.json",
+      "bytes": 1484,
+      "sha256": "b96ab6054945a21f2e4cde2eccc896108b24ede1d6b87210c90433af16ed2220",
+      "git_blob_id": "b7f81b5ae0848c1a089ddd1af5c68d2907a76256",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/binding.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/captured.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/captured.json",
+      "bytes": 292,
+      "sha256": "c5953a97feb684cdcfe4a542efe03ba563a0043fb7bb2b4066aa1c744bce36ed",
+      "git_blob_id": "285af5d11bc76ceb3b369d5890b56acfa57460cd",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/captured.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/episode/action-000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-000.json",
+      "bytes": 10984,
+      "sha256": "9fb7a2b6822bc986d9f9f62f6d27314616c72034446a19b7c436a761a0aec042",
+      "git_blob_id": "be55d4e2c08b956846c67c3b102b4ac985349541",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/episode/action-001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-001.json",
+      "bytes": 14386,
+      "sha256": "2f82bed8724ca8775e495976b461a6b874449a2f7cc013c519ba693957d12d9f",
+      "git_blob_id": "cc00d9350b5df6119a687f8214122cbd4346d2af",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/episode/action-002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-002.json",
+      "bytes": 15186,
+      "sha256": "c1ca1ad97d3fdc373dcabc0f909e5a9d2aec65686fc81bd56a03540d028e68b8",
+      "git_blob_id": "21e4224413866a2910bf03170b4697044c0f3dd2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/episode/action-002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/episode/episode.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/episode/episode.json",
+      "bytes": 24146,
+      "sha256": "7317a0645b591427186fd425e526d94be9b7500880613f64f2a4401ca30de8e2",
+      "git_blob_id": "451d7f3e6fa236c4c4daadc4b6f05c41aa898448",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/episode/episode.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/episode/trajectory.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/episode/trajectory.json",
+      "bytes": 10377,
+      "sha256": "0786af308d4786ced73c715fbb182199863a53a1149e18124280bb85ef8fff1d",
+      "git_blob_id": "3487ae93f3850235307f293a86031b8c380a1a26",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/episode/trajectory.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/grading/family-score.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/grading/family-score.json",
+      "bytes": 617,
+      "sha256": "bdc1497182e6cbe5e9e1bbc977100c587ac98db0938c3558b727d97e9b1094c7",
+      "git_blob_id": "3ace9e85e464f39b658269cfcd6471b018408f46",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/grading/family-score.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/grading/grader.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/grading/grader.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/grading/grader.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/grading/request.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/grading/request.json",
+      "bytes": 327,
+      "sha256": "5d28b9a201719137e0330371dab4aa8b330e65702e02fa832282464eea03cacf",
+      "git_blob_id": "5993e6d3796287f96dc92bc745a9a896e0bffd07",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/grading/request.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/grading/response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/grading/response.json",
+      "bytes": 1806,
+      "sha256": "bf060e6c18fa2aca1b03a99f2f9b9a05273d856f670134dd3d729c2a495f5af4",
+      "git_blob_id": "2b555a30f172c38f621235bcad08b6a6f9339ec2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/grading/response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/grading/result.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/grading/result.json",
+      "bytes": 922,
+      "sha256": "7fd1960fce593db1c761367272c53320bbb145c690cc390f1c6893b37c8d3021",
+      "git_blob_id": "c7ff7531f3ad11caed49c94955d0b0dd824c8f0a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/grading/result.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.log",
+      "bytes": 4178,
+      "sha256": "95496fd82639548bb84eb865b9c39365da2d16d1cd6f8b43e0ea5f0855cfe05c",
+      "git_blob_id": "3e7dea9e5c68e23168174599eca410871c8f7f34",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.json",
+      "bytes": 3365,
+      "sha256": "275fa9cd250c49a651cd5a0601b049e51848d6a5b9272c6d1f61cb5c44a8318d",
+      "git_blob_id": "a866726f604ae6d2885125532f9f1092135f54c9",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.log",
+      "bytes": 8526,
+      "sha256": "c8714ddfffef130d3b91065d80daf9c5fa3f75201b6e5fc9a6e1381847a0c8b3",
+      "git_blob_id": "89d1262a27db25b382f5123b56194eba102cec5d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.response.json",
+      "bytes": 9517,
+      "sha256": "4f24413693c392c8da940fe065428100e0dedf0295e19ee1c0beae98a459297d",
+      "git_blob_id": "c4abe9786284c63e710977851a8d01c734e9cabe",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0001.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.json",
+      "bytes": 8018,
+      "sha256": "fadf039c8d21a3fe2547d4f61f8e3d4fcb4a963c63bd37babc531f6f0f1d032e",
+      "git_blob_id": "ba4d336e38f24a9c612fc9aa61c05e97d4238f7c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.log",
+      "bytes": 8439,
+      "sha256": "77359d9d439fc8d5df5ffd596173c56fd52f5cd2cdb891b560b2980e1b1735e0",
+      "git_blob_id": "3f3c3cbb6525b8eec186d9dd8b0adcc7134b2931",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.response.json",
+      "bytes": 8266,
+      "sha256": "e074d1bf8417dc3dd4fd6f0b1287b651436ac60943c30a8d35decda7d7c0cfd8",
+      "git_blob_id": "b87cc2190f426c562680c9e23ddd2e78a44bb67a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0002.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.json",
+      "bytes": 8916,
+      "sha256": "9d9f7199f1a5d6c34717e4d9378b4ad940278489da3ebf686e0a8c989a16c5b0",
+      "git_blob_id": "9a8b4b8a163db31fd27b9b37f02847efe5f32dfb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.log",
+      "bytes": 8519,
+      "sha256": "e8092fad04995e03433afb13a421c3215da0299a0f331f4a24f20584a04e3226",
+      "git_blob_id": "8628b5f992e0f44c85385341d65a4f0eaa55c12d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.response.json",
+      "bytes": 8168,
+      "sha256": "fa641fa4cb01be95e0dc0c459c6f887e84ee8156e390007ab1c5beeb58e7c885",
+      "git_blob_id": "f05070b21f749826e6a85ae5a05d90b2b472ab47",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/policy/request-0003.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "bytes": 126353,
+      "sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "git_blob_id": "64192e82c9f134f53bf052ff988ac2189536c926",
+      "remote_lfs_sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "bytes": 127781,
+      "sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "git_blob_id": "0fd488beebd729a1c2fa05edc83babb4d27c789a",
+      "remote_lfs_sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "bytes": 187149,
+      "sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "git_blob_id": "5339c4b72cf10bec491ece932c6e4f584caddc99",
+      "remote_lfs_sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "bytes": 3956,
+      "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15",
+      "git_blob_id": "02eb0029a51ce561daf75fe4254fe8d4328f945e",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "bytes": 187149,
+      "sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "git_blob_id": "68e50c7625497af02d594d70daa105b2ede79da3",
+      "remote_lfs_sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "bytes": 205322,
+      "sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "git_blob_id": "562103a2c1881f9bed9462efd497d11023664fbe",
+      "remote_lfs_sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "bytes": 126353,
+      "sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "git_blob_id": "421747644d9846f0d72705e5026590e68b03f361",
+      "remote_lfs_sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "bytes": 147987,
+      "sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "git_blob_id": "6c625205df4c355d18a5e409e8a284111cbefd5c",
+      "remote_lfs_sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "bytes": 127781,
+      "sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "git_blob_id": "cbba3f11f96321fb7e2e93e0065c8ba2e457ec28",
+      "remote_lfs_sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "bytes": 184984,
+      "sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "git_blob_id": "8266c3724724314bf0df7970e3d186d36d617360",
+      "remote_lfs_sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "bytes": 184984,
+      "sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "git_blob_id": "d041821b02110ecc2d34d68fa2eeeb9c4f3df254",
+      "remote_lfs_sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/index",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "sha256": "f7c41d306ffcadca0fef4104a232f2e9d9b98e22e987cad0e7daa7ed864b0997",
+      "git_blob_id": "ba54a85bc69f53d9ce32d23e88888f6a892718d0",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "b47f3edb5960b664b7454ada83d245d07a9f6888025f20151617d9bf527bcec2",
+      "git_blob_id": "e1cc497ed4eb5827a025c8081c917c332158d3dd",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-001/submission.py",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-001/submission.py",
+      "bytes": 252,
+      "sha256": "1259b3d77cb016fc51ce1cdf287c09a9b80b03605360ae0def4700f9c2c1baeb",
+      "git_blob_id": "c2366a28baea71e8ed9ae25298577cc2485f1a40",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-001/submission.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/binding.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/binding.json",
+      "bytes": 1829,
+      "sha256": "b17d5a7a924328a23394d69c8f8354489103c7e933cb63b4b3f4a79c28d3ddae",
+      "git_blob_id": "9943e6a2d7414c8e283774c917fd5149378b27f8",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/binding.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/captured.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/captured.json",
+      "bytes": 293,
+      "sha256": "858e4cb9246735bc8af6ce1cc0d49b00782885b63649571867042327941d4711",
+      "git_blob_id": "f3789737748c2b0d124f74bee0b324f09ecbc7a3",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/captured.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-000.json",
+      "bytes": 11779,
+      "sha256": "941795998c1205019d86dcad495b822fcd9d0339ec035e1c956cb79da8a8fee5",
+      "git_blob_id": "2288baf04699ce3f1e1c6df7b39b6dbc29c4b739",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-001.json",
+      "bytes": 14329,
+      "sha256": "6a87e50f296d2c74030e1024195ad0e85e49ad5e5eeb8fbc65d2d079ea03d3dc",
+      "git_blob_id": "bcaf9993fa859eda4edac338f951d689bbc13a7d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-002.json",
+      "bytes": 14917,
+      "sha256": "77e5b3f37ed238c250ccf227d4b3a6ce5ab1964d10382aa4fd5f1a45ea6cc90c",
+      "git_blob_id": "ca40914cefc20d6be5174a3bb7a7305dff2214aa",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-003.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-003.json",
+      "bytes": 15470,
+      "sha256": "963a7ed0f5b5ccc9046d3c2850af6623ef98ea8ba57be0914be027d4ea11d446",
+      "git_blob_id": "e5414767ce759ccd35ef4f5cbc2656077cb343fc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-004.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-004.json",
+      "bytes": 16014,
+      "sha256": "6f054103efeaa370c34dadb145d76a437394da350d23f81a1803175fdd424662",
+      "git_blob_id": "5be0600d391de5cd570c8c9719324b8efa2395e7",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/action-005.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-005.json",
+      "bytes": 16564,
+      "sha256": "6558631df26383f71604df1284a44189bbec17d70cd23655e6a2a0438cf928b0",
+      "git_blob_id": "5bdde60e7f0c0d745b63f34405e152823134df2a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/action-005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/episode.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/episode.json",
+      "bytes": 47769,
+      "sha256": "8a719036475fbcb25b984948e9ecc0bfc6888e41022ed047b1c2422e2ba64313",
+      "git_blob_id": "0a7b60487245b5b2f52ffdf7030e406b595884bc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/episode.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/episode/trajectory.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/episode/trajectory.json",
+      "bytes": 11804,
+      "sha256": "0c6a389188e7a06fe63cb70c81b094853f173be6baaf13adf88c580d6540df7b",
+      "git_blob_id": "2407cfa737f3fea375df1349e6e0b4472c00addc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/episode/trajectory.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/grading/family-score.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/grading/family-score.json",
+      "bytes": 617,
+      "sha256": "06fb08409ed831c000f6d92ec2c3450c6557ac59df451d367bb6682d73247627",
+      "git_blob_id": "12002d500256a4f75e8e3c22f045eadf229c386e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/grading/family-score.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/grading/grader.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/grading/grader.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/grading/grader.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/grading/request.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/grading/request.json",
+      "bytes": 327,
+      "sha256": "e41bb3d01255fb164770a9f4d23a44a5d8772e981c12b25ab8ac3a4299782f8c",
+      "git_blob_id": "691f98544adf99521ad2aa1ce47398a1fa925137",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/grading/request.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/grading/response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/grading/response.json",
+      "bytes": 2429,
+      "sha256": "c813332a4c4ba672b01cd9b0efbf2ac660c88ff39e43f3d3d84bdc64bd30dbeb",
+      "git_blob_id": "590eeff2561802125ec1765034d426aa512abe2d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/grading/response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/grading/result.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/grading/result.json",
+      "bytes": 1513,
+      "sha256": "86b670e1ffc4fb507faccbaa2e02c84d24f51b27deeaa2026e8468609d1f9b94",
+      "git_blob_id": "f98b228c244b0568e20a199828e0256e5679364c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/grading/result.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.log",
+      "bytes": 4178,
+      "sha256": "0e230c9e6c7a5b6e9fcf30d3083c8df9b6cf788e91be73247eaced3d17488e09",
+      "git_blob_id": "ed0eb04f4c5fe260734c6c39de35941b6d06c2ce",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.json",
+      "bytes": 3365,
+      "sha256": "92e65095679fc5c7e03fd794d2769c9712ec590658648b362b204f4f1947ce4f",
+      "git_blob_id": "b59af13bbee0726fff305557263f5f9d5759d2fc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.log",
+      "bytes": 8683,
+      "sha256": "449778d569a512b39f5ba198782b2a78efdaae64bc5946b5ea4801623a788779",
+      "git_blob_id": "1e28bfc973c90bcb68ee921e2fcd91a9868f30c5",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.response.json",
+      "bytes": 10312,
+      "sha256": "54dc7cb979083dcc9e11248d0b68164347287aee4bbcd8795d12fd89ec2f535b",
+      "git_blob_id": "c3e4481d52423022e32b01c2aabaa537c5fef189",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0001.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.json",
+      "bytes": 8189,
+      "sha256": "3c2e26fc31e58cbdd8830a75b6361757d9a5fa0d2730d081524198c85e25d112",
+      "git_blob_id": "cc4f6e6def1f1be1d767e9fb632e6afe5877ddb2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.log",
+      "bytes": 8449,
+      "sha256": "2149b5e6be04279e0e7cd9cdfe9d748b8300be3f17efb999b4eca0115bff7199",
+      "git_blob_id": "aace0ee7c5bdf18e5050ddd6cf4951e70008cec4",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.response.json",
+      "bytes": 8038,
+      "sha256": "caddf3e4145a4c04ee299787c6a7838f39ef8d75c2fe71f959c797f0f2ab9ff0",
+      "git_blob_id": "4e8325c66cc7ef330b9f690cb8f4139f9f127705",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0002.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.json",
+      "bytes": 8550,
+      "sha256": "dfd1963c23cb3984d1c2c7d4b8daf8f218f11d18161de4e9a554520670c55c25",
+      "git_blob_id": "9fd2b4e4881e6ffc487405228470372344a6dc78",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.log",
+      "bytes": 8527,
+      "sha256": "acbe028b58b15d52927d5f21509b67e633e1d85a69a2aac9e5bdd3312d2df6fa",
+      "git_blob_id": "2087205700dfcbc8b7b7fbd6a32fa67bf0bfee71",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.response.json",
+      "bytes": 8265,
+      "sha256": "832095f4c24d7f0f90833cd42af9f8f9835313993257d804e292493d52ef7b51",
+      "git_blob_id": "e59bc97b2a9725866db2dc051ec8b1861cb076e9",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0003.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.json",
+      "bytes": 8912,
+      "sha256": "8a19892e2e52baa1f7852f10c85ca5b92ccec09cb8b37e5fae0cc84ab31170fa",
+      "git_blob_id": "2cfdac6a6ca917ed1e54bb0fac2e0330378ba9a1",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.log",
+      "bytes": 8366,
+      "sha256": "1f69d367991e48921b27c1e7e5feb608fc2f2d25dddb62c6fdfe7888b3d2dd31",
+      "git_blob_id": "6940afdfb5b8eac77e4e551a9598a331b02b691b",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.response.json",
+      "bytes": 8456,
+      "sha256": "3be241468bda401e2fc3ea838a390f91cf2a276c0e5c9992665089a1669165fa",
+      "git_blob_id": "84ce766c275cb1343118a19af27671f3ed1d9c8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0004.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.json",
+      "bytes": 9262,
+      "sha256": "ec61d612a74a060108f698dee0a6aa486773fd3d26efe80eb87db77e31c046a9",
+      "git_blob_id": "08ac93f19535ad24add502ed10f7cc82483d925e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.log",
+      "bytes": 8369,
+      "sha256": "3e6e808337dca0c3d93fe3322eb74067cebf3ab72bf5fcec833433638bcd1e7b",
+      "git_blob_id": "1461783776874c77bafdb95afdb2cb00f15ace85",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.response.json",
+      "bytes": 8650,
+      "sha256": "881941d721cfef9f468713a4d8a8951af14c473bc3e732091882a1f781fc8512",
+      "git_blob_id": "dca5df4a22314d44fea17155c6cb8f73d274d40a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0005.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.json",
+      "bytes": 9611,
+      "sha256": "a9d4c9a88b5e65b666f844221695e067ce50145c80bf1056c969d5cb400fbc84",
+      "git_blob_id": "10071b6fa469609221f727a26c210606da5728df",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.log",
+      "bytes": 8285,
+      "sha256": "376fdc78e18957f4613eaf8bae78c0920282df9b552f42a890bed81b51dc7a6e",
+      "git_blob_id": "f65cb61c0836054a899af842f8ccd033a14f7a0e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.response.json",
+      "bytes": 8851,
+      "sha256": "c61ebd7d098da9744e197cb774e290d21cab8ba9a1c4efd2970e6f13993de83e",
+      "git_blob_id": "4fa09975990294d93ee3570f5850a2afaa087089",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/policy/request-0006.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "bytes": 126353,
+      "sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "git_blob_id": "64192e82c9f134f53bf052ff988ac2189536c926",
+      "remote_lfs_sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "bytes": 127781,
+      "sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "git_blob_id": "0fd488beebd729a1c2fa05edc83babb4d27c789a",
+      "remote_lfs_sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "bytes": 187149,
+      "sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "git_blob_id": "5339c4b72cf10bec491ece932c6e4f584caddc99",
+      "remote_lfs_sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "bytes": 3956,
+      "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15",
+      "git_blob_id": "02eb0029a51ce561daf75fe4254fe8d4328f945e",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "bytes": 187149,
+      "sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "git_blob_id": "68e50c7625497af02d594d70daa105b2ede79da3",
+      "remote_lfs_sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "bytes": 205322,
+      "sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "git_blob_id": "562103a2c1881f9bed9462efd497d11023664fbe",
+      "remote_lfs_sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "bytes": 126353,
+      "sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "git_blob_id": "421747644d9846f0d72705e5026590e68b03f361",
+      "remote_lfs_sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "bytes": 147987,
+      "sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "git_blob_id": "6c625205df4c355d18a5e409e8a284111cbefd5c",
+      "remote_lfs_sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "bytes": 127781,
+      "sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "git_blob_id": "cbba3f11f96321fb7e2e93e0065c8ba2e457ec28",
+      "remote_lfs_sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "bytes": 184984,
+      "sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "git_blob_id": "8266c3724724314bf0df7970e3d186d36d617360",
+      "remote_lfs_sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "bytes": 184984,
+      "sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "git_blob_id": "d041821b02110ecc2d34d68fa2eeeb9c4f3df254",
+      "remote_lfs_sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/index",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "sha256": "f7c41d306ffcadca0fef4104a232f2e9d9b98e22e987cad0e7daa7ed864b0997",
+      "git_blob_id": "ba54a85bc69f53d9ce32d23e88888f6a892718d0",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "26f0166fb889acceba7588b534de80834846ed310794ac316b2f3309498ef57f",
+      "git_blob_id": "c046dcca898d9fb810e26a90f36a2acbd73db9ca",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-002/submission.py",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-002/submission.py",
+      "bytes": 1871,
+      "sha256": "a02c6e66b7acb052efb6ce4cfb63fba9bf2de4a5494995a444645823db0595e5",
+      "git_blob_id": "eb40b53acd9cd5abb6cd8b345562e0f50f1c67d5",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-002/submission.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/binding.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/binding.json",
+      "bytes": 1829,
+      "sha256": "faea4686ae516802b41c0c384940507b067f4966bafbcf0d4a821dccd6726db2",
+      "git_blob_id": "e04fcec41a56482244c64bc0fef782db5832ab61",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/binding.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/captured.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/captured.json",
+      "bytes": 293,
+      "sha256": "ca2c7aaa9608aa99c3180428d9a7244a50f4765ccdbb5cafe4603f0b9f3479be",
+      "git_blob_id": "78068e2972adff97d861faf979e69921c842c2f8",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/captured.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-000.json",
+      "bytes": 8363,
+      "sha256": "553facc7377df8b6b9bdc8fe8df2d93685c225494b893cdffdb30e5739584589",
+      "git_blob_id": "c39f70ec5ae12620c3d37eed3a844ae4d4def4aa",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-001.json",
+      "bytes": 14198,
+      "sha256": "c96d2bb687c72f4cb0fe14a5e9e839805b24d5c169ba2847539eb8a5f3d30b25",
+      "git_blob_id": "ebe355f2213c840b44e91e0cb63cd82f97ad5ff4",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-002.json",
+      "bytes": 19178,
+      "sha256": "553fa2c76ebaa0aa60bdd6a21e36105369121938f41b6d6e859f7a12ce84ac8c",
+      "git_blob_id": "b3185d66c47be25826a6e41e28f8c9a744aa16ba",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-003.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-003.json",
+      "bytes": 30079,
+      "sha256": "6ff225a6766f0178fe35d14cada44b55df962bf7f4cfccc4a63c457270c79616",
+      "git_blob_id": "df9bcf330feba346585d0e66e90cc7173ccfe870",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-004.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-004.json",
+      "bytes": 39381,
+      "sha256": "121ec7fdb0ef06f70abd422d18562cbf3d4b5b277db2202614e2026b09429620",
+      "git_blob_id": "f2ebff87aba06289e075792dba67cdd1fa241fb6",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/action-005.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-005.json",
+      "bytes": 50111,
+      "sha256": "7bbda719fe2d8969df5bff9e48e761bc8c412df59549d1c25e77529cd40c4d4e",
+      "git_blob_id": "473416100f2518681109a174ce9900ccec891b8e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/action-005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/episode.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/episode.json",
+      "bytes": 92984,
+      "sha256": "9aff651dae51e6510938ea5d4539e3f0dc81bd41ec0b8f83277db8cc12692244",
+      "git_blob_id": "3430fdaec397f089084abd16e56cb1f2c2f72855",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/episode.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/episode/trajectory.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/episode/trajectory.json",
+      "bytes": 36777,
+      "sha256": "1c9cd9fd4f4301c7b3f35cddc49a14139286de0eb43b9fada95893315b628e04",
+      "git_blob_id": "e9a69ae02ab936d24f40e183daf44ab6d213474a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/episode/trajectory.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/grading/family-score.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/grading/family-score.json",
+      "bytes": 617,
+      "sha256": "d5f9095b58f422617895a8da54cffb933cf84250d43b89d1261cba28ce090466",
+      "git_blob_id": "71ccc271c222011a6a7345edcb915cd476d5453b",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/grading/family-score.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/grading/grader.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/grading/grader.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/grading/grader.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/grading/request.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/grading/request.json",
+      "bytes": 327,
+      "sha256": "e2127b5c93acdde7a28601fdd572bba1943c15d6b36931bf6d1820a664c45208",
+      "git_blob_id": "a32c506becd6350369c15cd54c7c0f95e97a98f0",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/grading/request.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/grading/response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/grading/response.json",
+      "bytes": 2485,
+      "sha256": "8b544e425e87fdad668e260e77b20faba9759e4d1e8de1edfc0fc25c9b14c743",
+      "git_blob_id": "9cb3bfc70bc7ba9adf46f2624aec8fc275be47dd",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/grading/response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/grading/result.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/grading/result.json",
+      "bytes": 1569,
+      "sha256": "7a31b57372180feca37e197b6c35e76b5a6362362acbeec63714ab2fa03daaed",
+      "git_blob_id": "402b136db9c2f211fdf8951e7e7e7c59d2e9fb55",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/grading/result.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.log",
+      "bytes": 4178,
+      "sha256": "98a2d0922ef3b2a8bb31b9880f6f32f8dfd96ab1feddda40d52c73fb2ffc6fa2",
+      "git_blob_id": "e85738330523874981a9e13ff4b9be6a48f12c9c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.json",
+      "bytes": 3365,
+      "sha256": "2abcdd9431a5340dbe964b8ae1299154dd3b23895bbfc4993dec61aeb44bf2b6",
+      "git_blob_id": "534f3dba5fe7dbc4bcec546e1cfbaf6081f6a758",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.log",
+      "bytes": 8445,
+      "sha256": "88ef2f8d198e22f2a62803b6958bbf2b473acc27db9d284abde841b6e6a4ed6a",
+      "git_blob_id": "72417277f954937436ceb15f9dab1393defa86ab",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.response.json",
+      "bytes": 6896,
+      "sha256": "53fa23f75baf9e11902ea35dc86b00375cc9beae5e74c10a9d5cc29f2a63d4d3",
+      "git_blob_id": "39319aeff86c67e74446ecf1694705a867afba6b",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0001.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.json",
+      "bytes": 5841,
+      "sha256": "4f0616bda26705866e3a5da1904dea2bba597b3ab3fa0e24eeed16366bd363ae",
+      "git_blob_id": "54287bc1faac01427fa7ae6778fd3bc80058c62f",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.log",
+      "bytes": 8355,
+      "sha256": "8c2731b7857ac7ba2b6026c1740d548966f056e5eca5328d51d727af268f9006",
+      "git_blob_id": "195bd35e14c0aa26d2b0cd08f50d68d500957958",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.response.json",
+      "bytes": 10255,
+      "sha256": "2934517c63b46e90bce6421a91f70edcf5a84b6c4f8aa73e78c2e7363632c5f1",
+      "git_blob_id": "17bab937bf13f359a6a802c0505db4a653545f87",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0002.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.json",
+      "bytes": 9442,
+      "sha256": "0c951a5e9260b9f21387f656b2b8770ed3d1a83503d816660447841b92697150",
+      "git_blob_id": "509f168635c0cf0059901c7c4d7add6ca634f176",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.log",
+      "bytes": 8369,
+      "sha256": "7973ce684587940661506706450abdc5b40c970e23034c36135dc1c68704a087",
+      "git_blob_id": "8433fdb934589448ce80355f8331deee1df389a2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.response.json",
+      "bytes": 11634,
+      "sha256": "99f044326c6b5e7fe38b37c11f0ead685d32220eb2a49d0014a39bd2450c832e",
+      "git_blob_id": "67dc86779eb062ec29bfbcfa43c2c3711f9dbe99",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0003.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.json",
+      "bytes": 12155,
+      "sha256": "f9574e5298774fef70e8040cc822a2cccc01f8871a152db4869dcd129032e4d6",
+      "git_blob_id": "2d6a1c5f694f9691a337dff3632a0c99dfc83e09",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.log",
+      "bytes": 8597,
+      "sha256": "996a7fec39e635df7973c62d9046675862e2fdc4ea6548f94a119e2ccf1ce0d7",
+      "git_blob_id": "4416fce15af8090bb39e1ac4b2c25ec34a06813f",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.response.json",
+      "bytes": 19822,
+      "sha256": "92670d040c2d9a7c3f6c2d1855323a2a49d409e0f20288df3ce9a6e9d605a481",
+      "git_blob_id": "9abc01489018e338abf80c964c43d63b89b1fe83",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0004.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.json",
+      "bytes": 18918,
+      "sha256": "6235f63dc594c4500f557139289d187c341bc790759e020ede11ad9f9752a758",
+      "git_blob_id": "f331dcda9347560665d679a289e3bdefa80d5f77",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.log",
+      "bytes": 8523,
+      "sha256": "85484db3f4155882b80d4119497a0622588d160bb68881eeda7cbd0e53a90c6d",
+      "git_blob_id": "7b1b3c455a7057932f659f6677f056d54ab16fac",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.response.json",
+      "bytes": 22361,
+      "sha256": "00476b5bd41a9419de5e7a517243553075f91418db80c2bf77fa648f03565adf",
+      "git_blob_id": "5be915ce84ba32e4bbf944e3a7bad8680f63a5cd",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0005.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.json",
+      "bytes": 25190,
+      "sha256": "975ad1fe00491b4a4189c1fd3bc7a7dc45d079f75f5d621bafc00e5be16d2e6c",
+      "git_blob_id": "5df3be44a09506bdc3280e38d4c75d4bc5818e14",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.log",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.log",
+      "bytes": 8456,
+      "sha256": "cb15d3182050f4ac4bf1fee9d0cd0e1a6b56144832167886e5770bb836c89aba",
+      "git_blob_id": "92e05b38ac637a6a9efcd7ee641e4f805e886603",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.response.json",
+      "bytes": 26819,
+      "sha256": "8d8cdb3f4b01c93031883e178793e6c5b4e6541f48e6a1bad59eb994032f60df",
+      "git_blob_id": "6cc3e7c6486a6bc17834fc42fb1ed9e06a1aded8",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/policy/request-0006.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "bytes": 126353,
+      "sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "git_blob_id": "64192e82c9f134f53bf052ff988ac2189536c926",
+      "remote_lfs_sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "bytes": 127781,
+      "sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "git_blob_id": "0fd488beebd729a1c2fa05edc83babb4d27c789a",
+      "remote_lfs_sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "bytes": 187149,
+      "sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "git_blob_id": "5339c4b72cf10bec491ece932c6e4f584caddc99",
+      "remote_lfs_sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/3/600548b575362b",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/3/600548b575362b",
+      "bytes": 184987,
+      "sha256": "6e53a15bf4afaee3441d79bd18448c1518b5104ad904b8ddca43522ae03bdcc7",
+      "git_blob_id": "403c251fef891caa4b836c4ab6658228eb3715b9",
+      "remote_lfs_sha256": "6e53a15bf4afaee3441d79bd18448c1518b5104ad904b8ddca43522ae03bdcc7",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/c/4f2f89f2a5b8e4",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/3/c/4f2f89f2a5b8e4",
+      "bytes": 126353,
+      "sha256": "d830741cf8b8d3c34b13db88a00d19a901d18ce4579d505c004588a70c12b32b",
+      "git_blob_id": "7f98a4f3deaf0157fbf109edf7b5c9cebd62d85e",
+      "remote_lfs_sha256": "d830741cf8b8d3c34b13db88a00d19a901d18ce4579d505c004588a70c12b32b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "bytes": 3956,
+      "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15",
+      "git_blob_id": "02eb0029a51ce561daf75fe4254fe8d4328f945e",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/3/892d513f83731f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/3/892d513f83731f",
+      "bytes": 187152,
+      "sha256": "0a9c1ff264e3216dabb75655260fd2ba1804bdb350d4509e317aa63eb217990b",
+      "git_blob_id": "2c0b2cf2bf1abc1e93024259a7d26506ae8adfa9",
+      "remote_lfs_sha256": "0a9c1ff264e3216dabb75655260fd2ba1804bdb350d4509e317aa63eb217990b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "bytes": 187149,
+      "sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "git_blob_id": "68e50c7625497af02d594d70daa105b2ede79da3",
+      "remote_lfs_sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "bytes": 205322,
+      "sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "git_blob_id": "562103a2c1881f9bed9462efd497d11023664fbe",
+      "remote_lfs_sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "bytes": 126353,
+      "sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "git_blob_id": "421747644d9846f0d72705e5026590e68b03f361",
+      "remote_lfs_sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/8/3/17e2f530961b38",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/8/3/17e2f530961b38",
+      "bytes": 127781,
+      "sha256": "fcc8fff2b5b696cf160644f5f7c171c85e6ff91097131cd86f3a9ca37b48ecfa",
+      "git_blob_id": "9b8a7a5b90fa4d6c7390b9806a8a0f7b1043f74c",
+      "remote_lfs_sha256": "fcc8fff2b5b696cf160644f5f7c171c85e6ff91097131cd86f3a9ca37b48ecfa",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/8/6/af0c0fd646dd00",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/8/6/af0c0fd646dd00",
+      "bytes": 127781,
+      "sha256": "b383029edaf61115b2d288374ae18b4fe3339205512ba95c03148d47db45ba3f",
+      "git_blob_id": "c0420d86e8190e37a2e3b12b7a40cbf2f6e787ff",
+      "remote_lfs_sha256": "b383029edaf61115b2d288374ae18b4fe3339205512ba95c03148d47db45ba3f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "bytes": 147987,
+      "sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "git_blob_id": "6c625205df4c355d18a5e409e8a284111cbefd5c",
+      "remote_lfs_sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/6/e678fbab972344",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/9/6/e678fbab972344",
+      "bytes": 184987,
+      "sha256": "2dc67da98e0b9383d37a6ec62b0168d3d9242ea3afee4b070a6eda380abd8bc1",
+      "git_blob_id": "21067f9d72dcacf0c361ece05c46ba2149ee09ef",
+      "remote_lfs_sha256": "2dc67da98e0b9383d37a6ec62b0168d3d9242ea3afee4b070a6eda380abd8bc1",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "bytes": 127781,
+      "sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "git_blob_id": "cbba3f11f96321fb7e2e93e0065c8ba2e457ec28",
+      "remote_lfs_sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/b/b/5fa38685bdf923",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/b/b/5fa38685bdf923",
+      "bytes": 126353,
+      "sha256": "9174624e7fff3ee264f275ddd86f210f7832d5bb215fa83291cb82f5460f92ff",
+      "git_blob_id": "09a16e4a02d1f6b25dace89c2727876ca1a0da62",
+      "remote_lfs_sha256": "9174624e7fff3ee264f275ddd86f210f7832d5bb215fa83291cb82f5460f92ff",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "bytes": 184984,
+      "sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "git_blob_id": "8266c3724724314bf0df7970e3d186d36d617360",
+      "remote_lfs_sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/d/2/5b48023c966107",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/d/2/5b48023c966107",
+      "bytes": 187152,
+      "sha256": "81468662e6d6c7dd27c11723e7c823f3c55220464f9c9e3306ac7315aa182c08",
+      "git_blob_id": "0d6b86101b0030edefbf6f7dea2da3be508adb81",
+      "remote_lfs_sha256": "81468662e6d6c7dd27c11723e7c823f3c55220464f9c9e3306ac7315aa182c08",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "bytes": 184984,
+      "sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "git_blob_id": "d041821b02110ecc2d34d68fa2eeeb9c4f3df254",
+      "remote_lfs_sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/index",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 320,
+      "sha256": "1d905ea9293f5a195b1dc736b9633217ab8f4884a172e339ad96bf7f1bcd1cae",
+      "git_blob_id": "d5c3a3b6a735fe9545d7b7def41a8003f12ab0dc",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "94bc7f998b9e359618294ee7c5fb1c37cbff04469cc811b8c30622fd21026dcd",
+      "git_blob_id": "b4729cb970bdf37cbdf324fb6aa8423830356587",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-000/episode-003/submission.py",
+      "relative_path": "scaffolded-pilot/collection/group-000/episode-003/submission.py",
+      "bytes": 2079,
+      "sha256": "62c86fa0ae4e51976a93c6a90fbaca9f378aa7acdf058831c942ebde9cdbd025",
+      "git_blob_id": "8083ee96e80206982ec9cf557c0aee632a960941",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-000/episode-003/submission.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/binding.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/binding.json",
+      "bytes": 1828,
+      "sha256": "92338fd5dab90ad801d5aca0693178bbbc930d55ce7dbf1618da202ee2800c8b",
+      "git_blob_id": "d8cfa759c6c08be59fba5af0c5ada6bdf5000d3e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/binding.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/captured.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/captured.json",
+      "bytes": 285,
+      "sha256": "bf9c3a8fd8024d435ab7c3bc209738db579b2e966958663c1bb52e4f59de84b5",
+      "git_blob_id": "55aa13e6b3e046b8a69488bbdd155d55b74045c7",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/captured.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-000.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-000.json",
+      "bytes": 6942,
+      "sha256": "2ed547e383a916856f1dae9ab335df41c2d3da2aeb9547fdf31ee4b5f01f0e88",
+      "git_blob_id": "a1eb6d4a8d6bb22899e554d9b66b5413f7fe4cfb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-001.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-001.json",
+      "bytes": 7900,
+      "sha256": "4c4cefe336d2079b7caa5835e54e928dcee0802b3b58a36ff093f32533f8f181",
+      "git_blob_id": "4de9127a1759c8a302d88c786900733605145be2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-002.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-002.json",
+      "bytes": 12567,
+      "sha256": "0e2ad565f502cf7f13654389181d32974c6f003aee6a8f08b583472bddfe4fcc",
+      "git_blob_id": "a660f8bdde6a0d24d3763f74f752431caf81d9bf",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-003.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-003.json",
+      "bytes": 16238,
+      "sha256": "04ae5ea41621b2075ac3f6c0361aab20da5781be5a37800f56e148bf669d49fd",
+      "git_blob_id": "e665ae1400aebab7f2dcf668930a9f05d109247e",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-004.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-004.json",
+      "bytes": 17918,
+      "sha256": "44c10449f2b4ae0ba6c6e93daa7d7bed989e181d5449f7339bb30e5dda37bddb",
+      "git_blob_id": "3cad9b02fa0448d5caf5f01f27bf9b4f316519c2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/action-005.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-005.json",
+      "bytes": 19529,
+      "sha256": "8915c4abbf0afc4e28905d8d8398566a31799434fc09aacae0075053efd09692",
+      "git_blob_id": "cd75a4c01c027847eece372f545eb3fa3ff78f8b",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/action-005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/episode.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/episode.json",
+      "bytes": 46047,
+      "sha256": "7fbf178f9054133ecbf601fd3b67e6df3012c1fc9b93fa5c5f65c87b4e812223",
+      "git_blob_id": "a91922e7dc2c19e83cb12c972cd067d2bf4e9d51",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/episode.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/episode/trajectory.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/episode/trajectory.json",
+      "bytes": 20022,
+      "sha256": "0008ed4586dcbc44401a6bc0120470c78c942a765906afffd6074797188820d6",
+      "git_blob_id": "e3c4c3b1b3a438916d3f68cdb7b6b83bac97a34f",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/episode/trajectory.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/grading/family-score.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/grading/family-score.json",
+      "bytes": 616,
+      "sha256": "0af16ff74412b6b471863e4dd82cd67bd9eeba7a33acfa4ecf3d4f0cfc67e467",
+      "git_blob_id": "062ccd1d9bad62fb449e2345ba1d21e0143fcca7",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/grading/family-score.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/grading/grader.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/grading/grader.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/grading/grader.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/grading/request.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/grading/request.json",
+      "bytes": 326,
+      "sha256": "7179a18c2dfcf85df222859a06373e4c30775c470e446bca4e2685aa83774192",
+      "git_blob_id": "610a22f470118cb10ea8d86e5e551253e0701fdf",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/grading/request.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/grading/response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/grading/response.json",
+      "bytes": 1804,
+      "sha256": "de4d51f615ff07e15b4def574a8cde1aeecbace70c3536cca0356015ae745e30",
+      "git_blob_id": "358cb09ad15c6ca733efd99e66f7fb49f137ac22",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/grading/response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/grading/result.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/grading/result.json",
+      "bytes": 921,
+      "sha256": "1b6535f6af3b2ddfad00b669c3f93dea53d5e3063fb2068d8c33b16cb806b8c9",
+      "git_blob_id": "0578a25135bd14ada71d7e0f19eaeed07e14f8fc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/grading/result.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.log",
+      "bytes": 4178,
+      "sha256": "6b24fa06063f8fe278faca9247ac61c1d26e32d9d812c12338bba1534f886172",
+      "git_blob_id": "8edbd7c1b7c1f226272a5ace175fb019af980eef",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.json",
+      "bytes": 3420,
+      "sha256": "09908071c9d9e51b08be7eeb0964d3fb941fa27543095c8ddbf88cc46d24f27f",
+      "git_blob_id": "53e9afcef35db6f6c218a778e8221f346c123388",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.log",
+      "bytes": 8514,
+      "sha256": "742032992e50c10ddea140ef8163d8323877258593607a1fe95166a8c7e8af09",
+      "git_blob_id": "e1150f41f273f700b0e7d7e6385153db7e2991a8",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.response.json",
+      "bytes": 5420,
+      "sha256": "d372e1f74f30db7b8faabe6a9060c17b3e5fbe7ca47441d936fc79e3470d2782",
+      "git_blob_id": "2e41c62facd63a9f35040e4042cc891049575cd1",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0001.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.json",
+      "bytes": 4405,
+      "sha256": "fe2525a09c558ce12f20cd4c2408c1ff1e8812b4ac6de32c0bb8d618edcc9072",
+      "git_blob_id": "4f84293c473e562b846eb564190ad9f25bab7d82",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.log",
+      "bytes": 8442,
+      "sha256": "bc795edff09bd53ee6105fbc9254b9a1b0445e077437dbd5d9ec73afc7a5873a",
+      "git_blob_id": "895642ed8ef78fb7d5c36b9fba5343e5975bad1a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.response.json",
+      "bytes": 5393,
+      "sha256": "07edb9da210311143f0d7f1dfb1818befa615c4984721bf2f01e37ed52edca21",
+      "git_blob_id": "a57cbfca3529ea538bf60b3db0e37892f639ba0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0002.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.json",
+      "bytes": 4975,
+      "sha256": "482a1b0a0903bac56c7dfbaad9ddf2357916f6fa6fbaf5843c40979ae3694da9",
+      "git_blob_id": "954085e6e803a76311f9950d7bcef0d8098fd1b4",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.log",
+      "bytes": 8385,
+      "sha256": "229b424c1e34e297bf956c4b07c18c16114acf1b605d4813435c01a38dd0386e",
+      "git_blob_id": "150eb582c7fa7c045c23e806855097e52ff67629",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.response.json",
+      "bytes": 9490,
+      "sha256": "9170255d16b60512c399c1db10b7942b47a49fa3c804dbb6b41e3bdebe30f01a",
+      "git_blob_id": "7ca0c99323cb9ce7ed96409f294c355c70ac7ef9",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0003.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.json",
+      "bytes": 8189,
+      "sha256": "c178e6c5a54b74c26620ef6826e206616dc4b614b4b81045385419c8ea3b043e",
+      "git_blob_id": "89f6da69af55ceae6df12c2f0e43bb87928497fa",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.log",
+      "bytes": 8602,
+      "sha256": "a857c8b1f5142b296850f29834e1987eb40226f40cca6945b79089c78d252937",
+      "git_blob_id": "4c04d94574c3e7e768d0687ba66bed3afedf3ea9",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.response.json",
+      "bytes": 9947,
+      "sha256": "81179d3c6e1ec6298603e53e803f83620487090441285328192afe6a82acda3a",
+      "git_blob_id": "31676f44991517001a03d4e2e9b210734133e6d5",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0004.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.json",
+      "bytes": 9773,
+      "sha256": "2f46a9e3a4cc34a5b54ca79135c9f66ef52dcb10795a6e2987b2fe0f66b9e170",
+      "git_blob_id": "d15b19015009bdf5b674257ac9d00c5279cff796",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.log",
+      "bytes": 8517,
+      "sha256": "0ef82e88440bb4d4c6992302a9ad9c3e93e756f7be37e281fa2f8c0cc9061cdd",
+      "git_blob_id": "d8cc8b8fab29e3697c5f42d629f9f8f91562fac3",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.response.json",
+      "bytes": 10043,
+      "sha256": "cf3a61fa927b5e99dea226054c3bd3f81e8ce0af9386e1e4f3aee3c28450e216",
+      "git_blob_id": "946403dcd34645f527dde4cb6bb34de156d5ea3d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0005.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.json",
+      "bytes": 10862,
+      "sha256": "b29a579c719f47212250e955850e6864b59136cf44b228a62b02938d093f0db9",
+      "git_blob_id": "18590832423fa2f73197929f88ca18f103a7a660",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.log",
+      "bytes": 8359,
+      "sha256": "84c0bc4e0429032f91dcd514693bb4b34b30db267c982f9803674959a7fc050e",
+      "git_blob_id": "ccaeaa2ba39371ee71a9cb019c0899b6bd979afb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.response.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.response.json",
+      "bytes": 10565,
+      "sha256": "7c1d84217b75c605d73aae67f0edbb3a7b19ad2fafafa0013b3b55bb948aadb1",
+      "git_blob_id": "377716b3b84e1f1496f1b9e5b98565533dcdb2e4",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/policy/request-0006.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/1/a/26d6451960ef53",
+      "bytes": 126353,
+      "sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "git_blob_id": "64192e82c9f134f53bf052ff988ac2189536c926",
+      "remote_lfs_sha256": "dd2898e42a55f5468dec57455eca3cd832e2c014633cdd7106f461fe59e9bb71",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/0/e6272e487dd0d8",
+      "bytes": 127781,
+      "sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "git_blob_id": "0fd488beebd729a1c2fa05edc83babb4d27c789a",
+      "remote_lfs_sha256": "331e4307b6cd36a4ac3ba7bcdee5683a8f53be621794f664d99c906fe8055ce0",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/2/6/c0c4d97acca33f",
+      "bytes": 187149,
+      "sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "git_blob_id": "5339c4b72cf10bec491ece932c6e4f584caddc99",
+      "remote_lfs_sha256": "3c4b6dbd0b427a65b3148cd5fb4eb7557641e24e03e03cf5bec68ca71b7f843b",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/4/2/ae00313dc60985",
+      "bytes": 3956,
+      "sha256": "0b8b8dee31611a067e06d56d72f7fd11ab919312d94db09b97a0aa62ce15ee15",
+      "git_blob_id": "02eb0029a51ce561daf75fe4254fe8d4328f945e",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/4/d/8a014645ab358f",
+      "bytes": 187149,
+      "sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "git_blob_id": "68e50c7625497af02d594d70daa105b2ede79da3",
+      "remote_lfs_sha256": "3450506e28feae403bf5384625b6cd7ee50c3ea66180f75d5738769ca7716e7a",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/5/2/2837843c10aa97",
+      "bytes": 205322,
+      "sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "git_blob_id": "562103a2c1881f9bed9462efd497d11023664fbe",
+      "remote_lfs_sha256": "7fc11fbfdb25c576b51e039dcbd33acca762a020d79bf619746cdd159f77c86d",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/6/a/8175277522596c",
+      "bytes": 126353,
+      "sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "git_blob_id": "421747644d9846f0d72705e5026590e68b03f361",
+      "remote_lfs_sha256": "8724dc14cebe87cb04669fe5d0b5c219fb5b4e69e52cfab405b85f0a593d8f17",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/9/6/07340b85a576bc",
+      "bytes": 147987,
+      "sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "git_blob_id": "6c625205df4c355d18a5e409e8a284111cbefd5c",
+      "remote_lfs_sha256": "81dcce6e471b60364b785c9d590d93c8037f4975544f1b2fb5bab1869adbc76c",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/a/c/4c1355d7943cc8",
+      "bytes": 127781,
+      "sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "git_blob_id": "cbba3f11f96321fb7e2e93e0065c8ba2e457ec28",
+      "remote_lfs_sha256": "70275d3c55ef49e5ac9f067e19a83415392ee87649ae7f32e76a9a504da68792",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/c/b/10e3fb970462b3",
+      "bytes": 184984,
+      "sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "git_blob_id": "8266c3724724314bf0df7970e3d186d36d617360",
+      "remote_lfs_sha256": "233d2cc532eae6169d1951dcf32821bc31de7ecc892359e783c94f581773de1e",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/f/b/be9363ea833dd4",
+      "bytes": 184984,
+      "sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "git_blob_id": "d041821b02110ecc2d34d68fa2eeeb9c4f3df254",
+      "remote_lfs_sha256": "9363266ab8b6e113290b9df4f94ba81f534a953ddaa58adcfccba68a1341871f",
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.nv/ComputeCache/index",
+      "bytes": 192,
+      "sha256": "f7c41d306ffcadca0fef4104a232f2e9d9b98e22e987cad0e7daa7ed864b0997",
+      "git_blob_id": "ba54a85bc69f53d9ce32d23e88888f6a892718d0",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "2523d83ce62c128af86dfbe188847bd6f57c60d8403539ab266bc08fea181cdc",
+      "git_blob_id": "ad0aec885a63bc16b034a7ec06a645b80643ae92",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-000/submission.py",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-000/submission.py",
+      "bytes": 590,
+      "sha256": "93ea56f2068cbc92d6fb76cf10917045fbcc6ecf187ab90b8e0437addc8e32a4",
+      "git_blob_id": "d0f71d21faf9238d6d9011eb13501a2b047c5149",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-000/submission.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/group-001/episode-001/policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/identity-policy/request-0000.json",
+      "relative_path": "scaffolded-pilot/collection/identity-policy/request-0000.json",
+      "bytes": 331,
+      "sha256": "36b0f14039e4a6a248682927f45022c64b6f71ebfcd720bc3764c377bb2fd720",
+      "git_blob_id": "97c7e2ad18488346e1450b2e37d64d1cd634cd0c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/identity-policy/request-0000.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/identity-policy/request-0000.log",
+      "relative_path": "scaffolded-pilot/collection/identity-policy/request-0000.log",
+      "bytes": 4165,
+      "sha256": "4e1f39eaa5651ad5034f383a47f3d996a337a9e103d194fc46298f044259dd4c",
+      "git_blob_id": "48b72046a07fd42d1a63771f9b331a93920228bb",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/identity-policy/request-0000.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/identity-policy/request-0000.response.json",
+      "relative_path": "scaffolded-pilot/collection/identity-policy/request-0000.response.json",
+      "bytes": 654,
+      "sha256": "589508b6d6a1e6e31523313e5103b2bd19c0db9c6cdd8e8bbbe93006c11fb719",
+      "git_blob_id": "5efa08982bad28ded8c593009b1e764104df3d8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/identity-policy/request-0000.response.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/identity-policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/collection/identity-policy/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "64c9f81aff7499641be1575435c1d320104c7c170a859f9159e10f64ac6f13c3",
+      "git_blob_id": "27832acb16b29cc30da4e121e3c137778270fcc3",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/identity.json",
+      "relative_path": "scaffolded-pilot/collection/identity.json",
+      "bytes": 531,
+      "sha256": "9cb88816889fd8f551f54426c73ce78141e9e4516a7c654d0befbe0d53e3a3cf",
+      "git_blob_id": "46e6a297ad3007440a8820f9142b1451f86f56e2",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/identity.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/collection/plan.json",
+      "relative_path": "scaffolded-pilot/collection/plan.json",
+      "bytes": 19542,
+      "sha256": "fea1b63d9f1500893af42eacf30050ad1a09323f8e7efef1c01cb40ee22a0a39",
+      "git_blob_id": "c52f613d5617d1e61a9508efc0ac772316d09798",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/collection/plan.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/declaration.json",
+      "relative_path": "scaffolded-pilot/declaration.json",
+      "bytes": 17905,
+      "sha256": "725b544846dfde9f1bfb27cd84fc2e42692c10badad3f675e8bf98f22061b25d",
+      "git_blob_id": "c3e69c6fc3d057d77453c72984098689be6bc192",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/declaration.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/predeclared.yaml",
+      "relative_path": "scaffolded-pilot/predeclared.yaml",
+      "bytes": 1455,
+      "sha256": "9dac6bc22fb83a7f8b1fad1b3d8cef1d84803ca52c58576f51f70073bf11585b",
+      "git_blob_id": "a3818e46284832b7c6aa3736f583d5f5e6fc531d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/predeclared.yaml",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/prepare-command.json",
+      "relative_path": "scaffolded-pilot/prepare-command.json",
+      "bytes": 274,
+      "sha256": "fb49606efe849777b9dbf1019c038f5b25f2a3c16f5c99168881d4016a2963cf",
+      "git_blob_id": "6b47416012374622c807577cfff6107aaac232ca",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/prepare-command.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/prepare-config.json",
+      "relative_path": "scaffolded-pilot/prepare-config.json",
+      "bytes": 168,
+      "sha256": "aa83e9cf1dc3a90d1ac082881da5cbdb1e58dd7aa96bb36c19790e59b7e4d89c",
+      "git_blob_id": "46c5fbf40f418f47a853f7f9136e5478d0fb5392",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/prepare-config.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/prepare-status.json",
+      "relative_path": "scaffolded-pilot/prepare-status.json",
+      "bytes": 55,
+      "sha256": "4fbedd819b63d5a457e8c704c1db8e8a9c3c2a23387babd6a21f453aa32efa9c",
+      "git_blob_id": "77d473f1eec2e959fbcd9b31efd7ac3c17e3360a",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/prepare-status.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/prepare.log",
+      "relative_path": "scaffolded-pilot/prepare.log",
+      "bytes": 1831,
+      "sha256": "9a1dedcf29adc700b6328af08ab6fc03b974e93bc93a6de99270afc7f6d4a7fe",
+      "git_blob_id": "a4769825370176e593670aa366913ba27cf3a56d",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/prepare.log",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/protocol.json",
+      "relative_path": "scaffolded-pilot/protocol.json",
+      "bytes": 20735,
+      "sha256": "f0a935a54c8a26684ab983631f8e7f85fdcd8de78d3205858414404d47078e5e",
+      "git_blob_id": "e6724d2bae77b615eb412259d9af1d733d2bac91",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/protocol.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-affine-int/instruction.md",
+      "relative_path": "scaffolded-pilot/tasks/train-affine-int/instruction.md",
+      "bytes": 1510,
+      "sha256": "a7e8580b7410d7090f8267906a705875835bb7d5f91047e3a0242da2647c076a",
+      "git_blob_id": "2cb625cda4cdde9c14439c85199e6b27736065e4",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-affine-int/instruction.md",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-affine-int/rlvr.json",
+      "relative_path": "scaffolded-pilot/tasks/train-affine-int/rlvr.json",
+      "bytes": 267,
+      "sha256": "20714f52bdd2d712dfa11b6f67c5658ca29ccc11b048a8bcb32520b2410016c7",
+      "git_blob_id": "9e393675ada4f3df896a13d34912c1181853bf8c",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-affine-int/rlvr.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-affine-int/starter.py",
+      "relative_path": "scaffolded-pilot/tasks/train-affine-int/starter.py",
+      "bytes": 1537,
+      "sha256": "a12910eb3a9c3ea01ba85e522bd9dff98a240d2d02b2bdf36a6b9a9c34ba459e",
+      "git_blob_id": "bde2f103609873c8cd220142a4ee7a312ad2ae88",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-affine-int/starter.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-affine-int/task.toml",
+      "relative_path": "scaffolded-pilot/tasks/train-affine-int/task.toml",
+      "bytes": 506,
+      "sha256": "bdf16c9803082da85a86932726c72e7da681fa5115a1d9cfc2a6d005e11949fb",
+      "git_blob_id": "4fdb4a1031ebaa171765d438d9317e7d941b9c01",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-affine-int/task.toml",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-affine-int/tests/test.sh",
+      "relative_path": "scaffolded-pilot/tasks/train-affine-int/tests/test.sh",
+      "bytes": 118,
+      "sha256": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f",
+      "git_blob_id": "56de694f1b312723332df595550ea2fbdc820547",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-affine-int/tests/test.sh.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-row-total/instruction.md",
+      "relative_path": "scaffolded-pilot/tasks/train-row-total/instruction.md",
+      "bytes": 1564,
+      "sha256": "2fd72e4a7f2e473b18db77a35d5f68eef181ad3cfe1d308a3ac1a0bc29cb2459",
+      "git_blob_id": "8b5058069e3b43d7ee2cd673953a0507b0f932bc",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-row-total/instruction.md",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-row-total/rlvr.json",
+      "relative_path": "scaffolded-pilot/tasks/train-row-total/rlvr.json",
+      "bytes": 259,
+      "sha256": "34037f22bff727d3148ad601a335d5257186d6d56cc35f2bb46cfda07bc7f8f7",
+      "git_blob_id": "5796e91b768de3f5059ba1d5f7bcc54d89bfe272",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-row-total/rlvr.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-row-total/starter.py",
+      "relative_path": "scaffolded-pilot/tasks/train-row-total/starter.py",
+      "bytes": 1561,
+      "sha256": "877d49f5c8ca87732e3c0d1e8b29da0877ce3ea34d67b68283b9049d752ef6ca",
+      "git_blob_id": "212be57e5ec9aebf77bb1fcca19c308eed6e1718",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-row-total/starter.py.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-row-total/task.toml",
+      "relative_path": "scaffolded-pilot/tasks/train-row-total/task.toml",
+      "bytes": 510,
+      "sha256": "83d2d4a2e083c111789de1e02d7b0eee4c816a81ea312cdafd7bc0ce91578fcb",
+      "git_blob_id": "6f491c8eb68d143505d1c8c80aa3d4fed11c2db7",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-row-total/task.toml",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/train-row-total/tests/test.sh",
+      "relative_path": "scaffolded-pilot/tasks/train-row-total/tests/test.sh",
+      "bytes": 118,
+      "sha256": "cc5d2192f24aadc56f2fe81be7a3261eb4264426e509c747d4fe512eae117e6f",
+      "git_blob_id": "56de694f1b312723332df595550ea2fbdc820547",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/train-row-total/tests/test.sh.txt",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/tasks/training-plan.json",
+      "relative_path": "scaffolded-pilot/tasks/training-plan.json",
+      "bytes": 13627,
+      "sha256": "7cc8f9b26674f51fc3ef8f7f65994957bb1756362c01dd43281ad171087dd3ce",
+      "git_blob_id": "4501ded7c61bcbf1440cfbc753dd24e77a61ebe7",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/tasks/training-plan.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/training-config.json",
+      "relative_path": "scaffolded-pilot/training-config.json",
+      "bytes": 385,
+      "sha256": "bb05417c380dc24b7834e1d1ce22262a13341bb2a91f39e5e24c7d37de6d83e8",
+      "git_blob_id": "b6c50777ac359c749ee75be305ae6d7ae6af1412",
+      "remote_lfs_sha256": null,
+      "archive_path": "scaffolded-pilot/training-config.json",
+      "disposition": "retained_byte_identical"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "relative_path": "scaffolded-pilot/worker-home/.triton/cache/MIH4X24CEAJDWYGXCZ4EKW6DTWSUG2ZBSBPV7NGI62HAUKJ7F7BQ/cuda_utils.cpython-312-x86_64-linux-gnu.so",
+      "bytes": 55832,
+      "sha256": "ec3e214757281b18715a112c49b9aadf49b8e9f9c01d44d03995f87ae0cc92ff",
+      "git_blob_id": "229e945dbefd1823dc1f7ab99cd59248f7315720",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/worker-home/hf/.agent_harnesses.json",
+      "relative_path": "scaffolded-pilot/worker-home/hf/.agent_harnesses.json",
+      "bytes": 9285,
+      "sha256": "6b9243071c605c41a973720cb3b09dd8419eb0c4a5de23d31ccc1ef8ca665017",
+      "git_blob_id": "c10056dec3af520b31a6466c8c1fa4e4515ad269",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/scaffolded-pilot/worker-home/hf/xet/logs/xet_20261209T204135786+0000_342.log",
+      "relative_path": "scaffolded-pilot/worker-home/hf/xet/logs/xet_20261209T204135786+0000_342.log",
+      "bytes": 1777815,
+      "sha256": "5fec6d6852d569782b2b3fa853ecb94f25a2e70d52dcfd7c170e762fc2a2d576",
+      "git_blob_id": "24de7c2dab7af968260ec0ba0d6470c665dd000f",
+      "remote_lfs_sha256": null,
+      "archive_path": null,
+      "disposition": "runtime cache or dependency download diagnostics excluded"
+    },
+    {
+      "path": "runs/4d0330e7b9484f84856a199eb5c2b1a3/training-scaffolded-config.json",
+      "relative_path": "training-scaffolded-config.json",
+      "bytes": 369,
+      "sha256": "f4c19151d322bc7d7cf597826d3f5746bde4868e37ec95cc4c83e974a79ecd77",
+      "git_blob_id": "df3346b78403610ac12a96e459bef489f4f7a2ac",
+      "remote_lfs_sha256": null,
+      "archive_path": "training-scaffolded-config.json",
+      "disposition": "retained_byte_identical"
+    }
+  ]
+}

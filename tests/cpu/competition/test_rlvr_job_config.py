@@ -174,5 +174,26 @@ def test_scaffolded_modes_reuse_the_existing_pipeline_modules(bootstrap, monkeyp
     assert events[0][2] == "competition.rlvr.runtime_probe"
 
 
+@pytest.mark.parametrize("mode", ["training-corrected", "eval-corrected"])
+def test_corrected_entrypoints_require_the_new_plan_or_selection_without_changing_v1(bootstrap, mode):
+    output, _ = bootstrap
+    path, config = job_config.prepare_config(mode)
+    if mode == "training-corrected":
+        assert config["plan"] == str(job_config.ROOT / "competition/rlvr/training_plan_corrected.json")
+        assert config["output_directory"] == str(output / "corrected-pilot")
+        assert "training_selection" not in config
+    else:
+        assert config["plan"] == str(job_config.ROOT / "competition/rlvr/eval_plan.json")
+        assert config["training_selection"] == str(
+            job_config.ROOT / "competition/rlvr/eval_training_selection_corrected.json"
+        )
+        assert config["output_directory"] == str(output / "eval-corrected")
+    assert job_config.prepare_config(mode, path) == (path, config)
+    previous_mode = mode.replace("corrected", "scaffolded")
+    previous, _ = job_config.prepare_config(previous_mode)
+    with pytest.raises(ValueError):
+        job_config.prepare_config(mode, previous)
+
+
 if __name__ == "__main__":
     raise SystemExit(pytest.main([__file__, "-v"]))

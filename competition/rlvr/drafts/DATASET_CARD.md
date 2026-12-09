@@ -13,31 +13,36 @@ tags:
 # Halo first-action CUDA corpus
 
 Private release draft for the White Circle Halo Competition, track `ft-hf`.
-Team lead: @aseembits93. The scaffolded study plans 16 episodes; verified
-completion, training statistics and public artifact revisions remain pending.
+Team lead: @aseembits93. The corrected `scaffolded-v2` study plans 16 episodes;
+verified completion, training statistics and public artifact revisions remain
+pending.
 The proposed dataset ID is `codecodes123/halo-cuda-first-action-rlvr`; no public
 release is established by this draft.
 
 ## Scope and generation
 
-The [scaffolded training plan](../training_plan_scaffolded.json) fixes four
+The [corrected training plan](../training_plan_corrected.json) fixes four
 groups of four episodes, alternating two groups per task. The unadapted
 `Qwen/Qwen2.5-Coder-7B-Instruct` at revision
 `c03e6d358207e414f1eca0bb1891e29f1db0e242` generates them through real
 mini-swe-agent 2.4.6 on one H200. Generation seeds and hidden-input seeds are
-fixed before sampling and disjoint from the predecessor study.
+fixed before sampling and disjoint from both predecessor studies.
 
 | Split | Contracts | Planned use |
 | --- | --- | --- |
-| `train`, scaffolded-v1 | Exact int64 affine transform `3 * x - 7` and row totals from contiguous, nonempty int32 CUDA matrices | All 16 episodes in four stock offline-GRPO groups |
+| `train`, scaffolded-v2 | Exact int64 affine transform `3 * x - 7` and row totals from contiguous, nonempty int32 CUDA matrices | All 16 episodes in four stock offline-GRPO groups |
 | Evaluation evidence only | Original FP32 TopK and exact OpenCV contours, including ordering, offsets and hierarchy | Unchanged original decks; no evaluation rows in training |
-| Incomplete predecessor only | Earlier integer row sums and binary cross-dilation | Historical record, excluded from the new training split |
+| Original user-stopped predecessor | Earlier integer row sums and binary cross-dilation | Historical record, excluded from the new training split |
+| Canceled scaffolded-v1 predecessor | Affine transform and row totals under the defective file instruction | Separate setup-defect record, excluded from the new training split |
 
-Both new training contracts accept 1–128 rows and 1–512 columns. Their starters
+Both training contracts accept 1–128 rows and 1–512 columns. Their starters
 supply extension building, bindings, allocation and current-stream launches,
-with unfinished kernels that write incorrect sentinels. Each episode has six
-actions, an 8,192-token prompt cap, a 4,096-token action cap and a 600-second wall
-budget. Sampling uses temperature 0.8, top-p 1 and top-k 0.
+with unfinished kernels that write incorrect sentinels. The v2 prompt names
+the prefilled `submission.py` file and mechanically embeds the same unchanged
+starter bytes. Contracts, hidden cases, references and rewards remain unchanged
+from v1. Each episode has six actions, an 8,192-token prompt cap, a 4,096-token
+action cap and a 600-second wall budget. Sampling uses temperature 0.8, top-p 1
+and top-k 0.
 
 Each contract declares three equally weighted families of eight cases, each
 checked with two input seeds. The protected reward is `0.8 * C_family`; full
@@ -65,26 +70,38 @@ incomplete groups or infrastructure failures stop export; an entirely tied
 corpus stops training. There is no replacement sampling.
 
 The proposed train split selects only
-`training/scaffolded-v1/training/prepared/groups.jsonl`. Raw trajectories,
+`training/scaffolded-v2/training/prepared/groups.jsonl`. Raw trajectories,
 protected reward evidence and evaluation records are separate audit assets.
 The planned linked adapter is
 `codecodes123/halo-cuda-first-action-qwen2.5-coder-7b`, selected at the
 predeclared final `checkpoint-3` if all three training updates complete.
 
-The predecessor belongs under `predecessor/original-v1-stopped/`, outside the
-new train split. Its status is `incomplete_stopped_by_user`: eight completed
+The original predecessor belongs under `predecessor/original-v1-stopped/`,
+outside the new train split. Its status is `incomplete_stopped_by_user`: eight completed
 episodes with zero reward, a partial ninth, no complete 16-episode corpus,
 no corpus-training updates and no paired result. Its
 [immutable source inventory](../artifacts/training-pilot-1/source.json) is
 preserved. Missing episodes are not fabricated, and predecessor rows are never
-merged into this scaffolded corpus.
+merged into this corrected corpus.
+
+The first scaffolded attempt belongs under
+`predecessor/scaffolded-v1-setup-defect/`, also outside the train split. Its
+[archive](../artifacts/scaffolded-attempt-1/source.json) records
+`stopped_by_agent_for_setup_defect` and provider status `CANCELED`. The prompt
+promised `starter.py`, but the workspace contained the source only as
+`submission.py`; raw observations preserve two failed copy attempts. Five
+uploaded bound episodes have zero recorded reward, and a sixth has only a
+partial identity request. There is no complete corpus, training update or
+adapter from that attempt. The ten remaining episode outcomes are unmeasured;
+this is not a complete all-tie dataset.
 
 ## Provenance and release fields
 
 | Field | Value |
 | --- | --- |
-| Scaffolded generation source | `1cfebf268e9c773f8de4e16200a5ce7418f23ff2` |
-| Training job / reservation | `6b19bccd521aa6716e04f375` / `4d0330e7b9484f84856a199eb5c2b1a3` |
+| Corrected generation source | Pending final `scaffolded-v2` source revision |
+| Corrected training job / reservation | Pending launch and verified completion |
+| Training release prefix | `training/scaffolded-v2/` |
 | Public dataset commit and release inventory SHA-256 | Pending complete, reviewed release |
 | Raw manifest, plan and evidence SHA-256 | Pending verified collection completion |
 | Completed episodes, reward distribution and action-token counts | Pending; planned 16 episodes in four groups |

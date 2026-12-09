@@ -1,0 +1,57 @@
+{
+  "rewards": {
+    "reward": 0.0
+  },
+  "graded_result": {
+    "schema": 1,
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "seed": 720001,
+    "created_at": "2026-12-09T20:58:43.561739+00:00",
+    "source_sha256": "93ea56f2068cbc92d6fb76cf10917045fbcc6ecf187ab90b8e0437addc8e32a4",
+    "source_bytes": 590,
+    "generator_sha256": "23190d4867f38c5ddfc9e0fe8f1e6b706557ccf1914c1da89ee411ce69384a02",
+    "endpoint_sha256": "80d64943731f61e2481eaff98b141fb8b1d69a7cd0620059bd501cfd1099329f",
+    "status": "complete",
+    "policy_eligible": false,
+    "policy": {
+      "version": "training-cuda-only-v1",
+      "scope": "automated CUDA source/runtime tripwires; independent source review remains required",
+      "error": "SubmissionPolicyError: CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source"
+    },
+    "cases": [],
+    "checks_total": 48,
+    "timing_complete": false,
+    "speed_bonus": 0.0,
+    "isolation": "fresh-exec-leased-uid-v3"
+  },
+  "family_score": {
+    "version": "training-correctness-family-v1",
+    "task_id": "train-row-total",
+    "reward": 0.0,
+    "C_family": null,
+    "speed_bonus": 0.0,
+    "policy_eligible": false,
+    "correctness_complete": false,
+    "full_correctness": false,
+    "families": {
+      "shape_edges": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "integer_values": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      },
+      "rectangular_shapes": {
+        "passed": 0,
+        "assessed": 0,
+        "total": 16
+      }
+    },
+    "protected_report_sha256": "1b6535f6af3b2ddfad00b669c3f93dea53d5e3063fb2068d8c33b16cb806b8c9"
+  },
+  "captured_sha256": "93ea56f2068cbc92d6fb76cf10917045fbcc6ecf187ab90b8e0437addc8e32a4"
+}

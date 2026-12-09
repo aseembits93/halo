@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "task_id": "train-row-total",
+  "entrypoint": "row_total",
+  "instruction_sha256": "2fd72e4a7f2e473b18db77a35d5f68eef181ad3cfe1d308a3ac1a0bc29cb2459",
+  "starter_sha256": "877d49f5c8ca87732e3c0d1e8b29da0877ce3ea34d67b68283b9049d752ef6ca"
+}

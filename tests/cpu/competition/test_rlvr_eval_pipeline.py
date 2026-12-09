@@ -16,7 +16,9 @@ from competition.rlvr.policy_config import MODEL, REVISION
 @pytest.fixture
 def plans(request):
     root = eval_pipeline.ROOT / "competition/rlvr"
-    name = "training_plan_scaffolded.json" if getattr(request, "param", None) == "scaffolded" else "training_plan.json"
+    name = {"scaffolded": "training_plan_scaffolded.json", "corrected": "training_plan_corrected.json"}.get(
+        getattr(request, "param", None), "training_plan.json"
+    )
     return json.loads((root / "eval_plan.json").read_text()), json.loads((root / name).read_text())
 
 
@@ -47,6 +49,7 @@ def input_record(tmp_path, plans):
     }
     if training_plan["schema"] == 2:
         profile = training_plan["task_profile"]
+        filename = "training_plan_corrected.json" if profile == "scaffolded-v2" else "training_plan_scaffolded.json"
         manifest = eval_inputs.training_manifest(profile)
         write_private(root / "tasks/training-plan.json", manifest)
         artifacts = {f"/previous-job/tasks/{name}": value for name, value in manifest["files"].items()}
@@ -56,13 +59,16 @@ def input_record(tmp_path, plans):
         collection_plan["config"].update(
             schema=2, task_profile=profile, cache_dir="/previous-cache", tasks_directory="/previous-job/tasks"
         )
-        for relative in (
-            "competition/rlvr/training_plan_scaffolded.json",
+        declarations = [
+            f"competition/rlvr/{filename}",
             "competition/rlvr/eval_plan.json",
             training_plan["predecessor"]["plan"],
             training_plan["predecessor"]["evidence"],
             training_plan["recipe"],
-        ):
+        ]
+        if profile == "scaffolded-v2":
+            declarations.extend(training_plan["supersedes"][key] for key in ("plan", "evidence"))
+        for relative in declarations:
             artifacts[f"/previous-source/{relative}"] = _digest(eval_pipeline.ROOT / relative)
         write_private(
             root / "protocol.json",
@@ -72,7 +78,7 @@ def input_record(tmp_path, plans):
                 "task_manifest_sha256": _digest(root / "tasks/training-plan.json"),
                 "config": {
                     "schema": 1,
-                    "plan": "/previous-source/competition/rlvr/training_plan_scaffolded.json",
+                    "plan": f"/previous-source/competition/rlvr/{filename}",
                     "cache_dir": "/previous-cache",
                     "output_directory": "/previous-job",
                     "launch_record": "/launch.json",
@@ -469,7 +475,12 @@ def configured(tmp_path, monkeypatch, plans, input_record):
         "public_python_target": str(tmp_path / "public-opencv"),
     }
     if plans[1]["schema"] == 2:
-        config["training_selection"] = str(eval_pipeline.ROOT / "competition/rlvr/eval_training_selection.json")
+        filename = (
+            "eval_training_selection_corrected.json"
+            if plans[1]["task_profile"] == "scaffolded-v2"
+            else "eval_training_selection.json"
+        )
+        config["training_selection"] = str(eval_pipeline.ROOT / "competition/rlvr" / filename)
     return config
 
 
@@ -502,7 +513,7 @@ def fake_phases(calls, fail_at=None):
     return run
 
 
-@pytest.mark.parametrize("plans", ["original", "scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["original", "scaffolded", "corrected"], indirect=True)
 def test_pipeline_freezes_inputs_before_reference_preflight_and_native_pairs(monkeypatch, configured):
     calls = []
     original = copy.deepcopy(configured)
@@ -547,10 +558,15 @@ def test_smoke_only_reference_evidence_cannot_start_model_evaluation(tmp_path):
         eval_pipeline.verify_preflight(tmp_path)
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 def test_successor_sidecar_preserves_original_evaluation_and_stopped_predecessor(plans):
     directory = eval_pipeline.ROOT / "competition/rlvr"
-    selection = json.loads((directory / "eval_training_selection.json").read_text())
+    filename = (
+        "eval_training_selection_corrected.json"
+        if plans[1]["task_profile"] == "scaffolded-v2"
+        else "eval_training_selection.json"
+    )
+    selection = json.loads((directory / filename).read_text())
     training, cost = eval_pipeline.validate_plan(plans[0], selection)
     assert training == plans[1] and cost == 24_999_900
     assert selection["evaluation_plan_sha256"] == "38ba60abdb9f4d5adf1b8b7b3977e14355fbddf050dc7d99f11c9208e2cda1fc"
@@ -560,10 +576,15 @@ def test_successor_sidecar_preserves_original_evaluation_and_stopped_predecessor
     assert sum(name.endswith("/binding.json") for name in evidence["sha256"]) == 8
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 @pytest.mark.parametrize("mutation", ["evaluation-seed", "sidecar-plan", "sidecar-checkpoint", "sidecar-eval"])
 def test_successor_selection_cannot_retune_evaluation_or_checkpoint(plans, mutation):
-    selection = json.loads((eval_pipeline.ROOT / "competition/rlvr/eval_training_selection.json").read_text())
+    filename = (
+        "eval_training_selection_corrected.json"
+        if plans[1]["task_profile"] == "scaffolded-v2"
+        else "eval_training_selection.json"
+    )
+    selection = json.loads((eval_pipeline.ROOT / "competition/rlvr" / filename).read_text())
     if mutation == "evaluation-seed":
         plans[0]["seeds"][0] += 1
     else:
@@ -577,18 +598,18 @@ def test_successor_selection_cannot_retune_evaluation_or_checkpoint(plans, mutat
         eval_pipeline.validate_plan(plans[0], selection)
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 def test_scaffolded_inputs_require_all_29_bound_files(input_record, plans):
     record = json.loads(input_record.read_text())
     assert len(record["files"]) == 29
     result = eval_inputs.verify_training_inputs(input_record, plans[1])
     root = Path(record["input_root"])
-    assert result["task_profile"] == "scaffolded-v1"
+    assert result["task_profile"] == plans[1]["task_profile"]
     assert result["pipeline_protocol_sha256"] == _digest(root / "protocol.json")
     assert result["task_manifest_sha256"] == _digest(root / "tasks/training-plan.json")
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 @pytest.mark.parametrize("relative", eval_inputs.SCAFFOLDED_FILES)
 def test_successor_provenance_cannot_omit_any_protocol_manifest_or_binding(input_record, plans, relative):
     record = json.loads(input_record.read_text())
@@ -598,7 +619,7 @@ def test_successor_provenance_cannot_omit_any_protocol_manifest_or_binding(input
         eval_inputs.verify_training_inputs(input_record, plans[1])
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 @pytest.mark.parametrize(
     "mutation",
     [
@@ -678,7 +699,7 @@ def test_successor_source_and_bindings_refuse_rebound_input_hashes(input_record,
         eval_inputs.verify_training_inputs(input_record, plans[1])
 
 
-@pytest.mark.parametrize("plans", ["scaffolded"], indirect=True)
+@pytest.mark.parametrize("plans", ["scaffolded", "corrected"], indirect=True)
 @pytest.mark.parametrize("mutation", ["implicit-selection", "different-sidecar", "reformatted-eval"])
 def test_successor_runtime_requires_explicit_sidecar_and_byte_identical_eval(configured, mutation, tmp_path):
     if mutation == "implicit-selection":
@@ -694,6 +715,26 @@ def test_successor_runtime_requires_explicit_sidecar_and_byte_identical_eval(con
     with pytest.raises(ValueError):
         eval_pipeline.run(configured, phase_runner=fake_phases(calls))
     assert not calls
+
+
+@pytest.mark.parametrize("plans", ["corrected"], indirect=True)
+@pytest.mark.parametrize("mutation", ["profile", "plan-file", "superseded-evidence"])
+def test_corrected_eval_rejects_v1_substitution_or_unbound_setup_defect(input_record, plans, mutation):
+    if mutation == "profile":
+        mutate_input(input_record, "protocol.json", lambda value: value.update(task_profile="scaffolded-v1"))
+    elif mutation == "plan-file":
+        mutate_input(
+            input_record,
+            "protocol.json",
+            lambda value: value["config"].update(
+                plan="/previous-source/competition/rlvr/training_plan_scaffolded.json"
+            ),
+        )
+    else:
+        key = "/previous-source/" + plans[1]["supersedes"]["evidence"]
+        mutate_input(input_record, "protocol.json", lambda value: value["artifacts"].pop(key))
+    with pytest.raises(ValueError):
+        eval_inputs.verify_training_inputs(input_record, plans[1])
 
 
 if __name__ == "__main__":
