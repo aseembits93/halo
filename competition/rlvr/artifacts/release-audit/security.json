@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-09",
+  "tool": {
+    "name": "TruffleHog",
+    "version": "3.100.1",
+    "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+    "credential_verification": false
+  },
+  "source_history": {
+    "base_commit": "d18283633f241412d888c2d9a3c3858698be38bd",
+    "head_commit": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+    "exit_code": 0,
+    "findings": 2,
+    "false_positives": "Both Circle detector matches are the public Halo base commit SHA in provenance.json",
+    "unresolved_findings": 0
+  },
+  "stopped_pilot_raw_files": {
+    "artifact_revision": "ced29c68df1017833aba71a39a7ddae902808003",
+    "inventory_sha256": "9cd0c3149c671386a2bb73edbae3bc6a0b289435e6c4916ff372869b2bec6527",
+    "scope": "All files in the stopped-pilot inventory's remote_only_sha256 map",
+    "hash_verified_files": 195,
+    "bytes": 2680401,
+    "exit_code": 0,
+    "findings": 0,
+    "unresolved_findings": 0,
+    "scanner_log_sha256": "56e09553a00d15cc848246985043b317c5992cf1518bcb4115d2821ca42fb874"
+  },
+  "limitations": "Later source commits, later run artifacts, and coding-agent session exports are outside these scans; scan the final assembled release before publication"
+}

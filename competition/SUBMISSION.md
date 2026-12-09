@@ -40,8 +40,9 @@ The [validation record](rlvr/VALIDATION.md) covers confined CUDA execution,
 privacy and cleanup, real mini/Harbor integration, complete training-grader
 fixtures and reference smoke checks. HF marked the stack validation job as timed
 out while the uploaded script record reports exit zero; both are preserved.
-The [standalone scorer](rlvr/SCORING_REPRODUCTION.md) requires provisioned
-dependencies. Final token-free, fresh-image reproduce commands remain pending.
+The [public scoring front end](rlvr/PUBLIC_SCORING.md) separates runtime
+provisioning from anonymous model downloads and scoring. Its fresh-image
+validation and final reproduce commands remain pending.
 
 ## What it builds on
 
@@ -67,3 +68,5 @@ the Dec 13, 11:59 PM PT cutoff; installation of the halo-competition App on the
 private copy under Only select repositories and its periodic recording of pushed
 branches without receipts; the public code and writeup requirements; and the
 four-person limit, including all committers, if working as a team.
+The participant confirmed on 2026-12-09 that the App also covers the public fork
+`aseembits93/halo`.

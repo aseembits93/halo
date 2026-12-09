@@ -1,0 +1,43 @@
+Halo CUDA coding-agent submission
+Team lead: Aseem Saxena (@aseembits93)
+
+The separable RLVR harness, task generators, evaluation code, trajectories,
+datasets, and submitted recipe are released under Apache-2.0 in accordance
+with section 6.2(b) of the White Circle Halo Competition Terms. The license
+text is in LICENSE in this directory. This scope includes the submission's
+new tests under tests/cpu/competition and its recipe at
+examples/grpo/offline/qwen2/offline-grpo-qwen2.5-coder-cuda.yaml.
+
+Halo and derivative works of Halo retain the root Halo License, including its
+supplemental terms. This notice does not replace third-party licenses. The
+trained adapter is subject to the Apache-2.0 license of its Qwen base model.
+
+Reused work:
+
+- White Circle Halo, competition base
+  d18283633f241412d888c2d9a3c3858698be38bd.
+  https://github.com/whitecircle/halo
+- Qwen2.5-Coder-7B-Instruct, revision
+  c03e6d358207e414f1eca0bb1891e29f1db0e242, Apache-2.0.
+  https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct
+- mini-swe-agent 2.4.6, MIT, Kilian A. Lieret and Carlos E. Jimenez.
+  https://github.com/SWE-agent/mini-swe-agent
+- Harbor 0.27.0, Apache-2.0.
+  https://pypi.org/project/harbor/0.27.0/
+- FlashInfer 0.7.6, Apache-2.0, used for the TopK reference.
+  https://github.com/flashinfer-ai/flashinfer
+- OpenCV 4.12.0, headless wheel 4.12.0.88, Apache-2.0, used for the contour
+  reference. https://github.com/opencv/opencv
+- NumPy 2.2.6, BSD-3-Clause, used by the reference runtime.
+  https://numpy.org/
+- Aseem Saxena's prior T4 experiment, revision
+  d10fbfc1f0aa69b39f095973ac82700f1852cf74. The verifier, reward protocol,
+  task instructions and starters were adapted; grader_sources.json records
+  original hashes and the changes. The prior custom trainer was not copied.
+  That source revision had no repository license. The participant confirmed
+  rights to publish these exact materials for this competition on 2026-12-09;
+  the present release applies the competition's Apache-2.0 terms to those
+  separable materials. This does not assert a license at the historical source.
+
+provenance.json records versions and license evidence. Existing third-party
+copyright and license notices remain in effect.
