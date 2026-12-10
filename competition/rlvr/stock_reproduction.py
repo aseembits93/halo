@@ -23,8 +23,8 @@ from pathlib import Path, PurePosixPath
 BASE = "d18283633f241412d888c2d9a3c3858698be38bd"
 BASE_URL = "https://github.com/whitecircle/halo.git"
 HEAD_URL = "https://github.com/aseembits93/halo.git"
-REVIEWED_COMMAND_SHA = "3d633e31d4651b94efa6e3b0ea462c14a0a908da329992cafadbb16414494d1b"
-REVIEWED_COMMAND_AST_SHA = "b6de8a34b02ef3b9906df4e981af9625c2b356d0991ed7d6bf1894754321c1fb"
+REVIEWED_COMMAND_SHA = "8b4ec1962e5eebc766f50651b67b1d0cc4ddd57ef668168501e7eefb8c304828"
+REVIEWED_COMMAND_AST_SHA = "5cf2505625cdc02990594b81e195d195262aafd407c1bc69e83b7ed67fa2ae2f"
 PROBES_SHA = "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6"
 PUBLIC_REPO = "codecodes123/halo-cuda-first-action-rlvr"
 FILES = {"groups.jsonl", "training.yaml", "validation.json", "qwen_action.jinja", "first-action-tokens.json"}
@@ -238,29 +238,6 @@ def validate_probe_report(report, command_sha256):
     )
 
 
-def owned_children():
-    # The reviewed helper makes this supervisor a Linux subreaper. After a command exits, orphan
-    # grandchildren from its nested sessions become our direct children and must also be absent.
-    while True:
-        try:
-            pid, _ = os.waitpid(-1, os.WNOHANG)
-        except ChildProcessError:
-            break
-        if pid == 0:
-            break
-    rows = []
-    for entry in Path("/proc").iterdir():
-        if not entry.name.isdigit():
-            continue
-        try:
-            parts = (entry / "stat").read_text().rpartition(") ")[2].split()
-            if int(parts[1]) == os.getpid():
-                rows.append({"pid": int(entry.name), "state": parts[0], "process_group": int(parts[2])})
-        except (FileNotFoundError, ProcessLookupError):
-            pass
-    return rows
-
-
 def recover_adopted(helper):
     """Failure-only bounded cleanup of our own adopted descendant groups; never permit another arm."""
     groups = set()
@@ -273,7 +250,7 @@ def recover_adopted(helper):
             deadline = time.monotonic() + seconds
             signaled = set()
             while True:
-                children = owned_children()
+                children = helper.owned_children()
                 for row in children:
                     group = row["process_group"]
                     require(
@@ -300,7 +277,7 @@ def recover_adopted(helper):
     )
 
 
-def clean_environment(work):
+def clean_environment(work, runtime_tmp):
     keep = (
         "PATH",
         "LD_LIBRARY_PATH",
@@ -323,7 +300,7 @@ def clean_environment(work):
     environment.update(
         HOME=str(work / "home"),
         HF_HOME=str(work / "home/hf"),
-        TMPDIR=str(work / "tmp"),
+        TMPDIR=runtime_tmp["path"],
         PYTHONNOUSERSITE="1",
         PYTHONDONTWRITEBYTECODE="1",
         HF_HUB_DISABLE_IMPLICIT_TOKEN="1",
@@ -364,6 +341,18 @@ def verify_run(run, commit, cache_state, config, helper):
             Path(name).name == name and digest(read(run / name, 16 * 1024**2)) == expected,
             "Completed evidence digest mismatch",
         )
+    require(
+        {"runtime-temp.json", "runtime-temp-cleanup.json"} <= completed["evidence_sha256"].keys(),
+        "Completed temporary-directory evidence is missing",
+    )
+    temporary = parsed(read(run / "runtime-temp.json"))
+    disposition = parsed(read(run / "runtime-temp-cleanup.json"))
+    require(
+        disposition["allocation"] == temporary
+        and disposition["cleanup_verified"] is True
+        and disposition["disposition"] in {"removed", "retained"},
+        "Temporary-directory cleanup is unverified",
+    )
     for phase in INNER_PHASES:
         cleanup = parsed(read(run / (phase + "-cleanup.json")))
         status = parsed(read(run / (phase + "-status.json")))
@@ -376,7 +365,7 @@ def verify_run(run, commit, cache_state, config, helper):
             and status["failure"] is None,
             "Inner phase cleanup is missing, unsuccessful or unverified",
         )
-    require(not owned_children(), "Adopted descendants remain after literal command; abort the entire job")
+    require(not helper.owned_children(), "Adopted descendants remain after literal command; abort the entire job")
     cache = parsed(read(run / "public-cache.json"))
     inputs = parsed(read(run / "inputs.json"))
     tokens = parsed(read(run / "token-audit.json"))
@@ -413,6 +402,8 @@ def verify_run(run, commit, cache_state, config, helper):
         "changed_tensors": trainer["changed_tensors_after_first_step"],
         "reload": reload,
         "checkpoint_inventory": trainer["checkpoint_files"],
+        "runtime_temp": temporary,
+        "runtime_temp_cleanup": disposition,
     }
 
 
@@ -519,7 +510,7 @@ def main():
         "Use fresh external work/cache directories",
     )
     work.mkdir(mode=0o700)
-    for name in ("home", "home/hf", "tmp", "runs", "authored", "checkouts"):
+    for name in ("home", "home/hf", "runs", "authored", "checkouts"):
         (work / name).mkdir(mode=0o700)
     code = {}
     for role, entry in config["code"].items():
@@ -540,9 +531,9 @@ def main():
     require(digest(code["probes"]) == PROBES_SHA, "Use the reviewed lifecycle probes")
     helper = import_helper(work / "authored/command.py")
     helper.adopt_descendants()
-    environment = clean_environment(work)
-    os.environ.clear()
-    os.environ.update(environment)
+    environment = None
+    runtime_tmp = None
+    temp_finished = False
     signal.signal(signal.SIGTERM, helper.interrupted)
     signal.signal(signal.SIGINT, helper.interrupted)
     signal.signal(signal.SIGALRM, helper.phase_deadline)
@@ -561,7 +552,7 @@ def main():
             helper.launch(argv, result, operation_name, environment, timeout)
         finally:
             os.chdir(old)
-        require(not owned_children(), "Unverified descendant cleanup; abort the whole job")
+        require(not helper.owned_children(), "Unverified descendant cleanup; abort the whole job")
         return (result / (operation_name + ".log")).read_text()
 
     def prep(argv, cwd, label):
@@ -570,6 +561,13 @@ def main():
         return execute(argv, cwd, label, remaining)
 
     try:
+        with helper.defer_signals(disarm_alarm=False) as startup:
+            runtime_tmp = helper.create_runtime_tmp()
+            write(result / "runtime-temp.json", runtime_tmp)
+        helper.propagate_startup_signals(startup)
+        environment = clean_environment(work, runtime_tmp)
+        os.environ.clear()
+        os.environ.update(environment)
         write(
             result / "protocol.json",
             {
@@ -707,7 +705,14 @@ def main():
             and reports["base"]["completed"]["retained_rows"] == reports["head"]["completed"]["retained_rows"],
             "Pair used different corpus inputs",
         )
-        require(time.time() < end - 60 and not owned_children(), "Finalization deadline or descendant cleanup failed")
+        require(
+            time.time() < end - 60 and not helper.owned_children(),
+            "Finalization deadline or descendant cleanup failed",
+        )
+        with helper.defer_signals(disarm_alarm=False) as finalization:
+            write(result / "runtime-temp-cleanup.json", helper.finish_runtime_tmp(runtime_tmp, verified=True))
+            temp_finished = True
+        helper.propagate_startup_signals(finalization)
         write(
             result / "completed.json",
             {
@@ -718,6 +723,9 @@ def main():
                 "public_revision": config["public_revision"],
                 "literal_command_sha256": digest(code["command"]),
                 "reports": reports,
+                "runtime_temp_evidence_sha256": {
+                    name: digest(read(result / name)) for name in ("runtime-temp.json", "runtime-temp-cleanup.json")
+                },
                 "completed_at_unix": time.time(),
                 "task_evaluation_performed": False,
                 "comparison": "Both complete fixed recipes verified; adapter hashes and numeric results retained without asserting bitwise determinism.",
@@ -725,13 +733,19 @@ def main():
         )
     except BaseException as error:
         signal.setitimer(signal.ITIMER_REAL, 0)
+        if runtime_tmp is not None and not temp_finished:
+            try:
+                with helper.shield_cleanup():
+                    write(result / "runtime-temp-cleanup.json", helper.finish_runtime_tmp(runtime_tmp, verified=False))
+            except BaseException as receipt_error:
+                error.add_note(f"Temporary-directory retention receipt failed: {receipt_error}")
         cleanup = {"groups_gone": False}
         try:
             cleanup = recover_adopted(helper)
         except BaseException as cleanup_error:
             cleanup["error"] = f"{type(cleanup_error).__name__}: {cleanup_error}"
         write(result / "adopted-descendant-cleanup.json", cleanup)
-        children = owned_children()
+        children = helper.owned_children()
         if cleanup.get("groups_gone") and not children:
             try:
                 preserve_incomplete(work / "runs", result / "incomplete-runs")

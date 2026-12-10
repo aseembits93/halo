@@ -5,12 +5,14 @@ Use the stock Halo image. The same literal body runs on the competition base and
 
 import contextlib
 import ctypes
+import errno
 import hashlib
 import json
 import os
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import tempfile
@@ -247,6 +249,102 @@ def digest(path):
 
 def write(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
+
+
+def require_runtime_tmp_root():
+    require(sys.platform.startswith("linux"), "Short socket paths require the Halo Linux image")
+    root, temporary = Path("/"), Path("/tmp")
+    root_info, info = root.lstat(), temporary.lstat()
+    require(
+        stat.S_ISDIR(root_info.st_mode)
+        and root_info.st_uid == 0
+        and not root_info.st_mode & 0o022
+        and temporary == temporary.resolve()
+        and stat.S_ISDIR(info.st_mode)
+        and info.st_uid == 0
+        and (not info.st_mode & 0o022 or info.st_mode & stat.S_ISVTX),
+        "Require a canonical root-owned /tmp with sticky permissions when writable by others",
+    )
+    return temporary, info
+
+
+def create_runtime_tmp():
+    """Allocate a private short socket path independently of caller temporary-directory defaults."""
+    temporary, parent = require_runtime_tmp_root()
+    available = shutil.disk_usage(temporary).free
+    require(type(available) is int and available >= 1024**3, "Need 1 GiB free on the actual short temp filesystem")
+    path = Path(tempfile.mkdtemp(prefix="hr-", dir=temporary))
+    info = path.lstat()
+    require(
+        path == path.resolve()
+        and stat.S_ISDIR(info.st_mode)
+        and info.st_uid == os.geteuid()
+        and stat.S_IMODE(info.st_mode) == 0o700
+        and len(os.fsencode(path)) <= 32,
+        f"Short temporary directory identity or permissions are unsafe; retained at {path}",
+    )
+    return {
+        "path": str(path),
+        "uid": info.st_uid,
+        "mode": stat.S_IMODE(info.st_mode),
+        "device": info.st_dev,
+        "inode": info.st_ino,
+        "parent_device": parent.st_dev,
+        "parent_inode": parent.st_ino,
+        "encoded_bytes": len(os.fsencode(path)),
+        "available_free_bytes": available,
+        "minimum_free_bytes": 1024**3,
+    }
+
+
+def owned_children():
+    # Reap exited children before checking for adopted descendants in separate sessions.
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            break
+        if pid == 0:
+            break
+    rows = []
+    for entry in Path("/proc").iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            parts = (entry / "stat").read_text().rpartition(") ")[2].split()
+            if int(parts[1]) == os.getpid():
+                rows.append({"pid": int(entry.name), "state": parts[0], "process_group": int(parts[2])})
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    return rows
+
+
+def finish_runtime_tmp(record, *, verified):
+    """Remove only an unchanged empty allocation after verified child cleanup; otherwise retain it."""
+    result = {"allocation": record, "cleanup_verified": verified, "disposition": "retained"}
+    if not verified:
+        return {**result, "reason": "Run failed or descendant cleanup is unverified"}
+    require(not owned_children(), "Adopted descendants remain; retain the temporary directory and stop")
+    temporary, parent = require_runtime_tmp_root()
+    path = Path(record["path"])
+    info = path.lstat()
+    require(
+        path.parent == temporary
+        and path == path.resolve()
+        and stat.S_ISDIR(info.st_mode)
+        and (parent.st_dev, parent.st_ino) == (record["parent_device"], record["parent_inode"])
+        and (info.st_dev, info.st_ino, info.st_uid, stat.S_IMODE(info.st_mode))
+        == (record["device"], record["inode"], record["uid"], 0o700)
+        and info.st_uid == os.geteuid(),
+        "Temporary directory identity changed; retain it and stop",
+    )
+    try:
+        path.rmdir()
+    except OSError as error:
+        if error.errno not in (errno.ENOTEMPTY, errno.EEXIST):
+            raise
+        return {**result, "reason": "Directory is nonempty; recursive deletion is forbidden"}
+    return {**result, "disposition": "removed", "reason": "Empty directory removed after verified child cleanup"}
 
 
 def interrupted(number, frame):
@@ -510,7 +608,7 @@ def main():
     )
     os.umask(0o077)
     run = Path(tempfile.mkdtemp(prefix="halo-reproduce-" + commit[:8] + "-", dir=scratch))
-    for name in ("home", "hf", "tmp", "inputs", "datasets-cache"):
+    for name in ("home", "hf", "inputs", "datasets-cache"):
         (run / name).mkdir(mode=0o700)
     public_cache = scratch / "public-hub"
     public_cache.mkdir(mode=0o700, exist_ok=True)
@@ -547,7 +645,6 @@ def main():
         HF_HOME=str(run / "hf"),
         HF_HUB_CACHE=str(public_cache),
         HF_DATASETS_CACHE=str(run / "datasets-cache"),
-        TMPDIR=str(run / "tmp"),
         PYTHONPATH=str(root),
         PYTHONNOUSERSITE="1",
         PYTHONDONTWRITEBYTECODE="1",
@@ -559,13 +656,20 @@ def main():
         OPENBLAS_NUM_THREADS="1",
         CPATH="/usr/local/cuda/include:/usr/local/cuda/targets/x86_64-linux/include/cccl",
     )
-    os.environ.clear()
-    os.environ.update(environment)
+    runtime_tmp = None
+    temp_finished = False
     phase = "public-download"
     prefetch_started = time.monotonic()
     sys.stdout.write(json.dumps({"output": str(run), "source_revision": commit}) + "\n")
     sys.stdout.flush()
     try:
+        with defer_signals(disarm_alarm=False) as startup:
+            runtime_tmp = create_runtime_tmp()
+            write(run / "runtime-temp.json", runtime_tmp)
+        propagate_startup_signals(startup)
+        environment["TMPDIR"] = runtime_tmp["path"]
+        os.environ.clear()
+        os.environ.update(environment)
         download_request = run / "download-request.json"
         write(
             download_request,
@@ -759,6 +863,10 @@ def main():
             environment,
             deadline - time.monotonic(),
         )
+        with defer_signals(disarm_alarm=False) as finalization:
+            write(run / "runtime-temp-cleanup.json", finish_runtime_tmp(runtime_tmp, verified=True))
+            temp_finished = True
+        propagate_startup_signals(finalization)
         write(
             run / "completed.json",
             {
@@ -776,6 +884,8 @@ def main():
                         "token-audit.json",
                         "trainer-evidence.json",
                         "reload.json",
+                        "runtime-temp.json",
+                        "runtime-temp-cleanup.json",
                     )
                 },
                 "elapsed_seconds": time.monotonic() - command_started,
@@ -783,6 +893,12 @@ def main():
             },
         )
     except BaseException as error:
+        if runtime_tmp is not None and not temp_finished:
+            try:
+                with shield_cleanup():
+                    write(run / "runtime-temp-cleanup.json", finish_runtime_tmp(runtime_tmp, verified=False))
+            except BaseException as receipt_error:
+                error.add_note(f"Temporary-directory retention receipt failed: {receipt_error}")
         write(
             run / "incomplete.json",
             {

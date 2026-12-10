@@ -22,6 +22,17 @@ existing external scratch directory. Both cold and warm invocations record their
 cache state and download time. Each invocation has a 45-minute limit, including
 one minute reserved for cleanup and evidence.
 
+The literal command and its validation driver allocate separate private short
+directories under `/tmp` for Unix-socket temporary paths. Each allocation checks
+the actual filesystem has at least 1 GiB free, limits the encoded path to 32 bytes,
+and records its owner, mode, device and inode. Model and dataset caches, logs and
+checkpoints stay on the verified external scratch. Failed runs retain the private
+temporary directory. After verified child cleanup, only an unchanged empty
+directory can be removed; nonempty directories are retained without recursive
+deletion. The literal and driver share a descendant check that also catches
+workers in separate process groups. Allocation and final disposition receipts
+are part of the evidence.
+
 ## Clean-checkout validation
 
 [`stock_reproduction.py`](stock_reproduction.py) validates the identical command
@@ -54,6 +65,12 @@ during process startup and cleanup; the
 exact command and probe bytes. Complete training on the fresh base and head
 checkouts remains unmeasured. Both runs must pass before the manifest's
 reproduce command is marked complete.
+
+The short-directory change has static checks only until the next image validation.
+Its regression uses a deliberately long caller `TMPDIR`, a real multiprocess
+Manager and a two-process `datasets.map` operation. The control must reproduce the
+Unix-socket path error; both fresh private allocations must complete the mapping
+and verified process cleanup. The four existing lifecycle probes remain unchanged.
 
 [`validate_public_scoring.sh`](validate_public_scoring.sh) separately exercises
 the [public scoring procedure](PUBLIC_SCORING.md) for all six base trials and all
