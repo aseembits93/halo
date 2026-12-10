@@ -1,0 +1,23 @@
+{
+  "case": "signal-during-process-startup",
+  "passed": true,
+  "observed": [
+    {
+      "signal": "SIGALRM",
+      "original_error": "TimeoutError",
+      "child_managed_mask_clear": true,
+      "group_gone": true
+    },
+    {
+      "signal": "SIGTERM",
+      "original_error": "SystemExit",
+      "child_managed_mask_clear": true,
+      "group_gone": true
+    }
+  ],
+  "group_gone": true,
+  "elapsed_seconds": 0.1537065370066557,
+  "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+  "linux_subreaper_exercised": true,
+  "halo_or_torch_modules": []
+}

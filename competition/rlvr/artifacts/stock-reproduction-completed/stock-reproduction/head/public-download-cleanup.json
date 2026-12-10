@@ -1,0 +1,9 @@
+{
+  "process_group": 4278,
+  "child_started": true,
+  "group_gone": true,
+  "forced_kill": false,
+  "deferred_signals": [],
+  "alarm_disarmed": true,
+  "error": null
+}

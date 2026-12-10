@@ -1,0 +1,9 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/download.py",
+    "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/download-request.json"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/checkouts/base",
+  "timeout_seconds": 2639.7575611789944
+}

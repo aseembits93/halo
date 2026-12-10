@@ -150,7 +150,8 @@ found no secrets. The [original-task Harbor comparison](RESULTS.md) is complete.
 The converter in this run queried vocabulary size for every recorded token.
 The later source reads it once per episode, preserving the same bounds check.
 Its focused regression tests passed in the image validation below. Complete
-training reproduction on clean base and submitted checkouts remains pending.
+training reproduction on clean base and submission-source checkouts passed
+in the completed stock validation recorded below.
 
 ## Evaluation artifact upload failure
 
@@ -216,4 +217,46 @@ retains all 148 uploaded files at immutable revision
 exit is 1 and upload errors are absent. Actual child groups were gone without
 forced kills; the failure path still reports `isolation_verified: false`.
 The two forced-kill records belong to passing fault-injection fixtures and are
-preserved as such. No successful reproduction is claimed.
+preserved as such. That first attempt did not reproduce training successfully.
+
+## Completed stock reproduction
+
+Job `6b1a07d727757469b97126c0` completed the unchanged three-update recipe
+on clean public base `d18283633f241412d888c2d9a3c3858698be38bd` and head
+`25c9e3743da05049916171d3324210b84f3658dc` in the same H200 job and Halo
+1.3.0 image. The [archive](artifacts/stock-reproduction-completed/source.json)
+binds 222 uploaded files to immutable revision
+`7b3ace959274f37c2b88a97743220a827717b616`. Provider status was `COMPLETED`,
+bootstrap exited zero and no upload errors were reported.
+
+Full Ruff passed. Conventions passed 768 tests and 4,238 subtests, with four
+cache skips. The selected competition CPU suite passed 828 tests and 44 subtests,
+with 24 explicit integration skips. The new long-temporary-path regression
+passed with real multiprocess and dataset mapping, and all four Linux lifecycle
+probes passed. SIGALRM and SIGTERM startup cases preserved their original
+errors and left no child groups. Intentional forced kills in fault-injection
+fixtures are retained separately; production cleanup used no forced kills.
+
+Each invocation audited all sixteen raw first actions without token mismatches,
+retained twelve rows, completed three full-corpus updates and selected
+checkpoint 3. All three gradient norms were positive and finite, 112 adapter
+tensors changed between checkpoints 1 and 3, and reload logits were finite.
+The [validation receipt](artifacts/stock-reproduction-completed/validation.json)
+includes host checks of all six retained safe adapter files. Optimizer and RNG
+pickle files were not retained; their inventory hashes are explicitly recorded
+as producer evidence only. The same limitation applies to the trainer's nested
+`checkpoints/log/run.log`, which was inventoried but not uploaded.
+
+Cold-base outer wall time was 107.65312951098895 seconds and warm-head outer
+wall time was 84.526513927005 seconds. The literal's own timers recorded
+107.5652940350119 and 84.41565350300516 seconds, respectively.
+[Stock reproduction](STOCK_REPRODUCTION.md) defines their scope and the upward
+two-minute manifest value. Different cache states prevent a speedup inference.
+These runs measured no task score, claimed no bitwise equality and did not
+replace the evaluated public adapter.
+
+The first host archive checker refused the legitimate nested log inventory
+entry. An exact-name allowance aligned it with the producer's existing recursive
+inventory; the checkpoint, tensor, gradient, source and hash checks remained
+unchanged. A fresh complete archive then passed against the same immutable GPU
+artifacts. No GPU retry or training change was required for this archive fix.

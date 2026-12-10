@@ -1,0 +1,13 @@
+{
+  "case": "leader-exit-with-lingering-descendant",
+  "passed": true,
+  "observed": {
+    "type": "RuntimeError",
+    "message": "Forced kill required; abort both-run validation"
+  },
+  "group_gone": true,
+  "elapsed_seconds": 0.7653057659917977,
+  "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+  "linux_subreaper_exercised": true,
+  "halo_or_torch_modules": []
+}

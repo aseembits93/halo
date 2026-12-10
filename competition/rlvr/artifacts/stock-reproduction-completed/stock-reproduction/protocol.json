@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "config": {
+    "schema": 1,
+    "base_revision": "d18283633f241412d888c2d9a3c3858698be38bd",
+    "head_revision": "25c9e3743da05049916171d3324210b84f3658dc",
+    "public_dataset": "codecodes123/halo-cuda-first-action-rlvr",
+    "public_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+    "public_files_sha256": {
+      "groups.jsonl": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+      "training.yaml": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+      "validation.json": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+      "qwen_action.jinja": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+      "first-action-tokens.json": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+    },
+    "token_arrays_sha256": "53cd41df7333e8eb158ca592c16bcbca90124d0f3c251a79737ee85e412b788b",
+    "code": {
+      "driver": {
+        "path": "competition/rlvr/stock_reproduction.py",
+        "sha256": "031f5d5a95130907338c6445e4dbafd7746ea9b8c38c48a3e6d7c88f0a7116b2",
+        "bytes": 31791
+      },
+      "command": {
+        "path": "competition/rlvr/stock_reproduce.py",
+        "sha256": "8b4ec1962e5eebc766f50651b67b1d0cc4ddd57ef668168501e7eefb8c304828",
+        "bytes": 41147
+      },
+      "probes": {
+        "path": "competition/rlvr/stock_reproduction_cleanup_probes.py",
+        "sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6",
+        "bytes": 11189
+      }
+    },
+    "phase_seconds": {
+      "prepare": 1200,
+      "base": 2700,
+      "head": 2700,
+      "finalization": 600
+    },
+    "competition_test_paths": [
+      "tests/cpu/competition/test_access_acl.py",
+      "tests/cpu/competition/test_candidate_deadlines.py",
+      "tests/cpu/competition/test_cuda_diagnostic.py",
+      "tests/cpu/competition/test_cuda_ipc_probe.py",
+      "tests/cpu/competition/test_hf_budget.py",
+      "tests/cpu/competition/test_job_inputs.py",
+      "tests/cpu/competition/test_reference_runtime.py",
+      "tests/cpu/competition/test_rlvr_collection.py",
+      "tests/cpu/competition/test_rlvr_curriculum.py",
+      "tests/cpu/competition/test_rlvr_curriculum_probe.py",
+      "tests/cpu/competition/test_rlvr_endpoint.py",
+      "tests/cpu/competition/test_rlvr_episode_worker.py",
+      "tests/cpu/competition/test_rlvr_eval_pipeline.py",
+      "tests/cpu/competition/test_rlvr_evaluation.py",
+      "tests/cpu/competition/test_rlvr_evaluation_records.py",
+      "tests/cpu/competition/test_rlvr_first_action.py",
+      "tests/cpu/competition/test_rlvr_grading.py",
+      "tests/cpu/competition/test_rlvr_harbor.py",
+      "tests/cpu/competition/test_rlvr_job_config.py",
+      "tests/cpu/competition/test_rlvr_mini_agent.py",
+      "tests/cpu/competition/test_rlvr_model_cache.py",
+      "tests/cpu/competition/test_rlvr_paired_evaluation.py",
+      "tests/cpu/competition/test_rlvr_policy.py",
+      "tests/cpu/competition/test_rlvr_policy_probe.py",
+      "tests/cpu/competition/test_rlvr_portable.py",
+      "tests/cpu/competition/test_rlvr_public_score.py",
+      "tests/cpu/competition/test_rlvr_sandbox.py",
+      "tests/cpu/competition/test_rlvr_score_model.py",
+      "tests/cpu/competition/test_rlvr_seccomp.py",
+      "tests/cpu/competition/test_rlvr_stock_reproduction.py",
+      "tests/cpu/competition/test_rlvr_submissions.py",
+      "tests/cpu/competition/test_rlvr_train_corpus.py",
+      "tests/cpu/competition/test_rlvr_training_grading.py",
+      "tests/cpu/competition/test_rlvr_training_pipeline.py",
+      "tests/cpu/competition/test_rlvr_training_probe.py",
+      "tests/cpu/competition/test_rlvr_training_tasks.py"
+    ]
+  },
+  "launch": {
+    "archive": "sources/25c9e3743da05049916171d3324210b84f3658dc.tar.gz",
+    "sha256": "8f79343a281c6f9912fff446b8f66c81260ee1136bab81760269b27b012e89df",
+    "staging_revision": "66e3154d286d1fdfb22e73c1c96915aab49c23a0",
+    "source_revision": "25c9e3743da05049916171d3324210b84f3658dc",
+    "reservation_id": "2127ee4e65224282bbe6cd6eaec23c32",
+    "cancel_at_unix": 1796875255.5101461,
+    "scratch": "/tmp/halo-rlvr",
+    "inputs": {
+      "schema": 1,
+      "repo_id": "codecodes123/halo-rlvr-private",
+      "revision": "6d206e5655a6a5c795fb6bade16b6802f1606d0c",
+      "files": [
+        {
+          "path": "runs/2962083a44a545b29660704e27fac53d/host-prepared/stock-reproduction-source25c9e374/config.json",
+          "destination": "reproduction/config.json",
+          "sha256": "49584d531acea86c606bc2df5ea253c9db14dc071287567315c8e1b322886ebc",
+          "bytes": 3524
+        }
+      ]
+    },
+    "repo": "codecodes123/halo-rlvr-private",
+    "command": [
+      "bash",
+      "-c",
+      "set -euo pipefail\n: \"${HF_HOME:?Bootstrap scratch is required}\"\npython -m competition.rlvr.runtime_probe --scratch \"$(dirname -- \"$HF_HOME\")\"\nuv --no-config pip install --system --no-deps mini-swe-agent==2.4.6\nexec python -m competition.rlvr.stock_reproduction"
+    ],
+    "halo_source": "/tmp/halo-rlvr/source/25c9e3743da05049916171d3324210b84f3658dc/halo/__init__.py"
+  },
+  "bootstrap_config_sha256": "49584d531acea86c606bc2df5ea253c9db14dc071287567315c8e1b322886ebc",
+  "phase_boundaries_unix": {
+    "prepare": 1796869255.5101461,
+    "base": 1796871955.5101461,
+    "head": 1796874655.5101461,
+    "finalization": 1796875255.5101461
+  },
+  "reviewed_command_template_sha256": "8b4ec1962e5eebc766f50651b67b1d0cc4ddd57ef668168501e7eefb8c304828",
+  "literal_command_sha256": "8b4ec1962e5eebc766f50651b67b1d0cc4ddd57ef668168501e7eefb8c304828",
+  "public_fetch_only": true,
+  "maximum_micro_usd_at_recorded_rate": 9999960,
+  "budget_status": "predeclared ceiling, not billed cost"
+}

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/checkouts/head",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "fetch",
+    "--no-tags",
+    "https://github.com/aseembits93/halo.git",
+    "25c9e3743da05049916171d3324210b84f3658dc"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32",
+  "timeout_seconds": 1122.9634976387024
+}

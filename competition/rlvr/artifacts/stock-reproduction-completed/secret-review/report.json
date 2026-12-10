@@ -1,0 +1,119 @@
+{
+  "credential_verification": false,
+  "roles": {
+    "compact": {
+      "all_retained_mappings_rehashed_by_host": true,
+      "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+      "cleanup": {
+        "group_gone": true,
+        "kill_sent": false,
+        "term_sent": false
+      },
+      "credential_verification": false,
+      "exit_code": 0,
+      "files_bytes": 1117208,
+      "findings": [
+        {
+          "classification": "public Halo base commit",
+          "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+          "line": 2,
+          "source_path_sha256": "5a2a580bdb8e68b3123e78c82a5c5f81d4c64061e9a8e0a12d41f1b5dde8bf06"
+        },
+        {
+          "classification": "public Halo base commit",
+          "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+          "line": 11,
+          "source_path_sha256": "24e0e9cf1025a0a2757cf964c1c14ca01cd53685538da183386dee15bcd4df07"
+        }
+      ],
+      "flags": [
+        "--no-verification",
+        "--no-update",
+        "--no-ignore-tag",
+        "--fail-on-scan-errors",
+        "--json",
+        "--concurrency=4",
+        "--results=verified,unverified,unknown,filtered_unverified"
+      ],
+      "logs": {
+        "findings.private.jsonl": {
+          "bytes": 1566,
+          "sha256": "d5aaf6318a39e2c1a5bbf668784ba2acb9c69799c6955991373702b7cd77b59f"
+        },
+        "scan.private.log": {
+          "bytes": 595,
+          "sha256": "151730335f20fe8c6953d30c02e9f686d01306b49182989bc31286fafa5f935c"
+        }
+      },
+      "raw_findings": "Private external files; not part of public payload",
+      "scanned_file_count": 210,
+      "scanned_tree_sha256": "6f3f3f23b7f727542a41d3b1987de9c86192f3809cec064b385671194f7f59dc",
+      "scanner": "TruffleHog v3.100.1",
+      "scanner_helper_sha256": "e0d0071d58bfa6eeee2738081609b87624590274654cc28fb843f9b09d94b04a",
+      "schema": 1,
+      "scope": "compact stock-reproduction evidence; exact accepted archive files only",
+      "source_sha256": "6ba2129766d919c169566916e10d6ecfd1465be38105e6cf68cb9944b1f6ef6f",
+      "status": "passed",
+      "unresolved_findings": 0
+    },
+    "public": {
+      "all_retained_mappings_rehashed_by_host": true,
+      "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+      "cleanup": {
+        "group_gone": true,
+        "kill_sent": false,
+        "term_sent": false
+      },
+      "credential_verification": false,
+      "exit_code": 0,
+      "files_bytes": 32583246,
+      "findings": [
+        {
+          "classification": "public Halo base commit",
+          "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+          "line": 2,
+          "source_path_sha256": "1555d83264c9f3b4cf010ddbbc89c02ed100bcb8166f04d285647ce84c906c0e"
+        },
+        {
+          "classification": "public Halo base commit",
+          "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+          "line": 11,
+          "source_path_sha256": "54815312a40fb4e1735d88b8510b9883c288d11d100d5e35cac5050ae6f0b49a"
+        }
+      ],
+      "flags": [
+        "--no-verification",
+        "--no-update",
+        "--no-ignore-tag",
+        "--fail-on-scan-errors",
+        "--json",
+        "--concurrency=4",
+        "--results=verified,unverified,unknown,filtered_unverified"
+      ],
+      "logs": {
+        "findings.private.jsonl": {
+          "bytes": 1682,
+          "sha256": "19b599d026997cb86c88af3320e5d63a60af7bf1e7e8140eb3c79f3e0d88c1e9"
+        },
+        "scan.private.log": {
+          "bytes": 597,
+          "sha256": "c82eefeb4568bacb07fefbf94658fce28970ae27b8eceef823400c4407196180"
+        }
+      },
+      "raw_findings": "Private external files; not part of public payload",
+      "scanned_file_count": 226,
+      "scanned_tree_sha256": "bd290af773f6aa5642ef0c4d41f6ac1182f6ef53eee50a968394d11279b2162d",
+      "scanner": "TruffleHog v3.100.1",
+      "scanner_helper_sha256": "e0d0071d58bfa6eeee2738081609b87624590274654cc28fb843f9b09d94b04a",
+      "schema": 1,
+      "scope": "public stock-reproduction evidence; exact accepted archive files only",
+      "source_sha256": "6ba2129766d919c169566916e10d6ecfd1465be38105e6cf68cb9944b1f6ef6f",
+      "status": "passed",
+      "unresolved_findings": 0
+    }
+  },
+  "schema": 1,
+  "source_sha256": "6ba2129766d919c169566916e10d6ecfd1465be38105e6cf68cb9944b1f6ef6f",
+  "status": "passed",
+  "unresolved_findings": 0
+}

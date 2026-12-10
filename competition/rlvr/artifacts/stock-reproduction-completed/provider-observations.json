@@ -1,0 +1,26 @@
+{
+  "after": {
+    "job_id": "6b1a07d727757469b97126c0",
+    "labels": {
+      "project": "halo-rlvr",
+      "reservation": "2127ee4e65224282bbe6cd6eaec23c32",
+      "source": "25c9e3743da05049916171d3324210b84f3658dc"
+    },
+    "provider_observed_at": "2026-12-10T02:27:18.706375+00:00",
+    "reservation_id": "2127ee4e65224282bbe6cd6eaec23c32",
+    "source_revision": "25c9e3743da05049916171d3324210b84f3658dc",
+    "terminal_stage": "COMPLETED"
+  },
+  "before": {
+    "job_id": "6b1a07d727757469b97126c0",
+    "labels": {
+      "project": "halo-rlvr",
+      "reservation": "2127ee4e65224282bbe6cd6eaec23c32",
+      "source": "25c9e3743da05049916171d3324210b84f3658dc"
+    },
+    "provider_observed_at": "2026-12-10T02:26:21.246753+00:00",
+    "reservation_id": "2127ee4e65224282bbe6cd6eaec23c32",
+    "source_revision": "25c9e3743da05049916171d3324210b84f3658dc",
+    "terminal_stage": "COMPLETED"
+  }
+}

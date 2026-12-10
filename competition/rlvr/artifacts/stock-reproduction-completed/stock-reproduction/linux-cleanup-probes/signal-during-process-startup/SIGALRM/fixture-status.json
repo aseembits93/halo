@@ -1,0 +1,5 @@
+{
+  "exit_code": -15,
+  "elapsed_seconds": 0.07664268001099117,
+  "failure": "TimeoutError: Stock reproduction work deadline reached; the remaining allocation is reserved for cleanup"
+}

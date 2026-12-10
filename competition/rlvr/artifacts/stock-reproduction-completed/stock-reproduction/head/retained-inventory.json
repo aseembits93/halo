@@ -1,0 +1,182 @@
+{
+  "public-cache.json": {
+    "sha256": "09fcedafd386c7605ecb093c266894e47ec834db9ff6fe99938f338d6244c420",
+    "bytes": 251
+  },
+  "runtime-temp.json": {
+    "sha256": "c692d08aedbff12c2fba80fdbe370d6b7fb84d15491800acb021eee90669dd82",
+    "bytes": 265
+  },
+  "download-request.json": {
+    "sha256": "2d91d1ad883df1af47d8a5d274cc3d27bf32cf2490fd881c4d9288f375fa6805",
+    "bytes": 923
+  },
+  "download.py": {
+    "sha256": "a88235a046b19b2c1e920475ed8d38b485914443f3dbb0530aab853f2f2537f9",
+    "bytes": 1091
+  },
+  "public-download-command.json": {
+    "sha256": "11e1844167dcaa86bdc9573b25df596caf0396d92db09e106c5b1abe7c748592",
+    "bytes": 438
+  },
+  "public-download.log": {
+    "sha256": "5919236440e42df04b6b7d446f81903f23269c8be6c86bf0a449484a5a42b462",
+    "bytes": 148
+  },
+  "download-result.json": {
+    "sha256": "4d1327c959bfe86d6b63a59975c4fdd862ad9d5440cb292bcc535c85b210924a",
+    "bytes": 2104
+  },
+  "public-download-cleanup.json": {
+    "sha256": "05af9137e9ceb7f048d0ac48f26e8d164a69b84cce5b86bb07e9fee4768f65fe",
+    "bytes": 168
+  },
+  "public-download-status.json": {
+    "sha256": "51f1f1a624f8cbda74051a79f3343d0b150be141525d08b61c1202617e790aa2",
+    "bytes": 81
+  },
+  "prefetch-status.json": {
+    "sha256": "beaeb3ac4c414b9d4d036ca930f96068fceab99211dfcbae7350e30519513bcb",
+    "bytes": 125
+  },
+  "training.yaml": {
+    "sha256": "3cbcd627891e663d98c86d847162c5dc411238411d3eae47eb9dac2119ef06a2",
+    "bytes": 1852
+  },
+  "inputs.json": {
+    "sha256": "dbeb6283eb61db0c1dff911859110a71266c78fd663041c22f86c15ae5f3af89",
+    "bytes": 2658
+  },
+  "audit.py": {
+    "sha256": "27bbb8ebacd59f8dbefdfed50a47b2e6b4063811b617223e567591df8ca3db71",
+    "bytes": 5701
+  },
+  "token-audit-command.json": {
+    "sha256": "4e4d79c39ee348bb427769424cbced77552a51f083ce60c2378b4d4e2f15e9a1",
+    "bytes": 579
+  },
+  "token-audit.log": {
+    "sha256": "2a09b4a1ee58b63e27f49e8d8aac70db21867716a202020d0918763b0532b4a9",
+    "bytes": 6167
+  },
+  "token-audit.json": {
+    "sha256": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524",
+    "bytes": 291
+  },
+  "token-audit-cleanup.json": {
+    "sha256": "31b2522ecb63b0af3b910e50a4bc50e50d0374c2ad5845e198d4b6729076e854",
+    "bytes": 168
+  },
+  "token-audit-status.json": {
+    "sha256": "543289ba5474a56e1a0da5141195010caf4db05d745f870479f73cebb4c1c83a",
+    "bytes": 81
+  },
+  "stock-training-command.json": {
+    "sha256": "735eb5b53e0de8427baea58f06531a70163b19174a588518c10ad03e882619b1",
+    "bytes": 438
+  },
+  "stock-training.log": {
+    "sha256": "fa70d11db399b1733296ea5530a1116e00d63b04127fbb122d4cf96de1cc5dc2",
+    "bytes": 75173
+  },
+  "stock-training-cleanup.json": {
+    "sha256": "bc34c84939b6ddc63f78219e9c82131838c0c0eb9dd81d9d15c5f15f4adbbd33",
+    "bytes": 168
+  },
+  "stock-training-status.json": {
+    "sha256": "ac8535830ce6124310015cac94f7354470a0c1f450011b3fea2dea000a574b4f",
+    "bytes": 80
+  },
+  "verify.py": {
+    "sha256": "193ce01326a451ba5eefb88e75d45c4fb6d94f69525305d5448f6e539cda8002",
+    "bytes": 4500
+  },
+  "checkpoint-and-reload-command.json": {
+    "sha256": "e2280d20ae4712fe049f4ac1e10ae37793196f32ac70fed42c1a4c8b0d35f852",
+    "bytes": 595
+  },
+  "checkpoint-and-reload.log": {
+    "sha256": "f49a2fa581bfee4f6e6907e3304dff9da83b3a566ebf26fc23872172d2dd8fcf",
+    "bytes": 6266
+  },
+  "trainer-evidence.json": {
+    "sha256": "b6c818ce93866ae4b66bbd19bfa5afd174ee3066e9aade6278809f62139779e5",
+    "bytes": 31233
+  },
+  "reload.json": {
+    "sha256": "4ef013c54c75d4a41c7e093eaa267c73febff0e55384fdbfcb00293bceb37949",
+    "bytes": 376
+  },
+  "checkpoint-and-reload-cleanup.json": {
+    "sha256": "6a8b189639767ec7dada87197b146fc775924a4d7e33ee607b052c9e1b6f00d8",
+    "bytes": 168
+  },
+  "checkpoint-and-reload-status.json": {
+    "sha256": "664a415b372bfdee2189f154c875aa294e9f0d203b3bd0e60bf40e84995d6970",
+    "bytes": 81
+  },
+  "runtime-temp-cleanup.json": {
+    "sha256": "eef653c59de9f2048565d0c73cbaa0230b6ffecc67085226b461b86cc734162a",
+    "bytes": 434
+  },
+  "completed.json": {
+    "sha256": "1216fbe13177efcec48392bb995953dca7e0129ac96840836b9bec762159fde5",
+    "bytes": 1137
+  },
+  "inputs/groups.jsonl": {
+    "sha256": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+    "bytes": 55483
+  },
+  "inputs/training.yaml": {
+    "sha256": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+    "bytes": 1477
+  },
+  "inputs/validation.json": {
+    "sha256": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+    "bytes": 7933
+  },
+  "inputs/qwen_action.jinja": {
+    "sha256": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+    "bytes": 962
+  },
+  "inputs/first-action-tokens.json": {
+    "sha256": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495",
+    "bytes": 483876
+  },
+  "checkpoints/checkpoint-1/trainer_state.json": {
+    "sha256": "4b70026059028d0345fc8f14752533ad396b5913b8d9b9a6f30dd39c2709ad25",
+    "bytes": 3515
+  },
+  "checkpoints/checkpoint-1/adapter_config.json": {
+    "sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664",
+    "bytes": 1169
+  },
+  "checkpoints/checkpoint-1/adapter_model.safetensors": {
+    "sha256": "61de1fdd7d3dde9a3d4be212936870b75e2ff6f600afecec74b5b40d129fca07",
+    "bytes": 5061096
+  },
+  "checkpoints/checkpoint-2/trainer_state.json": {
+    "sha256": "f7bfcde4e4015c5d50514951f07b3b0db8221e833db2311135160d195d698eec",
+    "bytes": 6474
+  },
+  "checkpoints/checkpoint-2/adapter_config.json": {
+    "sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664",
+    "bytes": 1169
+  },
+  "checkpoints/checkpoint-2/adapter_model.safetensors": {
+    "sha256": "2f89de6b4d23eda772529e9efcb5da3b739386cfcd65c67be1ac327c73ac8f6b",
+    "bytes": 5061096
+  },
+  "checkpoints/checkpoint-3/trainer_state.json": {
+    "sha256": "76dd0f7a0531bad9ddad6cf189a40a4b2eb0d78842ff448dfa7ae901190b9d35",
+    "bytes": 9429
+  },
+  "checkpoints/checkpoint-3/adapter_config.json": {
+    "sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664",
+    "bytes": 1169
+  },
+  "checkpoints/checkpoint-3/adapter_model.safetensors": {
+    "sha256": "d975a438f3187cd75f3fd0d419d89eb78f7b0c1d63b959f37d7224efd8f0f301",
+    "bytes": 5061096
+  }
+}

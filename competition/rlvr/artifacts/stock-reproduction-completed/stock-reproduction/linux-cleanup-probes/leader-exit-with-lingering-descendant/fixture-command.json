@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-c",
+    "\nimport json, os, subprocess, sys, time\nfrom pathlib import Path\nPath(sys.argv[1]).write_text(json.dumps({'pid': os.getpid(), 'pgid': os.getpgrp()}))\nsubprocess.Popen([sys.executable, '-c', sys.argv[3], sys.argv[2]])\ndeadline = time.monotonic() + 3\nwhile not Path(sys.argv[2]).exists():\n    if time.monotonic() >= deadline:\n        raise TimeoutError('Fixture descendant did not start')\n    time.sleep(0.01)\n",
+    "/tmp/halo-rlvr/outputs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+    "/tmp/halo-rlvr/outputs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+    "\nimport json, os, signal, sys, time\nfrom pathlib import Path\nsignal.signal(signal.SIGTERM, signal.SIG_IGN)\nPath(sys.argv[1]).write_text(json.dumps({'pid': os.getpid(), 'pgid': os.getpgrp()}))\ntime.sleep(60)\n"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32",
+  "timeout_seconds": 3
+}

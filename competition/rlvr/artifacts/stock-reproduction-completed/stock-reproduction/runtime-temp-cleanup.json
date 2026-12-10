@@ -1,0 +1,17 @@
+{
+  "allocation": {
+    "path": "/tmp/hr-5gj_4i9s",
+    "uid": 0,
+    "mode": 448,
+    "device": 1048799,
+    "inode": 101471598809,
+    "parent_device": 1048799,
+    "parent_inode": 78383650225,
+    "encoded_bytes": 16,
+    "available_free_bytes": 29710545379328,
+    "minimum_free_bytes": 1073741824
+  },
+  "cleanup_verified": true,
+  "disposition": "retained",
+  "reason": "Directory is nonempty; recursive deletion is forbidden"
+}

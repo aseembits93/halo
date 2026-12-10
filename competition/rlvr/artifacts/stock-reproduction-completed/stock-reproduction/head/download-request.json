@@ -1,0 +1,15 @@
+{
+  "repo": "codecodes123/halo-cuda-first-action-rlvr",
+  "revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "expected": {
+    "groups.jsonl": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+    "training.yaml": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+    "validation.json": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+    "qwen_action.jinja": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+    "first-action-tokens.json": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+  },
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "model_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "run": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-25c9e374-62ecj3s5",
+  "cache_dir": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/public-hub"
+}

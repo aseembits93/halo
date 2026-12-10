@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "source_revision": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "updates": 3,
+  "retained_rows": 12,
+  "selected_adapter": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/checkpoints/checkpoint-3",
+  "evidence_sha256": {
+    "inputs.json": "61edfd89f0a576ca52db9cb49397f4861b834c33a4b5777947890c17c65a54d1",
+    "public-cache.json": "4954d57b3f69a495d58e8f27f3091b0b3a9da2471946a973553512d270939671",
+    "prefetch-status.json": "761b9489b2ded9bd9d9e1c7f5014825e09b6cf11afb01f76ca519a3bd44066be",
+    "token-audit.json": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524",
+    "trainer-evidence.json": "f1457fed76ff8f780474d462fcab9529ac60cbe884af201255823d6bd246b457",
+    "reload.json": "279620bc79ee1b8f9268700e6f9fd76ba1a5558275ed15d33fe579167795fa04",
+    "runtime-temp.json": "9202d9fa7a09b9ec0b0d76fb6d044e709cc2d1b211e82631ed05ef6229bce7ed",
+    "runtime-temp-cleanup.json": "74616f76bdf5fb756f5d2bf7234be5535731196d12d5f475ed50e08bfa3c8245"
+  },
+  "elapsed_seconds": 107.5652940350119,
+  "task_evaluation_performed": false
+}

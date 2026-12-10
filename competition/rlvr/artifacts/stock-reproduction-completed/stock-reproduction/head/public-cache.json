@@ -1,0 +1,11 @@
+{
+  "initial_state": "warm",
+  "initial_top_level_entries": [
+    ".locks",
+    "CACHEDIR.TAG",
+    "blobs",
+    "datasets--codecodes123--halo-cuda-first-action-rlvr",
+    "models--Qwen--Qwen2.5-Coder-7B-Instruct"
+  ],
+  "anonymous_downloads": true
+}

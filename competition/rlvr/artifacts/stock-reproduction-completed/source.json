@@ -1,0 +1,54 @@
+{
+  "base_initial_cache": "cold",
+  "bitwise_determinism_claimed": false,
+  "bundle_reader_sha256": "7421cb9498a20a58814355e1f2b3ca03b666c5003898897133a75eafb71b2122",
+  "checkpoint_selection_per_arm": 3,
+  "compact_file_count": 206,
+  "completed_arms": [
+    "base",
+    "head"
+  ],
+  "config_origin": "host-prepared input; its storage namespace is not provider-produced evidence",
+  "config_sha256": "49584d531acea86c606bc2df5ea253c9db14dc071287567315c8e1b322886ebc",
+  "final_completion_present": true,
+  "head_initial_cache": "warm",
+  "helper_sha256": "d8f16010adeac94e714a3b3e094f653df7b8c16c67bd6b445faf50aa2f61db5a",
+  "inventory_path": "inventory.json",
+  "inventory_sha256": "11a6255fdb1bc9877c6c74b2a0ec80fdc69f6f4e9896d295cf0d1b7598969bb3",
+  "job_id": "6b1a07d727757469b97126c0",
+  "labels": {
+    "project": "halo-rlvr",
+    "reservation": "2127ee4e65224282bbe6cd6eaec23c32",
+    "source": "25c9e3743da05049916171d3324210b84f3658dc"
+  },
+  "model_quality_score_computed": false,
+  "model_release_adapter_replaced": false,
+  "optimizer_updates_per_arm": 3,
+  "provider_observed_at": "2026-12-10T02:27:18.706375+00:00",
+  "public_file_count": 222,
+  "publication_status": "staged locally only; no upload or Git mutation",
+  "receipt_sha256": {
+    "inventory.json": "11a6255fdb1bc9877c6c74b2a0ec80fdc69f6f4e9896d295cf0d1b7598969bb3",
+    "provider-observations.json": "2565078ff2dc65f4572feeb8e9374e1e43fdfc35bd76466b59daba74a9a7bf97",
+    "validation.json": "3d02a7f5dacb9f564fcdedc89b7969a4b4c25ae720fb3deeb44d73b9d3678b06"
+  },
+  "remote_file_count": 222,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "reservation_id": "2127ee4e65224282bbe6cd6eaec23c32",
+  "retained_rows_per_arm": 12,
+  "revision": "7b3ace959274f37c2b88a97743220a827717b616",
+  "run_status": "completed_stock_reproduction_pair",
+  "schema": 1,
+  "script_exit_code": 0,
+  "secret_scan_status": "pending full-payload scan and review; exact SDK credential bytes rejected",
+  "source_revision": "25c9e3743da05049916171d3324210b84f3658dc",
+  "source_validation": {
+    "stock_reproduce.py": "8b4ec1962e5eebc766f50651b67b1d0cc4ddd57ef668168501e7eefb8c304828",
+    "stock_reproduction.py": "031f5d5a95130907338c6445e4dbafd7746ea9b8c38c48a3e6d7c88f0a7116b2",
+    "stock_reproduction_cleanup_probes.py": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6"
+  },
+  "task_evaluation_performed": false,
+  "terminal_stage": "COMPLETED",
+  "verification_limits": "The host rehashes retained bytes and independently parses finite adapter tensors. Clean clones, anonymous downloads, exact tokenizer rerender, GPU reload, live Linux descendant absence and temporary-directory filesystem/cleanup checks are source-bound execution receipts from the completed job, not reexecuted here. Missing optimizer/RNG bytes have only trainer-recorded hashes. Public base/model cache bytes are not retained."
+}

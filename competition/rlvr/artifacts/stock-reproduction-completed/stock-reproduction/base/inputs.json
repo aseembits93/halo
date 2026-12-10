@@ -1,0 +1,53 @@
+{
+  "source_revision": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "public_repo": "codecodes123/halo-cuda-first-action-rlvr",
+  "public_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "files_sha256": {
+    "groups.jsonl": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+    "training.yaml": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+    "validation.json": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+    "qwen_action.jinja": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+    "first-action-tokens.json": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+  },
+  "stock_script_sha256": "71656a9f07ff5f86b98cae045a0fef5268fa0d46d244a9d3ba568c800159c937",
+  "training_plan_sha256": "7164c8de02af6c24dac39dd757785eaa2e8387fb120b6d2138cc0685a2d3f4b9",
+  "task_profile": "scaffolded-v2",
+  "training_source_revision": "457dc991819b938edd88d6eeb20d3a10ac6eac60",
+  "training_artifact_revision": "8a419550b58ef4440fe38f4f0fc8bc5f2a3b336e",
+  "training_reservation_id": "d8869aac1d234aa08e5dd0c2eca0165b",
+  "training_job_id": "6b19c739521aa6716e050f33",
+  "token_arrays_sha256": "53cd41df7333e8eb158ca592c16bcbca90124d0f3c251a79737ee85e412b788b",
+  "python": "3.12.3 (main, Mar  3 2026, 12:15:18) [GCC 13.3.0]",
+  "gpu": [
+    "NVIDIA H200, 143158"
+  ],
+  "available_memory_bytes": 254130851840,
+  "installed_versions": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "datasets": "5.0.1",
+    "accelerate": "1.11.0",
+    "huggingface-hub": "1.33.0",
+    "ruamel.yaml": "0.19.1"
+  },
+  "relocations": {
+    "dataset": {
+      "original": [
+        "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/groups.jsonl"
+      ],
+      "local": [
+        "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/inputs/groups.jsonl"
+      ]
+    },
+    "chat_template": {
+      "original": "/tmp/halo-rlvr/source/457dc991819b938edd88d6eeb20d3a10ac6eac60/competition/rlvr/qwen_action.jinja",
+      "local": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/inputs/qwen_action.jinja"
+    },
+    "output_dir": {
+      "original": "/tmp/halo-rlvr/outputs/d8869aac1d234aa08e5dd0c2eca0165b/corrected-pilot/training/prepared/checkpoints",
+      "local": "/tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/runs/halo-reproduce-d1828363-z8wrxx2t/checkpoints"
+    }
+  },
+  "resolved_recipe_sha256": "872c784074f6f444d18dd24dfd93d5cfc53a9f8d9f3251213bf82d28e2bd0788"
+}

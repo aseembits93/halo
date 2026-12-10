@@ -1,0 +1,111 @@
+{
+  "uname": {
+    "sysname": "Linux",
+    "nodename": "j-codecodes123-6b1a07d727757469b97126c0-i9o0ric5-d0b78-bbhcz",
+    "release": "6.12.115-140.210.amzn2023.x86_64",
+    "version": "#1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:39:58 UTC 2026",
+    "machine": "x86_64"
+  },
+  "uid": 0,
+  "gid": 0,
+  "scratch": "/tmp/halo-rlvr",
+  "disk_free_bytes": 29710465404928,
+  "disk_total_bytes": 30396777496576,
+  "memory_bytes": {
+    "MemTotal": 2147443200000,
+    "MemAvailable": 2034867236864,
+    "SwapFree": 0,
+    "cgroup_limit": 256000000000,
+    "cgroup_current": 212860928,
+    "available_for_job": 255787139072
+  },
+  "process_status": {
+    "Uid": "0\t0\t0\t0",
+    "Gid": "0\t0\t0\t0",
+    "CapEff": "00000000a80405fb",
+    "CapBnd": "00000000a80405fb",
+    "Seccomp": "2"
+  },
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.24.1",
+    "peft": "0.22.0",
+    "huggingface-hub": "1.33.0",
+    "mini-swe-agent": null,
+    "harbor": null,
+    "flashinfer-python": null,
+    "opencv-python": null,
+    "python-dotenv": "1.2.2",
+    "platformdirs": "4.13.5",
+    "rich": "15.0.0",
+    "jinja2": "3.1.6",
+    "pydantic": "2.12.3"
+  },
+  "tools": {
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "docker": null,
+    "unshare": "/usr/bin/unshare",
+    "chroot": "/usr/sbin/chroot",
+    "bwrap": "/usr/bin/bwrap",
+    "setpriv": "/usr/bin/setpriv",
+    "findmnt": "/usr/bin/findmnt"
+  },
+  "libseccomp": "libseccomp.so.2",
+  "checks": {
+    "gpu": {
+      "returncode": 0,
+      "stdout": "NVIDIA H200, 143771, 143158, 0\n",
+      "stderr": ""
+    },
+    "gpu_processes": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "mount": {
+      "returncode": 0,
+      "stdout": "/      overlay overlay   27T\n",
+      "stderr": ""
+    },
+    "namespaces": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "unshare: unshare failed: Operation not permitted\n"
+    },
+    "chroot": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "docker": {
+      "error": "FileNotFoundError"
+    },
+    "nvcc": {
+      "returncode": 0,
+      "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n",
+      "stderr": ""
+    },
+    "uid_drop": {
+      "returncode": 0,
+      "stdout": "65534 65534\n",
+      "stderr": ""
+    },
+    "torch_cuda": {
+      "returncode": 0,
+      "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n",
+      "stderr": ""
+    },
+    "compile_sm90": {
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "halo_source": "/tmp/halo-rlvr/source/25c9e3743da05049916171d3324210b84f3658dc/halo/__init__.py",
+  "preflight_failures": []
+}
+Using Python 3.12.3 environment at: /usr
+Resolved 1 package in 33ms
+Prepared 1 package in 47ms
+Installed 1 package in 15ms
+ + mini-swe-agent==2.4.6

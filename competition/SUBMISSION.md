@@ -26,23 +26,24 @@ is claimed; general coding regressions remain unmeasured.
 
 ## Reproduction and release
 
-[Stock reproduction](rlvr/STOCK_REPRODUCTION.md) runs the same literal command
-on clean base and submission checkouts, using verified external scratch.
-It downloads pinned public inputs, installs nothing and disables service logging.
-The running validation has not yet established successful reproduction or duration.
-The first attempt failed at Unix-socket temporary-path creation before updates.
-[Public scoring](rlvr/PUBLIC_SCORING.md) documents the separate runtime patch and
-one model-scoring command for the frozen seeds. The completed
-[public scoring check](rlvr/artifacts/public-scoring-validation/source.json)
-scored six trials per model at 0.0. Its separate single-model arms do not replace
-or add samples to the paired result; candidate correctness remained unassessed.
+The [manifest](submission.yaml) command requires external `RLVR_REPRO_SCRATCH`.
+[Stock reproduction](rlvr/STOCK_REPRODUCTION.md)
+passed on clean base and submission-source checkouts: each completed three
+updates and finite reload. The slower cold command rounds upward to two minutes;
+exact cold and warm timings are recorded separately. It installs nothing,
+downloads pinned public inputs anonymously and disables service logging.
+The first failed attempt remains preserved.
 
-Hugging Face Jobs under `codecodes123` supplied one H200 at a time. The authorized
-budget is USD 75, including a USD 70 compute cap and USD 5 reserve; final cost is
-pending. The public model and full training dataset are linked in the manifest.
-Final evidence publication, the public writeup and the participant's X post are
-pending. Failed and stopped runs remain separate evidence, with no replacement
-training episodes or evaluation trials.
+[Public scoring](rlvr/PUBLIC_SCORING.md) documents its runtime patch and scoring
+command. Six trials per model scored 0.0, separately
+from the primary paired comparison. Neither study assessed candidate correctness.
+
+Hugging Face Jobs under `codecodes123` used one H200 at a time. Twenty-two
+terminal jobs total 413 ceiling minutes and a USD 34.416529 compute upper
+estimate, within the USD 75 authorization; this is not invoiced billing.
+The model and dataset are linked in the manifest. Final evidence
+publication, writeup and the participant's X post remain pending. Failed and
+stopped runs remain separate evidence, with no replacement samples.
 
 The [provenance inventory](rlvr/provenance.json) credits Halo, Qwen, mini-swe-agent,
 Harbor, FlashInfer, OpenCV and the prior T4 task/verifier sources. The participant

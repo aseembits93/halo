@@ -1,0 +1,75 @@
+
+import hashlib
+import json
+import math
+from pathlib import Path
+import sys
+import torch
+from safetensors.torch import load_file
+from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+from halo.model_loading.dtype import configure_float32_matmul_precision
+from halo.model_loading.finalization import finalize_loaded_model
+
+run, snapshot = Path(sys.argv[1]), sys.argv[2]
+checkpoints = run / "checkpoints"
+if {path.name for path in checkpoints.glob("checkpoint-*")} != {"checkpoint-1", "checkpoint-2", "checkpoint-3"}:
+    raise ValueError("Require exactly all three fixed checkpoints")
+weights, states = {}, {}
+for step in (1, 2, 3):
+    folder = checkpoints / f"checkpoint-{step}"
+    state = json.loads((folder / "trainer_state.json").read_text())
+    values = load_file(folder / "adapter_model.safetensors")
+    if state["global_step"] != step or not values or any(not torch.isfinite(value).all() for value in values.values()):
+        raise ValueError("Missing/non-finite checkpoint or incomplete optimizer schedule")
+    if not any("lora_B" in name and torch.count_nonzero(value) > 0 for name, value in values.items()):
+        raise ValueError("Zero-initialized LoRA B did not change")
+    weights[step], states[step] = values, state
+state = states[3]
+if state["max_steps"] != 3 or not math.isclose(state["epoch"], 3.0):
+    raise ValueError("Stock training did not finish exactly three epochs/updates")
+grads = [row for row in state["log_history"] if "grad_norm" in row]
+if ([row["step"] for row in grads] != [1, 2, 3]
+    or not all(math.isfinite(row["grad_norm"]) and row["grad_norm"] > 0 for row in grads)):
+    raise ValueError("Need all three measured finite, nonzero gradient norms")
+adapter = checkpoints / "checkpoint-3"
+config = json.loads((adapter / "adapter_config.json").read_text())
+if config["peft_type"] != "LORA" or config["init_lora_weights"] is not True:
+    raise ValueError("Unexpected adapter initialization")
+if weights[1].keys() != weights[3].keys():
+    raise ValueError("Adapter inventory changed")
+changed = [name for name in weights[1] if not torch.equal(weights[1][name], weights[3][name])]
+if not changed:
+    raise ValueError("No measured adapter change after first step")
+inventory = {}
+for path in sorted(checkpoints.rglob("*")):
+    if path.is_symlink():
+        raise ValueError("Checkpoint symlink")
+    if path.is_file():
+        with path.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        inventory[path.relative_to(checkpoints).as_posix()] = {"sha256": digest, "bytes": path.stat().st_size}
+(run / "trainer-evidence.json").write_text(json.dumps({"trainer_state": state, "gradient_norms": grads,
+    "changed_tensors_after_first_step": changed, "checkpoint_files": inventory}, indent=2) + "\n")
+if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+    raise RuntimeError("Exactly one CUDA device is required")
+configure_float32_matmul_precision()
+tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
+tokenizer.chat_template = (run / "inputs/qwen_action.jinja").read_text()
+model = AutoModelForCausalLM.from_pretrained(snapshot, dtype=torch.bfloat16, device_map={"": 0},
+    attn_implementation="sdpa", local_files_only=True, trust_remote_code=False)
+finalize_loaded_model(model, weights_dir=snapshot)
+model = PeftModel.from_pretrained(model, adapter, is_trainable=False, local_files_only=True).eval()
+messages = [{"role": "system", "content": "Respond briefly."},
+            {"role": "user", "content": "Write a bash command that prints hello."}]
+ids = tokenizer.apply_chat_template(messages, tokenize=True, add_generation_prompt=True, return_dict=False)
+inputs = torch.tensor([ids], dtype=torch.long, device="cuda")
+with torch.inference_mode(), torch.autocast("cuda", dtype=torch.bfloat16):
+    adapted = model(inputs, attention_mask=torch.ones_like(inputs), use_cache=False).logits[:, -1].float()
+    with model.disable_adapter():
+        base = model(inputs, attention_mask=torch.ones_like(inputs), use_cache=False).logits[:, -1].float()
+if not torch.isfinite(adapted).all() or not torch.isfinite(base).all():
+    raise ValueError("Reloaded model produced non-finite logits")
+(run / "reload.json").write_text(json.dumps({"finite_logits": True, "prompt_ids": ids,
+    "vocabulary_size": adapted.shape[-1], "adapter_vs_disabled_max_logit_difference": (adapted-base).abs().max().item()},
+    indent=2) + "\n")

@@ -1,0 +1,102 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/stock-reproduction-2127ee4e65224282bbe6cd6eaec23c32/checkouts/head
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 851 items / 1 skipped
+Running 851 items in this shard
+
+tests/cpu/competition/test_access_acl.py ............................... [  3%]
+.......................................................                  [ 10%]
+tests/cpu/competition/test_candidate_deadlines.py ....................   [ 12%]
+tests/cpu/competition/test_cuda_diagnostic.py ..                         [ 12%]
+tests/cpu/competition/test_cuda_ipc_probe.py ......                      [ 13%]
+tests/cpu/competition/test_hf_budget.py ......................           [ 15%]
+tests/cpu/competition/test_job_inputs.py ............................    [ 19%]
+tests/cpu/competition/test_reference_runtime.py ........................ [ 22%]
+..                                                                       [ 22%]
+tests/cpu/competition/test_rlvr_collection.py .......................... [ 25%]
+................                                                         [ 27%]
+tests/cpu/competition/test_rlvr_curriculum.py ........uu....             [ 28%]
+tests/cpu/competition/test_rlvr_curriculum_probe.py .................... [ 31%]
+..                                                                       [ 31%]
+tests/cpu/competition/test_rlvr_endpoint.py ............................ [ 34%]
+...........                                                              [ 35%]
+tests/cpu/competition/test_rlvr_episode_worker.py ...........            [ 37%]
+tests/cpu/competition/test_rlvr_eval_pipeline.py ....................... [ 39%]
+........................................................................ [ 48%]
+............................                                             [ 51%]
+tests/cpu/competition/test_rlvr_evaluation.py .......................... [ 54%]
+..                                                                       [ 54%]
+tests/cpu/competition/test_rlvr_evaluation_records.py .................. [ 56%]
+...                                                                      [ 57%]
+tests/cpu/competition/test_rlvr_first_action.py ....uu.................  [ 59%]
+tests/cpu/competition/test_rlvr_grading.py .......................       [ 62%]
+tests/cpu/competition/test_rlvr_job_config.py ..................         [ 64%]
+tests/cpu/competition/test_rlvr_mini_agent.py ........                   [ 65%]
+tests/cpu/competition/test_rlvr_model_cache.py .                         [ 65%]
+tests/cpu/competition/test_rlvr_paired_evaluation.py ................    [ 67%]
+tests/cpu/competition/test_rlvr_policy.py .......................        [ 70%]
+tests/cpu/competition/test_rlvr_policy_probe.py ....                     [ 70%]
+tests/cpu/competition/test_rlvr_portable.py ........ss                   [ 71%]
+tests/cpu/competition/test_rlvr_public_score.py ........................ [ 74%]
+..............                                                           [ 76%]
+tests/cpu/competition/test_rlvr_sandbox.py ..s.sssssssssssssssss         [ 78%]
+tests/cpu/competition/test_rlvr_score_model.py ...................       [ 81%]
+tests/cpu/competition/test_rlvr_seccomp.py sss                           [ 81%]
+tests/cpu/competition/test_rlvr_stock_reproduction.py uuuuuuuuuuuuu..uuu [ 81%]
+u.uuuuuuuuuuu.uuuuuuuuu.uuu.........                                     [ 83%]
+tests/cpu/competition/test_rlvr_submissions.py ...............           [ 84%]
+tests/cpu/competition/test_rlvr_train_corpus.py ................         [ 86%]
+tests/cpu/competition/test_rlvr_training_grading.py .................... [ 89%]
+.....                                                                    [ 89%]
+tests/cpu/competition/test_rlvr_training_pipeline.py ................... [ 91%]
+...............................                                          [ 95%]
+tests/cpu/competition/test_rlvr_training_probe.py .....................  [ 98%]
+tests/cpu/competition/test_rlvr_training_tasks.py .................      [100%]
+
+=============================== warnings summary ===============================
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+tests/cpu/competition/test_rlvr_first_action.py::test_generated_recipe_parses_with_stock_entrypoint_arguments
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/competition/test_rlvr_first_action.py::test_generated_recipe_parses_with_stock_entrypoint_arguments
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] tests/cpu/competition/test_rlvr_harbor.py:15: Run with the isolated Harbor 0.27 dependency target
+SKIPPED [1] tests/cpu/competition/test_rlvr_portable.py:256: Explicit root image socket diagnostic: RLVR_PORTABLE_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_portable.py:311: Explicit root Halo GPU diagnostic: RLVR_PORTABLE_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:60: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:77: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:95: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:106: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:119: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:127: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_sandbox.py:136: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:162: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:171: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:180: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [4] tests/cpu/competition/test_rlvr_sandbox.py:192: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_sandbox.py:198: Run explicitly in the root Linux image with RLVR_SANDBOX_TESTS=1
+SKIPPED [2] tests/cpu/competition/test_rlvr_seccomp.py:118: Explicit root Linux image test: RLVR_SECCOMP_TESTS=1
+SKIPPED [1] tests/cpu/competition/test_rlvr_seccomp.py:159: Explicit root Linux image test: RLVR_SECCOMP_TESTS=1
+====== 828 passed, 24 skipped, 19 warnings, 44 subtests passed in 42.12s =======

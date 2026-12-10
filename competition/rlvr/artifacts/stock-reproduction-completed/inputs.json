@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "revision": "6d206e5655a6a5c795fb6bade16b6802f1606d0c",
+  "files": [
+    {
+      "path": "runs/2962083a44a545b29660704e27fac53d/host-prepared/stock-reproduction-source25c9e374/config.json",
+      "destination": "reproduction/config.json",
+      "sha256": "49584d531acea86c606bc2df5ea253c9db14dc071287567315c8e1b322886ebc",
+      "bytes": 3524
+    }
+  ],
+  "input_root": "/tmp/halo-rlvr/inputs/2127ee4e65224282bbe6cd6eaec23c32"
+}

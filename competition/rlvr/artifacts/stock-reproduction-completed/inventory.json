@@ -1,0 +1,2225 @@
+{
+  "all_downloaded_bytes_verified": true,
+  "files": [
+    {
+      "bytes": 88,
+      "compact_path": "completion.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "41f108546a43e01e1ca0fab8d9d44873803668c5",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/completion.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/completion.json",
+      "remote_sha256": null,
+      "verified_sha256": "c7bea9caeca789cb8bf64444ca0ae86c5abf36304972392b1531b346f9689990"
+    },
+    {
+      "bytes": 2977,
+      "compact_path": "console.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c019ad0e9a20ed8674abac92c18f1332b87e884c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/console.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/console.log",
+      "remote_sha256": null,
+      "verified_sha256": "3d8d9edf83f89d56d53969e91ed3980144b4cde43a570fb6ab305af047aec536"
+    },
+    {
+      "bytes": 495,
+      "compact_path": "inputs.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ae50ad1dcabc3953a37d81b240e0c3568fa1588e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/inputs.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/inputs.json",
+      "remote_sha256": null,
+      "verified_sha256": "e03d78b39f19eb30ce101f375d0bb5954e91662207f8b5d5985c0fdcf181f80b"
+    },
+    {
+      "bytes": 1334,
+      "compact_path": "launch.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8ef61d3c0f22526b3d6a24c497f80acc5b064391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/launch.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/launch.json",
+      "remote_sha256": null,
+      "verified_sha256": "fc40fa4561f4e6b0a3103f066ac558eac4914944229a3f8edcccd8657159215f"
+    },
+    {
+      "bytes": 2829,
+      "compact_path": "runtime-probe.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "621eef3c820464b3591c43e385e435367c99aacf",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/runtime-probe.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/runtime-probe.json",
+      "remote_sha256": null,
+      "verified_sha256": "4a5cba2b9c5b2a4639a5194c179ae7fc00c52b2ad1996a38c1a481b2afb3b3f3"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/001-gpu-identity-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6ea023346bd1749ed256cdeba1cf843db94c3528",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "f86a95ae08dc6aa0f75ec880848600e8c1bbe24a6f503800a24b62c2c4eca8d7"
+    },
+    {
+      "bytes": 233,
+      "compact_path": "stock-reproduction/001-gpu-identity-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "9438bbc733f5c5f2d30c0df806b8b7a476c33b66",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "a965090dd0b3e16694e2220ea04015b1928dc9b0cd56c0e6f72644d844eb352a"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/001-gpu-identity-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "9886e2ec0dd98e293f1c295d1edcd66edb8557d3",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "bde47e0cde8a0160c2a38e0952626321475e7dea058d9e5f80a8618037370d4c"
+    },
+    {
+      "bytes": 20,
+      "compact_path": "stock-reproduction/001-gpu-identity.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ad80aba48554e73ea1dd1c4bf48f1b5a2abef404",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/001-gpu-identity.log",
+      "remote_sha256": null,
+      "verified_sha256": "f519bdb740b26d9c53b354162a0c3291b277f3c045b27559c7751d65c3a7fe72"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/002-gpu-idle-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "9ad429ec2eeca86641ed279522e9924450042b92",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "72931696d5e571c2acb23808b6d960cea850ba33193f7212c979e53f9140e022"
+    },
+    {
+      "bytes": 229,
+      "compact_path": "stock-reproduction/002-gpu-idle-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "56c45d0628583f6d2634e4894342ae41011b410c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "6343daba58fd302203fa938a5eb8f028e9c2f67e557d064f29f2ab8f51b73401"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/002-gpu-idle-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "a0b27e1c1b287554036c9c370ea7a9ebf1d498c5",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "9922e4dbf3e01591f43dd217d14314752c128b39950d15487c26f50856c7a6ad"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/002-gpu-idle.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/002-gpu-idle.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/003-base-init-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2bb20cc6502f95e24318527c24d393a2e9586248",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "38df20653f0abe2292d03f28d3a02f2e3f44820ccdedae6a8753403c485eed8a"
+    },
+    {
+      "bytes": 295,
+      "compact_path": "stock-reproduction/003-base-init-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "78501816ab0e0f8ae8987d3676814d75994a23e9",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "b6fb30138a0d811d26692877bc769d895f55bf6c2a2b5fd159ef37bd188d3b83"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/003-base-init-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "221c62974af754c5d40eadcbdf59ec7c6d1e0259",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "573914f19babd0718ee3b0ea77f84eb2a885e73341cd4a84ae29e73df2c89787"
+    },
+    {
+      "bytes": 609,
+      "compact_path": "stock-reproduction/003-base-init.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c233d52289df2943bf74f0b75a55164e1b12b395",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/003-base-init.log",
+      "remote_sha256": null,
+      "verified_sha256": "6255e36aad6c6a4210f0aacf970a978003b9efd4495fb52b6983e1e843bd8f06"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/004-base-public-fetch-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "12b1a1e12b539b1f1bd02709977e484e99603b16",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "cb69d358c3924210b910a7192a3702e28c4061bcceac586ebcd89e42ad16affd"
+    },
+    {
+      "bytes": 419,
+      "compact_path": "stock-reproduction/004-base-public-fetch-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ba15f8b381466fc774d23253a37d7bf2e6dded62",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "cb8f1502c9006fa68b50544d342b405bfb5d5f5e11a4e02b587e44a30415fe68"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/004-base-public-fetch-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "021de10b696f66ed6bf16138be1cf180482c1412",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "0c2cbeccd7bc89c5f4d3e63a973e1a58f45d5b118574098378dcb7229a7d3229"
+    },
+    {
+      "bytes": 119,
+      "compact_path": "stock-reproduction/004-base-public-fetch.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d1cacdb5e9bba719cc063c3eb2633561c6429d2c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/004-base-public-fetch.log",
+      "remote_sha256": null,
+      "verified_sha256": "c380ffd087000befd7c063d7d2036e7dfb88710bd64b1a1ad8e1cdcb96c4ca6f"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/005-base-checkout-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "f245a2efb6e2f909c1fe992ff5f7b7bc138b9803",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "4bbe909e5fef39b454e7105af9766d7a7cbfca9226a33469e67f03ec31169db9"
+    },
+    {
+      "bytes": 373,
+      "compact_path": "stock-reproduction/005-base-checkout-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ecaea0d9aff220a5f9a4a3166e6cd793570594d5",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "a6c51dd9d7b078af7baddb46fa25385babe09b0706809e233964b442e6efe552"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/005-base-checkout-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "78cd33ba3144a65beb9c881387d1a0faa332cd3a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "8c7be6553aaaeef76ff18d1f150cb38f8c5bd8141513a64d662336e95dfa79ec"
+    },
+    {
+      "bytes": 90,
+      "compact_path": "stock-reproduction/005-base-checkout.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "86b6755a6dc3a732d3b6143f26f3573834d77e63",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/005-base-checkout.log",
+      "remote_sha256": null,
+      "verified_sha256": "2e60ba9ff18c808880e68882355e96db750d6b2091b743941f283903e07dad07"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/006-base-commit-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b4b20fd7ae96a44f0bee2b1e933837d0b6a24e5d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "a38f292bcfc033810b6e33835e74f77a5fc85ced3fe0b358e4802a8812473dbe"
+    },
+    {
+      "bytes": 197,
+      "compact_path": "stock-reproduction/006-base-commit-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "fe86e4bdad477a49631357764ca5b08cb5d5e177",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "074357cfc16af16131ff83fb47afe0a1101c77d5e4a3233318a85291618ba171"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/006-base-commit-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8735240534b6f66d1e6a73c71db2530235938034",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "1a5a8a97f821958a93bb776fd7c05418d7b74d0451302336f5d169d5907b7b2f"
+    },
+    {
+      "bytes": 41,
+      "compact_path": "stock-reproduction/006-base-commit.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5b84d015fe04dc4b758a98c473ab856d07545afa",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/006-base-commit.log",
+      "remote_sha256": null,
+      "verified_sha256": "84761d700c600e5f782533728aac7f887918e0081cc18c615e5dd08ce8634808"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/007-base-clean-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6e1ebb5528d39a3656e4b813e84bdc21f68d9807",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "dbcb1a0ce62c91e18c566086a66a6c35fb0f5a36c7cad00e39d61638785ca76d"
+    },
+    {
+      "bytes": 230,
+      "compact_path": "stock-reproduction/007-base-clean-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "987d7b84f90b6db25c8ff5de84778611616eb126",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "20e5f3116e605fa3ec1c1b471f6e79b7ff3bff0511e3238c383471dbd26c30ee"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/007-base-clean-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "dad470bdc38872a26144f29fbc81874826be7d7b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "67aa13d8316a5eb656e777de9e270657c9f98ce06e76a3572b925ae6054cd969"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/007-base-clean.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/007-base-clean.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/008-head-init-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b67f81ba9f189d1bff338a5d63c28fb846e34017",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "62ba21891fe82b8a6927ae886b9ffe9b28ee3da86e9cbedfa5fbcdf0fa50594d"
+    },
+    {
+      "bytes": 296,
+      "compact_path": "stock-reproduction/008-head-init-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "546ff1efdf2a7c1384e671174da54a461b5cd1b4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "124a4f0d2202a5094b50842885edbf21fb9172c4a67362466b22f7f80c97580e"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/008-head-init-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "60fc79241ec9506c414bd2b442ea1f3ad41036bd",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "1d6775d39a63f416aec4a7ddb7e88a00b1405a218a0bd97d1f97cec17fb02579"
+    },
+    {
+      "bytes": 609,
+      "compact_path": "stock-reproduction/008-head-init.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1d43367e0a4da602f3091829102e0be376f0c5a4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/008-head-init.log",
+      "remote_sha256": null,
+      "verified_sha256": "e443a2b687648214d68f7aba6dff965e8dfc28455681ff6420b52f55b7d3b871"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/009-head-public-fetch-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0c5a3ea66b2fcfe263dc2f45a600042663b396ab",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "f0a7a30ec07b265e049dbf85ab64191c2a236f92e216736e59c36154faf2525c"
+    },
+    {
+      "bytes": 419,
+      "compact_path": "stock-reproduction/009-head-public-fetch-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "640f9e9a22c36efe7b3740b6626cd1c0c54656c2",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "5ec9fbe46c49db0e789395640b20aeaa70a6aa289451ab434844b22fda0050ac"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/009-head-public-fetch-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "3a16d0aa75128bd03af27cdc0ede4835d73e558c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "a59aa7d08a48ac918cc4ecfc39b9f988b3fe44f51db31509657997b45f0847f5"
+    },
+    {
+      "bytes": 119,
+      "compact_path": "stock-reproduction/009-head-public-fetch.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "01d3cfebf3cea4c31d17166d0e9281c3965492d5",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/009-head-public-fetch.log",
+      "remote_sha256": null,
+      "verified_sha256": "9c902c8a32263ea4f1173e129d6abe61292def35bbfb656369e2b916a170e61a"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/010-head-checkout-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8833c0e85c7a7c3336967ea352efaac860ef137d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "5bd06bf8022afa7efbb90235e96e637a6f7b0ad1e7bc340500b279427d90089b"
+    },
+    {
+      "bytes": 374,
+      "compact_path": "stock-reproduction/010-head-checkout-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "a7d6ee781e28edea95b25a69785b64bc69307906",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "215560bf0695b46dbc7a2ee7284e3d5407208fabf9233deaac88ca98c0b90713"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/010-head-checkout-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5adb6b0360e07c604458962387963144240f3eda",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "bd0da22f6f4ad638dceff5997ebad45438204ff3ee9266a9af6ab6aafa237833"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/010-head-checkout.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "03fde5a3143403d670196c6f240d6d901619bcee",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/010-head-checkout.log",
+      "remote_sha256": null,
+      "verified_sha256": "3864fa497b64ddfe7b570659c0726057b2abb7f68a242e9403ffb2892525b770"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/011-head-commit-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2ae6864bfd8c9d4b5e3b3896d6fbe81cc31525fe",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "66296ee8bc4d07e0096f4ca4471e8c41e5932048c2b00e8980a55aeb9c02f243"
+    },
+    {
+      "bytes": 197,
+      "compact_path": "stock-reproduction/011-head-commit-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d390a85884e4b9ba9fa95bea74ea62661d982859",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "c19b79596fa0536ca361c98636011c340fd738f30f58b3a4e5f2d2c953884d0b"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/011-head-commit-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e22c9ad00b9abcb566d05624db7d6edb287fbaf2",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "b4ea24f89f160d88cfd1cccc3a2d7d6f73f910471ac285917ac38fdb5f912286"
+    },
+    {
+      "bytes": 41,
+      "compact_path": "stock-reproduction/011-head-commit.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "680a888457283491d2b795bd1f80b3bf6386712a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/011-head-commit.log",
+      "remote_sha256": null,
+      "verified_sha256": "eb1e639f6cc3896967fef7e74295cd28add760116990f0b55bc58d27f150bd65"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/012-head-clean-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "91c2d93ceccc9344897ec0b056f1a71de77e55ae",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "b35de8c9230880b61c7cf8fe3e76f79ad16d7cb45e06bc906dea3dd6a7c099d2"
+    },
+    {
+      "bytes": 230,
+      "compact_path": "stock-reproduction/012-head-clean-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5788c845da376acd645fe23ed7c5502c44017d6e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "05a5e808763b7e32a7d8f5d650b5308e7f75a15a313310cc22b9208d1b7a2664"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/012-head-clean-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "15580c7ce0e5123d6319c2ce2c0d773d2e3cf784",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "b1b37f8a56a6969df247614612d7a911db6db3e11267e88bf6a237c740412e2a"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/012-head-clean.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/012-head-clean.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d4856808fdd52641466256a3ce1f3b7e62be4c55",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "a30a67868cf0711bd130d783ffcbc852e9899cf93f89baab7fa47b6c44bd6abe"
+    },
+    {
+      "bytes": 302,
+      "compact_path": "stock-reproduction/013-public-head-ancestry-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "9942c575e5b3ccca3d130fd530262094a83377b0",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "a44961165283331c745a1a6237fd2fe8f10ca5c1894782e0531a38e8f0944e9a"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/013-public-head-ancestry-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b082803d7091edb355d242e92fac8ff548abc17c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "b0f37a7684270167819f0a43e6987626e46c9b3fd69724ff961f1bb92ba39017"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/013-public-head-ancestry.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/013-public-head-ancestry.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6ac9fa7479cd150ea4407a9726f1ea33cb45bc0d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "c4a10c9fb6d8d928cd476b9121dce5e432dac318cd41a1102da531e94e96a4d5"
+    },
+    {
+      "bytes": 394,
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "133639c823960d40d5e52308ac4ed293a049a5de",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "8b61bfa182d081d3224c9d3da7a4414c79c8ff207c5f80eb553beca5dc51c9d2"
+    },
+    {
+      "bytes": 83,
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c5facf160de3d2d86199a0d30ffd69b7990116f4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "1aeb578058776cf52c809652ddc846e4fc3f0cbc61585690b7fca2ed2ddb780a"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/014-unchanged-stock-source.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/014-unchanged-stock-source.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/015-head-full-ruff-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d46ada43abee2d8bf074bf4dc8d3d536ed64807f",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "4e9cc9a1d6430282f735dbb6de654c48b78f211369f7b71c6d8cbe16595786af"
+    },
+    {
+      "bytes": 190,
+      "compact_path": "stock-reproduction/015-head-full-ruff-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "065387a49ffeffd5fe0f81ff327d9f6f109fde8b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "7a165fe8fc136fe716b95841a53131a6b7b0bc8bd44795208850afef86634f60"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/015-head-full-ruff-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c8781e1e9e7f633dcde3e09e92f18ae2e1ea1937",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "19288a58b5f29e1198769562e252c948db102cd98e268bab6cd049a4d10ccdda"
+    },
+    {
+      "bytes": 19,
+      "compact_path": "stock-reproduction/015-head-full-ruff.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1f5f344d054fae10f39140fb7199c99321d9190a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/015-head-full-ruff.log",
+      "remote_sha256": null,
+      "verified_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "bytes": 167,
+      "compact_path": "stock-reproduction/016-head-full-conventions-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "7f06df0bcee4c85393a61be51e6fdfdd800e5168",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "48e8a5f30f1ad567680ea4d0030b77ba65454f3c83ee2785f8461ea1a3b8285e"
+    },
+    {
+      "bytes": 253,
+      "compact_path": "stock-reproduction/016-head-full-conventions-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c30427e64a6a20401bde186701797a9c8304a372",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "e8723137bcf001af1cf918cfb0ca26ab853f4c3bb9df7eab9804254ed790abed"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/016-head-full-conventions-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "07550601ed229389546574da0bfb0f2416b8ee8b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "4872e20dde5f102d8b65379f5c794d61e706b5e1029e1d6bb95e38a87cf240c2"
+    },
+    {
+      "bytes": 19323,
+      "compact_path": "stock-reproduction/016-head-full-conventions.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5caf9882e24becc5a0f0c3c5feb1b4c355d32fd8",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/016-head-full-conventions.log",
+      "remote_sha256": null,
+      "verified_sha256": "3a2140766678efe2df2bd294cd7785b85f3c38fa3ca1326be3eb35f217ea383c"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/017-head-touched-competition-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "faa9a43728eec05f1f28d95db07f516f81342d18",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "cc72ed98b8ab093c2c0a691aae05d0e846e8931c6a5564da6050db05d5bf5bc4"
+    },
+    {
+      "bytes": 2168,
+      "compact_path": "stock-reproduction/017-head-touched-competition-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "50df3f8fd63f438ec18abe4dc0ce7c9f132b8d84",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "35f0f5d5ef1fe4a4ca4eb83a072b1796bb2d70f06ace96b10b591f95c9d407da"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/017-head-touched-competition-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "80d2c46422295895623cdf04981896aeb2fb3df6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "697557bdaa8f86dc3bd97b104553637a785f30ae18a2abd5ce379b72f5787b67"
+    },
+    {
+      "bytes": 9406,
+      "compact_path": "stock-reproduction/017-head-touched-competition.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "bb14b3027e9b7eefa6dc2125e73fd433bee8cffc",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/017-head-touched-competition.log",
+      "remote_sha256": null,
+      "verified_sha256": "2ad591652571211dee030fee4079bce5f0f973ae62835e012eb4512d0fbd5106"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "469c50cb49ea85e2dcc5ef960aeefba6fd8c36fd",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "8dc2d5479c7828eb2e147bd417b664c54f27506def8a023542e7eb4785c82551"
+    },
+    {
+      "bytes": 494,
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b62fe5771d189ca7c95a1dc29d5b5822ff5cde24",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "3c52ae7eada97df035122e59ae45c86addf005d062b9ec7cb4f617096f27854b"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "a32c12741dda4898572e563bc82f07e02f3d3093",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "13e2316dc5a7c0a76d4c0b23a483ad4db17da18e8871b0db19be7bb5f3966764"
+    },
+    {
+      "bytes": 2425,
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "079a0a30c312335f255bd7a558f561402999d3d4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/018-linux-cleanup-probes.log",
+      "remote_sha256": null,
+      "verified_sha256": "31d637f914f1ddb56f3100f8fa783950c3a39eaef3eb956c2edb5700aac835b7"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "357d3ea97c03f3e6f45d095390b145231e2d5ac7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "803a5f9746827d02606cfe354429a3ecc6056c235305d662600520384a789fe2"
+    },
+    {
+      "bytes": 229,
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "154bcb4fca27d17006847388146f3722854f7b3c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "8b6976ec73aa3f098fe95d44569fb61ba48d47a9a10e4ee491df87404b1e9a75"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "f70eea19647d61afb97e6150532fd5d3fa910093",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "b804521d898a0e64a5dd83524a961d31dec5ebcf89e0007523064846ec1ccb68"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/019-head-clean-after-gates.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/019-head-clean-after-gates.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/020-base-literal-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "f0d985c81a0de90b394da1e24bd46b782975e565",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "29eba6ec06dd8066d65a82937d1b5a284c8dad01fd7bffeffc9d76a8145caea3"
+    },
+    {
+      "bytes": 43417,
+      "compact_path": "stock-reproduction/020-base-literal-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "19b3f6c08bd631cacd295e29d9fa3ee7c63bd0ed",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "62face388c69c88f0ec6a31729eaf71b0a2949e8b61c5ae5e4f4a9d210dd3908"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/020-base-literal-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "92cb3a2a41d08bc79c29bca6b4701b4cf0f6f930",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "a11ae08ed8e2be3d0fe4d3b9d02bbe1d0083cdf5f4a339073b21c30cfa94f191"
+    },
+    {
+      "bytes": 182,
+      "compact_path": "stock-reproduction/020-base-literal.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "120699d4547dadf1b0a4c5a143935bfe57ac4e14",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/020-base-literal.log",
+      "remote_sha256": null,
+      "verified_sha256": "fd9da1fd7334bd2edef85402f9613272ea808f25d896a6ec30aff0d461470cca"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/021-head-literal-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "3c90c59219b48e30e4ab25ee2b5d38ca9bf5b54e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "66600bd5dfd033416b03be566d67c7b33d59834e7349ce0abda1fbf83fd344e3"
+    },
+    {
+      "bytes": 43417,
+      "compact_path": "stock-reproduction/021-head-literal-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1886175b46fec12184417d79b16957e3028f6af3",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "eb993e0c6e39c57079ba7fd4cf354835a0b4508c6bff0a6819b3158cbdf44467"
+    },
+    {
+      "bytes": 78,
+      "compact_path": "stock-reproduction/021-head-literal-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "689e8f967de76fb79c775995b4db4f39b4b1f82d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "aac49572cee3ac43bd4e72ece48f1b436785c33c7b6edb799221785eb61b0f76"
+    },
+    {
+      "bytes": 182,
+      "compact_path": "stock-reproduction/021-head-literal.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e5f19a48d8775b372cf4030c31c01d8e5c1d30c2",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/021-head-literal.log",
+      "remote_sha256": null,
+      "verified_sha256": "231a77e455fa4bf92adc12b0c13e6ccf03ca1ad8e46a67dd1e3e7c6a093cec9c"
+    },
+    {
+      "bytes": 5701,
+      "compact_path": "stock-reproduction/base/audit.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c3319d20dd16191b77effbdcf18e51cc806b3428",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/audit.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/audit.py",
+      "remote_sha256": null,
+      "verified_sha256": "27bbb8ebacd59f8dbefdfed50a47b2e6b4063811b617223e567591df8ca3db71"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/base/checkpoint-and-reload-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2f5f82bb9145b49d15f3700b30b53950eeba55f5",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "365a4ad493ea184eacf8d3ab6e165c8ffa5a28a6a35b9b3d112c98130a4d2796"
+    },
+    {
+      "bytes": 594,
+      "compact_path": "stock-reproduction/base/checkpoint-and-reload-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1441f7886929ecf4ad32a57fc43e3ed63ee7c0f3",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "04b3aaf8b3f24c58038727068603f68f857a8951ae6a33ed216aa4fc14b25885"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/base/checkpoint-and-reload-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5be58b1c432b2b9a96857b7dc6f2cf17e94ce3e6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "3fb3b2cc17b6173ce6a7714b84d168287a2bfdf829d324f37b34aebd2eb957a6"
+    },
+    {
+      "bytes": 6354,
+      "compact_path": "stock-reproduction/base/checkpoint-and-reload.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "dddddd47dd0ca99db249734e544ec1c96f34c0f8",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoint-and-reload.log",
+      "remote_sha256": null,
+      "verified_sha256": "b3e3866cafec261df7c326b83f92671653263569a77eb1fa030e17b7a55a3ed2"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-1/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0d2782521a8ea977eef396069215e2271d205da7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8e2917d770de6f4b96870c80af5cfd428bc8d5bb",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/adapter_model.safetensors",
+      "remote_sha256": "64d0ede03b73fc86b0447deed7af97af49776e4d3175148841a7b9c4fbb7ab51",
+      "verified_sha256": "64d0ede03b73fc86b0447deed7af97af49776e4d3175148841a7b9c4fbb7ab51"
+    },
+    {
+      "bytes": 3515,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-1/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ac5a8ff237b8a9da46a878c6e53aefeba92d8342",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-1/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "4b70026059028d0345fc8f14752533ad396b5913b8d9b9a6f30dd39c2709ad25"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-2/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0d2782521a8ea977eef396069215e2271d205da7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ab1b99baab0af5f4937b5bdafcc001e78cad25dc",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/adapter_model.safetensors",
+      "remote_sha256": "eca2d223d93a8043116d60cadd53b3c58f7e7327008446b054d360ca17651c1f",
+      "verified_sha256": "eca2d223d93a8043116d60cadd53b3c58f7e7327008446b054d360ca17651c1f"
+    },
+    {
+      "bytes": 6473,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-2/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "53bced52e6c480e40919c99dce6c2b2e84a40694",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-2/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "8760e909299f4365e256231c28830de949d31376f85c2002e22aa33643c58606"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-3/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0d2782521a8ea977eef396069215e2271d205da7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c1e815971c8ab908f1623c62532de3fc5454064b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "remote_sha256": "b66871e238c075b7983be5893e8de202eed8f02d6771fbeddbae0bef292630dc",
+      "verified_sha256": "b66871e238c075b7983be5893e8de202eed8f02d6771fbeddbae0bef292630dc"
+    },
+    {
+      "bytes": 9427,
+      "compact_path": "stock-reproduction/base/checkpoints/checkpoint-3/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4c9fbe6846e1366be40f8bd6da7c3b99e8986486",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/checkpoints/checkpoint-3/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "f4d80017a5be0098f4ba32071a712031f9e426674fbfeebae852f5c12c4c2501"
+    },
+    {
+      "bytes": 1137,
+      "compact_path": "stock-reproduction/base/completed.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d65def997e6bf196003e75182c60f7cfe420666d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/completed.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/completed.json",
+      "remote_sha256": null,
+      "verified_sha256": "e024335d2be1db6eceb99706f06a337738203d88cbbccb2535f0097c8d9282e4"
+    },
+    {
+      "bytes": 923,
+      "compact_path": "stock-reproduction/base/download-request.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "be7b2cd7dc0f5544e698d3fbbf5dceeeb160caec",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download-request.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download-request.json",
+      "remote_sha256": null,
+      "verified_sha256": "ea2bd87e9f8af523b2f6cd925007489176ea0c79ce40949957c2817f26edb6cf"
+    },
+    {
+      "bytes": 2104,
+      "compact_path": "stock-reproduction/base/download-result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "17572deed557d2ee411ba585780e5afe2cec333b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download-result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download-result.json",
+      "remote_sha256": null,
+      "verified_sha256": "4d1327c959bfe86d6b63a59975c4fdd862ad9d5440cb292bcc535c85b210924a"
+    },
+    {
+      "bytes": 1091,
+      "compact_path": "stock-reproduction/base/download.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "45dc2700e1f94b80bb552da50b6d4981915d9fff",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/download.py",
+      "remote_sha256": null,
+      "verified_sha256": "a88235a046b19b2c1e920475ed8d38b485914443f3dbb0530aab853f2f2537f9"
+    },
+    {
+      "bytes": 2658,
+      "compact_path": "stock-reproduction/base/inputs.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "79feca8860c64ad05460567e1d682ed7dd6bf2fc",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs.json",
+      "remote_sha256": null,
+      "verified_sha256": "61edfd89f0a576ca52db9cb49397f4861b834c33a4b5777947890c17c65a54d1"
+    },
+    {
+      "bytes": 483876,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6fffbe723247d3822921de028668ee87818c6466",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/first-action-tokens.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/first-action-tokens.json",
+      "remote_sha256": null,
+      "verified_sha256": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+    },
+    {
+      "bytes": 55483,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b67c53b9742eb7ea350577d1e34b87212204bcb4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/groups.jsonl",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/groups.jsonl",
+      "remote_sha256": null,
+      "verified_sha256": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11"
+    },
+    {
+      "bytes": 962,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8ff92c6f0e6294709d4b09ae3582178fbfa244b6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/qwen_action.jinja",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/qwen_action.jinja",
+      "remote_sha256": null,
+      "verified_sha256": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28"
+    },
+    {
+      "bytes": 1477,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e2ac16ebb1641f207ef9a958e82f7dbf1ec06b05",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/training.yaml",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/training.yaml",
+      "remote_sha256": null,
+      "verified_sha256": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908"
+    },
+    {
+      "bytes": 7933,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "68562d711d764185976661ff2ab4fcbd434d9594",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/validation.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/inputs/validation.json",
+      "remote_sha256": null,
+      "verified_sha256": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704"
+    },
+    {
+      "bytes": 124,
+      "compact_path": "stock-reproduction/base/prefetch-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5e2860a88ab0869b7cb8b29f47f20427c06d51a1",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/prefetch-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/prefetch-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "761b9489b2ded9bd9d9e1c7f5014825e09b6cf11afb01f76ca519a3bd44066be"
+    },
+    {
+      "bytes": 96,
+      "compact_path": "stock-reproduction/base/public-cache.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d48531749aacdb5f87bc9d067c6e4791e553f136",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-cache.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-cache.json",
+      "remote_sha256": null,
+      "verified_sha256": "4954d57b3f69a495d58e8f27f3091b0b3a9da2471946a973553512d270939671"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/base/public-download-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "a999ef652b8a846cf2e897b74b1537b1ca2b468c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "0c626ede821765de6ff7c7dc0d3c42329ff4e971ac1daf4d07e128aef9e5418a"
+    },
+    {
+      "bytes": 438,
+      "compact_path": "stock-reproduction/base/public-download-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "928466762c161823ca1a4cc28ee4d4294055c013",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "82c7dc0a79757cfdd87be65f71195132d4d3a5f2c2a292431acba2512272a50a"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/base/public-download-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2bd86cf65a25821c30989be161f040e7a083da21",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "f5642320ae4bf6444461fa05af7736bb4af2b4c563190a1fa327aa24196bc9a1"
+    },
+    {
+      "bytes": 920,
+      "compact_path": "stock-reproduction/base/public-download.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "bfa56ecfec6fdb4bc8e7003d4acbe75dff2f1d35",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/public-download.log",
+      "remote_sha256": null,
+      "verified_sha256": "fcb7d39972f38ada29465a8cb15a3488a267931fe57c963b2d781a74535b9787"
+    },
+    {
+      "bytes": 379,
+      "compact_path": "stock-reproduction/base/reload.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0503834ccdca4ea52f000e82d420ed0a4760fdf7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/reload.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/reload.json",
+      "remote_sha256": null,
+      "verified_sha256": "279620bc79ee1b8f9268700e6f9fd76ba1a5558275ed15d33fe579167795fa04"
+    },
+    {
+      "bytes": 6249,
+      "compact_path": "stock-reproduction/base/retained-inventory.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "56374d7594df3a3573451d1c269864b24f770c3b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/retained-inventory.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/retained-inventory.json",
+      "remote_sha256": null,
+      "verified_sha256": "d2c850a518c7397455e47cffc30a60828afe69c912c6878ef9fbd19defea475b"
+    },
+    {
+      "bytes": 433,
+      "compact_path": "stock-reproduction/base/runtime-temp-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "cf0de307f267942e23470d034899c9b542bfc43f",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/runtime-temp-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/runtime-temp-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "74616f76bdf5fb756f5d2bf7234be5535731196d12d5f475ed50e08bfa3c8245"
+    },
+    {
+      "bytes": 264,
+      "compact_path": "stock-reproduction/base/runtime-temp.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d4c37d0c4f27159d2bd5fee6919860a31030fd01",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/runtime-temp.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/runtime-temp.json",
+      "remote_sha256": null,
+      "verified_sha256": "9202d9fa7a09b9ec0b0d76fb6d044e709cc2d1b211e82631ed05ef6229bce7ed"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/base/stock-training-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d5fa7eb3effffcc0d7dcacfd2d011a1da570114a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "8696a2b3c429894e8ac1d87bafc20dd89443c0e3d22a928287961babb4e2e6a4"
+    },
+    {
+      "bytes": 438,
+      "compact_path": "stock-reproduction/base/stock-training-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "483fc24a8acb7e3b399ea930bb8c49b7fa7c1227",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "1ed290000a5e4ba60faa2cb763df17f9654f1f47a25e5b4d2f21dfe38392c080"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/base/stock-training-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "90a3f2084e3b427ef6e7ba8391bd1a2f1d8ece36",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "0d5ac75fb7306416ada872294ca92608e0ea4fdf3b6512dbe8c13f93eb5db57b"
+    },
+    {
+      "bytes": 75010,
+      "compact_path": "stock-reproduction/base/stock-training.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1680f369db928494f6d7f0655b7a1f997026ff89",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/stock-training.log",
+      "remote_sha256": null,
+      "verified_sha256": "514db5d4e6164f01abfcf5ab071a768ff78c2c58b6c1b1ba7e0d644ae8214bf1"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/base/token-audit-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "394d65344e3776cbfb320babc1f6d25d992e2d5c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "697feb849a73374f41ca08cf2399b600c605632ebce5b697738b8990f8063728"
+    },
+    {
+      "bytes": 579,
+      "compact_path": "stock-reproduction/base/token-audit-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "71b30288075ceff9dbb2be7c3553ec70447e8d17",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "b09f2bfed0063bf559a04881fa1aef11703cb4da41eaae3d057cb2bc933b0d8b"
+    },
+    {
+      "bytes": 79,
+      "compact_path": "stock-reproduction/base/token-audit-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "213f3d9bf704ab9623451ed7580799d00e227826",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "6682d81eeb98e3d18cee83be2c8379f887812cf49acc05c685ee4c94a0caccd0"
+    },
+    {
+      "bytes": 291,
+      "compact_path": "stock-reproduction/base/token-audit.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "08bc14ce4205e841987a94534d8b462c54c0cf0e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit.json",
+      "remote_sha256": null,
+      "verified_sha256": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524"
+    },
+    {
+      "bytes": 6168,
+      "compact_path": "stock-reproduction/base/token-audit.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "df19add515f7a27abae2da2eee6d241d2e0138dd",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/token-audit.log",
+      "remote_sha256": null,
+      "verified_sha256": "5575fd4b961ebf7448f0c002dc8ffcf6b84dfc3fc1392309dbbdcd54def7be41"
+    },
+    {
+      "bytes": 31229,
+      "compact_path": "stock-reproduction/base/trainer-evidence.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8b143b98b39cca053828289db18895aa66c6a6ef",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/trainer-evidence.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/trainer-evidence.json",
+      "remote_sha256": null,
+      "verified_sha256": "f1457fed76ff8f780474d462fcab9529ac60cbe884af201255823d6bd246b457"
+    },
+    {
+      "bytes": 1852,
+      "compact_path": "stock-reproduction/base/training.yaml",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4251e0b31a1d80f40bbd537260f460185e26bc11",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/training.yaml",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/training.yaml",
+      "remote_sha256": null,
+      "verified_sha256": "872c784074f6f444d18dd24dfd93d5cfc53a9f8d9f3251213bf82d28e2bd0788"
+    },
+    {
+      "bytes": 4500,
+      "compact_path": "stock-reproduction/base/verify.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0dc7e49a3c21cc2177ff8bcf87969750fef95b48",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/verify.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/base/verify.py",
+      "remote_sha256": null,
+      "verified_sha256": "193ce01326a451ba5eefb88e75d45c4fb6d94f69525305d5448f6e539cda8002"
+    },
+    {
+      "bytes": 59890,
+      "compact_path": "stock-reproduction/completed.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d9162f8f0019b589bac75aebd348aa419bdd44db",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/completed.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/completed.json",
+      "remote_sha256": null,
+      "verified_sha256": "3823109af424915034068380fcfb6d3b37a095cd06c4a737a3b8063f5e55d12e"
+    },
+    {
+      "bytes": 5701,
+      "compact_path": "stock-reproduction/head/audit.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c3319d20dd16191b77effbdcf18e51cc806b3428",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/audit.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/audit.py",
+      "remote_sha256": null,
+      "verified_sha256": "27bbb8ebacd59f8dbefdfed50a47b2e6b4063811b617223e567591df8ca3db71"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/head/checkpoint-and-reload-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b35dfcc3bb2a330c2474a9a2ec54a752d25999e7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "6a8b189639767ec7dada87197b146fc775924a4d7e33ee607b052c9e1b6f00d8"
+    },
+    {
+      "bytes": 595,
+      "compact_path": "stock-reproduction/head/checkpoint-and-reload-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ab9186f5896672dd05298363e734af7cef6b1498",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "e2280d20ae4712fe049f4ac1e10ae37793196f32ac70fed42c1a4c8b0d35f852"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/head/checkpoint-and-reload-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e99ad13d32079adac510281f9bcc2d3b66c4d816",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "664a415b372bfdee2189f154c875aa294e9f0d203b3bd0e60bf40e84995d6970"
+    },
+    {
+      "bytes": 6266,
+      "compact_path": "stock-reproduction/head/checkpoint-and-reload.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ebb53008c8a6b9fb2e373704b8d87b998b2edb1d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoint-and-reload.log",
+      "remote_sha256": null,
+      "verified_sha256": "f49a2fa581bfee4f6e6907e3304dff9da83b3a566ebf26fc23872172d2dd8fcf"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-1/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b4fd01bb8177b93cc940a24ef0d687032c27b08a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "23b7b8203230b3ebed6f0dc4eb107e9e1bb2909c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/adapter_model.safetensors",
+      "remote_sha256": "61de1fdd7d3dde9a3d4be212936870b75e2ff6f600afecec74b5b40d129fca07",
+      "verified_sha256": "61de1fdd7d3dde9a3d4be212936870b75e2ff6f600afecec74b5b40d129fca07"
+    },
+    {
+      "bytes": 3515,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-1/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ac5a8ff237b8a9da46a878c6e53aefeba92d8342",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-1/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "4b70026059028d0345fc8f14752533ad396b5913b8d9b9a6f30dd39c2709ad25"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-2/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b4fd01bb8177b93cc940a24ef0d687032c27b08a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6b5ff3f9c95276674c0dfd0e61e45e458d6f895e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/adapter_model.safetensors",
+      "remote_sha256": "2f89de6b4d23eda772529e9efcb5da3b739386cfcd65c67be1ac327c73ac8f6b",
+      "verified_sha256": "2f89de6b4d23eda772529e9efcb5da3b739386cfcd65c67be1ac327c73ac8f6b"
+    },
+    {
+      "bytes": 6474,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-2/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "82557675dcb256e92b31ee49c673cdd85e53be12",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-2/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "f7bfcde4e4015c5d50514951f07b3b0db8221e833db2311135160d195d698eec"
+    },
+    {
+      "bytes": 1169,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-3/adapter_config.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b4fd01bb8177b93cc940a24ef0d687032c27b08a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/adapter_config.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/adapter_config.json",
+      "remote_sha256": null,
+      "verified_sha256": "274785754b25735311a41fa894c62fe6375f5b63f13be06041bea1a6b1865664"
+    },
+    {
+      "bytes": 5061096,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "1286e8c1f92934c1c54e1d72917b514887da3119",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/adapter_model.safetensors",
+      "remote_sha256": "d975a438f3187cd75f3fd0d419d89eb78f7b0c1d63b959f37d7224efd8f0f301",
+      "verified_sha256": "d975a438f3187cd75f3fd0d419d89eb78f7b0c1d63b959f37d7224efd8f0f301"
+    },
+    {
+      "bytes": 9429,
+      "compact_path": "stock-reproduction/head/checkpoints/checkpoint-3/trainer_state.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "9daa9638b9522e615213303b486a999752684a9c",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/trainer_state.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/checkpoints/checkpoint-3/trainer_state.json",
+      "remote_sha256": null,
+      "verified_sha256": "76dd0f7a0531bad9ddad6cf189a40a4b2eb0d78842ff448dfa7ae901190b9d35"
+    },
+    {
+      "bytes": 1137,
+      "compact_path": "stock-reproduction/head/completed.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "fb9b83188dbbd52f2ff0b058cc4c045f571a41b2",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/completed.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/completed.json",
+      "remote_sha256": null,
+      "verified_sha256": "1216fbe13177efcec48392bb995953dca7e0129ac96840836b9bec762159fde5"
+    },
+    {
+      "bytes": 923,
+      "compact_path": "stock-reproduction/head/download-request.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ae381b368e81f26cd709577f128c1e1d8afcdc8d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download-request.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download-request.json",
+      "remote_sha256": null,
+      "verified_sha256": "2d91d1ad883df1af47d8a5d274cc3d27bf32cf2490fd881c4d9288f375fa6805"
+    },
+    {
+      "bytes": 2104,
+      "compact_path": "stock-reproduction/head/download-result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "17572deed557d2ee411ba585780e5afe2cec333b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download-result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download-result.json",
+      "remote_sha256": null,
+      "verified_sha256": "4d1327c959bfe86d6b63a59975c4fdd862ad9d5440cb292bcc535c85b210924a"
+    },
+    {
+      "bytes": 1091,
+      "compact_path": "stock-reproduction/head/download.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "45dc2700e1f94b80bb552da50b6d4981915d9fff",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/download.py",
+      "remote_sha256": null,
+      "verified_sha256": "a88235a046b19b2c1e920475ed8d38b485914443f3dbb0530aab853f2f2537f9"
+    },
+    {
+      "bytes": 2658,
+      "compact_path": "stock-reproduction/head/inputs.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4ed45918b7c8bca0f21a6c18973085002160a300",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs.json",
+      "remote_sha256": null,
+      "verified_sha256": "dbeb6283eb61db0c1dff911859110a71266c78fd663041c22f86c15ae5f3af89"
+    },
+    {
+      "bytes": 483876,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6fffbe723247d3822921de028668ee87818c6466",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/first-action-tokens.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/first-action-tokens.json",
+      "remote_sha256": null,
+      "verified_sha256": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+    },
+    {
+      "bytes": 55483,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b67c53b9742eb7ea350577d1e34b87212204bcb4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/groups.jsonl",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/groups.jsonl",
+      "remote_sha256": null,
+      "verified_sha256": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11"
+    },
+    {
+      "bytes": 962,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "8ff92c6f0e6294709d4b09ae3582178fbfa244b6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/qwen_action.jinja",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/qwen_action.jinja",
+      "remote_sha256": null,
+      "verified_sha256": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28"
+    },
+    {
+      "bytes": 1477,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e2ac16ebb1641f207ef9a958e82f7dbf1ec06b05",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/training.yaml",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/training.yaml",
+      "remote_sha256": null,
+      "verified_sha256": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908"
+    },
+    {
+      "bytes": 7933,
+      "compact_path": null,
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "68562d711d764185976661ff2ab4fcbd434d9594",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/validation.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/inputs/validation.json",
+      "remote_sha256": null,
+      "verified_sha256": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704"
+    },
+    {
+      "bytes": 125,
+      "compact_path": "stock-reproduction/head/prefetch-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "214d8609b96c94705f07a4b9ddbbef15e038b47f",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/prefetch-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/prefetch-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "beaeb3ac4c414b9d4d036ca930f96068fceab99211dfcbae7350e30519513bcb"
+    },
+    {
+      "bytes": 251,
+      "compact_path": "stock-reproduction/head/public-cache.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c693179d0e5317b265f3a9f6aa5b0a5947c0a3ca",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-cache.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-cache.json",
+      "remote_sha256": null,
+      "verified_sha256": "09fcedafd386c7605ecb093c266894e47ec834db9ff6fe99938f338d6244c420"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/head/public-download-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "25c8bc37ca5d64d2fecd29c4a1f274566c877334",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "05af9137e9ceb7f048d0ac48f26e8d164a69b84cce5b86bb07e9fee4768f65fe"
+    },
+    {
+      "bytes": 438,
+      "compact_path": "stock-reproduction/head/public-download-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "441f193d2c3d7c4490e045acc3722a25e1aa88f6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "11e1844167dcaa86bdc9573b25df596caf0396d92db09e106c5b1abe7c748592"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/head/public-download-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4f28eb2f6abf599096ec8ef4bd1fa214c37bd104",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "51f1f1a624f8cbda74051a79f3343d0b150be141525d08b61c1202617e790aa2"
+    },
+    {
+      "bytes": 148,
+      "compact_path": "stock-reproduction/head/public-download.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4a7e67b2f3176697d283613a6416f5ae8c9264a7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/public-download.log",
+      "remote_sha256": null,
+      "verified_sha256": "5919236440e42df04b6b7d446f81903f23269c8be6c86bf0a449484a5a42b462"
+    },
+    {
+      "bytes": 376,
+      "compact_path": "stock-reproduction/head/reload.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b2970083f123f2edb650b0e55ac1aa46b66036c0",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/reload.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/reload.json",
+      "remote_sha256": null,
+      "verified_sha256": "4ef013c54c75d4a41c7e093eaa267c73febff0e55384fdbfcb00293bceb37949"
+    },
+    {
+      "bytes": 6250,
+      "compact_path": "stock-reproduction/head/retained-inventory.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0750d953365935e7dbef8bb791890f881899cb0f",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/retained-inventory.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/retained-inventory.json",
+      "remote_sha256": null,
+      "verified_sha256": "f8184a410c921c77b3c24684ba0fd0a9a3c121b59ff8e92f1a96bb436460997a"
+    },
+    {
+      "bytes": 434,
+      "compact_path": "stock-reproduction/head/runtime-temp-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "29cbe2efa2b6815caeed9cc0f7b6c13184ea5870",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/runtime-temp-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/runtime-temp-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "eef653c59de9f2048565d0c73cbaa0230b6ffecc67085226b461b86cc734162a"
+    },
+    {
+      "bytes": 265,
+      "compact_path": "stock-reproduction/head/runtime-temp.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c0791350ad7ae9d9cf2f10ed5cce28aeaec29748",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/runtime-temp.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/runtime-temp.json",
+      "remote_sha256": null,
+      "verified_sha256": "c692d08aedbff12c2fba80fdbe370d6b7fb84d15491800acb021eee90669dd82"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/head/stock-training-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "fa1bbce15c9f36ba3baeea5e66f2b70e3dec8d62",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "bc34c84939b6ddc63f78219e9c82131838c0c0eb9dd81d9d15c5f15f4adbbd33"
+    },
+    {
+      "bytes": 438,
+      "compact_path": "stock-reproduction/head/stock-training-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "768e7b21297acc7c66ca7d201703743196c40ca7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "735eb5b53e0de8427baea58f06531a70163b19174a588518c10ad03e882619b1"
+    },
+    {
+      "bytes": 80,
+      "compact_path": "stock-reproduction/head/stock-training-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ce26524b27117fc5e1e753dd183708128bff0067",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "ac8535830ce6124310015cac94f7354470a0c1f450011b3fea2dea000a574b4f"
+    },
+    {
+      "bytes": 75173,
+      "compact_path": "stock-reproduction/head/stock-training.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5299624483c779c26ad7ae765f3664a0b92adbaf",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/stock-training.log",
+      "remote_sha256": null,
+      "verified_sha256": "fa70d11db399b1733296ea5530a1116e00d63b04127fbb122d4cf96de1cc5dc2"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/head/token-audit-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5bf3216e78b9c31aecbe29f19be601819e0029c8",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "31b2522ecb63b0af3b910e50a4bc50e50d0374c2ad5845e198d4b6729076e854"
+    },
+    {
+      "bytes": 579,
+      "compact_path": "stock-reproduction/head/token-audit-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d9a0d63a043ee169382e648e6874abb3b8ef3523",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "4e4d79c39ee348bb427769424cbced77552a51f083ce60c2378b4d4e2f15e9a1"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/head/token-audit-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ff0d243a4c000829c3a52718b443ae73038e1384",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "543289ba5474a56e1a0da5141195010caf4db05d745f870479f73cebb4c1c83a"
+    },
+    {
+      "bytes": 291,
+      "compact_path": "stock-reproduction/head/token-audit.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "08bc14ce4205e841987a94534d8b462c54c0cf0e",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit.json",
+      "remote_sha256": null,
+      "verified_sha256": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524"
+    },
+    {
+      "bytes": 6167,
+      "compact_path": "stock-reproduction/head/token-audit.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "fd7eb93e72f3b39233424d6ec104f44420b3fed0",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/token-audit.log",
+      "remote_sha256": null,
+      "verified_sha256": "2a09b4a1ee58b63e27f49e8d8aac70db21867716a202020d0918763b0532b4a9"
+    },
+    {
+      "bytes": 31233,
+      "compact_path": "stock-reproduction/head/trainer-evidence.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d0099e947c4a201f11cc7d892278513f6a52d954",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/trainer-evidence.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/trainer-evidence.json",
+      "remote_sha256": null,
+      "verified_sha256": "b6c818ce93866ae4b66bbd19bfa5afd174ee3066e9aade6278809f62139779e5"
+    },
+    {
+      "bytes": 1852,
+      "compact_path": "stock-reproduction/head/training.yaml",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "febd9a601a332ad534828f5ca52949da0b26ae24",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/training.yaml",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/training.yaml",
+      "remote_sha256": null,
+      "verified_sha256": "3cbcd627891e663d98c86d847162c5dc411238411d3eae47eb9dac2119ef06a2"
+    },
+    {
+      "bytes": 4500,
+      "compact_path": "stock-reproduction/head/verify.py.txt",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0dc7e49a3c21cc2177ff8bcf87969750fef95b48",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/verify.py",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/head/verify.py",
+      "remote_sha256": null,
+      "verified_sha256": "193ce01326a451ba5eefb88e75d45c4fb6d94f69525305d5448f6e539cda8002"
+    },
+    {
+      "bytes": 27,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "33f013626eafe0fa333f14be0dc4bee3824164ee",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "remote_sha256": null,
+      "verified_sha256": "41f03ffbd5eef60d1175c37d7638d6079abb3d9daf9cd65736414420d623f6c3"
+    },
+    {
+      "bytes": 236,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "31aaba5e4871ee0e190b16cc447d75adde6258af",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "cebeb4bc2ccfa39453a52654f1098854a1d1465f15c63fe73094dac2640c8656"
+    },
+    {
+      "bytes": 525,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4c71e28b7d50d9dc52a2894d48c37f9a8fde4efa",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "988f8529971afac2db733a1ae929fdfe1797fea498410ce191a577b90e26922e"
+    },
+    {
+      "bytes": 523,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "cfd82f344798306f9132f1bba0701429b2caa3c4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "306b8447048501f31b433541aa65993ac2759bcb2e0507bce94ffc12e1db0c90"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 57,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "18b3af2a80802bd896b9484f227dba2ac61b7615",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "remote_sha256": null,
+      "verified_sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff"
+    },
+    {
+      "bytes": 435,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "be78d7c2afa8d973861d231fbbc3916c55b19b98",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "remote_sha256": null,
+      "verified_sha256": "e54695924e9ad975547ef3bfd923e237aedee1d287b4cb5cefc72bdf8e4a506f"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "5c778b7c4c21a54323c09f067d953e1fa814084d",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "remote_sha256": null,
+      "verified_sha256": "e9d8347bd6ca7830c03d23b6566aaeaf4431be5cb4af0bf7fb9086acff91ef30"
+    },
+    {
+      "bytes": 226,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "0f49b5b08efd4c06050e4e35836b91592a573af3",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "ace573d031c1b65a137e4480d53e1c92821e6e8e6de2b36bd22ffcdce03b14fd"
+    },
+    {
+      "bytes": 1110,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e05f776564cd338347b3af8e11133f654b2e9ac1",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "7fcde7c48679598358f7243511deb2738b64f47dcee6682a0ef983b20a02d52b"
+    },
+    {
+      "bytes": 81,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "f33157191e70bb9271be67655cc1f5336a352bc7",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "cc43fa63cd5967194fa048277b90b4bd5163db0069a0d28a719d66b9231250f5"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 57,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "18b3af2a80802bd896b9484f227dba2ac61b7615",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "remote_sha256": null,
+      "verified_sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff"
+    },
+    {
+      "bytes": 27,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "73bc5e4496aa277390d256c6b9e3d327178bcff6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "remote_sha256": null,
+      "verified_sha256": "7315be6147766fcab2844730f14796487a2ccd92749810c7066276b8dde9f2f6"
+    },
+    {
+      "bytes": 395,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "624420e66856c7faa84152d66f3f9b5ce26bbf07",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "remote_sha256": null,
+      "verified_sha256": "83cd79869bf83e8a79e84f94081d80c62715a901b58a7104daff309c99f93dd1"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "430c2e701796a1c05947f01fccb3b208809f2756",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "a4a900834c10ad1dda92f03e5a533b3e5c7a89d21540d7b0e45f9d4b8b9d0f79"
+    },
+    {
+      "bytes": 170,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4d7d01f43fc411c22cf7dbd8170a03ff89fecd9b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "a3dc29e6e6584dceec692cdd08a97cd85b0ea9aad4a1ef83ff27562d88dae53b"
+    },
+    {
+      "bytes": 82,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "c8870d8476a686c7457b0a1e3b59768899565f47",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "c7badfdfedd2690c042a16e903817a99095937036ccc85dcc124624d017c9a85"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 335,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "533c84095ac35c72e7aef7a536e1b0d91a38ec31",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "remote_sha256": null,
+      "verified_sha256": "7283be1e67486aa89331a63167a04c8baaa79e8280ef23ae1cbb0a452153b9bc"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2425,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/report.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "079a0a30c312335f255bd7a558f561402999d3d4",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/report.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/report.json",
+      "remote_sha256": null,
+      "verified_sha256": "31d637f914f1ddb56f3100f8fa783950c3a39eaef3eb956c2edb5700aac835b7"
+    },
+    {
+      "bytes": 58,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2afc41f034a8d3cebda54f33521455d75091db74",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "remote_sha256": null,
+      "verified_sha256": "6dea4a919c5eae3b73eaa0ff7dc43f6e66e07e70ed0c9432ae6d984d8126bb47"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4e39ac786fa99c849a11161cf5f152b0b5a97afe",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "67dd0a2d767f84ebb05aa25b31052c4b7af60cff8a454f37e5d46fa5a417952b"
+    },
+    {
+      "bytes": 694,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ad58f99d4c978ca1f5e012b61f77430aee5609bd",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "d83ceef7cf19e0451bad445cd22c08e5bbd87cb495ac791d4dddfd8302b8eec9"
+    },
+    {
+      "bytes": 186,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "80ab2864a15879225a2b9cee30c422355d77c96a",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "9ca648e4c03d6c6a3eda3fd968ac314e9cbcdded5f35c3472f58bea97d35a25a"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 58,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "b8aa63677c2a66c2acc0a09ba1d8f5d2ed628d5f",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "remote_sha256": null,
+      "verified_sha256": "fc05fadb101f2cb6692ed9cd138142b60c5883228ac50cf29d4af0d1609e550e"
+    },
+    {
+      "bytes": 168,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6c6718a1912eb7e33138a78468e9d67ae6ade068",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "3e3741a06b2fd647f657494ac864d32e40a1c2b7f4e35675abeafb71b3f35d5f"
+    },
+    {
+      "bytes": 694,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "ff1b5d0c5e258ea430c000f30335a600c2ff3796",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "remote_sha256": null,
+      "verified_sha256": "da1ee66ec0b6c211766beed92ba7a9ffad0dbcb9c48450f51de789d608294649"
+    },
+    {
+      "bytes": 96,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "2f20afb92addddec8ff2affad032a05b24436404",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "remote_sha256": null,
+      "verified_sha256": "48dacf55f5cd40d4654908104e29a8754263bd1351be70c3f2e3c726a46ad1f4"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 581,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e4b4baa89b06e230c24d60272d02c420ba537cd6",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "remote_sha256": null,
+      "verified_sha256": "b9a88ab3125d39ea6f4fbe7423627eae467805507e08b97a5c35f0d507924d14"
+    },
+    {
+      "bytes": 0,
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "remote_sha256": null,
+      "verified_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 43451,
+      "compact_path": "stock-reproduction/literal-argv.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "6d99e39d6dd8eb3b050f72adbde58241bd2f9e74",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/literal-argv.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/literal-argv.json",
+      "remote_sha256": null,
+      "verified_sha256": "9bd6f3345803e76288fbead18005ca0de06d4e5bf9cfde060cede50cb0a98462"
+    },
+    {
+      "bytes": 5716,
+      "compact_path": "stock-reproduction/protocol.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "4447456f08a6e446d394f09ef4d4ab55c09c8286",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/protocol.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/protocol.json",
+      "remote_sha256": null,
+      "verified_sha256": "1f482129f86479d56945191f5034c1c218ce3c65fa6024036a4b4be0005ab9df"
+    },
+    {
+      "bytes": 435,
+      "compact_path": "stock-reproduction/runtime-temp-cleanup.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "775b15a208418a7233d29b4c0f675e846347dc4b",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/runtime-temp-cleanup.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/runtime-temp-cleanup.json",
+      "remote_sha256": null,
+      "verified_sha256": "94981db969f8e6d1e5cfd21e107f79c09564328d170fe87067ad962da010d67f"
+    },
+    {
+      "bytes": 266,
+      "compact_path": "stock-reproduction/runtime-temp.json",
+      "disposition": "full raw bytes preserved; compact excludes input payloads/adapters/files above1MiB",
+      "git_blob_id": "d4018c963f71e17b59b5ffe0f81e258700a543be",
+      "public_path": "reproduction/runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/runtime-temp.json",
+      "remote_path": "runs/2127ee4e65224282bbe6cd6eaec23c32/stock-reproduction/runtime-temp.json",
+      "remote_sha256": null,
+      "verified_sha256": "eae8cb617e18b660101bb04d12b46a2cb727cd392b1ffbd2a0cc225013051149"
+    }
+  ]
+}
