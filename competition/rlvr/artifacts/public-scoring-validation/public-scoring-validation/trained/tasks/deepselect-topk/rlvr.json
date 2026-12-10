@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "task_id": "deepselect-topk",
+  "entrypoint": "topk",
+  "instruction_sha256": "fa1975c5aba11c07cb8c2fff74c354670118989804b65a7201e96da7546a3181",
+  "original_instruction_sha256": "79322e133a0bd42d140322c3be9158d4b940d99b589fcd63133fba235a8fdb20",
+  "instruction_adaptation": "family-balanced-reward-v1",
+  "runtime_adaptation": "halo-hopper-public-opencv-v1",
+  "starter_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5"
+}

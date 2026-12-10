@@ -1,0 +1,7 @@
+{
+  "cache_dir": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub",
+  "model": "codecodes123/halo-cuda-first-action-qwen2.5-coder-7b",
+  "revision": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
+  "schema": 1,
+  "score_output": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/trained"
+}

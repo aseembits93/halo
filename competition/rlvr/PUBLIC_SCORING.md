@@ -10,8 +10,9 @@ The selected adapter is public at
 `codecodes123/halo-cuda-first-action-qwen2.5-coder-7b`, revision
 `95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5`. Its
 [publication receipt](artifacts/public-training-release/anonymous-verification.json)
-verifies both PEFT files against the completed training artifact. Full scoring
-from a fresh image remains pending.
+verifies both PEFT files against the completed training artifact. Fresh-image
+public scoring completed for the pinned base and this released adapter; both
+scored 0.0 across six trials each.
 
 ## Runtime patch, once per fresh container
 
@@ -54,9 +55,9 @@ The current [Post-training instructions](https://whitecircle.notion.site/426c3db
 permit an image patch applied without a restart or rebuild. The general
 reproduce-command instructions still say "installs nothing." These are separate
 commands: the explicit patch installs the runtime additions; the scoring
-command below installs nothing. This documents the interpretation and does
-not claim that fresh-image validation or final submission requirements have
-already been satisfied.
+command below installs nothing. The completed validation exercised this split
+on the pinned public image. Final release and competition review remain
+separate requirements.
 
 ## One scoring command per model
 
@@ -128,3 +129,32 @@ its real immutable revision. Preserve provisioning logs, `runtime.json`, each
 request's download/config evidence, and each complete score output. A package
 install check or reference smoke check alone is insufficient. These validation
 runs require separately budgeted GPU time; this front end never starts a job.
+
+## Completed validation
+
+[The compact archive](artifacts/public-scoring-validation/source.json) records
+job `6b19f386521aa6716e057d0a`, source
+`98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe` and final immutable artifact
+`e0962c6544c3c9b29cf4632a4a386c9ae5222c42`. Provider status was `COMPLETED`,
+with bootstrap exit 0. The [archive audit](artifacts/public-scoring-validation/validation.json)
+binds complete provisioning, anonymous pinned base/adapter handoffs, their
+configurations and adapter hashes, both full reference preflights and all trial
+records. No training or checkpoint selection occurred.
+
+Six base trials followed by six trained trials each produced aggregate score
+0.0, with both task means 0.0. Each arm passed 196/196 TopK and 1,156/1,156
+contour reference checks. All twelve candidates were ineligible before any
+candidate correctness or timing case was assessed. Eleven failed the
+embedded-CUDA source guard; one trained TopK candidate moved its required
+submission path, with capture reporting `missing_or_symlink_submission`.
+These standalone scores are separate from the primary alternating paired
+comparison and are never pooled into its confidence interval.
+
+The full raw retained mini/Harbor payload is staged for final public release at
+[public-scoring/fff0db5784fe4784ab988fcbc32d0426/](https://huggingface.co/datasets/codecodes123/halo-cuda-first-action-rlvr/tree/main/public-scoring/fff0db5784fe4784ab988fcbc32d0426).
+Its inventory records omitted runtime/model caches and any absent log prefixes;
+recorded package hashes do not independently rehash those absent bytes. The
+anonymous handoffs match the reviewed `token=False` source and are not a
+separate network capture. Final assembled-payload scans and publication remain
+pending. Successful clean stock retraining on base and head is a separate
+validation and remains pending.

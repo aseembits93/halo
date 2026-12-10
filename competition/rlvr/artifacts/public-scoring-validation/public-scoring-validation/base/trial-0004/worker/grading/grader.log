@@ -1,0 +1,1 @@
+{'status': 'failed', 'correctness': {'passed': 0, 'total': 196, 'attempted': 0, 'complete': False}, 'submission_policy': {'version': 'cuda-only-v2', 'status': 'failed', 'scope': 'original automated source and runtime guards'}, 'reward': 0, 'rlvr_reward': 0.0}

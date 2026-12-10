@@ -1,0 +1,12 @@
+"""Embed CUDA C++/PTX kernels here; Triton and other kernel DSLs are forbidden.
+
+The complete contract is in tasks/deepselect-topk/instruction.md.
+"""
+import torch
+
+
+def topk(x, k, *, sorted=False, sorted_index=False, return_value=True,
+         indices_type=torch.int64, end=None):
+    raise NotImplementedError("Implement TopK with CUDA C++, PTX, or CUTLASS C++ kernels")
+
+print(COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT)

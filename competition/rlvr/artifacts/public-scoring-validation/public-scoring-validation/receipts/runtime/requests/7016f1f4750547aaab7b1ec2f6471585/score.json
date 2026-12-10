@@ -1,0 +1,12 @@
+{
+  "adapter": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/requests/7016f1f4750547aaab7b1ec2f6471585/adapter",
+  "adapter_sha256": {
+    "adapter_config.json": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed",
+    "adapter_model.safetensors": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc"
+  },
+  "cache_dir": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub",
+  "harbor_target": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/harbor",
+  "output_directory": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/trained",
+  "reference_manifest": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/provision/reference-runtime.json",
+  "schema": 1
+}

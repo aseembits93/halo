@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "kind": "topk",
+  "import_seconds": 6.755951423023362,
+  "total_seconds": 622.9346078200033,
+  "torch": "2.11.0+cu130",
+  "details": {
+    "flashinfer": "0.7.6",
+    "module": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/reference-cache/.cache/flashinfer/0.7.6/90a/cached_ops/topk/topk.so"
+  }
+}

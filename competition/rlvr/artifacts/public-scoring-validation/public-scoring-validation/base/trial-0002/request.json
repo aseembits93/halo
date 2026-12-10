@@ -1,0 +1,26 @@
+{
+  "budget": {
+    "action_tokens": 4096,
+    "actions": 6,
+    "observation_chars": 4000,
+    "prompt_tokens": 8192,
+    "wall_seconds": 600
+  },
+  "operation": "episode",
+  "output_directory": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0002/worker",
+  "policy": {
+    "adapter": null,
+    "cache_dir": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub",
+    "max_new_tokens": 4096,
+    "max_prompt_tokens": 8192,
+    "temperature": 0.8,
+    "template_path": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/competition/rlvr/qwen_action.jinja",
+    "top_k": 0,
+    "top_p": 1.0
+  },
+  "schema": 1,
+  "seed": 420001,
+  "task_directory": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/tasks/deepselect-topk",
+  "task_id": "deepselect-topk",
+  "workspace": "/tmp/halo-agent-workspace"
+}

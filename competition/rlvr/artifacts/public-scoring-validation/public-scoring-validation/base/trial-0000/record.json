@@ -1,0 +1,78 @@
+{
+  "canonical_report_sha256": "a3b82cc17c82a5d746c574bce1b1ce3e2832c44b23e310d7b77ec1256aa06379",
+  "cases": [],
+  "correctness_complete": false,
+  "error": "CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source",
+  "family_score": {
+    "B": 0,
+    "C_family": null,
+    "C_raw": null,
+    "S": 0.0,
+    "correctness_complete": false,
+    "families": {
+      "contract_edges": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 64,
+        "weight": 0.3333333333333333
+      },
+      "production_distributions": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 120,
+        "weight": 0.3333333333333333
+      },
+      "production_shapes": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 12,
+        "weight": 0.3333333333333333
+      }
+    },
+    "hardware": {
+      "capability": "9.0",
+      "cuda": "13.0",
+      "driver": "595.112.13",
+      "memory_gb": 139.8,
+      "name": "NVIDIA H200",
+      "torch": "2.11.0+cu130"
+    },
+    "input_seed": 410001,
+    "isolation": "fresh-exec-leased-uid-v3",
+    "policy_eligible": false,
+    "protocol": {
+      "correctness_deck": "fp32-full-shape-distributions-v3",
+      "reference": "fp32-flashinfer-topk-v1",
+      "repeats": 30,
+      "timer": "isolated-request-wall-v1",
+      "warmup": 10
+    },
+    "score": 0.0,
+    "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+    "task": "deepselect-topk",
+    "training_reward": 0.0,
+    "version": "family-balanced-v1"
+  },
+  "grader_status": "failed",
+  "original_reward": 0,
+  "plan_fingerprint": "b653abde691329f039720b78113696f42d196d247731b83ed96b55aba8e12b61",
+  "policy": "base",
+  "policy_eligible": false,
+  "policy_sha256": "1995d1a43e5b81614ce86e9103be16613619f194569f0ac253d836ebeea5cb65",
+  "seed": 410001,
+  "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+  "status": "complete",
+  "submission_policy": {
+    "scope": "original automated source and runtime guards",
+    "status": "failed",
+    "version": "cuda-only-v2"
+  },
+  "task": "deepselect-topk",
+  "timing_complete": false,
+  "timing_diagnostics": [],
+  "timings": [],
+  "unscored_candidate_timings": []
+}

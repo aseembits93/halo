@@ -1,0 +1,234 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validati
+on/base/trial-0005/worker/policy/worker-home/.config/mini-swe-agent/.env'
+[INFO|configuration_utils.py:1035] 2026-12-10 01:11:00,159 >> loading configuration file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 01:11:00,163 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|configuration_utils.py:1035] 2026-12-10 01:11:00,481 >> loading configuration file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 01:11:00,482 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|configuration_utils.py:1108] 2026-12-10 01:11:00,482 >> loading configuration file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-10 01:11:00,483 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.1,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+
+[INFO|configuration_utils.py:1035] 2026-12-10 01:11:01,042 >> loading configuration file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/config.json
+[INFO|configuration_utils.py:1109] 2026-12-10 01:11:01,043 >> Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "dtype": "bfloat16",
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": false,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+
+[INFO|modeling_utils.py:761] 2026-12-10 01:11:01,052 >> loading weights file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/model.safetensors.index.json
+[INFO|configuration_utils.py:1154] 2026-12-10 01:11:01,054 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<00:52,  6.39it/s]Loading weights:   1%|          | 2/339 [00:00<00:58,  5.71it/s]Loading weights:   5%|▍         | 16/339 [00:00<00:06, 48.72it/s]Loading weights:   9%|▊         | 29/339 [00:00<00:04, 73.14it/s]Loading weights:  12%|█▏        | 42/339 [00:00<00:03, 88.29it/s]Loading weights:  19%|█▉        | 64/339 [00:00<00:02, 121.43it/s]Loading weights:  23%|██▎       | 77/339 [00:00<00:02, 121.66it/s]Loading weights:  27%|██▋       | 90/339 [00:00<00:02, 120.22it/s]Loading weights:  31%|███▏      | 106/339 [00:01<00:01, 130.37it/s]Loading weights:  37%|███▋      | 124/339 [00:01<00:01, 137.10it/s]Loading weights:  41%|████      | 138/339 [00:01<00:01, 124.02it/s]Loading weights:  47%|████▋     | 160/339 [00:01<00:01, 132.77it/s]Loading weights:  51%|█████▏    | 174/339 [00:01<00:01, 130.19it/s]Loading weights:  55%|█████▌    | 188/339 [00:01<00:01, 132.03it/s]Loading weights:  60%|█████▉    | 202/339 [00:01<00:01, 132.05it/s]Loading weights:  64%|██████▎   | 216/339 [00:01<00:00, 132.04it/s]Loading weights:  68%|██████▊   | 230/339 [00:02<00:00, 133.72it/s]Loading weights:  72%|███████▏  | 244/339 [00:02<00:00, 125.38it/s]Loading weights:  76%|███████▌  | 257/339 [00:02<00:00, 117.44it/s]Loading weights:  80%|███████▉  | 270/339 [00:02<00:00, 112.86it/s]Loading weights:  84%|████████▍ | 285/339 [00:02<00:00, 122.46it/s]Loading weights:  88%|████████▊ | 298/339 [00:02<00:00, 123.16it/s]Loading weights:  92%|█████████▏| 311/339 [00:02<00:00, 124.63it/s]Loading weights:  96%|█████████▌| 324/339 [00:02<00:00, 124.07it/s]Loading weights:  99%|█████████▉| 337/339 [00:02<00:00, 125.57it/s]Loading weights: 100%|██████████| 339/339 [00:02<00:00, 115.65it/s]
+[INFO|configuration_utils.py:1108] 2026-12-10 01:11:04,135 >> loading configuration file /tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub/models--Qwen--Qwen2.5-Coder-7B-Instruct/snapshots/c03e6d358207e414f1eca0bb1891e29f1db0e242/generation_config.json
+[INFO|configuration_utils.py:1154] 2026-12-10 01:11:04,136 >> Generate config GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "pad_token_id": 151643,
+  "repetition_penalty": 1.1,
+  "temperature": 0.7,
+  "top_k": 20,
+  "top_p": 0.8
+}
+

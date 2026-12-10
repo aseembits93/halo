@@ -1,0 +1,1 @@
+{"task": "opencv-contours", "implementation": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/trained/trial-0005/worker/submission.py", "seed": 430001, "transport": "cuda-ipc", "output": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/trained/trial-0005/worker/grading/result.json"}

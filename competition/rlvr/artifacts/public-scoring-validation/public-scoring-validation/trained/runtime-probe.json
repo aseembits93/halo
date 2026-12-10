@@ -1,0 +1,214 @@
+{
+  "cache": {
+    "checks": {
+      "chroot": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "compile_sm90": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "docker": {
+        "error": "FileNotFoundError"
+      },
+      "gpu": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "NVIDIA H200, 143771, 143158, 0\n"
+      },
+      "gpu_processes": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "mount": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "/      overlay overlay 26.1T\n"
+      },
+      "namespaces": {
+        "returncode": 1,
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "stdout": ""
+      },
+      "nvcc": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n"
+      },
+      "torch_cuda": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n"
+      },
+      "uid_drop": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "65534 65534\n"
+      }
+    },
+    "disk_free_bytes": 28703288004608,
+    "disk_total_bytes": 30396777496576,
+    "gid": 0,
+    "halo_source": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/halo/__init__.py",
+    "libseccomp": "libseccomp.so.2",
+    "memory_bytes": {
+      "MemAvailable": 2036749873152,
+      "MemTotal": 2147443138560,
+      "SwapFree": 0,
+      "available_for_job": 236249927680,
+      "cgroup_current": 19750072320,
+      "cgroup_limit": 256000000000
+    },
+    "packages": {
+      "flashinfer-python": null,
+      "harbor": null,
+      "huggingface-hub": "1.33.0",
+      "jinja2": "3.1.6",
+      "mini-swe-agent": "2.4.6",
+      "opencv-python": null,
+      "peft": "0.22.0",
+      "platformdirs": "4.13.5",
+      "pydantic": "2.12.3",
+      "python-dotenv": "1.2.2",
+      "rich": "15.0.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "preflight_failures": [],
+    "process_status": {
+      "CapBnd": "00000000a80405fb",
+      "CapEff": "00000000a80405fb",
+      "Gid": "0\t0\t0\t0",
+      "Seccomp": "2",
+      "Uid": "0\t0\t0\t0"
+    },
+    "scratch": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub",
+    "tools": {
+      "bwrap": "/usr/bin/bwrap",
+      "chroot": "/usr/sbin/chroot",
+      "docker": null,
+      "findmnt": "/usr/bin/findmnt",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "setpriv": "/usr/bin/setpriv",
+      "unshare": "/usr/bin/unshare"
+    },
+    "uid": 0,
+    "uname": {
+      "machine": "x86_64",
+      "nodename": "j-codecodes123-6b19f386521aa6716e057d0a-eeg1udq0-0c7c3-vrgvq",
+      "release": "6.12.115-140.210.amzn2023.x86_64",
+      "sysname": "Linux",
+      "version": "#1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:39:58 UTC 2026"
+    }
+  },
+  "output": {
+    "checks": {
+      "chroot": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "compile_sm90": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "docker": {
+        "error": "FileNotFoundError"
+      },
+      "gpu": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "NVIDIA H200, 143771, 143158, 0\n"
+      },
+      "gpu_processes": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "mount": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "/      overlay overlay 26.1T\n"
+      },
+      "namespaces": {
+        "returncode": 1,
+        "stderr": "unshare: unshare failed: Operation not permitted\n",
+        "stdout": ""
+      },
+      "nvcc": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Mon_Mar_02_09:52:23_PM_PST_2026\nCuda compilation tools, release 13.2, V13.2.51\nBuild cuda_13.2.r13.2/compiler.37434383_0\n"
+      },
+      "torch_cuda": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "{\"cuda\": \"13.0\", \"device_count\": 1, \"name\": \"NVIDIA H200\"}\n"
+      },
+      "uid_drop": {
+        "returncode": 0,
+        "stderr": "",
+        "stdout": "65534 65534\n"
+      }
+    },
+    "disk_free_bytes": 28703293575168,
+    "disk_total_bytes": 30396777496576,
+    "gid": 0,
+    "halo_source": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/halo/__init__.py",
+    "libseccomp": "libseccomp.so.2",
+    "memory_bytes": {
+      "MemAvailable": 2037776478208,
+      "MemTotal": 2147443138560,
+      "SwapFree": 0,
+      "available_for_job": 236251480064,
+      "cgroup_current": 19748519936,
+      "cgroup_limit": 256000000000
+    },
+    "packages": {
+      "flashinfer-python": null,
+      "harbor": null,
+      "huggingface-hub": "1.33.0",
+      "jinja2": "3.1.6",
+      "mini-swe-agent": "2.4.6",
+      "opencv-python": null,
+      "peft": "0.22.0",
+      "platformdirs": "4.13.5",
+      "pydantic": "2.12.3",
+      "python-dotenv": "1.2.2",
+      "rich": "15.0.0",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.24.1"
+    },
+    "preflight_failures": [],
+    "process_status": {
+      "CapBnd": "00000000a80405fb",
+      "CapEff": "00000000a80405fb",
+      "Gid": "0\t0\t0\t0",
+      "Seccomp": "2",
+      "Uid": "0\t0\t0\t0"
+    },
+    "scratch": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/trained",
+    "tools": {
+      "bwrap": "/usr/bin/bwrap",
+      "chroot": "/usr/sbin/chroot",
+      "docker": null,
+      "findmnt": "/usr/bin/findmnt",
+      "nvcc": "/usr/local/cuda/bin/nvcc",
+      "setpriv": "/usr/bin/setpriv",
+      "unshare": "/usr/bin/unshare"
+    },
+    "uid": 0,
+    "uname": {
+      "machine": "x86_64",
+      "nodename": "j-codecodes123-6b19f386521aa6716e057d0a-eeg1udq0-0c7c3-vrgvq",
+      "release": "6.12.115-140.210.amzn2023.x86_64",
+      "sysname": "Linux",
+      "version": "#1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:39:58 UTC 2026"
+    }
+  }
+}

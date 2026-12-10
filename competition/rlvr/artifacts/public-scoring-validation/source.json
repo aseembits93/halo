@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "e0962c6544c3c9b29cf4632a4a386c9ae5222c42",
+  "job_id": "6b19f386521aa6716e057d0a",
+  "reservation_id": "fff0db5784fe4784ab988fcbc32d0426",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "terminal_stage": "COMPLETED",
+  "labels": {
+    "project": "halo-rlvr",
+    "reservation": "fff0db5784fe4784ab988fcbc32d0426",
+    "source": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe"
+  },
+  "image": "public.ecr.aws/whitecircle/halo:hopper-1.3.0",
+  "hardware": "h200",
+  "provider_observed_at": "2026-12-10T02:02:55.619354+00:00",
+  "run_status": "completed_public_single_model_scoring",
+  "planned_trials": 12,
+  "completed_trials": 12,
+  "trials_per_model": 6,
+  "replacement_trials": false,
+  "training_performed": false,
+  "public_scoring_completed": true,
+  "final_completion_present": true,
+  "script_exit_code": 0,
+  "base_revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "adapter_repo": "codecodes123/halo-cuda-first-action-qwen2.5-coder-7b",
+  "adapter_revision": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
+  "adapter_files_sha256": {
+    "adapter_config.json": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed",
+    "adapter_model.safetensors": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc"
+  },
+  "summaries": {
+    "base": {
+      "artifacts": {
+        "identity": "base-identity.json",
+        "plan": "plan.json",
+        "records": [
+          "trial-0000/record.json",
+          "trial-0001/record.json",
+          "trial-0002/record.json",
+          "trial-0003/record.json",
+          "trial-0004/record.json",
+          "trial-0005/record.json"
+        ]
+      },
+      "episodes": 6,
+      "metric": "family-balanced-v1",
+      "mode": "single-model",
+      "plan_fingerprint": "b653abde691329f039720b78113696f42d196d247731b83ed96b55aba8e12b61",
+      "policy": "base",
+      "schema": 1,
+      "score": 0.0,
+      "seeds": [
+        410001,
+        420001,
+        430001
+      ],
+      "status": "complete",
+      "task_means": {
+        "deepselect-topk": 0.0,
+        "opencv-contours": 0.0
+      }
+    },
+    "trained": {
+      "artifacts": {
+        "identity": "trained-identity.json",
+        "plan": "plan.json",
+        "records": [
+          "trial-0000/record.json",
+          "trial-0001/record.json",
+          "trial-0002/record.json",
+          "trial-0003/record.json",
+          "trial-0004/record.json",
+          "trial-0005/record.json"
+        ]
+      },
+      "episodes": 6,
+      "metric": "family-balanced-v1",
+      "mode": "single-model",
+      "plan_fingerprint": "412804c8c830e19f184b38612702a8914483303d28be28f7b980ee6dd9a78e49",
+      "policy": "trained",
+      "schema": 1,
+      "score": 0.0,
+      "seeds": [
+        410001,
+        420001,
+        430001
+      ],
+      "status": "complete",
+      "task_means": {
+        "deepselect-topk": 0.0,
+        "opencv-contours": 0.0
+      }
+    }
+  },
+  "split": "public-scoring-reproduction",
+  "inventory_path": "inventory.json",
+  "inventory_sha256": "9eac01ad3f8939de255560f33bcededd846594ad53668da698e9d5638847cc77",
+  "receipt_sha256": {
+    "inventory.json": "9eac01ad3f8939de255560f33bcededd846594ad53668da698e9d5638847cc77",
+    "validation.json": "512c5a015854a8a743673fc1989ea13147de2c2dec430d13caeb506feebf09cf",
+    "provider-observations.json": "92c238998086fadafd347660e0c356722650f7626d7d2acd2175e91b5bf0236a",
+    "reviewed-source-pins.json": "4ddd839f32cd3871142107639bd04b63308cff39937a5a28b7b07218ad214a99"
+  },
+  "remote_file_count": 878,
+  "public_file_count": 704,
+  "compact_file_count": 506,
+  "verification_limits": [
+    "Installed runtimes/model caches lie outside uploaded outputs; recorded package/hash evidence is preserved but absent bytes are not independently rehashed.",
+    "The anonymous flag and handoff match reviewed token=False code; this archive is not an independent network capture.",
+    "Truncated log prefixes are absent: original hashes/sizes are preserved, only retained tails can be rehashed.",
+    "No candidate, GPU, tokenizer, model or Halo code executes in this host audit; full task verdicts rely on protected in-image reports."
+  ],
+  "secret_scan_status": "pending full assembled payload scan and review",
+  "publication_status": "staged locally only"
+}

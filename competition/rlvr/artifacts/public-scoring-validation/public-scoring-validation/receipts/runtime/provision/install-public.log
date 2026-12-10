@@ -1,0 +1,7 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python
+Resolved 2 packages in 2ms
+Prepared 2 packages in 203ms
+Installed 2 packages in 122ms
+ + numpy==2.2.6 (from file:///tmp/halo-score-opencv-fff0db5784fe4784ab988fcbc32d0426/.wheels/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
+ + opencv-python-headless==4.12.0.88 (from file:///tmp/halo-score-opencv-fff0db5784fe4784ab988fcbc32d0426/.wheels/opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+{"target": "/tmp/halo-score-opencv-fff0db5784fe4784ab988fcbc32d0426", "wheels": 2, "image_inventory_unchanged": true}

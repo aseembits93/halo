@@ -1,0 +1,21 @@
+{
+  "revision": "c1f1acbd0eda12ff91a9d80540391a82623b8f32",
+  "staging_binding": "passed",
+  "files": [
+    {
+      "path": "rlvr.json",
+      "bytes": 468,
+      "sha256": "07c7708775174aef83fda1b04d95050fe9a7238b07ca0a5e8e9a004afc805041"
+    },
+    {
+      "path": "starter.py",
+      "bytes": 375,
+      "sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 7546,
+      "sha256": "fa1975c5aba11c07cb8c2fff74c354670118989804b65a7201e96da7546a3181"
+    }
+  ]
+}

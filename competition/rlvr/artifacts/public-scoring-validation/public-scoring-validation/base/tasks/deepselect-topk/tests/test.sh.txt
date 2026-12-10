@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+echo "Use competition.rlvr.harbor_bridge: protected grading runs in its native verifier worker." >&2
+exit 2

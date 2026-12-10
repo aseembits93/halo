@@ -1,0 +1,41 @@
+{
+  "version": "family-balanced-v1",
+  "task": "deepselect-topk",
+  "score": 0.0,
+  "correctness_complete": false,
+  "C_family": null,
+  "C_raw": null,
+  "S": 0.0,
+  "B": 0,
+  "policy_eligible": false,
+  "families": {
+    "contract_edges": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 64,
+      "rate": null
+    },
+    "production_shapes": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 12,
+      "rate": null
+    },
+    "production_distributions": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 120,
+      "rate": null
+    }
+  },
+  "training_reward": 0.0,
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "input_seed": 420001,
+  "protocol": null,
+  "isolation": null,
+  "hardware": null,
+  "protected_report_sha256": "077a02192e17a5dc06c7dc8a8cfbab19d7e44ce945c8bcedd68263917bf0fbff"
+}

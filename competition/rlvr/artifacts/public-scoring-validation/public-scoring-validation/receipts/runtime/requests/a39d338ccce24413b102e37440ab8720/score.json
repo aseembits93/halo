@@ -1,0 +1,9 @@
+{
+  "adapter": null,
+  "adapter_sha256": {},
+  "cache_dir": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/hub",
+  "harbor_target": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/harbor",
+  "output_directory": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base",
+  "reference_manifest": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/provision/reference-runtime.json",
+  "schema": 1
+}

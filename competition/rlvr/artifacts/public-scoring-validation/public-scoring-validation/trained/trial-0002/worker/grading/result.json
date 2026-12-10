@@ -1,0 +1,35 @@
+{
+  "task": "deepselect-topk",
+  "seed": 420001,
+  "schema_version": 2,
+  "grading_protocol": "full-deck-v1",
+  "reward_version": "graded-v1",
+  "profile": "full",
+  "source_code": "",
+  "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "source_is_sentinel": true,
+  "artifact_valid": false,
+  "status": "failed",
+  "reward": 0,
+  "error": "missing_or_symlink_submission",
+  "submission_policy": {
+    "status": "not_established"
+  },
+  "correctness": {
+    "passed": 0,
+    "total": 196,
+    "attempted": 0,
+    "complete": false
+  },
+  "correctness_cases": [],
+  "timing_complete": false,
+  "performance_gate": null,
+  "reward_components": {
+    "C": 0.0,
+    "S": 0.0,
+    "B": 0,
+    "R": 0.0,
+    "policy_eligible": false
+  },
+  "rlvr_reward": 0.0
+}

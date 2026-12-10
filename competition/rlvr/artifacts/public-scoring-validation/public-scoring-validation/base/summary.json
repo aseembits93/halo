@@ -1,0 +1,31 @@
+{
+  "artifacts": {
+    "identity": "base-identity.json",
+    "plan": "plan.json",
+    "records": [
+      "trial-0000/record.json",
+      "trial-0001/record.json",
+      "trial-0002/record.json",
+      "trial-0003/record.json",
+      "trial-0004/record.json",
+      "trial-0005/record.json"
+    ]
+  },
+  "episodes": 6,
+  "metric": "family-balanced-v1",
+  "mode": "single-model",
+  "plan_fingerprint": "b653abde691329f039720b78113696f42d196d247731b83ed96b55aba8e12b61",
+  "policy": "base",
+  "schema": 1,
+  "score": 0.0,
+  "seeds": [
+    410001,
+    420001,
+    430001
+  ],
+  "status": "complete",
+  "task_means": {
+    "deepselect-topk": 0.0,
+    "opencv-contours": 0.0
+  }
+}

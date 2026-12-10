@@ -1,0 +1,85 @@
+{
+  "canonical_report_sha256": "1526c6feae32a1ea7871b4832887210de0ee94762acb179c602185de020f66fa",
+  "cases": [],
+  "correctness_complete": false,
+  "error": "CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source",
+  "family_score": {
+    "B": 0,
+    "C_family": null,
+    "C_raw": null,
+    "S": 0.0,
+    "correctness_complete": false,
+    "families": {
+      "micro_topologies": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 1024,
+        "weight": 0.3333333333333333
+      },
+      "production_shapes": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 36,
+        "weight": 0.3333333333333333
+      },
+      "structure_and_edges": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 96,
+        "weight": 0.3333333333333333
+      }
+    },
+    "hardware": {
+      "capability": "9.0",
+      "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+      "cpu_threads": 1,
+      "cuda": "13.0",
+      "driver": "595.112.13",
+      "gpu": "NVIDIA H200",
+      "memory_bytes": 150111977472,
+      "opencv": "4.12.0",
+      "opencv_build_sha256": "22af1df884df4068b185cdf6d07a4454a62a0046af4bb1bb3345401bdbd86610",
+      "opencv_optimized": true,
+      "opencv_threads": 1,
+      "opencv_wheel": "4.12.0.88",
+      "torch": "2.11.0+cu130"
+    },
+    "input_seed": 420001,
+    "isolation": "fresh-exec-leased-uid-v3",
+    "policy_eligible": false,
+    "protocol": {
+      "correctness_deck": "binary-external-topology-v3",
+      "reference": "opencv-4.12-external-none-packed-v3",
+      "repeats": 30,
+      "timer": "contours-cpu-roundtrip-v1",
+      "warmup": 10
+    },
+    "score": 0.0,
+    "source_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+    "task": "opencv-contours",
+    "training_reward": 0.0,
+    "version": "family-balanced-v1"
+  },
+  "grader_status": "failed",
+  "original_reward": 0,
+  "plan_fingerprint": "b653abde691329f039720b78113696f42d196d247731b83ed96b55aba8e12b61",
+  "policy": "base",
+  "policy_eligible": false,
+  "policy_sha256": "1995d1a43e5b81614ce86e9103be16613619f194569f0ac253d836ebeea5cb65",
+  "seed": 420001,
+  "source_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+  "status": "complete",
+  "submission_policy": {
+    "scope": "original automated source and runtime guards",
+    "status": "failed",
+    "version": "contours-cuda-only-v1"
+  },
+  "task": "opencv-contours",
+  "timing_complete": false,
+  "timing_diagnostics": [],
+  "timings": [],
+  "unscored_candidate_timings": []
+}

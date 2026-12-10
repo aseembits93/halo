@@ -1,0 +1,11 @@
+Agent 'halo-mini-swe-agent' exposes no native web search or fetch tools for Harbor to disable; continuing. Sandbox network policy still applies.
+Collecting main service artifacts
+Failed to download artifact '/app/submission.py' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/harbor/harbor/trial/artifact_handler.py", line 359, in _download_artifact
+    await source_env.service_download_file(
+  File "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/harbor/harbor/environments/base.py", line 1555, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/competition/rlvr/harbor_bridge.py", line 229, in download_file
+    raise FileNotFoundError("The episode did not produce an eligible submission")
+FileNotFoundError: The episode did not produce an eligible submission

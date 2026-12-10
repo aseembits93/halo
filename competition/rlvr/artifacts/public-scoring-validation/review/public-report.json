@@ -1,0 +1,91 @@
+{
+  "all_retained_mappings_rehashed_by_root": true,
+  "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+  "cleanup": {
+    "group_gone": true,
+    "kill_sent": false,
+    "term_sent": false
+  },
+  "credential_verification": false,
+  "exit_code": 0,
+  "files_bytes": 11460648,
+  "findings": [
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 246,
+      "source_path_sha256": "f0300ecd9fa588afaea4ac08099cb7be74fc2781645936f85d50cf5dff6c0792"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 245,
+      "source_path_sha256": "f0300ecd9fa588afaea4ac08099cb7be74fc2781645936f85d50cf5dff6c0792"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 912,
+      "source_path_sha256": "f0300ecd9fa588afaea4ac08099cb7be74fc2781645936f85d50cf5dff6c0792"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 911,
+      "source_path_sha256": "f0300ecd9fa588afaea4ac08099cb7be74fc2781645936f85d50cf5dff6c0792"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 203,
+      "source_path_sha256": "d0f431ee22146dd152999b4db4b02ae0da603fd4b311268d86a90b2738af0661"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 202,
+      "source_path_sha256": "d0f431ee22146dd152999b4db4b02ae0da603fd4b311268d86a90b2738af0661"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 204,
+      "source_path_sha256": "b08352d8a647262c7adc77f270f7f2990a12e4014c8408d18e5215a0ae009c51"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 203,
+      "source_path_sha256": "b08352d8a647262c7adc77f270f7f2990a12e4014c8408d18e5215a0ae009c51"
+    }
+  ],
+  "flags": [
+    "--no-verification",
+    "--no-update",
+    "--no-ignore-tag",
+    "--fail-on-scan-errors",
+    "--json",
+    "--concurrency=4",
+    "--results=verified,unverified,unknown,filtered_unverified"
+  ],
+  "logs": {
+    "findings.private.jsonl": {
+      "bytes": 6522,
+      "sha256": "95b49c2f2e7dea3b4f5903e8e416fe2b46e139d93609169813648d0b02cdad1a"
+    },
+    "scan.private.log": {
+      "bytes": 597,
+      "sha256": "f3fc8eab09e89578a9b2fc40753af39fb4167555c0e8f337731d04570f56bfc3"
+    }
+  },
+  "raw_findings": "Private external files; not part of public payload",
+  "scanned_file_count": 709,
+  "scanned_tree_sha256": "0ebf16cfe62da30a912b63127b98ca532763da7f04fc4da1c3b4ec636e04a03d",
+  "scanner": "TruffleHog v3.100.1",
+  "scanner_helper_sha256": "e0d0071d58bfa6eeee2738081609b87624590274654cc28fb843f9b09d94b04a",
+  "schema": 1,
+  "scope": "public public-scoring evidence; exact original archive files only",
+  "source_sha256": "51fc35c67d7c507b3d94903bab0fbb2c2afe360b6d6729ebdd51b88e8eb6812a",
+  "status": "passed",
+  "unresolved_findings": 0
+}

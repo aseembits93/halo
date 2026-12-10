@@ -1,0 +1,18 @@
+Using CPython 3.12.3 interpreter at: /usr/bin/python
+Resolved 13 packages in 13ms
+Prepared 13 packages in 511ms
+Installed 13 packages in 2.01s
+ + cuda-tile==1.4.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/cuda_tile-1.4.0-cp312-cp312-manylinux2014_x86_64.whl)
+ + flashinfer-python==0.7.6 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/flashinfer_python-0.7.6-py3-none-any.whl)
+ + nccl-extensions==0.1.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nccl_extensions-0.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl)
+ + nccl4py==0.4.1 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nccl4py-0.4.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl)
+ + numpy==2.2.6 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)
+ + nvidia-cudnn-frontend==1.33.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cudnn_frontend-1.33.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl)
+ + nvidia-cutlass-dsl==4.8.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cutlass_dsl-4.8.0-py3-none-any.whl)
+ + nvidia-cutlass-dsl-libs-base==4.8.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cutlass_dsl_libs_base-4.8.0-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + nvidia-cutlass-dsl-libs-core==4.8.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cutlass_dsl_libs_core-4.8.0-py3-none-any.whl)
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cutlass_dsl_libs_cu12-4.8.0-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/nvidia_cutlass_dsl_libs_cu13-4.8.0-cp312-cp312-manylinux_2_28_x86_64.whl)
+ + opencv-python-headless==4.12.0.88 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/opencv_python_headless-4.12.0.88-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl)
+ + portalocker==4.4.2 (from file:///tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references/.wheels/portalocker-4.4.2-py3-none-any.whl)
+{"target": "/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/references", "wheels": 13, "image_inventory_unchanged": true}

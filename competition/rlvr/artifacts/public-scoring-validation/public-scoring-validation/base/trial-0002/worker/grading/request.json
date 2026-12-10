@@ -1,0 +1,1 @@
+{"task": "deepselect-topk", "implementation": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0002/worker/submission.py", "seed": 420001, "transport": "cuda-ipc", "output": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0002/worker/grading/result.json"}

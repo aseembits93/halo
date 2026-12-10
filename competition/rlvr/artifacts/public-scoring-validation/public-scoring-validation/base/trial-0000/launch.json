@@ -1,0 +1,8 @@
+{
+  "grade_timeout_seconds": 1875,
+  "halo_python": "/usr/bin/python",
+  "output": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0000/response.json",
+  "request": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0000/request.json",
+  "trial_name": "trial",
+  "trials_dir": "/tmp/halo-rlvr/outputs/fff0db5784fe4784ab988fcbc32d0426/public-scoring-validation/base/trial-0000/harbor"
+}

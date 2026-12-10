@@ -1,0 +1,17 @@
+{
+  "archive": "sources/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe.tar.gz",
+  "sha256": "b98089833b6cb17eee171c5acaf31d811c6d7533fc044bf1eb233ef6c5889f23",
+  "staging_revision": "3d5ea3386e7965efc996bc090564d4b07f919c25",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "reservation_id": "fff0db5784fe4784ab988fcbc32d0426",
+  "cancel_at_unix": 1796873654.728364,
+  "scratch": "/tmp/halo-rlvr",
+  "inputs": null,
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "competition/rlvr/validate_public_scoring.sh",
+    "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/halo/__init__.py"
+}

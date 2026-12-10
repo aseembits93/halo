@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "kind": "contours",
+  "import_seconds": 1.2650231470470317,
+  "total_seconds": 1.2655654180562124,
+  "torch": "2.11.0+cu130",
+  "details": {
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "threads": 1
+  }
+}

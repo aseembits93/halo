@@ -1,0 +1,9 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from '/root/.config/mini-swe-agent/.env'
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/public-score-runtime-fff0db5784fe4784ab988fcbc32d0426/requests/a
+39d338ccce24413b102e37440ab8720/home/.config/mini-swe-agent/.env'
+{"artifacts": {"identity": "base-identity.json", "plan": "plan.json", "records": ["trial-0000/record.json", "trial-0001/record.json", "trial-0002/record.json", "trial-0003/record.json", "trial-0004/record.json", "trial-0005/record.json"]}, "episodes": 6, "metric": "family-balanced-v1", "mode": "single-model", "plan_fingerprint": "b653abde691329f039720b78113696f42d196d247731b83ed96b55aba8e12b61", "policy": "base", "schema": 1, "score": 0.0, "seeds": [410001, 420001, 430001], "status": "complete", "task_means": {"deepselect-topk": 0.0, "opencv-contours": 0.0}}

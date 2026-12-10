@@ -1,0 +1,6 @@
+{
+  "trained": {
+    "adapter_config.json": "6559e73ea1ca45e1d6badbfe89e0e9ea90735004dff6ba9938f3e0d408e5ebed",
+    "adapter_model.safetensors": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc"
+  }
+}
