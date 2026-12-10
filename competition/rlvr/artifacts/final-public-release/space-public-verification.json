@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "public_static_page_and_repository_verified",
+  "space_url": "https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr",
+  "revision": "19d9d82c8f4eb867da076ee2a19586baebbaccbc",
+  "repository_payload_files_verified": 207,
+  "publication_receipt_sha256": "152a5cafad946e04223b86638e48379b0be29379eb99cc3d8c67af6d7351681f",
+  "deployed_file_checks": {
+    "index.html": {
+      "status": 200,
+      "served_bytes": 34429,
+      "served_sha256": "2b5cae382d085c0dbb79997d016769eb758c9255347e0dea62b527b0e0367fe7",
+      "authored_bytes_sha256": "314e8dd2b7f4323439ae00df4c23f364ec803b52e54c83d708c9f20256ba090c",
+      "anonymous": true,
+      "provider_metadata_removed_for_comparison": true
+    },
+    "styles.css": {
+      "status": 200,
+      "served_bytes": 3893,
+      "served_sha256": "bb5fa0b1a5104db55632b5d4cf75393e55450caf576ff6cc84296b529f01c31c",
+      "authored_bytes_sha256": "bb5fa0b1a5104db55632b5d4cf75393e55450caf576ff6cc84296b529f01c31c",
+      "anonymous": true,
+      "provider_metadata_removed_for_comparison": false
+    },
+    "source-records.json": {
+      "status": 200,
+      "served_bytes": 150746,
+      "served_sha256": "b3c2619a69fa460396ca6c4d88dd612c20278e214492a94a00ed37e3ebde9ad1",
+      "authored_bytes_sha256": "b3c2619a69fa460396ca6c4d88dd612c20278e214492a94a00ed37e3ebde9ad1",
+      "anonymous": true,
+      "provider_metadata_removed_for_comparison": false
+    },
+    "evidence/paired-evaluation/eval-corrected/evaluation/summary.json": {
+      "status": 200,
+      "served_bytes": 3659,
+      "served_sha256": "e22b3b6af21c7660966430e554d2aa9dd10133e5a419b474b7e0bce88defb1cb",
+      "authored_bytes_sha256": "e22b3b6af21c7660966430e554d2aa9dd10133e5a419b474b7e0bce88defb1cb",
+      "anonymous": true,
+      "provider_metadata_removed_for_comparison": false
+    }
+  },
+  "host_injection_scope": "HF serves an added inline creator-metadata script and five OpenGraph/Twitter meta elements; only these two exact observed insertions were removed for authored HTML byte comparison.",
+  "visual_review": {
+    "desktop": "passed in native Zen Browser",
+    "mobile_390x844": "passed; complete stock reproduction table fits; final update removes only a footer sentence",
+    "responsive_mode_closed": true,
+    "space_left_open": true
+  },
+  "no_signin_required": true,
+  "hardware_or_storage_requested": false
+}

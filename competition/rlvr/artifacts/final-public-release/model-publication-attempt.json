@@ -1,0 +1,121 @@
+{
+  "assembler_sha256": "cfc15950e70fde35fff0c8e5e2b9f1aa0b1ad34730736289ba1836b361be970f",
+  "automatic_retry": false,
+  "baseline_remote_files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b",
+      "lfs_sha256": null
+    },
+    "LICENSE": {
+      "bytes": 11344,
+      "git_blob_id": "001962fb9c56059f20cb9e38c7b4265c732cbbbc",
+      "lfs_sha256": null
+    },
+    "NOTICE": {
+      "bytes": 2216,
+      "git_blob_id": "82e3a43d7b62b5fc4072445a4f95d921e435f499",
+      "lfs_sha256": null
+    },
+    "PUBLIC_SHA256SUMS": {
+      "bytes": 823,
+      "git_blob_id": "b8ceedc583cb68241f00c7d01ed01e0c4235c5bc",
+      "lfs_sha256": null
+    },
+    "README.md": {
+      "bytes": 7172,
+      "git_blob_id": "07c5f6ef0206679028b07aca4e9b615d44cc2050",
+      "lfs_sha256": null
+    },
+    "SHA256SUMS": {
+      "bytes": 266,
+      "git_blob_id": "74f059a2200ead0a73bbb0c021ec025940263718",
+      "lfs_sha256": null
+    },
+    "adapter_config.json": {
+      "bytes": 1169,
+      "git_blob_id": "0d2782521a8ea977eef396069215e2271d205da7",
+      "lfs_sha256": null
+    },
+    "adapter_model.safetensors": {
+      "bytes": 5061096,
+      "git_blob_id": "5dc4ab14c705f17afc7c99e5b17b23896ef31b38",
+      "lfs_sha256": "2acac3d7d20fff7f2734f250655b7f9ad56bbc80e872f9e5a14b21a952da0efc"
+    },
+    "grader_sources.json": {
+      "bytes": 14597,
+      "git_blob_id": "07c03b9e4821d1624103d7f18b4adb1afa18b307",
+      "lfs_sha256": null
+    },
+    "provenance.json": {
+      "bytes": 2044,
+      "git_blob_id": "7707b00ec123e860462838fa3e8ae26fff725c1e",
+      "lfs_sha256": null
+    },
+    "release-inventory.json": {
+      "bytes": 1632,
+      "git_blob_id": "62ee35c60f0e1898bdb3534da25c156b35096a3a",
+      "lfs_sha256": null
+    },
+    "release-manifest.json": {
+      "bytes": 107442,
+      "git_blob_id": "3406180aac89f3d43060755e32096f81534e313b",
+      "lfs_sha256": null
+    }
+  },
+  "baseline_replacements_allowlist": [
+    "PUBLIC_SHA256SUMS",
+    "README.md",
+    "release-inventory.json"
+  ],
+  "commit_attempted": true,
+  "committed_revision": "724890aaa96018f75c09fa0e61a6a05ec0f66bb1",
+  "component": "model",
+  "deletions": [],
+  "expected_parent": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
+  "failure_type": "ValueError",
+  "final_scan_sha256": "3ebf7736e00d33cbff5a47a1f57775cf344b3d452cbd1371ac1722fc067e33a3",
+  "helper_sha256": "59dd40fe410bdc43de1bedc2a0aa2f8aa96376e77355dbe6d3c07201071204bc",
+  "instruction": "Do not retry automatically; inspect the recorded parent, remote main and any returned revision.",
+  "job_ledger_space_or_source_mutation": false,
+  "public_parent_verified": true,
+  "repo_id": "codecodes123/halo-cuda-first-action-qwen2.5-coder-7b",
+  "repo_type": "model",
+  "schema": 1,
+  "seal_receipt_sha256": "d6d036c1440a555d83c64bfe1f8158daaaf0ae14f6f69936834c72975e3f7bd9",
+  "status": "commit_returned_verification_failed",
+  "upload_files": {
+    "PUBLIC_SHA256SUMS": {
+      "bytes": 1320,
+      "sha256": "851ad4b519baa796124b50e54fd18d25d0ee99f8055af3ac54be10b937cfd2e0"
+    },
+    "README.md": {
+      "bytes": 14109,
+      "sha256": "f3571c6b5ef36e3ec4859b4226bf723a9cd186135baee037fa3fdf713406f2ff"
+    },
+    "assembly.json": {
+      "bytes": 3788,
+      "sha256": "eed0bfd7a48987dbb4a5e7fdfcf96bbc92504aec083b3ade88f6a89af3dfd609"
+    },
+    "release-history/training-v1/PUBLIC_SHA256SUMS": {
+      "bytes": 823,
+      "sha256": "079adefdc4a5c9173cfcfab38bef1ce39f9ae27bc58b899ba8435da4603a0b33"
+    },
+    "release-history/training-v1/README.md": {
+      "bytes": 7172,
+      "sha256": "6a55a2af8ae9592c7631e0b8f986ec37a824846775224e6f0d846f919a15ee10"
+    },
+    "release-history/training-v1/release-inventory.json": {
+      "bytes": 1632,
+      "sha256": "8ade6a63f5b589432bb89560ac7bcba0abaca117fc197b90a458e1e2ae3c0aea"
+    },
+    "release-inventory.json": {
+      "bytes": 2155,
+      "sha256": "89c83fd50afc7c90787904d0a33184e7caed2ea5b3f4e679c2e2fa620e8b7ea3"
+    },
+    "release-scan.json": {
+      "bytes": 2550,
+      "sha256": "4ff45bbb9789c0500798c0edf711e15a01c1ac01b9e9ac8e0d19c10135592967"
+    }
+  }
+}

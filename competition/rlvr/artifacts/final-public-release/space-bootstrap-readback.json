@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "status": "exact_created_static_space_bootstrap_anonymously_verified",
+  "repo_id": "codecodes123/halo-cuda-rlvr",
+  "revision": "c3f7b58cd8b1b5f331d2358366f0ba8e7ab61fbf",
+  "token": false,
+  "files": {
+    ".gitattributes": {
+      "bytes": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "git_blob_id": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+    },
+    "README.md": {
+      "bytes": 198,
+      "sha256": "41cb6334bbfed040932be296a4b987703c9f9adcdf21a7ef6a49619f76498169",
+      "git_blob_id": "d7a4a2dc1ffbe51dbc09908bfb8abd4a0c46ae34"
+    },
+    "index.html": {
+      "bytes": 546,
+      "sha256": "fef10b4e06879d75c496c1ce3e89410bff1b77bf51220f21570255d1f214580e",
+      "git_blob_id": "b0c4b3666032a737f3903db53e6a8a9272483e28"
+    },
+    "style.css": {
+      "bytes": 388,
+      "sha256": "789bfd541c9f06658ac410d968e9c39fa8c63a48a08643b36071b984c699a9f4",
+      "git_blob_id": "114adf441e9032febb46bc056b2a8bb651075f0d"
+    }
+  },
+  "sdk": "static",
+  "private": false,
+  "hardware": null,
+  "requested_hardware": null
+}

@@ -1,0 +1,54 @@
+{
+  "assembler_sha256": "cfc15950e70fde35fff0c8e5e2b9f1aa0b1ad34730736289ba1836b361be970f",
+  "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+  "credential_verification": false,
+  "mode": "sealed",
+  "scanner": "TruffleHog v3.100.1",
+  "schema": 1,
+  "seal_receipt_sha256": "d6d036c1440a555d83c64bfe1f8158daaaf0ae14f6f69936834c72975e3f7bd9",
+  "self_hash": "Excluded; complete receipt stays external",
+  "status": "passed",
+  "trees": {
+    "dataset": {
+      "exit_code": 0,
+      "file_count": 2799,
+      "logs": {
+        "findings.private.jsonl": {
+          "bytes": 16552,
+          "sha256": "2978c8d8f2ccd9f0dc595dfc261c706011f12a06175cd5b6b1383e2985859bc2"
+        },
+        "scan.private.log": {
+          "bytes": 598,
+          "sha256": "344cbb980a07cf27d9118818b929f50f5ac9acf665360c97521e0538aa9391d5"
+        }
+      },
+      "scan_receipt_sha256": "186f282edfe3a1fbf218872fefa11aa095f3f3a633cb2914e08ab5845ea3bc1c",
+      "tree_sha256": "9871711e9a58e7ec781eac8df3b7eaf31b041d961ffd720fa4681ad1f3e933ce"
+    },
+    "model": {
+      "exit_code": 0,
+      "file_count": 16,
+      "logs": {
+        "findings.private.jsonl": {
+          "bytes": 1448,
+          "sha256": "1fb013288765137a72b00c761a95bcba289eff44b2a071090d361de63cbd715a"
+        },
+        "scan.private.log": {
+          "bytes": 594,
+          "sha256": "20944a012a460be59a13901adc506b75c9749d4c699897492606e0b089dcb258"
+        }
+      },
+      "scan_receipt_sha256": "3734380b53f0bc1eae493b9ca663776277bf99c8169d477adb10ca141562f3e8",
+      "tree_sha256": "757e8d2f23879ca9339c31c0248eed171b070874cd8d58c052af9adeff75c0de"
+    }
+  },
+  "unpacked_harness_audit": {
+    "archive_sha256": "94328895eeef8b52d46f654415b173a66c480751fea0105f922376e361cdbabb",
+    "audit_sha256": "596d18913bb5049a7e20a031bc7872c03fd9d3507fc823b298e4104fe0030e4d",
+    "limit": "The 833 original scan-target files match the archived bytes. The 834th member is the exact sanitized receipt added after scanning; it was checked structurally and against raw scan evidence, not claimed scanned.",
+    "members": 834,
+    "members_reextracted_or_rescanned_by_this_helper": false,
+    "prior_scan_files": 833
+  },
+  "unresolved_findings": 0
+}

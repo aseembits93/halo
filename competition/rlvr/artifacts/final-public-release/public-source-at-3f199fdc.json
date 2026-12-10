@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "revision": "3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+  "authentication": false,
+  "files": [
+    {
+      "path": "competition/submission.yaml",
+      "url": "https://raw.githubusercontent.com/aseembits93/halo/3f199fdc78bf1013ddf98c508cd2b187f3684a3a/competition/submission.yaml",
+      "bytes": 68334,
+      "sha256": "0bcc706a89407f54f684c678cdd1185a95256caa4de91a730c211bdb36301225"
+    },
+    {
+      "path": "competition/SUBMISSION.md",
+      "url": "https://raw.githubusercontent.com/aseembits93/halo/3f199fdc78bf1013ddf98c508cd2b187f3684a3a/competition/SUBMISSION.md",
+      "bytes": 3375,
+      "sha256": "4da87e4c2e02974e46a29a59e115cb9c689514b7e98880e9667ade0b006ab526"
+    },
+    {
+      "path": "competition/rlvr/STOCK_REPRODUCTION.md",
+      "url": "https://raw.githubusercontent.com/aseembits93/halo/3f199fdc78bf1013ddf98c508cd2b187f3684a3a/competition/rlvr/STOCK_REPRODUCTION.md",
+      "bytes": 6659,
+      "sha256": "a04c4edad09d4b035d76e1416fc046f86959e48095ba109f5b3a73d1004d8396"
+    },
+    {
+      "path": "competition/rlvr/artifacts/stock-reproduction-completed/source.json",
+      "url": "https://raw.githubusercontent.com/aseembits93/halo/3f199fdc78bf1013ddf98c508cd2b187f3684a3a/competition/rlvr/artifacts/stock-reproduction-completed/source.json",
+      "bytes": 2907,
+      "sha256": "6ba2129766d919c169566916e10d6ecfd1465be38105e6cf68cb9944b1f6ef6f"
+    }
+  ],
+  "scope": "Four named publication documents and stock source receipt only; not a complete checkout byte download."
+}

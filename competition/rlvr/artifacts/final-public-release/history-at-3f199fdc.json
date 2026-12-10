@@ -1,0 +1,228 @@
+{
+  "base": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "bytes": 17435964,
+  "classifications": {
+    "Harbor 0.27.0 __init__.py public wheel SHA-256": 7,
+    "Harbor 0.27.0 acp.py public wheel SHA-256": 7,
+    "public Halo base commit": 7
+  },
+  "elapsed_seconds": 3.848707249999279,
+  "finding_count": 21,
+  "findings": [
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+      "source_path_sha256": "5f308db5e41eb09719559c327541cd084233de1df4a3ad89cf9169bf7ea6616b"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+      "source_path_sha256": "c0a6bce9fd129af574e46381d714cf21e39eed5d09529ea02aa276736f6fd03f"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "2fd27fcacb00dbfa71acbe03960684cf106d9da899f345bce75a01887f1c099f"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "2fd27fcacb00dbfa71acbe03960684cf106d9da899f345bce75a01887f1c099f"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "44db719292bc2caa6258d335ef8b3112b02b2da583f63e208369525f7b85f7cc"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "44db719292bc2caa6258d335ef8b3112b02b2da583f63e208369525f7b85f7cc"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "641053cda41ebf1484f7f99b8c6f8ccc29297f04b2be8b37463a5e0658f75eb9"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "641053cda41ebf1484f7f99b8c6f8ccc29297f04b2be8b37463a5e0658f75eb9"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "641053cda41ebf1484f7f99b8c6f8ccc29297f04b2be8b37463a5e0658f75eb9"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "ce737f9b995877bbfacdd70d68653aa58cb56e03",
+      "source_path_sha256": "641053cda41ebf1484f7f99b8c6f8ccc29297f04b2be8b37463a5e0658f75eb9"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d08d758fb1cfd061fec37f28dfd7906b24f99d72",
+      "source_path_sha256": "8fe17b745192f0840e41de14f5ea06a04c394a78f79281c9e0f2d7c068da8f53"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d08d758fb1cfd061fec37f28dfd7906b24f99d72",
+      "source_path_sha256": "3c14b04f3446b0e638df13d1b93dd7007de4c9f7322f9642d2a518c1490595de"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "9eb79d378b7d2bc38c650f0380e49803e022466dac940831fc694d960482b958"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "9eb79d378b7d2bc38c650f0380e49803e022466dac940831fc694d960482b958"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "e10a2b6cbae0386e57b4d5cb89ca9d81d3479564eac3b9905c6c9d38ce5891a7"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "e10a2b6cbae0386e57b4d5cb89ca9d81d3479564eac3b9905c6c9d38ce5891a7"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "b8da52ccb286e1785c5199d60cba5e74aae2f2b6127042764a0b915259a1c3e2",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "bbfd8bf5d9016fabb52a83984c2b7fb9a7f33a8cbdcf4f2f3ef53548d254793e"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py public wheel SHA-256",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "raw_sha256": "472e68ea02b597edb8864c6957a0c0a85ccd991cd7cfb4e841c5a97123bc7821",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "d98ff5a1e8a63c55650c1aa0b329bead0980916c",
+      "source_path_sha256": "bbfd8bf5d9016fabb52a83984c2b7fb9a7f33a8cbdcf4f2f3ef53548d254793e"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "e7181244c5abc526124a56949d2717ff6a84756e",
+      "source_path_sha256": "ca72f78d39ed42b6f41307a94ee8cd90edf407f2021fd8eeec71c437f58f7088"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "1cfebf268e9c773f8de4e16200a5ce7418f23ff2",
+      "source_path_sha256": "28790dd792c8afbfbe3ebcd66bdc55bd9a0977b23a58d9a41a968bc244710e5f"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "raw_sha256": "8b7b83366e8fd94aec7e2615d5ea454956a20b40fc140fa1df7640344a6e1ca9",
+      "raw_v2_different_nonempty": false,
+      "source_commit": "e07ae5847ab1aaa30a5a21602e1a4833e4a3f1e1",
+      "source_path_sha256": "28790dd792c8afbfbe3ebcd66bdc55bd9a0977b23a58d9a41a968bc244710e5f"
+    }
+  ],
+  "flags": [
+    "--since-commit=d18283633f241412d888c2d9a3c3858698be38bd",
+    "--branch=3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+    "--skip-additional-refs",
+    "--no-verification",
+    "--no-update",
+    "--no-ignore-tag",
+    "--fail-on-scan-errors",
+    "--json",
+    "--concurrency=4",
+    "--results=verified,unverified,unknown,filtered_unverified"
+  ],
+  "head": "3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+  "head_after_scan": "3f199fdc78bf1013ddf98c508cd2b187f3684a3a",
+  "largest_blob_bytes": 576061,
+  "new_symlinks_or_submodules": 0,
+  "private_files": {
+    "findings.private.jsonl": {
+      "bytes": 20785,
+      "sha256": "86a5dea536d5d659bc7a956033787bd0dbd2997a3b8edbd07d70503fe716aecc"
+    },
+    "history-inventory.private.json": {
+      "bytes": 904593,
+      "sha256": "ce5d30217b3a4b6bac86c51ff70674f70f53684bd928ed153b0ed445800242be"
+    },
+    "scan-command.json": {
+      "bytes": 661,
+      "sha256": "a3a23848fb861e84e73f6b4365fc6ac39c3d8e4a070d192af91a1caba7b6f28b"
+    },
+    "scanner.private.log": {
+      "bytes": 584,
+      "sha256": "c1ba151ab1105d32e598812f3b097d80be2f6df769b6053f13717201a63cc367"
+    },
+    "size-and-core.json": {
+      "bytes": 714,
+      "sha256": "49e249471c02a8e6cb51184738b557b4e23bccb740b4aa532cc93d28e166798a"
+    }
+  },
+  "protected_history_paths": [],
+  "protected_net_paths": [],
+  "scanner_binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+  "scanner_exit": 0,
+  "scanner_version": "trufflehog 3.100.1",
+  "status": "passed",
+  "unique_changed_history_blobs": 2153,
+  "unresolved": 0,
+  "verification_scope": "Read-only exact Git revision and all changed history; scan does not verify credentials, update tools or ignore tagged findings. Only three exact reviewed public Raw values are exempt; any differing nonempty RawV2 is unresolved."
+}

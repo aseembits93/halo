@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "status": "public_release_verified_participant_post_pending",
+  "dataset_revision": "bc2300088e8ea6b6455d45ab942c444585dc374a",
+  "model_revision": "724890aaa96018f75c09fa0e61a6a05ec0f66bb1",
+  "space_revision": "19d9d82c8f4eb867da076ee2a19586baebbaccbc",
+  "writeup": "https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr",
+  "executed_public_dataset_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "executed_public_model_revision": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
+  "adapter_and_training_inputs_unchanged": true,
+  "verification_scope": [
+    "Complete anonymous byte readback for both final Hub payloads, 2799 dataset files and 16 model files. Original commit-returned verification failures are preserved; recovery made no new commit.",
+    "Complete anonymous byte readback for all 207 static Space payload files. Four deployed endpoints were also checked; HF creator/social metadata insertions are documented separately from authored HTML.",
+    "Space creation included a default starter index and stylesheet, so the initial publisher stopped before content commit. The exact bootstrap was inspected; unused style.css remains unchanged.",
+    "The final page update only removed a footer claim about scripts, because HF injects creator metadata. Generated source-records index hash changed with it; all raw evidence stayed identical.",
+    "Git history audit binds 3f199fdc, before this metadata publication update; new staged files receive a separate exact-index scan.",
+    "Public code final_review remains false and finetune.post empty until the participant supplies their actual X post URL."
+  ],
+  "receipt_files": {
+    "dataset-publication-attempt.json": {
+      "bytes": 635125,
+      "sha256": "661e09eb6b34b4cf1d27fb3a4762426b828d2850513787a7d6de8f8cc803d8f7"
+    },
+    "history-at-3f199fdc.json": {
+      "bytes": 11891,
+      "sha256": "fb211b92a73fde11d965363225a2a765b93413544eeb551ded79d50f6f45825f"
+    },
+    "model-publication-attempt.json": {
+      "bytes": 4122,
+      "sha256": "36bed2fa045024837c1118193f5642c2d52a86ae0ae8207cdba62cdf07615ece"
+    },
+    "public-source-at-3f199fdc.json": {
+      "bytes": 1535,
+      "sha256": "7b8f981878a3f8e7f82d85dcf1390e6f9af533ab9eddf77f0b5c89dd2c439af2"
+    },
+    "recovered-verification.json": {
+      "bytes": 1766505,
+      "sha256": "75c2e5c7f883e30d93f49b0fef91dce1c31a091e2e911657a17c1cdc85e75cbe"
+    },
+    "root-byte-review.json": {
+      "bytes": 911,
+      "sha256": "3c50d0e8452645016a82693d9152a181f1b0e795cf040e1698fe12fcf02813c1"
+    },
+    "seal-receipt.json": {
+      "bytes": 651904,
+      "sha256": "d6d036c1440a555d83c64bfe1f8158daaaf0ae14f6f69936834c72975e3f7bd9"
+    },
+    "sealed-payload-scan.json": {
+      "bytes": 2238,
+      "sha256": "3ebf7736e00d33cbff5a47a1f57775cf344b3d452cbd1371ac1722fc067e33a3"
+    },
+    "space-bootstrap-readback.json": {
+      "bytes": 1100,
+      "sha256": "eb2d06ec60cf1c937f6b0df352407ab3f5ad5bbe44f1689ecabac20f9a3709f2"
+    },
+    "space-creation-attempt.json": {
+      "bytes": 40136,
+      "sha256": "2f3f1cdb865c8e4134d7f7228c5f4e09adaeb00d2f400b984ee83531a305295e"
+    },
+    "space-inventory-v1.json": {
+      "bytes": 39438,
+      "sha256": "883bc1196ac7add1fb75a46297ef9d44619a5a5816a70e627480a3d9718b392d"
+    },
+    "space-inventory-v2.json": {
+      "bytes": 39601,
+      "sha256": "88e03634a32ae97195d4a064ed1124f56342e5ff36916b3fe874937512fe2dab"
+    },
+    "space-inventory.json": {
+      "bytes": 39601,
+      "sha256": "a09524d4cdd91e7faf1ecaa8b4b612a5a97dc74070caf3f4347e9cfcd1563384"
+    },
+    "space-payload-checks-v1.json": {
+      "bytes": 1750,
+      "sha256": "0bb3a7ee67926c511d7d9818670bb2d3b8765906c343d19011c3fd5d6ae523cf"
+    },
+    "space-public-verification.json": {
+      "bytes": 2376,
+      "sha256": "4e10d8193b75418dc467c3467baad1ef954243751564f0522e647ca22596e2b6"
+    },
+    "space-publication-v2.json": {
+      "bytes": 162221,
+      "sha256": "b9d7c2dd497c7d2a8ee6f93f95122dc4c4f496d83b59945789bf76e03f3bcdbf"
+    },
+    "space-publication.json": {
+      "bytes": 163664,
+      "sha256": "152a5cafad946e04223b86638e48379b0be29379eb99cc3d8c67af6d7351681f"
+    },
+    "space-root-review-v1.json": {
+      "bytes": 411,
+      "sha256": "bfb3c6bf2b88d4dcd53e984a072ba6a52388db4387b5230e73d3001575b0f4f2"
+    },
+    "space-scan-v1.json": {
+      "bytes": 6066,
+      "sha256": "0eb1295d4c36d5332529c74861149e2f2f75e427ce8a7a37755cfc598cf40e26"
+    },
+    "space-scan-v2.json": {
+      "bytes": 6066,
+      "sha256": "74def279aa587e94e5462c4cad2557505c22771672305fa400f9d27576878eb1"
+    },
+    "space-scan.json": {
+      "bytes": 6066,
+      "sha256": "aaf7436bbe54ca1e856eb20eb8fe3da2cda5b23e5a33640f60439f75cf25da74"
+    },
+    "training-trajectory-audit.json": {
+      "bytes": 3741,
+      "sha256": "596d18913bb5049a7e20a031bc7872c03fd9d3507fc823b298e4104fe0030e4d"
+    }
+  },
+  "self_hash_scope": "This index is excluded from its own receipt map."
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "root_all_payload_readback_and_sealed_bytes_match",
+  "recovered_receipt_sha256": "75c2e5c7f883e30d93f49b0fef91dce1c31a091e2e911657a17c1cdc85e75cbe",
+  "roles": {
+    "dataset": {
+      "revision": "bc2300088e8ea6b6455d45ab942c444585dc374a",
+      "files": 2799,
+      "bytes": 66806331,
+      "tree_sha256": "9871711e9a58e7ec781eac8df3b7eaf31b041d961ffd720fa4681ad1f3e933ce",
+      "verification_methods": {
+        "anonymous_git_blob": 2792,
+        "anonymous_sdk_lfs_download": 7
+      }
+    },
+    "model": {
+      "revision": "724890aaa96018f75c09fa0e61a6a05ec0f66bb1",
+      "files": 16,
+      "bytes": 5233723,
+      "tree_sha256": "757e8d2f23879ca9339c31c0248eed171b070874cd8d58c052af9adeff75c0de",
+      "verification_methods": {
+        "anonymous_git_blob": 15,
+        "anonymous_sdk_lfs_download": 1
+      }
+    }
+  },
+  "original_failure_receipts_unchanged": true
+}

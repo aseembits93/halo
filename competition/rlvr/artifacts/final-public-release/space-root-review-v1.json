@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "root_final_prose_inventory_and_scan_review_passed",
+  "files": 206,
+  "bytes": 5797970,
+  "inventory_sha256": "883bc1196ac7add1fb75a46297ef9d44619a5a5816a70e627480a3d9718b392d",
+  "scan_sha256": "0eb1295d4c36d5332529c74861149e2f2f75e427ce8a7a37755cfc598cf40e26",
+  "known_findings": 15,
+  "unresolved_findings": 0,
+  "prose_diffs_read": true,
+  "private_raw_scan_verified": true
+}

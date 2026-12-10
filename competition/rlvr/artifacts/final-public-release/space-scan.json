@@ -1,0 +1,140 @@
+{
+  "credential_verification": false,
+  "excluded_files": [],
+  "findings": [
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "line": 18,
+      "source_path_sha256": "75c1f88a022277d56ec07d5a572bb3d19b2264bd8bbb375115d9d1f87a1f6418"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 202,
+      "source_path_sha256": "f6fca7cd48f0a89ecd3340cac8ce804e9b100caa127004b0536f48eeeaa0a4f1"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 201,
+      "source_path_sha256": "f6fca7cd48f0a89ecd3340cac8ce804e9b100caa127004b0536f48eeeaa0a4f1"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 365,
+      "source_path_sha256": "94fd95a672cc7ca866bcd2337b0efc44c2cb38fb6e8a56369394925e90bb2f37"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 364,
+      "source_path_sha256": "94fd95a672cc7ca866bcd2337b0efc44c2cb38fb6e8a56369394925e90bb2f37"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 203,
+      "source_path_sha256": "00684da69b6043b876fe5e0aa2eb0141b6a56befdf62734ad84af58a2247c093"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 202,
+      "source_path_sha256": "00684da69b6043b876fe5e0aa2eb0141b6a56befdf62734ad84af58a2247c093"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 204,
+      "source_path_sha256": "87c1d5e572c759a657afab0150860f3da97634343ac09f816da78722ed21ac2e"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 203,
+      "source_path_sha256": "87c1d5e572c759a657afab0150860f3da97634343ac09f816da78722ed21ac2e"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 246,
+      "source_path_sha256": "150bf18e389a5b2c77a311eaa9f8c5be0ce616cdcfa4c2e2938b7b345f4a71eb"
+    },
+    {
+      "classification": "Harbor 0.27.0 acp.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 912,
+      "source_path_sha256": "150bf18e389a5b2c77a311eaa9f8c5be0ce616cdcfa4c2e2938b7b345f4a71eb"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 911,
+      "source_path_sha256": "150bf18e389a5b2c77a311eaa9f8c5be0ce616cdcfa4c2e2938b7b345f4a71eb"
+    },
+    {
+      "classification": "Harbor 0.27.0 __init__.py SHA-256 verified against public wheel",
+      "detector_sha256": "d5b6cdd9dedb551afc815a1d652174989022507c9ac1e5785cd4ecacc0f6223b",
+      "line": 245,
+      "source_path_sha256": "150bf18e389a5b2c77a311eaa9f8c5be0ce616cdcfa4c2e2938b7b345f4a71eb"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "line": 7,
+      "source_path_sha256": "61c3c919f52d0732dc39f4c55cacb9de74ce74477a84dce006cb6dc0a3590b96"
+    },
+    {
+      "classification": "public Halo base commit",
+      "detector_sha256": "b93d3bcecff5d7493a58a41ea44f7196a46295f6512ebc06940510676a666384",
+      "line": 196,
+      "source_path_sha256": "0c9c1a4114d15fab9f8f49d4a62716ab072d4b9db5a4f326ac61185bd492f60e"
+    }
+  ],
+  "inventory_sha256": "a09524d4cdd91e7faf1ecaa8b4b612a5a97dc74070caf3f4347e9cfcd1563384",
+  "process": {
+    "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+    "cleanup": {
+      "group_gone": true,
+      "kill_sent": false,
+      "term_sent": false
+    },
+    "elapsed_seconds": 0.9409742499992717,
+    "error_type": null,
+    "flags": [
+      "--no-verification",
+      "--no-update",
+      "--no-ignore-tag",
+      "--fail-on-scan-errors",
+      "--json",
+      "--concurrency=4",
+      "--results=verified,unverified,unknown,filtered_unverified"
+    ],
+    "interrupted": false,
+    "logs": {
+      "findings.private.jsonl": {
+        "bytes": 11319,
+        "sha256": "aeae6e1904b1474aad34fec32439b58b12e932cf33e0b5735f8edf6c22353ecc"
+      },
+      "scan.private.log": {
+        "bytes": 595,
+        "sha256": "979fd483b4d2a5eb6ef602bc163461fafc0ac569415129fb63ba239adea47a69"
+      }
+    },
+    "process_started": true,
+    "returncode": 0,
+    "scanner": "TruffleHog v3.100.1",
+    "signal": null,
+    "timed_out": false,
+    "timeout_seconds": 300
+  },
+  "scanned_file_count": 207,
+  "scanned_tree_sha256": "438dcab8e6862148e2a7bc39c626939377c3b67d5c110722f6a42fa5223b122d",
+  "scanner_helper_sha256": "e0d0071d58bfa6eeee2738081609b87624590274654cc28fb843f9b09d94b04a",
+  "schema": 1,
+  "status": "passed",
+  "unresolved_findings": 0,
+  "wrapper_sha256": "217e545ca3a3063c983b55fd8707ee329fd1b1e4a3cdd0a360c0e2636935a211"
+}

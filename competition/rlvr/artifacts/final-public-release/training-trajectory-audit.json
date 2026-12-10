@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "status": "passed_readonly_independent_audit",
+  "observed_at": "2026-12-09T23:20:16.037889+00:00",
+  "archive_path": "/tmp/halo-training-trajectories-release/training-harness.tar.gz",
+  "archive_sha256": "94328895eeef8b52d46f654415b173a66c480751fea0105f922376e361cdbabb",
+  "archive_bytes": 1096839,
+  "descriptor_sha256": "6d70c3896adc8ea668d3bd372a560bfd2979fa789384b56730a1164ed276cd0f",
+  "source_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "source_inventory_sha256": "8bda0801826ac99175f82894cbe7ec7f75852432b2e1a7198145c886c7a022a4",
+  "members": 834,
+  "source_members": 831,
+  "scanned_members_byte_identical": 833,
+  "additional_sanitized_scan_receipt_members": 1,
+  "payload_bytes": 9551901,
+  "all_regular_unique_safe_names": true,
+  "all_source_bytes_equal_inventory_and_release_files": true,
+  "all_members_equal_preparation_files": true,
+  "counts": {
+    "training/scaffolded-v2/collection/": {
+      "files": 446,
+      "episode_directories": 16,
+      "completed_trajectory_files": 16,
+      "partial_episode_directories": 0,
+      "partial_episode_roots": [],
+      "recorded_exit_statuses": {
+        "Submitted": 11,
+        "LimitsExceeded": 3,
+        "RepeatedFormatError": 2
+      }
+    },
+    "predecessor/original-v1-stopped/training-pilot/collection/": {
+      "files": 217,
+      "episode_directories": 9,
+      "completed_trajectory_files": 8,
+      "partial_episode_directories": 1,
+      "partial_episode_roots": [
+        "group-002/episode-000"
+      ],
+      "recorded_exit_statuses": {
+        "Submitted": 5,
+        "LimitsExceeded": 3
+      }
+    },
+    "predecessor/scaffolded-v1-setup-defect/scaffolded-pilot/collection/": {
+      "files": 165,
+      "episode_directories": 6,
+      "completed_trajectory_files": 5,
+      "partial_episode_directories": 1,
+      "partial_episode_roots": [
+        "group-001/episode-001"
+      ],
+      "recorded_exit_statuses": {
+        "Submitted": 2,
+        "LimitsExceeded": 3
+      }
+    }
+  },
+  "finalized_trajectory_files": 29,
+  "partial_episodes": 2,
+  "recorded_exit_statuses": {
+    "Submitted": 18,
+    "LimitsExceeded": 9,
+    "RepeatedFormatError": 2
+  },
+  "completion_meaning": "Finalized mini trajectory records, not a claim of successful task solutions; all recorded failures retained.",
+  "secret_scan": {
+    "scanner": "TruffleHog v3.100.1",
+    "scanner_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+    "credential_verification": false,
+    "exit_code": 0,
+    "scanned_files": 833,
+    "findings": [
+      {
+        "detector": "Circle",
+        "file": "NOTICE",
+        "classification": "public Halo base commit"
+      },
+      {
+        "detector": "Circle",
+        "file": "provenance.json",
+        "classification": "public Halo base commit"
+      }
+    ],
+    "unresolved_findings": 0
+  },
+  "raw_findings_verified_as_public_base_sha_without_emission": true,
+  "scanner_log_sha256": "63847c974721d560447d172c58d666ade639aac18a960dbceefb78728c6cedfa",
+  "member_inventory_path": "/tmp/halo-training-trajectory-archive-audit-members.json",
+  "member_inventory_sha256": "6ef8b519bfa04516d3c4b278d4292a06da9a33e67b5366e1bcd31ecc398f9bcd",
+  "audit_script_sha256": "1d75bc68b21b7e3cf135e53954222302321ea71db7040f1b874a2e39129f0dba",
+  "scope": "Read archive streams and existing files only. Did not extract, execute archived/builder/scanner code, rescan, call APIs, upload, launch jobs, mutate repository/ledger, or modify release payload.",
+  "scan_limit": "The 833 original scan-target files match the archived bytes. The 834th member is the exact sanitized receipt added after scanning; it was checked structurally and against raw scan evidence, not claimed scanned."
+}
