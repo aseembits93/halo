@@ -1,0 +1,29 @@
+{
+  "archive": "sources/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe.tar.gz",
+  "sha256": "b98089833b6cb17eee171c5acaf31d811c6d7533fc044bf1eb233ef6c5889f23",
+  "staging_revision": "a69f7f042e541c5210b426a9b4ae4f62674cdc9a",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "reservation_id": "c8155b880e254acb815c3efab2aca5f9",
+  "cancel_at_unix": 1796869212.013788,
+  "scratch": "/tmp/halo-rlvr",
+  "inputs": {
+    "schema": 1,
+    "repo_id": "codecodes123/halo-rlvr-private",
+    "revision": "a69f7f042e541c5210b426a9b4ae4f62674cdc9a",
+    "files": [
+      {
+        "path": "runs/2962083a44a545b29660704e27fac53d/host-prepared/stock-reproduction-source98776/config.json",
+        "destination": "reproduction/config.json",
+        "sha256": "3d6810e961e7c4bf97055066a2eb30977a2537b27ad8fc22b3cac393d4ffb8fc",
+        "bytes": 3524
+      }
+    ]
+  },
+  "repo": "codecodes123/halo-rlvr-private",
+  "command": [
+    "bash",
+    "-c",
+    "\nset -euo pipefail\n: \"${HF_HOME:?Bootstrap scratch is required}\"\npython -m competition.rlvr.runtime_probe --scratch \"$(dirname -- \"$HF_HOME\")\"\nuv --no-config pip install --system --no-deps mini-swe-agent==2.4.6\nexec python -m competition.rlvr.stock_reproduction\n"
+  ],
+  "halo_source": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/halo/__init__.py"
+}

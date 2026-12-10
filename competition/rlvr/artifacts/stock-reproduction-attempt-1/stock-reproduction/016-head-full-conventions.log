@@ -1,0 +1,221 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head
+configfile: pyproject.toml
+plugins: anyio-4.15.1, platformdirs-4.13.5, typeguard-4.5.1, hypothesis-6.130.8, flakefinder-1.1.0, rerunfailures-16.1, shard-0.1.2, xdist-3.8.0
+collected 772 items
+Running 772 items in this shard
+
+tests/cpu/conventions/test_bench_band.py ............................... [  4%]
+...                                                                      [  4%]
+tests/cpu/conventions/test_benchmark_corpus.py ...                       [  4%]
+tests/cpu/conventions/test_benchmark_datasets_cache.py ..                [  5%]
+tests/cpu/conventions/test_checkpoint_probes.py .......................  [  8%]
+tests/cpu/conventions/test_chunked_grpo_model_loading.py .               [  8%]
+tests/cpu/conventions/test_class_forwards_through_helper.py ..........   [  9%]
+tests/cpu/conventions/test_cos_sim.py ............                       [ 11%]
+tests/cpu/conventions/test_cp_grpo_oracles.py ....                       [ 11%]
+tests/cpu/conventions/test_cp_grpo_step_oracle.py ...                    [ 11%]
+tests/cpu/conventions/test_cpu_tier_gloo_groups.py .                     [ 12%]
+tests/cpu/conventions/test_cpu_tier_modules_cache.py ..                  [ 12%]
+tests/cpu/conventions/test_defaults_read_their_owner.py ............     [ 13%]
+tests/cpu/conventions/test_distributed_teardown.py .                     [ 13%]
+tests/cpu/conventions/test_docs_link_check.py .......................    [ 16%]
+tests/cpu/conventions/test_docs_restate_no_config_fields.py ..           [ 17%]
+tests/cpu/conventions/test_documented_commands.py .uuuuuuuuuuuuuuuuuuuuu [ 17%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 17%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuu.           [ 17%]
+tests/cpu/conventions/test_dp_layout_probe.py .....                      [ 18%]
+tests/cpu/conventions/test_env_grpo_prefetch_checks.py .....             [ 18%]
+tests/cpu/conventions/test_env_grpo_rollout_checks.py .................. [ 21%]
+                                                                         [ 21%]
+tests/cpu/conventions/test_env_helpers.py ...............                [ 23%]
+tests/cpu/conventions/test_env_var_catalogue.py ..uuuuuuuuuuuuuuuuuuuuuu [ 23%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.uuuuuuuuuuuuuuuuuuuuuu [ 23%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu..                                  [ 23%]
+tests/cpu/conventions/test_ep_grad_scoring.py .......................... [ 27%]
+.........................................................                [ 34%]
+tests/cpu/conventions/test_ep_span_timer.py ..                           [ 34%]
+tests/cpu/conventions/test_exact_replay.py ......                        [ 35%]
+tests/cpu/conventions/test_expert_tp_group_layout.py ............        [ 37%]
+tests/cpu/conventions/test_figure_manifest.py ........                   [ 38%]
+tests/cpu/conventions/test_first_step_capture.py ...........             [ 39%]
+tests/cpu/conventions/test_first_step_checks.py ........................ [ 42%]
+.............                                                            [ 44%]
+tests/cpu/conventions/test_fixed_batch_date_pin.py ssss                  [ 44%]
+tests/cpu/conventions/test_fixed_batch_loss.py ...                       [ 45%]
+tests/cpu/conventions/test_flat_rope_attributes.py ..                    [ 45%]
+tests/cpu/conventions/test_gloo_harness.py ..............                [ 47%]
+tests/cpu/conventions/test_gpu_harness_conventions.py .........          [ 48%]
+tests/cpu/conventions/test_gpu_harness_verdict.py ...                    [ 48%]
+tests/cpu/conventions/test_group_max_abs_diff.py .                       [ 49%]
+tests/cpu/conventions/test_harness_family_rosters.py .........           [ 50%]
+tests/cpu/conventions/test_host_peak_rss.py .                            [ 50%]
+tests/cpu/conventions/test_hosted_conventions_are_stdlib.py ..uuuuuuuuuu [ 50%]
+uuuu...                                                                  [ 51%]
+tests/cpu/conventions/test_hub_seed.py ..................                [ 53%]
+tests/cpu/conventions/test_import_layering.py .uuuuuuuuuuuuuuuuuuuuuuuuu [ 53%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 53%]
+uuuuuuuuuuuuuuuuuuuuuu..uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 53%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.....uuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 54%]
+uuuuuuuuuuuuuuuuu........                                                [ 55%]
+tests/cpu/conventions/test_local_optimizer_state.py ...                  [ 55%]
+tests/cpu/conventions/test_logger_form.py ..uuuuuuu..                    [ 56%]
+tests/cpu/conventions/test_max_or_nan.py ..............                  [ 58%]
+tests/cpu/conventions/test_messages_name_symbols.py ...                  [ 58%]
+tests/cpu/conventions/test_module_docstring_length.py ..                 [ 58%]
+tests/cpu/conventions/test_module_names.py uuuu...                       [ 59%]
+tests/cpu/conventions/test_move_kit.py ...............................   [ 63%]
+tests/cpu/conventions/test_mtp_row_checks.py .......................     [ 66%]
+tests/cpu/conventions/test_mutable_module_state_names.py uuuuuuuuu..     [ 66%]
+tests/cpu/conventions/test_offline_grpo_ep_loading_rows.py ..            [ 66%]
+tests/cpu/conventions/test_offline_grpo_oracles.py ...................   [ 69%]
+tests/cpu/conventions/test_optimizer_resume_fixture.py ..                [ 69%]
+tests/cpu/conventions/test_package_inits.py .uuuuuuuuuuuuuuuuuuuuuuuuuuu [ 69%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu.                                [ 69%]
+tests/cpu/conventions/test_parallel_shape_checks.py .............        [ 71%]
+tests/cpu/conventions/test_perturb_trainable.py ......                   [ 72%]
+tests/cpu/conventions/test_perturbation_round_stream.py ..               [ 72%]
+tests/cpu/conventions/test_port_allocation.py ......                     [ 73%]
+tests/cpu/conventions/test_pp_family_roster.py ..                        [ 73%]
+tests/cpu/conventions/test_references_resolve.py .uuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu [ 73%]
+uuuuuuuuuuuuuuuuuuuuuuuuu....                                            [ 74%]
+tests/cpu/conventions/test_registry_order.py ...                         [ 74%]
+tests/cpu/conventions/test_resume_export_checks.py ..................... [ 77%]
+..                                                                       [ 77%]
+tests/cpu/conventions/test_resume_replay_checks.py ...............       [ 79%]
+tests/cpu/conventions/test_routed_first_step.py ..............           [ 81%]
+tests/cpu/conventions/test_sensitive_label.py ........................   [ 84%]
+tests/cpu/conventions/test_sft_metric_checks.py ..........               [ 85%]
+tests/cpu/conventions/test_test_conventions.py ........uuuuuu.uu.uuuuuu. [ 87%]
+uuu...uuuuuu.uuuuu.                                                      [ 87%]
+tests/cpu/conventions/test_thinking_budget_recorder.py .......           [ 88%]
+tests/cpu/conventions/test_tiny_family_roster.py ....................... [ 91%]
+................                                                         [ 93%]
+tests/cpu/conventions/test_training_run_checks.py ..................     [ 95%]
+tests/cpu/conventions/test_unsplit_reference_rows.py ..                  [ 96%]
+tests/cpu/conventions/test_voice_scanner.py .............                [ 97%]
+tests/cpu/conventions/test_weight_sync_reinit_baseline.py ..             [ 98%]
+tests/cpu/conventions/test_weight_update_checks.py .....                 [ 98%]
+tests/cpu/conventions/test_worst_relative_l2.py .........                [100%]
+
+=============================== warnings summary ===============================
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:1: DeprecationWarning: Importing from torchao.dtypes.uintx.dyn_int8_act_int4_wei_cpu_layout is deprecated. Please use 'from torchao.prototype.dtypes import Int8DynamicActInt4WeightCPULayout' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .dyn_int8_act_int4_wei_cpu_layout import (
+
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/uintx/__init__.py:22: DeprecationWarning: Importing from torchao.dtypes.uintx.uintx_layout is deprecated. Please use 'from torchao.prototype.dtypes import UintxLayout, UintxTensor' instead. This import path will be removed in a future release of torchao. See https://github.com/pytorch/ao/issues/2752 for more details.
+    from .uintx_layout import (
+
+../../../../../usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23
+  /usr/local/lib/python3.12/dist-packages/torchao/dtypes/__init__.py:23: DeprecationWarning: Importing BlockSparseLayout from torchao.dtypes is deprecated. Please use 'from torchao.prototype.dtypes import BlockSparseLayout' instead. This import path will be removed in a future torchao release. Please check issue: https://github.com/pytorch/ao/issues/2752 for more details. 
+    from .uintx.block_sparse_layout import BlockSparseLayout
+
+../../../../../usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: 14 warnings
+  /usr/local/lib/python3.12/dist-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+    warnings.warn(
+
+../../../../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:24
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:24: DeprecationWarning: 'click.utils.get_binary_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_binary_stream as get_binary_stream
+
+../../../../../usr/local/lib/python3.12/dist-packages/typer/__init__.py:25
+  /usr/local/lib/python3.12/dist-packages/typer/__init__.py:25: DeprecationWarning: 'click.utils.get_text_stream' is deprecated and will be removed in Click 9.0.
+    from click.utils import get_text_stream as get_text_stream
+
+tests/cpu/conventions/test_dp_layout_probe.py:9
+  /tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head/tests/cpu/conventions/test_dp_layout_probe.py:9: DeprecationWarning: Importing from 'sentence_transformers.models' is deprecated and will be removed in a future version. Please use 'sentence_transformers.sentence_transformer.modules' instead.
+    from sentence_transformers import SentenceTransformer, models
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+tests/cpu/conventions/test_first_step_checks.py::test_routing_dependent_params_are_each_roster_familys_routers_and_routed_experts[bailing_moe]
+tests/cpu/conventions/test_pp_family_roster.py::test_every_validated_pp_moe_family_has_a_row_with_its_experts_distributed
+tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe]
+tests/cpu/conventions/test_tiny_family_roster.py::test_a_tiny_checkpoint_reloads_under_its_family_spec[bailing_moe_linear]
+tests/cpu/conventions/test_tiny_family_roster.py::test_the_precompute_resume_rows_cover_every_family
+tests/cpu/conventions/test_tiny_family_roster.py::test_the_tp_reference_rows_run_every_tp_planned_moe_family_alone_and_beside_ep
+tests/cpu/conventions/test_tiny_family_roster.py::test_the_cp_roster_reaches_every_ulysses_wrapper
+tests/cpu/conventions/test_tiny_family_roster.py::test_ring_is_refused_for_its_own_linear_attention_class
+  /usr/local/lib/python3.12/dist-packages/transformers/configuration_utils.py:726: FutureWarning: `rope_scaling` is deprecated and will be removed in a future version. Set `rope_parameters` instead, with `rope_type` and `rope_theta` included.
+    warnings.warn(
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:71: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/cpu/conventions/test_ep_grad_scoring.py::test_routing_can_be_pinned_reads_the_router_contract[bailing_moe-False]
+  /usr/local/lib/python3.12/dist-packages/transformers/modeling_attn_mask_utils.py:281: FutureWarning: The attention mask API under `transformers.modeling_attn_mask_utils` (`AttentionMaskConverter`) is deprecated and will be removed in Transformers v5.10. Please use the new API in `transformers.masking_utils`.
+    warnings.warn(DEPRECATION_MESSAGE, FutureWarning)
+
+tests/cpu/conventions/test_ep_span_timer.py::test_time_operation_emits_profiler_range
+  /usr/local/lib/python3.12/dist-packages/torch/profiler/profiler.py:224: UserWarning: Warning: Profiler clears events at the end of each cycle.Only events from the current cycle will be reported.To keep events across cycles, set acc_events=True.
+    _warn_once(
+
+tests/cpu/conventions/test_offline_grpo_oracles.py::test_the_shared_oracles_agree_with_the_trainer_and_reject_a_wrong_objective[dense]
+tests/cpu/conventions/test_offline_grpo_oracles.py::test_the_shared_oracles_agree_with_the_trainer_and_reject_a_wrong_objective[dense]
+tests/cpu/conventions/test_offline_grpo_oracles.py::test_the_shared_oracles_agree_with_the_trainer_and_reject_a_wrong_objective[moe]
+tests/cpu/conventions/test_offline_grpo_oracles.py::test_the_reference_oracle_collates_the_sweeps_batches[whole_batches]
+tests/cpu/conventions/test_offline_grpo_oracles.py::test_the_reference_oracle_collates_the_sweeps_batches[short_last_batch]
+  /usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+    warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+
+tests/cpu/conventions/test_unsplit_reference_rows.py::test_a_packed_row_scores_as_its_documents_alone
+  /tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head/tests/common/pp_equivalence.py:350: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+    float(row_sums[r * per_replica : (r + 1) * per_replica].sum() / (total_tokens / dp_size))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [3] tests/common/tokenizers.py:47: tokenizer unsloth/gpt-oss-20b-BF16 is not in the local HF cache
+SKIPPED [1] tests/common/tokenizers.py:47: tokenizer Qwen/Qwen3-0.6B is not in the local HF cache
+= 768 passed, 4 skipped, 38 warnings, 4238 subtests passed in 490.08s (0:08:10) =

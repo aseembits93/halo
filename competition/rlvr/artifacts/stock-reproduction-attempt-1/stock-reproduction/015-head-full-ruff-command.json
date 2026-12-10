@@ -1,0 +1,9 @@
+{
+  "command": [
+    "ruff",
+    "check",
+    "."
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head",
+  "timeout_seconds": 1117.0760035514832
+}

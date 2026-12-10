@@ -1,0 +1,8 @@
+{"output": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/runs/halo-reproduce-d1828363-fo_nwobq", "source_revision": "d18283633f241412d888c2d9a3c3858698be38bd"}
+Traceback (most recent call last):
+  File "<string>", line 801, in <module>
+  File "<string>", line 751, in main
+  File "<string>", line 425, in launch
+  File "<string>", line 382, in launch
+  File "<string>", line 240, in require
+ValueError: stock-training failed; preserve evidence and stop

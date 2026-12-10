@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "base_revision": "d18283633f241412d888c2d9a3c3858698be38bd",
+  "head_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "public_dataset": "codecodes123/halo-cuda-first-action-rlvr",
+  "public_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "public_files_sha256": {
+    "groups.jsonl": "fd13c69c308b641c3e958992d43c182627af011b0c0202061893d01633985b11",
+    "training.yaml": "77cc3ebf78903a59ce86a1fd38135b7b7dc55faa1cd1fdfeaa008e6b54e90908",
+    "validation.json": "8fb7722bd665b3767ca092051e43cf1f4997430cf8d35c1acef8ce1cbae5b704",
+    "qwen_action.jinja": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+    "first-action-tokens.json": "d03e778143709eae113a114eb71a6a447372f42f639858c8adeefd2582f98495"
+  },
+  "token_arrays_sha256": "53cd41df7333e8eb158ca592c16bcbca90124d0f3c251a79737ee85e412b788b",
+  "code": {
+    "driver": {
+      "path": "competition/rlvr/stock_reproduction.py",
+      "sha256": "64794b8228764c44125a12cbf3c6c47e78e183a8bcd0cbf15df891c47a67cce4",
+      "bytes": 30750
+    },
+    "command": {
+      "path": "competition/rlvr/stock_reproduce.py",
+      "sha256": "ae70fe7592fcec8199fe282c6965c75bf45f7a36e34d1a4bf975e6a6b3980871",
+      "bytes": 36210
+    },
+    "probes": {
+      "path": "competition/rlvr/stock_reproduction_cleanup_probes.py",
+      "sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6",
+      "bytes": 11189
+    }
+  },
+  "phase_seconds": {
+    "prepare": 1200,
+    "base": 2700,
+    "head": 2700,
+    "finalization": 600
+  },
+  "competition_test_paths": [
+    "tests/cpu/competition/test_access_acl.py",
+    "tests/cpu/competition/test_candidate_deadlines.py",
+    "tests/cpu/competition/test_cuda_diagnostic.py",
+    "tests/cpu/competition/test_cuda_ipc_probe.py",
+    "tests/cpu/competition/test_hf_budget.py",
+    "tests/cpu/competition/test_job_inputs.py",
+    "tests/cpu/competition/test_reference_runtime.py",
+    "tests/cpu/competition/test_rlvr_collection.py",
+    "tests/cpu/competition/test_rlvr_curriculum.py",
+    "tests/cpu/competition/test_rlvr_curriculum_probe.py",
+    "tests/cpu/competition/test_rlvr_endpoint.py",
+    "tests/cpu/competition/test_rlvr_episode_worker.py",
+    "tests/cpu/competition/test_rlvr_eval_pipeline.py",
+    "tests/cpu/competition/test_rlvr_evaluation.py",
+    "tests/cpu/competition/test_rlvr_evaluation_records.py",
+    "tests/cpu/competition/test_rlvr_first_action.py",
+    "tests/cpu/competition/test_rlvr_grading.py",
+    "tests/cpu/competition/test_rlvr_harbor.py",
+    "tests/cpu/competition/test_rlvr_job_config.py",
+    "tests/cpu/competition/test_rlvr_mini_agent.py",
+    "tests/cpu/competition/test_rlvr_model_cache.py",
+    "tests/cpu/competition/test_rlvr_paired_evaluation.py",
+    "tests/cpu/competition/test_rlvr_policy.py",
+    "tests/cpu/competition/test_rlvr_policy_probe.py",
+    "tests/cpu/competition/test_rlvr_portable.py",
+    "tests/cpu/competition/test_rlvr_public_score.py",
+    "tests/cpu/competition/test_rlvr_sandbox.py",
+    "tests/cpu/competition/test_rlvr_score_model.py",
+    "tests/cpu/competition/test_rlvr_seccomp.py",
+    "tests/cpu/competition/test_rlvr_stock_reproduction.py",
+    "tests/cpu/competition/test_rlvr_submissions.py",
+    "tests/cpu/competition/test_rlvr_train_corpus.py",
+    "tests/cpu/competition/test_rlvr_training_grading.py",
+    "tests/cpu/competition/test_rlvr_training_pipeline.py",
+    "tests/cpu/competition/test_rlvr_training_probe.py",
+    "tests/cpu/competition/test_rlvr_training_tasks.py"
+  ]
+}

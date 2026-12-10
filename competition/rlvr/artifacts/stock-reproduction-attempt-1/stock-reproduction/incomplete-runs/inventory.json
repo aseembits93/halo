@@ -1,0 +1,93 @@
+{
+  "scope": "partial text evidence only; no completion or checkpoint selection inferred",
+  "files": {
+    "halo-reproduce-d1828363-fo_nwobq/audit.py": {
+      "sha256": "27bbb8ebacd59f8dbefdfed50a47b2e6b4063811b617223e567591df8ca3db71",
+      "bytes": 5701
+    },
+    "halo-reproduce-d1828363-fo_nwobq/download-request.json": {
+      "sha256": "89188d0761012ee640e4a28a6b23ae2bea52deb9ad4535327b3117c533803d9e",
+      "bytes": 923
+    },
+    "halo-reproduce-d1828363-fo_nwobq/download-result.json": {
+      "sha256": "f33f80979a87c266704d79f89378c3f6cdc7c9728d743f1ec5ab1b9bcb3f248e",
+      "bytes": 2104
+    },
+    "halo-reproduce-d1828363-fo_nwobq/download.py": {
+      "sha256": "a88235a046b19b2c1e920475ed8d38b485914443f3dbb0530aab853f2f2537f9",
+      "bytes": 1091
+    },
+    "halo-reproduce-d1828363-fo_nwobq/incomplete.json": {
+      "sha256": "1b9fd9afbd49459ef76de75992fbcd1651465dd07a2a99576455f2d7a7874faa",
+      "bytes": 166
+    },
+    "halo-reproduce-d1828363-fo_nwobq/inputs.json": {
+      "sha256": "e1308cf2fb663ab945f89bed3eb286013be6cf69f000c7a325245adbb2a3f920",
+      "bytes": 2658
+    },
+    "halo-reproduce-d1828363-fo_nwobq/prefetch-status.json": {
+      "sha256": "d95fe522481f28e97086a2da5b2af4506afa491abb0349c4cab4a88ed0874b24",
+      "bytes": 125
+    },
+    "halo-reproduce-d1828363-fo_nwobq/public-cache.json": {
+      "sha256": "4954d57b3f69a495d58e8f27f3091b0b3a9da2471946a973553512d270939671",
+      "bytes": 96
+    },
+    "halo-reproduce-d1828363-fo_nwobq/public-download-cleanup.json": {
+      "sha256": "c3d4b1a2a5e8b5cbde4b01e890bbf8aeb2dc64dc135577f0e9b0feaaeef3f45f",
+      "bytes": 168
+    },
+    "halo-reproduce-d1828363-fo_nwobq/public-download-command.json": {
+      "sha256": "a9e6e71647e0e77fc241ff372488703c2b180947931b2a100868d4b6276f4d1f",
+      "bytes": 438
+    },
+    "halo-reproduce-d1828363-fo_nwobq/public-download-status.json": {
+      "sha256": "94f15d85386f09cd9ec6e54a8fbf3c02fa54cc996e73e6a8ef950b1bea11658f",
+      "bytes": 81
+    },
+    "halo-reproduce-d1828363-fo_nwobq/public-download.log": {
+      "sha256": "f845a93ec675dd934337170318d3eafb91e271e8cf7ecb10dc6bca41e09d260e",
+      "bytes": 920
+    },
+    "halo-reproduce-d1828363-fo_nwobq/stock-training-cleanup.json": {
+      "sha256": "c67d72e1c5adea34b29d2c694f5ec03f0c540af2e12f484d162748e5309aae23",
+      "bytes": 168
+    },
+    "halo-reproduce-d1828363-fo_nwobq/stock-training-command.json": {
+      "sha256": "3567bbb3c082a9112df9611d1f89e1ddd4f56927543ab4f3e8c9b00281ea0acf",
+      "bytes": 438
+    },
+    "halo-reproduce-d1828363-fo_nwobq/stock-training-status.json": {
+      "sha256": "051d054c961d4dc8a988239901bb517bce83d47c9a1163b4766515b873638e21",
+      "bytes": 139
+    },
+    "halo-reproduce-d1828363-fo_nwobq/stock-training.log": {
+      "sha256": "ee7789335ce402815a866c525b8aa015325f321b215de9845d63b742ef01819a",
+      "bytes": 25498
+    },
+    "halo-reproduce-d1828363-fo_nwobq/token-audit-cleanup.json": {
+      "sha256": "b56e044387c1a2e25e1f4e8a1866c8f1e1781f2d79a511dfd43c2272df55e700",
+      "bytes": 168
+    },
+    "halo-reproduce-d1828363-fo_nwobq/token-audit-command.json": {
+      "sha256": "24bb40f79ca667dc5c34e85d70118843d1fa1a8df3d4c0aa391fbb8f51b28e16",
+      "bytes": 579
+    },
+    "halo-reproduce-d1828363-fo_nwobq/token-audit-status.json": {
+      "sha256": "1bde70b64e36e8e029fe7a22659d31878c38431d4cf27d932230b34df2b9f657",
+      "bytes": 80
+    },
+    "halo-reproduce-d1828363-fo_nwobq/token-audit.json": {
+      "sha256": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524",
+      "bytes": 291
+    },
+    "halo-reproduce-d1828363-fo_nwobq/token-audit.log": {
+      "sha256": "22f8b3ffcf1390befad29fc5988d1aad82cfd17fbd45eb4f71806484e82cc917",
+      "bytes": 6168
+    },
+    "halo-reproduce-d1828363-fo_nwobq/training.yaml": {
+      "sha256": "1fe4ee266a9769c438880e20aa9649d5a1a34bd1670411dcd45e14e82f7b8d5a",
+      "bytes": 1852
+    }
+  }
+}

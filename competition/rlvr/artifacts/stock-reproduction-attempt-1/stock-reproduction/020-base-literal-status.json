@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 70.90861660899827,
+  "failure": "ValueError: 020-base-literal failed; preserve evidence and stop"
+}

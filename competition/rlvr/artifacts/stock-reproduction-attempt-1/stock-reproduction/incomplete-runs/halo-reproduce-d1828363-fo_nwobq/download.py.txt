@@ -1,0 +1,25 @@
+
+import hashlib
+import json
+from pathlib import Path
+import shutil
+import sys
+
+from huggingface_hub import hf_hub_download, snapshot_download
+from ruamel.yaml import YAML
+
+request = json.loads(Path(sys.argv[1]).read_text())
+run = Path(request["run"])
+cache = Path(request["cache_dir"])
+for name, expected in request["expected"].items():
+    downloaded = hf_hub_download(request["repo"], filename="reproduction/" + name,
+        repo_type="dataset", revision=request["revision"], token=False, cache_dir=cache)
+    destination = run / "inputs" / name
+    shutil.copyfile(downloaded, destination)
+    with destination.open("rb") as stream:
+        if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+            raise ValueError("Published input digest differs: " + name)
+snapshot = snapshot_download(request["model"], revision=request["model_revision"], token=False, cache_dir=cache)
+frozen = YAML(typ="safe").load(run / "inputs/training.yaml")
+(run / "download-result.json").write_text(json.dumps({"snapshot": snapshot, "frozen": frozen},
+    indent=2, allow_nan=False) + "\n")

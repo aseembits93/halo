@@ -1,0 +1,11 @@
+{
+  "process_group": 3708,
+  "child_started": true,
+  "group_gone": true,
+  "forced_kill": true,
+  "deferred_signals": [
+    14
+  ],
+  "alarm_disarmed": true,
+  "error": "RuntimeError: Forced kill required; abort both-run validation"
+}

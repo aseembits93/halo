@@ -1,0 +1,1341 @@
+{
+  "files": [
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/completion.json",
+      "bytes": 87,
+      "sha256": "109bf585c6665bdafcda209ecf3c25cae44db658fa8176f7394ee426b736dc46",
+      "compact_path": "completion.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/completion.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/console.log",
+      "bytes": 4202,
+      "sha256": "bc988e879bb8ce58995260d6ef52e79b0c6ec4a67607f43de1beb16301a9a45d",
+      "compact_path": "console.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/console.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/inputs.json",
+      "bytes": 492,
+      "sha256": "91320ede38a4a5d2f026b97b3d4d14f9e4db4d4c5379e9692c8afa79578914d2",
+      "compact_path": "inputs.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/inputs.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/launch.json",
+      "bytes": 1334,
+      "sha256": "465b5b96b37bcf07021ae0687b062a2ac2ffb805308dacaddc776e91621591bd",
+      "compact_path": "launch.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/launch.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/runtime-probe.json",
+      "bytes": 2829,
+      "sha256": "5e50030560f034f8373ae4fc340d4366fc5348e6adadbd3ff3a580d6bdb881d7",
+      "compact_path": "runtime-probe.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/runtime-probe.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-cleanup.json",
+      "bytes": 167,
+      "sha256": "38df20653f0abe2292d03f28d3a02f2e3f44820ccdedae6a8753403c485eed8a",
+      "compact_path": "stock-reproduction/001-gpu-identity-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-command.json",
+      "bytes": 234,
+      "sha256": "f4ea1becc2a90ca7713203434b789a78e7333942b09610122eab8bc00774ac12",
+      "compact_path": "stock-reproduction/001-gpu-identity-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-status.json",
+      "bytes": 83,
+      "sha256": "e4f94c7d6f64da068b2f09d5a549da77b7d984865107e6f3e616ca3889d44f14",
+      "compact_path": "stock-reproduction/001-gpu-identity-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity.log",
+      "bytes": 20,
+      "sha256": "f519bdb740b26d9c53b354162a0c3291b277f3c045b27559c7751d65c3a7fe72",
+      "compact_path": "stock-reproduction/001-gpu-identity.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/001-gpu-identity.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-cleanup.json",
+      "bytes": 167,
+      "sha256": "731924e4158f5adefb863e54b5c4b4c0b2792ed7789e161ca0ac52756f4f0519",
+      "compact_path": "stock-reproduction/002-gpu-idle-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-command.json",
+      "bytes": 229,
+      "sha256": "1633eae7771fea20f80052477f79d480cd732f0139cb556fb6f3121a57371a82",
+      "compact_path": "stock-reproduction/002-gpu-idle-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-status.json",
+      "bytes": 82,
+      "sha256": "0a403432dc934815b2114f31a440ba1a47c4b4d8b35b98d4afab07609fd493c9",
+      "compact_path": "stock-reproduction/002-gpu-idle-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/002-gpu-idle.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/002-gpu-idle.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-cleanup.json",
+      "bytes": 167,
+      "sha256": "9f81e99abec9dd11248ddc57aff08e13fca1b553e6fbc244c4320739964f23e4",
+      "compact_path": "stock-reproduction/003-base-init-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-command.json",
+      "bytes": 296,
+      "sha256": "f7e3e67a5cd6df6cc529d74b520ca0bfd1eec7e9ac9c0917e8b9d8d8db966ed8",
+      "compact_path": "stock-reproduction/003-base-init-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-status.json",
+      "bytes": 84,
+      "sha256": "5f6c970d845328fc22192d4147fc294a77cc95996ccddb386acc20e3baf404b5",
+      "compact_path": "stock-reproduction/003-base-init-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init.log",
+      "bytes": 609,
+      "sha256": "3636d10575d1ac86100ad46c43b4f77d17842a506bfdd4296c180ec55fd05cfb",
+      "compact_path": "stock-reproduction/003-base-init.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/003-base-init.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-cleanup.json",
+      "bytes": 167,
+      "sha256": "049655448831b23f2c7e53a52b80ff16b92c054d30c8126d1edf6c7ee483d6f6",
+      "compact_path": "stock-reproduction/004-base-public-fetch-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-command.json",
+      "bytes": 419,
+      "sha256": "e28324bf14217b3919d4bc82fc1d5001b3164647a505e5c7c7e6825af9334f3f",
+      "compact_path": "stock-reproduction/004-base-public-fetch-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-status.json",
+      "bytes": 80,
+      "sha256": "0c1cfb032a52c9daf5fb8fb4c613fb5339d9d5445af559ca22d3d6713bed4077",
+      "compact_path": "stock-reproduction/004-base-public-fetch-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch.log",
+      "bytes": 119,
+      "sha256": "c380ffd087000befd7c063d7d2036e7dfb88710bd64b1a1ad8e1cdcb96c4ca6f",
+      "compact_path": "stock-reproduction/004-base-public-fetch.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/004-base-public-fetch.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-cleanup.json",
+      "bytes": 167,
+      "sha256": "a5545273e31aec50bbfee9ef194b899b6bd0b18491cbf8f17864aba2c66efbec",
+      "compact_path": "stock-reproduction/005-base-checkout-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-command.json",
+      "bytes": 374,
+      "sha256": "b1614986ccf2aee1963f64367942a66ba8cef4019ef60415c8e4cfc8c6abbc67",
+      "compact_path": "stock-reproduction/005-base-checkout-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-status.json",
+      "bytes": 81,
+      "sha256": "fa633bfe7f85c0e269af610f33915e9b02def8fef3b3dfe72b949a41b742a7f6",
+      "compact_path": "stock-reproduction/005-base-checkout-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout.log",
+      "bytes": 90,
+      "sha256": "2e60ba9ff18c808880e68882355e96db750d6b2091b743941f283903e07dad07",
+      "compact_path": "stock-reproduction/005-base-checkout.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/005-base-checkout.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-cleanup.json",
+      "bytes": 167,
+      "sha256": "916b21c639263679568f88e476dcf4d87b7fde70b22ed4f422802730517443bb",
+      "compact_path": "stock-reproduction/006-base-commit-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-command.json",
+      "bytes": 197,
+      "sha256": "d57e772f7fc3f591cb41d0278a26d1f91458a985a7c93d5f7c8e43444b0e3edb",
+      "compact_path": "stock-reproduction/006-base-commit-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-status.json",
+      "bytes": 84,
+      "sha256": "cb9ef66644073586e370414fe0882be9b36dbc74eff93fde9094e49e9edbbc27",
+      "compact_path": "stock-reproduction/006-base-commit-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit.log",
+      "bytes": 41,
+      "sha256": "84761d700c600e5f782533728aac7f887918e0081cc18c615e5dd08ce8634808",
+      "compact_path": "stock-reproduction/006-base-commit.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/006-base-commit.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-cleanup.json",
+      "bytes": 167,
+      "sha256": "6057969059489a8b221aaa7b56f936de1d0cd4d2ea365b16f5f9999b0badd908",
+      "compact_path": "stock-reproduction/007-base-clean-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-command.json",
+      "bytes": 228,
+      "sha256": "e9747df4868e4c9ce32e0e6ce627d721a8026ae368e5b57dd57e841ed4d26b72",
+      "compact_path": "stock-reproduction/007-base-clean-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-status.json",
+      "bytes": 81,
+      "sha256": "8130426ba2d7ef80ec61071932a4ec0501c5706e02323d5d2670a6f467610504",
+      "compact_path": "stock-reproduction/007-base-clean-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/007-base-clean.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/007-base-clean.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-cleanup.json",
+      "bytes": 167,
+      "sha256": "660a306c9fb796173290cacd2aafceda8c49ab0f97ffa55c088821136f71f399",
+      "compact_path": "stock-reproduction/008-head-init-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-command.json",
+      "bytes": 294,
+      "sha256": "13a24c7b330f9ef26e6904539a132bbca3f2c6fcb40df41e00c0d3f800649a84",
+      "compact_path": "stock-reproduction/008-head-init-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-status.json",
+      "bytes": 83,
+      "sha256": "6b4f8278f9119e68c47b72ab7ddaa76653d2d8fe8051e8f25189d27059491844",
+      "compact_path": "stock-reproduction/008-head-init-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init.log",
+      "bytes": 609,
+      "sha256": "5ca9add2e56268a9029d7afdef4cc6eceb0463d7563ec803902f746c6b5dfa69",
+      "compact_path": "stock-reproduction/008-head-init.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/008-head-init.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-cleanup.json",
+      "bytes": 167,
+      "sha256": "1a5770b2e932fc3bd1c77c8ed9c58758ce4fc59f8c5fe673c055dee623284399",
+      "compact_path": "stock-reproduction/009-head-public-fetch-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-command.json",
+      "bytes": 419,
+      "sha256": "fc340dd12d352caeb37991e5fc59b49dd89cc08cbbcef29df01ac5913142460d",
+      "compact_path": "stock-reproduction/009-head-public-fetch-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-status.json",
+      "bytes": 80,
+      "sha256": "ab30e51198f912bcdc2ab86d36fdcef603cc875863c2c527bbad2cefa0845c9a",
+      "compact_path": "stock-reproduction/009-head-public-fetch-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch.log",
+      "bytes": 119,
+      "sha256": "0f4c52de6c7a25c503c2d3f8753b1761663742783f72d7ec84511acfdf9eec50",
+      "compact_path": "stock-reproduction/009-head-public-fetch.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/009-head-public-fetch.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-cleanup.json",
+      "bytes": 167,
+      "sha256": "e23df9d74c94583a323e0fe736735fbe9d50fb1ff2dbfba93d6297fc09c17496",
+      "compact_path": "stock-reproduction/010-head-checkout-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-command.json",
+      "bytes": 374,
+      "sha256": "7511bc9abbb6199016502471ad62ba3ab520b0141a1260a9df35bdfe40628fb4",
+      "compact_path": "stock-reproduction/010-head-checkout-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-status.json",
+      "bytes": 82,
+      "sha256": "e72ba9359e8ae587bef3ef47b636f0af0075bb487a5c9feb73636be1353a5bac",
+      "compact_path": "stock-reproduction/010-head-checkout-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout.log",
+      "bytes": 85,
+      "sha256": "1e8ef0187527b38ae044dd6c3d6dbd7da43135ec376d8dbdce8b56c68cecbbfc",
+      "compact_path": "stock-reproduction/010-head-checkout.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/010-head-checkout.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-cleanup.json",
+      "bytes": 167,
+      "sha256": "cf1f4984cb07c5b4de95158a34984ad82b51e7c3eacf5e4f3cc43588cf818e00",
+      "compact_path": "stock-reproduction/011-head-commit-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-command.json",
+      "bytes": 197,
+      "sha256": "b0f9853612d6503de9950525cb268e83037a018913cdd5d3ad0d72598b622af1",
+      "compact_path": "stock-reproduction/011-head-commit-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-status.json",
+      "bytes": 83,
+      "sha256": "923465257df1a35a56efaad73223a2c2eac4608e488cd5f075b015cf2867a6dc",
+      "compact_path": "stock-reproduction/011-head-commit-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit.log",
+      "bytes": 41,
+      "sha256": "bd023900183fcc9944de570a5eff868cebf5cd2ed1162676260c561f02d20750",
+      "compact_path": "stock-reproduction/011-head-commit.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/011-head-commit.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-cleanup.json",
+      "bytes": 167,
+      "sha256": "3c59e9663bb322bfd65dec61b7f90eafacebe5da8682a14e8690ca442aa4de40",
+      "compact_path": "stock-reproduction/012-head-clean-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-command.json",
+      "bytes": 230,
+      "sha256": "01ab40507edbdda1660351d299cc29f4dbf08237d60a1a13f1fbc30d01913807",
+      "compact_path": "stock-reproduction/012-head-clean-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-status.json",
+      "bytes": 82,
+      "sha256": "6a9e943c2352f4726750d96d79476ddb00f1a0666d499a22dc6682ff0fdd1e85",
+      "compact_path": "stock-reproduction/012-head-clean-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/012-head-clean.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/012-head-clean.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "bytes": 167,
+      "sha256": "d6d6769e89217eb485deca8090c0917f5bb0e5effab89176dc7a941970c95e28",
+      "compact_path": "stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-command.json",
+      "bytes": 303,
+      "sha256": "47dc0b181a93a28ce938cc89d1df3c2202f549238886fc96e7f7520e8daa227e",
+      "compact_path": "stock-reproduction/013-public-head-ancestry-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-status.json",
+      "bytes": 83,
+      "sha256": "519a08be0a172fcdbfb346801cc3c2ea4382fec2d15c3232faca3bb8a001b7c9",
+      "compact_path": "stock-reproduction/013-public-head-ancestry-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/013-public-head-ancestry.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/013-public-head-ancestry.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "bytes": 167,
+      "sha256": "7048c14fb36a820877ac546d8a8faa6cf78be5c59f6539682a69a06f75623647",
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-command.json",
+      "bytes": 394,
+      "sha256": "830e7f1203b257e7cbf5136e58cae7fcaf420cb1af56617481f3ecc18ce07364",
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-status.json",
+      "bytes": 84,
+      "sha256": "143093fa0e8e5eec49a9f3b1f92de9a1046fa4fad68ce4b4ed0dc5c89c1b32cc",
+      "compact_path": "stock-reproduction/014-unchanged-stock-source-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/014-unchanged-stock-source.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/014-unchanged-stock-source.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-cleanup.json",
+      "bytes": 167,
+      "sha256": "95232878697647e7817d72ce8a56721fe6f417e497ec494a3c432f9a9964d1f8",
+      "compact_path": "stock-reproduction/015-head-full-ruff-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-command.json",
+      "bytes": 191,
+      "sha256": "1d1b8e954de327968d6d46dd9957a8f1bd5191018bdd59eb1c6caea32ecee1d4",
+      "compact_path": "stock-reproduction/015-head-full-ruff-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-status.json",
+      "bytes": 82,
+      "sha256": "36f0197ed2e9e19a91f719350ef6ec014d1cf4170d28cb7998eb92427ccd9216",
+      "compact_path": "stock-reproduction/015-head-full-ruff-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff.log",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "compact_path": "stock-reproduction/015-head-full-ruff.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/015-head-full-ruff.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-cleanup.json",
+      "bytes": 167,
+      "sha256": "98f9f3c29c93b11a50a07a0b360b8e7720318a1ce921fbf69a03b96f8bff0a17",
+      "compact_path": "stock-reproduction/016-head-full-conventions-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-command.json",
+      "bytes": 254,
+      "sha256": "a76e7ad67f3d7df229efbd914273c743a8fc31da81abfac71bb499c51638ec70",
+      "compact_path": "stock-reproduction/016-head-full-conventions-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-status.json",
+      "bytes": 81,
+      "sha256": "1e07a89322657c0aeb465ba6c2d1426364d11a0b4a2b4f495ebb55a2c527fb45",
+      "compact_path": "stock-reproduction/016-head-full-conventions-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions.log",
+      "bytes": 19323,
+      "sha256": "e9639500baefc4e7eb7e09e4e4de697a003663797c2b8fef623513189b29f7f8",
+      "compact_path": "stock-reproduction/016-head-full-conventions.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/016-head-full-conventions.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-cleanup.json",
+      "bytes": 168,
+      "sha256": "f071470f258b19b8ce1440ca84ca8405bc3c9065409d2a3c5ca3366710ca4508",
+      "compact_path": "stock-reproduction/017-head-touched-competition-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-command.json",
+      "bytes": 2168,
+      "sha256": "0a66d330b6cbf8ed1821c4cb643fb7a4de03298c157c6f5ff552703094531842",
+      "compact_path": "stock-reproduction/017-head-touched-competition-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-status.json",
+      "bytes": 80,
+      "sha256": "8bb0c8ecd1588a504b9cb61c2e4cf43029f7e5263a6a97739721bdd40f1d3afb",
+      "compact_path": "stock-reproduction/017-head-touched-competition-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition.log",
+      "bytes": 9406,
+      "sha256": "164a18b723deefb9fcec88fc8e44bdf908a8a0413a58d27dbd91daaf68be1271",
+      "compact_path": "stock-reproduction/017-head-touched-competition.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/017-head-touched-competition.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "bytes": 168,
+      "sha256": "5f0e0bbe78bcf5a707600b6ee2b9b0ee61448dcc0dacc0c5e57aab449d17774a",
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-command.json",
+      "bytes": 495,
+      "sha256": "fae844508148e63717c49ec0e30a664548bd21f06484a5f409102fcd7e278f14",
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-status.json",
+      "bytes": 81,
+      "sha256": "031fc20f1bc500fd1f0cdfdd44b5b09e30cb0286b9311251bb1f9ce548169551",
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes.log",
+      "bytes": 2425,
+      "sha256": "a17d883334c2a6ce887d90a436bacb54fb788dd3ece299718c988d30f96ba080",
+      "compact_path": "stock-reproduction/018-linux-cleanup-probes.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/018-linux-cleanup-probes.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "bytes": 168,
+      "sha256": "d06bebfaf7b061cdc7dd74798f8f4102f3032d7379337fa19597bbee2975d09c",
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-command.json",
+      "bytes": 229,
+      "sha256": "683ced6d8ee2a1c73b19b2ef90c75d39fb810e44d5dbe73842f80e3744dbdb3a",
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-status.json",
+      "bytes": 82,
+      "sha256": "8ab40221e361185640ac5304a7aea7bebed896632ebe7eef431d5f8134f0f913",
+      "compact_path": "stock-reproduction/019-head-clean-after-gates-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/019-head-clean-after-gates.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/019-head-clean-after-gates.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-cleanup.json",
+      "bytes": 168,
+      "sha256": "93957dc110d097905e28a2dc955c4d9fc1885823009284071f70e474b0f226bc",
+      "compact_path": "stock-reproduction/020-base-literal-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-command.json",
+      "bytes": 38252,
+      "sha256": "8b86315a6ff97cf940a6adbd348b73b25d2c34ed9cbbb630b3937adec746fd38",
+      "compact_path": "stock-reproduction/020-base-literal-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-status.json",
+      "bytes": 141,
+      "sha256": "069a71206dec13d194791dd998b974d6de3d774c3d4810e3d861026951c80d4f",
+      "compact_path": "stock-reproduction/020-base-literal-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal.log",
+      "bytes": 475,
+      "sha256": "eebec2fa652082eeb6f4deba56688cf7742dadbd0ac0842b99a96059cd1d9fc6",
+      "compact_path": "stock-reproduction/020-base-literal.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/020-base-literal.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/adopted-descendant-cleanup.json",
+      "bytes": 75,
+      "sha256": "778d0caccae116805e31e9ffc591b351158dcdb50c1f4806caba91ff72fba5a2",
+      "compact_path": "stock-reproduction/adopted-descendant-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/adopted-descendant-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/audit.py",
+      "bytes": 5701,
+      "sha256": "27bbb8ebacd59f8dbefdfed50a47b2e6b4063811b617223e567591df8ca3db71",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/audit.py.txt",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/audit.py",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-request.json",
+      "bytes": 923,
+      "sha256": "89188d0761012ee640e4a28a6b23ae2bea52deb9ad4535327b3117c533803d9e",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-request.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-request.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-result.json",
+      "bytes": 2104,
+      "sha256": "f33f80979a87c266704d79f89378c3f6cdc7c9728d743f1ec5ab1b9bcb3f248e",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-result.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download-result.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download.py",
+      "bytes": 1091,
+      "sha256": "a88235a046b19b2c1e920475ed8d38b485914443f3dbb0530aab853f2f2537f9",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download.py.txt",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/download.py",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/incomplete.json",
+      "bytes": 166,
+      "sha256": "1b9fd9afbd49459ef76de75992fbcd1651465dd07a2a99576455f2d7a7874faa",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/incomplete.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/incomplete.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/inputs.json",
+      "bytes": 2658,
+      "sha256": "e1308cf2fb663ab945f89bed3eb286013be6cf69f000c7a325245adbb2a3f920",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/inputs.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/inputs.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/prefetch-status.json",
+      "bytes": 125,
+      "sha256": "d95fe522481f28e97086a2da5b2af4506afa491abb0349c4cab4a88ed0874b24",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/prefetch-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/prefetch-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-cache.json",
+      "bytes": 96,
+      "sha256": "4954d57b3f69a495d58e8f27f3091b0b3a9da2471946a973553512d270939671",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-cache.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-cache.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-cleanup.json",
+      "bytes": 168,
+      "sha256": "c3d4b1a2a5e8b5cbde4b01e890bbf8aeb2dc64dc135577f0e9b0feaaeef3f45f",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-command.json",
+      "bytes": 438,
+      "sha256": "a9e6e71647e0e77fc241ff372488703c2b180947931b2a100868d4b6276f4d1f",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-status.json",
+      "bytes": 81,
+      "sha256": "94f15d85386f09cd9ec6e54a8fbf3c02fa54cc996e73e6a8ef950b1bea11658f",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download.log",
+      "bytes": 920,
+      "sha256": "f845a93ec675dd934337170318d3eafb91e271e8cf7ecb10dc6bca41e09d260e",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/public-download.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-cleanup.json",
+      "bytes": 168,
+      "sha256": "c67d72e1c5adea34b29d2c694f5ec03f0c540af2e12f484d162748e5309aae23",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-command.json",
+      "bytes": 438,
+      "sha256": "3567bbb3c082a9112df9611d1f89e1ddd4f56927543ab4f3e8c9b00281ea0acf",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-status.json",
+      "bytes": 139,
+      "sha256": "051d054c961d4dc8a988239901bb517bce83d47c9a1163b4766515b873638e21",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training.log",
+      "bytes": 25498,
+      "sha256": "ee7789335ce402815a866c525b8aa015325f321b215de9845d63b742ef01819a",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-cleanup.json",
+      "bytes": 168,
+      "sha256": "b56e044387c1a2e25e1f4e8a1866c8f1e1781f2d79a511dfd43c2272df55e700",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-command.json",
+      "bytes": 579,
+      "sha256": "24bb40f79ca667dc5c34e85d70118843d1fa1a8df3d4c0aa391fbb8f51b28e16",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-status.json",
+      "bytes": 80,
+      "sha256": "1bde70b64e36e8e029fe7a22659d31878c38431d4cf27d932230b34df2b9f657",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.json",
+      "bytes": 291,
+      "sha256": "69142ab14d1f04f24d93a62c50a50b732ca070e1480e74f12d37b9322d8bb524",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.log",
+      "bytes": 6168,
+      "sha256": "22f8b3ffcf1390befad29fc5988d1aad82cfd17fbd45eb4f71806484e82cc917",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/token-audit.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/training.yaml",
+      "bytes": 1852,
+      "sha256": "1fe4ee266a9769c438880e20aa9649d5a1a34bd1670411dcd45e14e82f7b8d5a",
+      "compact_path": "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/training.yaml",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/training.yaml",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/inventory.json",
+      "bytes": 3918,
+      "sha256": "42809360ed4e55102727155a73b3de1e92b15d2fae7bdf201adb4b824d8cf0ed",
+      "compact_path": "stock-reproduction/incomplete-runs/inventory.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete-runs/inventory.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete.json",
+      "bytes": 500,
+      "sha256": "8fdbac4afe81d1f249925a66695cfbdfdf93abcc890b743c3ce3a2e788ab8d68",
+      "compact_path": "stock-reproduction/incomplete.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/incomplete.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "bytes": 27,
+      "sha256": "e5943b456dd39beb0b41ce09588cf2a340a72dc56ead21e4a1c20e605dbf8d9b",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "bytes": 236,
+      "sha256": "bc68e11fc7fc88b5d48fc2760b4f294f8229c289c08b338b05597f4478af49d6",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "bytes": 525,
+      "sha256": "c0102ad57344916e27bce1bc08d24f619bf161461056389e2fbfa1022e19d44e",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "bytes": 524,
+      "sha256": "357b72d7aeb73b11888687163902a36b928cdbf8d176796cf1db1bf2eec20f2f",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/fixture.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "bytes": 57,
+      "sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "bytes": 434,
+      "sha256": "da10b13450e90a9d42f59bdf7ca8147e245783b1e3b542fde17e4a8360803584",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/result.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/supervisor.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "bytes": 27,
+      "sha256": "955fae25a5bd0fa971cc13a9374bf468eb70b9ac7256428244ad07cd653abdea",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/child.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "bytes": 226,
+      "sha256": "e8009a737ba1d956b6344aff9e4821188af318fd0877c22ab8eb64733a4e28f3",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "bytes": 1110,
+      "sha256": "3309979c7225d7c042b63a20ff968003239f1f45fdd3b554ea7de1c3208b0daf",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "bytes": 81,
+      "sha256": "ac413b354c1807beecd9fe2fd07efe07ac739ad333e32412fa10b560e9264ab6",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/fixture.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "bytes": 57,
+      "sha256": "b5eccac6b3ad163976c02bd25fec0e45054a6b4264d98f326bca21ac7593b0ff",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "bytes": 27,
+      "sha256": "6235def8605c2b56b63ab917de78e40f366a7adcdc5948ed9288175c5a0485cf",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/leader.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "bytes": 395,
+      "sha256": "809012b54813c5c434e203b00b5ca66310476df424b87acf0155648a04ef4b06",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/result.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/supervisor.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "bytes": 168,
+      "sha256": "85220479181438c30a6d13c79ae8bfe3bab4861b6004b85072a959b2078d6efa",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "bytes": 170,
+      "sha256": "cd94c8a4221d1868b25f04c12c175bd9ba7d88ff31774f01c18acab67225b483",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "bytes": 82,
+      "sha256": "8461f56f146187e2a389132faffa27eb5232f08c928b84694989078e90d082c5",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/fixture.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "bytes": 335,
+      "sha256": "ccfd6c7d539f87aa248a642e775801ae0ff21f246792cf0cf43cd2066f212c6d",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/result.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/normal-exit-retains-deadline/supervisor.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/report.json",
+      "bytes": 2425,
+      "sha256": "a17d883334c2a6ce887d90a436bacb54fb788dd3ece299718c988d30f96ba080",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/report.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/report.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "bytes": 58,
+      "sha256": "2fe90ff70571be800f6f053004a2927eb84970c3b286d552950afe436470e4b7",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "bytes": 168,
+      "sha256": "e545ef795581694a7f4a67698a3a5de24edb27b1949cc2a87533ee127f813b72",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "bytes": 694,
+      "sha256": "376a56f321b095877ee7eb878fd647aa56123925fc06aef4ad17c082683d1273",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "bytes": 186,
+      "sha256": "a0e813ff86fca64f49c0199b4190ad73b121d61b17f628e7f6a97ae58db3b2f1",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/fixture.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "bytes": 58,
+      "sha256": "4fd992294d87046ab020a83e54c4c3866ef0b6e026d8d09a41c98d004d254263",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/child.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "bytes": 168,
+      "sha256": "ea1aa8c75f45af4b6d9db415ca9ef25e0839a13bcf2ebdf1885e0374db7615a2",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-cleanup.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "bytes": 694,
+      "sha256": "4eff216e02590c2fa6a3a9e6f2a0eac4d8b3be70eb28b2cc44faad626aa6cf8b",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-command.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "bytes": 97,
+      "sha256": "e761dca39f9b05ce6b719c08427c0805cfc635740f2c9595602aa9e75484cc63",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture-status.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGTERM/fixture.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "bytes": 582,
+      "sha256": "a6b02f446633af6b92f66bde0ee3bfae37670707e5178f9b9d01ca25fa44eff8",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/result.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compact_path": "stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/supervisor.log",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "expected negative lifecycle fixture"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/literal-argv.json",
+      "bytes": 38286,
+      "sha256": "6d14cdda4c28a7023f72baf129fc28d2c7d7309eabfb1a0521244d23d67d7844",
+      "compact_path": "stock-reproduction/literal-argv.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/literal-argv.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    },
+    {
+      "remote_path": "runs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/protocol.json",
+      "bytes": 5712,
+      "sha256": "8dd90a5444a1d2e791cbca0b57953e984c704f6cd0e1c5f3a5cfadbad8472cbf",
+      "compact_path": "stock-reproduction/protocol.json",
+      "public_path": "reproduction/attempts/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/protocol.json",
+      "transformation": "byte-preserving; executable source gets .txt suffix only in compact archive",
+      "evidence_role": "failed reproduction run evidence"
+    }
+  ],
+  "all_148_uploaded_run_files_retained": true,
+  "omitted_uploaded_run_files": [],
+  "remote_file_count": 148,
+  "raw_bytes": 201099,
+  "download_strategy": "Reused independently rehashed 148-file immutable retrieval; SDK used only for provider identity and two missing host-prepared provenance inputs."
+}

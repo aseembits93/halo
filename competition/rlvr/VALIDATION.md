@@ -195,3 +195,25 @@ the full reference preflight, bootstrap exit zero and no upload errors.
 [Results](RESULTS.md) distinguish the model failures from passing reference
 checks. The release scan's eight findings were source hashes, verified against
 the public Harbor 0.27.0 wheel; none remain unresolved.
+
+## Stock reproduction temporary-path failure
+
+Job `6b19f03c521aa6716e057535` passed the clean-checkout gates, Ruff, 768
+conventions tests, 824 competition CPU tests and four Linux cleanup probes.
+Anonymous public downloads and the exact-token audit also passed, retaining
+twelve rows from all sixteen recorded episodes. Base training then stopped
+during chat-template mapping with `OSError: AF_UNIX path too long`.
+
+The literal command set `TMPDIR` to a nested run directory whose pathname was
+already 108 bytes. The multiprocessing manager appended its listener path,
+exceeding Linux's 107-byte pathname-socket limit. No optimizer update completed,
+and head training never started. The corpus, training recipe and Halo trainer
+remain unchanged.
+
+The [complete failed-attempt archive](artifacts/stock-reproduction-attempt-1/source.json)
+retains all 148 uploaded files at immutable revision
+`3d5ea3386e7965efc996bc090564d4b07f919c25`. Provider status is `ERROR`, bootstrap
+exit is 1 and upload errors are absent. Actual child groups were gone without
+forced kills; the failure path still reports `isolation_verified: false`.
+The two forced-kill records belong to passing fault-injection fixtures and are
+preserved as such. No successful reproduction is claimed.

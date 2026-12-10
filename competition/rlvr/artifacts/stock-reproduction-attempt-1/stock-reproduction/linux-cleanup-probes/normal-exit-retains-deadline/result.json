@@ -1,0 +1,12 @@
+{
+  "case": "normal-exit-retains-deadline",
+  "passed": true,
+  "observed": {
+    "remaining_alarm_seconds": 2.983424
+  },
+  "group_gone": true,
+  "elapsed_seconds": 0.016692586010321975,
+  "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+  "linux_subreaper_exercised": true,
+  "halo_or_torch_modules": []
+}

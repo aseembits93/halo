@@ -1,0 +1,15 @@
+{
+  "status": "incomplete",
+  "phase": "base",
+  "error": "ValueError: 020-base-literal failed; preserve evidence and stop",
+  "abort_remaining_runs": true,
+  "adopted_children": [],
+  "adopted_cleanup": {
+    "observed_groups": [],
+    "forced_kill": false,
+    "groups_gone": true
+  },
+  "isolation_verified": false,
+  "cleanup_scope": "Failure path is not certified; live adopted descendants are reported separately.",
+  "instruction": "Terminate this job; no retry or later arm after failure."
+}

@@ -1,0 +1,15 @@
+{
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "artifact_revision": "3d5ea3386e7965efc996bc090564d4b07f919c25",
+  "job_id": "6b19f03c521aa6716e057535",
+  "reservation_id": "c8155b880e254acb815c3efab2aca5f9",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "terminal_stage": "ERROR",
+  "file_count": 148,
+  "bytes": 201099,
+  "inventory_sha256": "74c07225d68ec4e70f6acee4afe160d81ebfd62140688efb39a2b34cf8063627",
+  "run_status": "failed_base_stock_training_tmpdir_socket_path",
+  "base_training_completed": false,
+  "head_started": false,
+  "negative_lifecycle_fixture_evidence_preserved": true
+}

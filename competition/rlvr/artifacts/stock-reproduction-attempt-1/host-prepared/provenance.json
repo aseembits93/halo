@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "kind": "host-prepared-job-input",
+  "origin": "participant host preparation of reviewed reproduction configuration",
+  "provider_produced": false,
+  "model_training_performed": false,
+  "model_evaluation_performed": false,
+  "anchor": {
+    "reservation_id": "2962083a44a545b29660704e27fac53d",
+    "job_id": "6b19dc18521aa6716e054627",
+    "purpose": "Recorded reservation namespace only; this file was not emitted by the validation job."
+  },
+  "intended_source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "public_dataset": "codecodes123/halo-cuda-first-action-rlvr",
+  "public_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
+  "payload": {
+    "path": "config.json",
+    "destination": "reproduction/config.json",
+    "bytes": 3524,
+    "sha256": "3d6810e961e7c4bf97055066a2eb30977a2537b27ad8fc22b3cac393d4ffb8fc"
+  },
+  "prior_run_evidence": "No prior file or immutable revision is modified; stage these new host-prepared files in a later distinct private commit after validation archival.",
+  "publication": "Private orchestration metadata; not a model-quality result."
+}

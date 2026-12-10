@@ -1,0 +1,10 @@
+{
+  "command": [
+    "git",
+    "status",
+    "--porcelain",
+    "--untracked-files=all"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head",
+  "timeout_seconds": 1117.3014023303986
+}

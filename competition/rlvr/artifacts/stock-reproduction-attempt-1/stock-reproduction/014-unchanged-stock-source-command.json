@@ -1,0 +1,16 @@
+{
+  "command": [
+    "git",
+    "diff",
+    "--name-only",
+    "d18283633f241412d888c2d9a3c3858698be38bd",
+    "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+    "--",
+    "halo",
+    "scripts/training/grpo/offline.py",
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head",
+  "timeout_seconds": 1117.0820083618164
+}

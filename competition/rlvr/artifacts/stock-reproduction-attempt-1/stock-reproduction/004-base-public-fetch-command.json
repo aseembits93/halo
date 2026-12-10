@@ -1,0 +1,15 @@
+{
+  "command": [
+    "git",
+    "-C",
+    "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/base",
+    "-c",
+    "core.hooksPath=/dev/null",
+    "fetch",
+    "--no-tags",
+    "https://github.com/whitecircle/halo.git",
+    "d18283633f241412d888c2d9a3c3858698be38bd"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9",
+  "timeout_seconds": 1126.8461608886719
+}

@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "alarm-during-timeout-cleanup",
+      "passed": true,
+      "observed": {
+        "type": "TimeoutExpired",
+        "notes": [
+          "Cleanup also failed: RuntimeError: Forced kill required; abort both-run validation"
+        ]
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.852005606982857,
+      "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+      "linux_subreaper_exercised": true,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "leader-exit-with-lingering-descendant",
+      "passed": true,
+      "observed": {
+        "type": "RuntimeError",
+        "message": "Forced kill required; abort both-run validation"
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.7653225209796801,
+      "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+      "linux_subreaper_exercised": true,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "normal-exit-retains-deadline",
+      "passed": true,
+      "observed": {
+        "remaining_alarm_seconds": 2.983424
+      },
+      "group_gone": true,
+      "elapsed_seconds": 0.016692586010321975,
+      "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+      "linux_subreaper_exercised": true,
+      "halo_or_torch_modules": []
+    },
+    {
+      "case": "signal-during-process-startup",
+      "passed": true,
+      "observed": [
+        {
+          "signal": "SIGALRM",
+          "original_error": "TimeoutError",
+          "child_managed_mask_clear": true,
+          "group_gone": true
+        },
+        {
+          "signal": "SIGTERM",
+          "original_error": "SystemExit",
+          "child_managed_mask_clear": true,
+          "group_gone": true
+        }
+      ],
+      "group_gone": true,
+      "elapsed_seconds": 0.15348752296995372,
+      "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+      "linux_subreaper_exercised": true,
+      "halo_or_torch_modules": []
+    }
+  ],
+  "draft_sha256": "ae70fe7592fcec8199fe282c6965c75bf45f7a36e34d1a4bf975e6a6b3980871",
+  "probe_sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6",
+  "platform": "Linux-6.12.115-140.210.amzn2023.x86_64-x86_64-with-glibc2.39",
+  "linux_subreaper_validated": true,
+  "scope": "stdlib subprocess lifecycle only; no Halo, Torch, model, training, or GPU execution"
+}

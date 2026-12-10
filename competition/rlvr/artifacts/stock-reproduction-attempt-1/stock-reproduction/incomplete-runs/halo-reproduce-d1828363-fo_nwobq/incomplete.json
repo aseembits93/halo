@@ -1,0 +1,6 @@
+{
+  "status": "incomplete",
+  "phase": "stock-training",
+  "error": "ValueError: stock-training failed; preserve evidence and stop",
+  "abort_remaining_runs": true
+}

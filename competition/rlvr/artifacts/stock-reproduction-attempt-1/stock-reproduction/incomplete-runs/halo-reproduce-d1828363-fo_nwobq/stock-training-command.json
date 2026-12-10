@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/base/scripts/training/grpo/offline.py",
+    "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/runs/halo-reproduce-d1828363-fo_nwobq/training.yaml",
+    "--report_to=none"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/base",
+  "timeout_seconds": 2400
+}

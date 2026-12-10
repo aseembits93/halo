@@ -1,0 +1,99 @@
+{
+  "status": "failure_evidence_preserved",
+  "provider_status": "ERROR",
+  "bootstrap_exit_code": 1,
+  "failed_phase": "base / stock-training / dataset chat-template map",
+  "observed_error": "OSError: AF_UNIX path too long; followed by multiprocess Manager EOFError",
+  "base_training_completed": false,
+  "head_stock_training_started": false,
+  "head_checkout_and_gates_ran": true,
+  "optimizer_updates_observed": 0,
+  "checkpoint_created_in_retained_inventory": false,
+  "token_audit": {
+    "status": "passed",
+    "sampled_episodes": 16,
+    "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22",
+    "retained_rows": 12,
+    "groups": 4,
+    "mismatches": 0,
+    "token_arrays_sha256": "53cd41df7333e8eb158ca592c16bcbca90124d0f3c251a79737ee85e412b788b"
+  },
+  "tests": {
+    "conventions_passed": 768,
+    "conventions_subtests_passed": 4238,
+    "competition_cpu_passed": 824,
+    "competition_subtests_passed": 43,
+    "linux_cleanup_cases_passed": 4
+  },
+  "actual_process_cleanup": {
+    "stock-reproduction/020-base-literal-cleanup.json": {
+      "process_group": 3731,
+      "child_started": true,
+      "group_gone": true,
+      "forced_kill": false,
+      "deferred_signals": [],
+      "alarm_disarmed": true,
+      "error": null
+    },
+    "stock-reproduction/incomplete-runs/halo-reproduce-d1828363-fo_nwobq/stock-training-cleanup.json": {
+      "process_group": 3855,
+      "child_started": true,
+      "group_gone": true,
+      "forced_kill": false,
+      "deferred_signals": [],
+      "alarm_disarmed": true,
+      "error": null
+    }
+  },
+  "adopted_descendant_cleanup": {
+    "observed_groups": [],
+    "forced_kill": false,
+    "groups_gone": true
+  },
+  "failure_path_isolation_certified": false,
+  "negative_fixture_forced_kill_paths": [
+    "stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/forced-kill.json",
+    "stock-reproduction/linux-cleanup-probes/leader-exit-with-lingering-descendant/forced-kill.json"
+  ],
+  "negative_fixture_meaning": "These two files are expected passing fault-injection evidence, not forced kills of the actual training process.",
+  "inner_partial_files_verified": 22,
+  "reproduction_code_provenance": {
+    "driver": {
+      "path": "competition/rlvr/stock_reproduction.py",
+      "sha256": "64794b8228764c44125a12cbf3c6c47e78e183a8bcd0cbf15df891c47a67cce4",
+      "bytes": 30750
+    },
+    "command": {
+      "path": "competition/rlvr/stock_reproduce.py",
+      "sha256": "ae70fe7592fcec8199fe282c6965c75bf45f7a36e34d1a4bf975e6a6b3980871",
+      "bytes": 36210
+    },
+    "probes": {
+      "path": "competition/rlvr/stock_reproduction_cleanup_probes.py",
+      "sha256": "c020d697f10cb6d026abab2b7d02f157c6c213ae350291017e6a7bf9ed27bcb6",
+      "bytes": 11189
+    }
+  },
+  "host_prepared_inputs": {
+    "config.json": {
+      "repo_id": "codecodes123/halo-rlvr-private",
+      "revision": "a69f7f042e541c5210b426a9b4ae4f62674cdc9a",
+      "remote_path": "runs/2962083a44a545b29660704e27fac53d/host-prepared/stock-reproduction-source98776/config.json",
+      "sha256": "3d6810e961e7c4bf97055066a2eb30977a2537b27ad8fc22b3cac393d4ffb8fc",
+      "bytes": 3524,
+      "origin": "host-prepared private orchestration input; not produced by its reservation namespace job",
+      "provider_produced": false
+    },
+    "provenance.json": {
+      "repo_id": "codecodes123/halo-rlvr-private",
+      "revision": "a69f7f042e541c5210b426a9b4ae4f62674cdc9a",
+      "remote_path": "runs/2962083a44a545b29660704e27fac53d/host-prepared/stock-reproduction-source98776/provenance.json",
+      "sha256": "dcff956b678f5268dcb5ee42c2b67f30e175726392428649f668c8f05c92ac42",
+      "bytes": 1117,
+      "origin": "host-prepared private orchestration input; not produced by its reservation namespace job",
+      "provider_produced": false
+    }
+  },
+  "no_model_score_or_reproduction_success_claimed": true,
+  "source_archive_scope": "The launch preserves its immutable archive path/digest. Source tarball, installed packages, model cache and runtime directories outside the 148 provider output files were not copied or claimed rehashed."
+}

@@ -48,8 +48,9 @@ fixtures and reference smoke checks. HF marked the stack validation job as timed
 out while the uploaded script record reports exit zero; both are preserved.
 The [public scoring front end](rlvr/PUBLIC_SCORING.md) separates runtime
 provisioning from anonymous model downloads and scoring. Fresh-image provisioning
-and the base-model handoff passed. Clean base/head training reproduction is
-running; full public scoring remains pending.
+and the base-model handoff passed. Public scoring is running. The first clean
+base/head reproduction stopped at a temporary-path limit before training
+updates; its evidence is preserved and successful reproduction remains pending.
 The actual executed training recipe and command are recorded in the manifest.
 
 ## What it builds on

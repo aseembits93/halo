@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-c",
+    "\nimport json, os, signal, sys, time\nfrom pathlib import Path\nmanaged = {signal.SIGALRM, signal.SIGTERM, signal.SIGINT}\nblocked = signal.pthread_sigmask(signal.SIG_BLOCK, set())\nPath(sys.argv[1]).write_text(json.dumps({'pid': os.getpid(), 'pgid': os.getpgrp(),\n                                      'blocked_managed_signals': sorted(blocked & managed)}))\ntime.sleep(2)\n",
+    "/tmp/halo-rlvr/outputs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/signal-during-process-startup/SIGALRM/child.json"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9",
+  "timeout_seconds": 3
+}

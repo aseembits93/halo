@@ -1,0 +1,13 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-B",
+    "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/authored/probes.py",
+    "--draft",
+    "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/authored/command.py",
+    "--output",
+    "/tmp/halo-rlvr/outputs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9",
+  "timeout_seconds": 571.9644682407379
+}

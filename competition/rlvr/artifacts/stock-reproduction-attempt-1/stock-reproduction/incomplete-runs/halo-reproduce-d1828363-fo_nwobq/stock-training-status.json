@@ -1,0 +1,5 @@
+{
+  "exit_code": 1,
+  "elapsed_seconds": 24.94896675896598,
+  "failure": "ValueError: stock-training failed; preserve evidence and stop"
+}

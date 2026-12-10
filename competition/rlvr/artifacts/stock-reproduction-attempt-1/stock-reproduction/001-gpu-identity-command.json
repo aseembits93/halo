@@ -1,0 +1,9 @@
+{
+  "command": [
+    "nvidia-smi",
+    "--query-gpu=name,memory.total",
+    "--format=csv,noheader,nounits"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9",
+  "timeout_seconds": 1126.9160420894623
+}

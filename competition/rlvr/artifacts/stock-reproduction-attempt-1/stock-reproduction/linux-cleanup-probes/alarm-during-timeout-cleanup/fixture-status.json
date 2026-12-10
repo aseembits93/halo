@@ -1,0 +1,5 @@
+{
+  "exit_code": -9,
+  "elapsed_seconds": 0.8514095139689744,
+  "failure": "TimeoutExpired: Command '['/usr/bin/python', '-c', \"\\nimport json, os, signal, sys, time\\nfrom pathlib import Path\\nsignal.signal(signal.SIGTERM, signal.SIG_IGN)\\nPath(sys.argv[1]).write_text(json.dumps({'pid': os.getpid(), 'pgid': os.getpgrp()}))\\ntime.sleep(60)\\n\", '/tmp/halo-rlvr/outputs/c8155b880e254acb815c3efab2aca5f9/stock-reproduction/linux-cleanup-probes/alarm-during-timeout-cleanup/child.json']' timed out after 0.15 seconds"
+}

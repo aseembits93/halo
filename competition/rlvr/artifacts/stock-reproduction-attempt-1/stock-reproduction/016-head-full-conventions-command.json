@@ -1,0 +1,12 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-m",
+    "pytest",
+    "-m",
+    "cpu",
+    "tests/cpu/conventions"
+  ],
+  "cwd": "/tmp/halo-rlvr/stock-reproduction-c8155b880e254acb815c3efab2aca5f9/checkouts/head",
+  "timeout_seconds": 1116.9610860347748
+}

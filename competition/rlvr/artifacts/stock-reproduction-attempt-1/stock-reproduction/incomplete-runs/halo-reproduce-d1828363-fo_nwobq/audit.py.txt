@@ -1,0 +1,86 @@
+
+import copy
+import hashlib
+import json
+from pathlib import Path
+from types import SimpleNamespace
+import sys
+
+from datasets import Dataset
+from ruamel.yaml import YAML
+from transformers import AutoConfig, AutoTokenizer, GenerationConfig
+import halo
+from halo.configs.parser import HaloArgumentParser
+from halo.configs.grpo_offline import OfflineGRPOConfig, OfflineGRPOScriptArguments
+from halo.configs.script_arguments import ModelArguments
+from halo.configs.parallelism_arguments import ParallelismArguments
+from halo.data.turn_markers import resolve_eos_token_ids
+from halo.distributed.parallelism_config import ParallelismConfig
+from halo.entrypoints.data_setup import load_script_datasets
+from halo.trainers.grpo.offline.group_rows import tokenize_offline_grpo_rows
+from scripts.training.grpo.offline import render_offline_grpo_row
+
+run, snapshot = Path(sys.argv[1]), sys.argv[2]
+if not Path(halo.__file__).resolve().is_relative_to(Path.cwd()):
+    raise ValueError("The active Halo package must come from this clean checkout")
+recipe = YAML(typ="safe").load(run / "training.yaml")
+HaloArgumentParser((OfflineGRPOScriptArguments, OfflineGRPOConfig, ModelArguments, ParallelismArguments)).parse_dict(recipe)
+inputs = run / "inputs"
+audit = json.loads((inputs / "validation.json").read_text())
+ledger = json.loads((inputs / "first-action-tokens.json").read_text())
+rows = [json.loads(line) for line in (inputs / "groups.jsonl").read_text().splitlines()]
+tokenizer = AutoTokenizer.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
+tokenizer.chat_template = (inputs / "qwen_action.jinja").read_text()
+config = AutoConfig.from_pretrained(snapshot, local_files_only=True, trust_remote_code=False)
+generation = GenerationConfig.from_pretrained(snapshot, local_files_only=True)
+eos = resolve_eos_token_ids(tokenizer, config, generation)
+backend = json.loads(tokenizer.backend_tokenizer.to_str())
+backend.pop("padding", None)
+backend.pop("truncation", None)
+identity = {"schema": 1, "backend": backend, "special_tokens": tokenizer.special_tokens_map,
+            "chat_template": tokenizer.chat_template, "padding_side": tokenizer.padding_side,
+            "truncation_side": tokenizer.truncation_side}
+fingerprint = hashlib.sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+args = SimpleNamespace(dataset=[str(inputs / "groups.jsonl")], test_size=None, dataset_ratio=None,
+                       tools_field=None, reasoning_effort_field=None)
+splits, presharded = load_script_datasets(args, ParallelismConfig(world_size=1, gpus_per_node=1, nvlink_domain_size=1),
+                                        conversation_field="prompt")
+if presharded or not isinstance(splits["train"], Dataset) or list(splits["train"]) != rows:
+    raise ValueError("Stock loader changed rows or sampled-completion markers")
+
+def tokenize(row, drop):
+    rendered = render_offline_grpo_row(copy.deepcopy(row), tokenizer, tools_field=None, reasoning_effort_field=None)
+    return tokenize_offline_grpo_rows({key: [value] for key, value in rendered.items()}, [0], processing_class=tokenizer,
+        max_prompt_length=recipe["max_prompt_length"], max_completion_length=recipe["max_completion_length"],
+        advantage_method=recipe["advantage_method"], best_completion_emphasis=recipe["best_completion_emphasis"],
+        eos_token_ids=eos, drop_degenerate_groups=drop)
+
+retained = 0
+for group_index, (row, saved, original) in enumerate(zip(rows, ledger["groups"], audit["groups"], strict=True)):
+    if saved["tokenizer_sha256"] != fingerprint or original["tokenizer_sha256"] != fingerprint:
+        raise ValueError("Tokenizer fingerprint differs from actual collection")
+    tokens = tokenize(row, False)
+    for index, episode in enumerate(saved["episodes"]):
+        completion = row["completions"][index]
+        if (len(completion) != 1 or completion[0].get("sampled_completion") is not True
+            or completion[0]["content"] != tokenizer.decode(episode["completion_ids"], skip_special_tokens=False,
+                                                            clean_up_tokenization_spaces=False)):
+            raise ValueError("Published completion differs from recorded raw decoded sample")
+        for column, recorded in (("prompt_input_ids", "prompt_ids"), ("completion_input_ids", "completion_ids")):
+            observed, expected = tokens[column][index], episode[recorded]
+            if observed != expected:
+                mismatches = [i for i, (a, b) in enumerate(zip(observed, expected)) if a != b]
+                raise ValueError(f"Token mismatch group={group_index} episode={index} field={column} "
+                                 f"lengths={len(observed)}/{len(expected)} prefix_positions={mismatches[:20]}")
+        if (episode["episode_sha256"] != original["sources"][index]["episode_sha256"]
+            or episode["action_sha256"] != original["sources"][index]["action_sha256"]):
+            raise ValueError("Raw token evidence binding changed")
+    count = len(tokenize(row, recipe["drop_degenerate_groups"])["advantage"])
+    if count != saved["retained_rows"] or count != original["retained_rows"]:
+        raise ValueError("Stock preprocessing retained a different group")
+    retained += count
+if retained != audit["retained_rows"] or retained != recipe["gradient_accumulation_steps"]:
+    raise ValueError("Accumulation no longer covers every retained row")
+(run / "token-audit.json").write_text(json.dumps({"status": "passed", "sampled_episodes": 16,
+    "tokenizer_sha256": fingerprint, "retained_rows": retained, "groups": 4, "mismatches": 0,
+    "token_arrays_sha256": ledger["token_arrays_sha256"]}, indent=2) + "\n")
