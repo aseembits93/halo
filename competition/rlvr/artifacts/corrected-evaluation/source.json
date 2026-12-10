@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "repo_id": "codecodes123/halo-rlvr-private",
+  "repo_type": "dataset",
+  "revision": "90797262f6c950c95ecea84d5c907720ec913128",
+  "job_id": "6b19de99521aa6716e054c3b",
+  "reservation_id": "081bfb2889834d5aa77725b92852ca6b",
+  "source_revision": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe",
+  "terminal_stage": "COMPLETED",
+  "labels": {
+    "project": "halo-rlvr",
+    "reservation": "081bfb2889834d5aa77725b92852ca6b",
+    "source": "98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe"
+  },
+  "provider_observed_at": "2026-12-10T00:22:05.805924+00:00",
+  "planned_trials": 12,
+  "completed_trials": 12,
+  "replacement_trials": false,
+  "run_status": "completed_corrected_paired_evaluation",
+  "training_performed": false,
+  "final_completion_present": true,
+  "script_exit_code": 0,
+  "evaluation_completed": true,
+  "split": "evaluation",
+  "summary": {
+    "artifacts": {
+      "adapter_hashes": "adapter-hashes.json",
+      "config": "frozen-config.json",
+      "identities": {
+        "base": "base-identity.json",
+        "trained": "trained-identity.json"
+      },
+      "plan": "plan.json",
+      "records": [
+        "trial-0000/record.json",
+        "trial-0001/record.json",
+        "trial-0002/record.json",
+        "trial-0003/record.json",
+        "trial-0004/record.json",
+        "trial-0005/record.json",
+        "trial-0006/record.json",
+        "trial-0007/record.json",
+        "trial-0008/record.json",
+        "trial-0009/record.json",
+        "trial-0010/record.json",
+        "trial-0011/record.json"
+      ]
+    },
+    "base": 0.0,
+    "bootstrap_resamples": 10000,
+    "bootstrap_seed": 73021,
+    "difference": 0.0,
+    "difference_ci95": null,
+    "episodes": 12,
+    "metric": "family-balanced-v1",
+    "pairs_per_task": 3,
+    "plan_fingerprint": "703daaeefd7db1318556c4979dc223f30540d9f4cce83689543e85fb77cde31e",
+    "tasks": {
+      "deepselect-topk": {
+        "base": {
+          "episodes": 3,
+          "families": {
+            "contract_edges": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 192
+            },
+            "production_distributions": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 360
+            },
+            "production_shapes": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 36
+            }
+          },
+          "full_correctness_rate": 0.0,
+          "mean_score": 0.0,
+          "original_success_rate": 0.0,
+          "policy_eligible_rate": 0.0
+        },
+        "difference": 0.0,
+        "difference_ci95": null,
+        "paired_differences": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "trained": {
+          "episodes": 3,
+          "families": {
+            "contract_edges": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 192
+            },
+            "production_distributions": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 360
+            },
+            "production_shapes": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 36
+            }
+          },
+          "full_correctness_rate": 0.0,
+          "mean_score": 0.0,
+          "original_success_rate": 0.0,
+          "policy_eligible_rate": 0.0
+        }
+      },
+      "opencv-contours": {
+        "base": {
+          "episodes": 3,
+          "families": {
+            "micro_topologies": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 3072
+            },
+            "production_shapes": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 108
+            },
+            "structure_and_edges": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 288
+            }
+          },
+          "full_correctness_rate": 0.0,
+          "mean_score": 0.0,
+          "original_success_rate": 0.0,
+          "policy_eligible_rate": 0.0
+        },
+        "difference": 0.0,
+        "difference_ci95": null,
+        "paired_differences": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "trained": {
+          "episodes": 3,
+          "families": {
+            "micro_topologies": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 3072
+            },
+            "production_shapes": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 108
+            },
+            "structure_and_edges": {
+              "assessed": 0,
+              "passed": 0,
+              "total": 288
+            }
+          },
+          "full_correctness_rate": 0.0,
+          "mean_score": 0.0,
+          "original_success_rate": 0.0,
+          "policy_eligible_rate": 0.0
+        }
+      }
+    },
+    "trained": 0.0
+  },
+  "source_validation": {
+    "evaluation.py": "a0bda5b3c9ed2a17bde0e976b4eeba34f38f4bc404fca9b2cb6f148dbc60a67c",
+    "verifier_sources/bench_common/reporting.py": "01ae1ccc24eba6c47863803afefd742bb745dea7b11f1d807bb92d2081524fc7",
+    "verifier_sources/bench_common/rlvr_rewards.py": "db214238bcf5f379cd21992404f38d8df9217057563443f8b08f44d4aa725e70",
+    "verifier_sources/bench_common/family_rewards.py": "5e199ebebd4d5c44fa5bb88b3a6db57ac47832d36bf0d3c42ed318891bef7e80",
+    "verifier_sources/deepselect_bench/cases.py": "ca94f74899c33dfe090304fa7491aa1b685627df7979acb415814fb90df86e9b",
+    "evaluation_records.py": "fe7945b6b61028d932295784b3ed9d0c432bdd01853619c3539f3711afa921aa",
+    "staging.py": "db00d4be9715a550c330266f589d7a7369ae2e30c5f1cb389c8ad8a8750047ff",
+    "eval_pipeline.py": "84704dc1b9f116b14cb9aaeeaee84e1708f3e7dbe96b4da0f14f55a6be3726b5",
+    "paired_evaluation.py": "3975bd7c527c4d7733cfd17a991e9b8e6d36201ab2b352820ca34612056ba9d2",
+    "reference_runtime.py": "72501f42f0c73a181cd2528f6717c4a2596f87bdcddf707a04479e1e6fce0bef"
+  },
+  "training_source_sha256": "80a72c267652430eb30e1531fb9038d4acf02fba917ee77e8e04abb175bd1e4b",
+  "external_runtime_verification_limit": "Installed Harbor/dependency files outside uploaded outputs are represented by exact frozen hashes and package/provider records; their absent bytes cannot be rehashed here.",
+  "secret_scan_status": "pending full-payload review; no upload",
+  "publication_status": "staged locally only",
+  "receipt_sha256": {
+    "inventory.json": "0b59b8b2a5e3dc2d94b3c36e65fdce9eccb40be9a4c4dcffee84aedc699db379",
+    "validation.json": "b3a741521b56a47c15b27b4b7e4969c93574df1c87e2ca799e9bdf4d94cec042",
+    "provider-observations.json": "a07daafa7a85ae71a507efa1ec1204b9931d98a7daa0f48662ce31f2f9dc133d"
+  },
+  "inventory_path": "inventory.json",
+  "inventory_sha256": "0b59b8b2a5e3dc2d94b3c36e65fdce9eccb40be9a4c4dcffee84aedc699db379",
+  "remote_file_count": 871,
+  "public_file_count": 714,
+  "compact_file_count": 540
+}

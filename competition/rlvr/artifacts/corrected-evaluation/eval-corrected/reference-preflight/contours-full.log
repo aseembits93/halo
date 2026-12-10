@@ -1,0 +1,40 @@
+check exhaustive-3x3-0: pass
+check exhaustive-3x3-100: pass
+check exhaustive-3x3-200: pass
+check exhaustive-3x3-300: pass
+check exhaustive-3x3-400: pass
+check exhaustive-3x3-500: pass
+check curves-odd: pass
+check deep-small: pass
+check label-wrap: pass
+check empty-512: pass
+check full-512: pass
+check long-snake: pass
+check blobs-512: pass
+check blobs-1536: pass
+check components-1024: pass
+check components-2048: pass
+check nested-1024: pass
+check paths-1024: pass
+check blobs-512-random-sparse: pass
+check blobs-512-random-dense: pass
+check blobs-1536-random-sparse: pass
+check blobs-1536-random-dense: pass
+check components-1024-random-sparse: pass
+check components-1024-random-dense: pass
+check components-2048-random-sparse: pass
+check components-2048-random-dense: pass
+check nested-1024-random-sparse: pass
+check nested-1024-random-dense: pass
+check paths-1024-random-sparse: pass
+check paths-1024-random-dense: pass
+time baseline blobs-512: 569.04 us
+time baseline blobs-1536: 2553.08 us
+time baseline components-1024: 41281.63 us
+time baseline components-2048: 172624.53 us
+time baseline nested-1024: 1814.45 us
+time baseline paths-1024: 3241.47 us
+time baseline empty-512: 198.97 us
+time baseline full-512: 256.97 us
+time baseline tiny-components: 210.14 us
+time baseline long-snake: 1840.88 us

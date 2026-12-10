@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "task_id": "opencv-contours",
+  "entrypoint": "find_contours",
+  "instruction_sha256": "02c3b9dc7f2b62c495e7cc022a6a4666b1be3f426ee00e5d43adeab6dc078b79",
+  "original_instruction_sha256": "5e4eb72c75e18dc8a8492101aec4bcc3d4429022c0193dd78a96f943425c39ed",
+  "instruction_adaptation": "family-balanced-reward-v1",
+  "runtime_adaptation": "halo-hopper-public-opencv-v1",
+  "starter_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096"
+}

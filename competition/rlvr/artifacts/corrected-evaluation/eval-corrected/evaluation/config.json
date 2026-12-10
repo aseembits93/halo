@@ -1,0 +1,21 @@
+{
+  "adapter": "/tmp/halo-rlvr/inputs/081bfb2889834d5aa77725b92852ca6b/training/prepared/checkpoints/checkpoint-3",
+  "budget": {
+    "action_tokens": 4096,
+    "actions": 6,
+    "observation_chars": 4000,
+    "prompt_tokens": 8192,
+    "wall_seconds": 600
+  },
+  "cache_dir": "/tmp/halo-rlvr/hf/hub",
+  "harbor_target": "/tmp/halo-rlvr/evaluation-runtime/harbor",
+  "output_directory": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/evaluation",
+  "reference_manifest": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/reference-runtime.json",
+  "schema": 1,
+  "seeds": [
+    410001,
+    420001,
+    430001
+  ],
+  "tasks_directory": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/tasks"
+}

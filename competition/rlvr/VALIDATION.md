@@ -57,7 +57,7 @@ reports do not replace it.
 Earlier [stock Halo training evidence](artifacts/stock-training-validation/source.json)
 established optimizer updates, exact resume and finite adapter reload on the
 pinned target model. The completed corrected task-training run is recorded below;
-paired model comparison and model-quality improvement remain unmeasured.
+the [paired comparison](RESULTS.md) measured no improvement.
 
 ## Participant-stopped training pilot
 
@@ -145,7 +145,7 @@ each bound outcome, the gradients and selected adapter hashes. The full raw task
 trajectories and selected adapter are public; the
 [release receipts](artifacts/public-training-release/anonymous-verification.json)
 verify anonymous access. The compact archive's [secret scan](artifacts/corrected-training/secret-scan.json)
-found no secrets. Full original-task Harbor evaluation remains pending.
+found no secrets. The [original-task Harbor comparison](RESULTS.md) is complete.
 
 The converter in this run queried vocabulary size for every recorded token.
 The later source reads it once per episode, preserving the same bounds check.
@@ -189,4 +189,9 @@ These were synthetic lifecycle checks; the job trained and scored no model.
 The fixed Harbor evaluation restarted as job `6b19de99521aa6716e054c3b` from
 the validated source. Its 29 input files are byte-identical to the first
 attempt's inputs. The checkpoint, original tasks, prompts, seeds, rewards and
-12-trial schedule remain unchanged. Completed comparison evidence is pending.
+12-trial schedule remained unchanged. The completed
+[archive](artifacts/corrected-evaluation/source.json) preserves every trial,
+the full reference preflight, bootstrap exit zero and no upload errors.
+[Results](RESULTS.md) distinguish the model failures from passing reference
+checks. The release scan's eight findings were source hashes, verified against
+the public Harbor 0.27.0 wheel; none remain unresolved.

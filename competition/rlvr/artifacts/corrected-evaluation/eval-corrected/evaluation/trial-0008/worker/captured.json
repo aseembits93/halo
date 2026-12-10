@@ -1,0 +1,7 @@
+{
+  "status": "eligible",
+  "path": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/evaluation/trial-0008/worker/submission.py",
+  "sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+  "bytes": 375,
+  "entrypoint": "topk"
+}

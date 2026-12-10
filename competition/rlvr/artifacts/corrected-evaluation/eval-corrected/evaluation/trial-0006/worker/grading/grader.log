@@ -1,0 +1,1 @@
+{'status': 'failed', 'correctness': {'passed': 0, 'total': 1156, 'attempted': 0, 'complete': False}, 'submission_policy': {'version': 'contours-cuda-only-v1', 'status': 'failed', 'scope': 'original automated source and runtime guards'}, 'reward': 0, 'rlvr_reward': 0.0}

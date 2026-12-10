@@ -1,0 +1,1 @@
+{"command":["uv","--no-config","pip","install","--python","/usr/bin/python","--target","/tmp/halo-rlvr/evaluation-runtime/harbor","--requirement","/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/competition/rlvr/harbor-requirements.txt"],"cwd":"/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe","timeout_seconds":1478.3676686029994}

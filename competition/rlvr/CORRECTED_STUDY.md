@@ -46,7 +46,7 @@ The subsequent corrected training job
 three stock Halo updates. Its [archive](artifacts/corrected-training/source.json)
 records twelve retained training rows, final checkpoint 3 and a finite production
 reload. [Validation](VALIDATION.md#completed-corrected-training) reports the
-collection rewards separately from the pending held-out model scores.
+collection rewards separately from the [completed held-out comparison](RESULTS.md).
 
 Inside the private HF Jobs bootstrap, the commands are:
 
@@ -59,8 +59,8 @@ The training reservation remains one H200 for at most 240 minutes, costing at
 most USD 19.999920 at the recorded rate. The launcher reserves the full timeout
 against the cumulative budget before launch. The completed training job used
 67 observed wall-clock minutes at most, giving a compute upper estimate of
-USD 5.583311. Seventeen terminal jobs total USD 18.166594 by the recorded upper estimates;
-this is not an invoice. The first paired evaluation job
+USD 5.583311. The [budget ledger](budget.json) records cumulative runtime upper
+estimates, not invoiced billing. The first paired evaluation job
 `codecodes123/6b19d82b521aa6716e053d2f` was canceled after persistent upload
 failures, with no durable trial records. Its executed trial count is unknown. The user's total limit remains
 USD 75, including USD 5 reserve.
@@ -70,5 +70,6 @@ only the corrected study's final checkpoint for the unchanged
 [original evaluation](eval_plan.json). It retains both full original tasks,
 three paired seeds, alternating base/trained order, complete reference checks
 and equal episode budgets. The extra training scaffold is a disclosed prompt
-difference between training and evaluation. The collected rewards vary;
-improvement on the harder held-out tasks remains unmeasured.
+difference between training and evaluation. The collected rewards vary, but the
+[completed comparison](RESULTS.md) found no improvement on the harder original
+tasks: both policies scored zero in every planned trial.

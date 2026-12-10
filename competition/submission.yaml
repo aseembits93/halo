@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Halo RLVR for CUDA coding agents"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "A CUDA coding-agent study using real mini-swe-agent, protected graded rewards and unchanged Halo offline GRPO. The corrected scaffolded study completed sixteen episodes and three full-corpus updates, selecting checkpoint 3. Two stopped predecessors remain preserved separately. The fixed original-task Harbor comparison is running; no held-out improvement is claimed."
+description: "A CUDA coding-agent study using real mini-swe-agent, protected graded rewards and unchanged Halo offline GRPO. Sixteen scaffolded episodes produced three full-corpus updates. The fixed original-task Harbor comparison completed all twelve trials: base and trained scores were both 0.0, with no measured improvement."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -68,18 +68,20 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "family-balanced-v1"
+  unit: "score, 0 to 1"
+  baseline: 0.0
+  value: 0.0
+  repeats: 3
+  seed: 42
+  conditions: "Training seed 42; paired evaluation seeds 410001, 420001, 430001 on each original task. Twelve native Harbor trials, alternating arm order, one H200, BF16, temperature 0.8, top-p 1.0, top-k 0. Equal six-action, 8192-prompt-token, 4096-action-token, 600-second and 4000-observation-character budgets. All twelve failed CUDA-source eligibility before candidate correctness/timing checks. Full reference decks passed. Paired difference 0.0; bootstrap intervals null for identical draws (10000 resamples, seed 73021)."
+  points:
+    - {label: "TopK, seed 410001", baseline: 0.0, value: 0.0}
+    - {label: "TopK, seed 420001", baseline: 0.0, value: 0.0}
+    - {label: "TopK, seed 430001", baseline: 0.0, value: 0.0}
+    - {label: "Contours, seed 410001", baseline: 0.0, value: 0.0}
+    - {label: "Contours, seed 420001", baseline: 0.0, value: 0.0}
+    - {label: "Contours, seed 430001", baseline: 0.0, value: 0.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -155,10 +157,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2", "competition/rlvr/artifacts/training-attempt-1", "competition/rlvr/artifacts/stock-training-validation", "competition/rlvr/artifacts/boundary-validation", "competition/rlvr/artifacts/bind-validation", "competition/rlvr/artifacts/portable-validation", "competition/rlvr/artifacts/stack-validation", "competition/rlvr/artifacts/stack-validation-2", "competition/rlvr/artifacts/stack-validation-3", "competition/rlvr/artifacts/training-pilot-1", "competition/rlvr/artifacts/curriculum-validation", "competition/rlvr/artifacts/release-audit", "competition/rlvr/artifacts/scaffolded-attempt-1", "competition/rlvr/artifacts/corrected-validation", "competition/rlvr/artifacts/corrected-training", "competition/rlvr/artifacts/evaluation-attempt-1", "competition/rlvr/artifacts/public-training-release", "competition/rlvr/artifacts/artifact-transport-validation"]       # paths with logs, traces or profiles
+artifacts: ["competition/rlvr/artifacts/runtime-validation", "competition/rlvr/artifacts/integration-attempt-1", "competition/rlvr/artifacts/integration-attempt-2", "competition/rlvr/artifacts/training-attempt-1", "competition/rlvr/artifacts/stock-training-validation", "competition/rlvr/artifacts/boundary-validation", "competition/rlvr/artifacts/bind-validation", "competition/rlvr/artifacts/portable-validation", "competition/rlvr/artifacts/stack-validation", "competition/rlvr/artifacts/stack-validation-2", "competition/rlvr/artifacts/stack-validation-3", "competition/rlvr/artifacts/training-pilot-1", "competition/rlvr/artifacts/curriculum-validation", "competition/rlvr/artifacts/release-audit", "competition/rlvr/artifacts/scaffolded-attempt-1", "competition/rlvr/artifacts/corrected-validation", "competition/rlvr/artifacts/corrected-training", "competition/rlvr/artifacts/evaluation-attempt-1", "competition/rlvr/artifacts/public-training-release", "competition/rlvr/artifacts/artifact-transport-validation", "competition/rlvr/artifacts/corrected-evaluation"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}] # coding agents used
-notes: "Corrected training job 6b19c739521aa6716e050f33 completed all sixteen episodes, twelve retained rows and three stock Halo updates; final checkpoint 3 passed production reload. The first fixed evaluation attempt, 6b19d82b521aa6716e053d2f, was canceled after seven artifact-upload ValueErrors. It has no uploaded trial records or model score; executed trial count is unknown. Source inspection and an exact SDK path fixture identify a UV cache under the artifact tree as a persistent upload fault. Eighteen terminal jobs have a cumulative compute-cost upper estimate of USD 18.999924, not reconciled billing. Transport validation 6b19dc18521aa6716e054627 passed; the fixed evaluation restarted as 6b19de99521aa6716e054c3b with the same inputs and a USD 24.999900 maximum reservation. The USD 75 total authorization retains USD 5 reserve. Public source and the interim training artifacts are published. Anonymous downloads and remote payload hashes match; final evaluation and image reproduction are pending."
-limitations: "The small corrected corpus trains only first actions using final episode rewards. Its easier scaffolded tasks differ from the original held-out tasks. The initial evaluation attempt lost artifact persistence; no outcome from it is treated as a zero or a valid result. Comparative scores, anonymous public scoring and clean base/head reproduction remain pending. No task improvement or general coding improvement is established. Image validation passed for the upload-cache fix, vocabulary-size cache and Linux cleanup probes. Full clean-checkout training reproduction remains pending."
+notes: "The corrected training completed sixteen episodes, twelve retained rows and three stock Halo updates, selecting checkpoint 3. Paired evaluation job 6b19de99521aa6716e054c3b completed all twelve trials with bootstrap exit zero and no upload errors; immutable artifacts 90797262f6c950c95ecea84d5c907720ec913128. The prior upload-failed attempt has an unknown executed trial count and contributes no score. Nineteen terminal jobs have a cumulative compute-cost upper estimate of USD 25.249899, not reconciled billing. Clean base/head reproduction is running as job 6b19f03c521aa6716e057535 with a USD 9.999960 full reservation. The USD 75 total authorization retains USD 5 reserve. Public training artifacts are published; full evaluation publication, anonymous scoring and clean-checkout reproduction remain pending."
+limitations: "No improvement was measured on the original TopK or contour tasks. Eleven submitted files were unchanged starters; one referenced a separate CUDA file instead of embedding it. No candidate correctness or timing cases were assessed. The small corrected corpus trains only first actions using final episode rewards; its scaffolded tasks differ from the original held-out tasks. Degenerate bootstrap intervals are unavailable, not evidence of model equivalence. General coding regressions are unmeasured. Anonymous public scoring and clean base/head reproduction remain pending."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
@@ -177,3 +179,4 @@ extra:
   public_dataset_revision: "24cb5d55bf413e1109a68b35b1a8cfdca7c78559"
   public_model_revision: "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5"
   artifact_transport_validation: "Job 6b19dc18521aa6716e054627, immutable artifacts 69cc04d788b9d38335e508a85f8dec6796b059ee: Ruff passed; 768 conventions tests and 4238 subtests, 824 competition tests and 43 subtests, all four Linux cleanup probes. No model training or scoring; both cache sentinels absent and no upload errors."
+  completed_paired_evaluation: "Job 6b19de99521aa6716e054c3b; immutable artifact 90797262f6c950c95ecea84d5c907720ec913128; all twelve trials, base 0.0, trained 0.0, difference 0.0, null intervals. Archive competition/rlvr/artifacts/corrected-evaluation/source.json"

@@ -1,0 +1,54 @@
+{
+  "version": "family-balanced-v1",
+  "task": "deepselect-topk",
+  "score": 0.0,
+  "correctness_complete": false,
+  "C_family": null,
+  "C_raw": null,
+  "S": 0.0,
+  "B": 0,
+  "policy_eligible": false,
+  "families": {
+    "contract_edges": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 64,
+      "rate": null
+    },
+    "production_shapes": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 12,
+      "rate": null
+    },
+    "production_distributions": {
+      "weight": 0.3333333333333333,
+      "passed": 0,
+      "assessed": 0,
+      "total": 120,
+      "rate": null
+    }
+  },
+  "training_reward": 0.0,
+  "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+  "input_seed": 420001,
+  "protocol": {
+    "timer": "isolated-request-wall-v1",
+    "warmup": 10,
+    "repeats": 30,
+    "correctness_deck": "fp32-full-shape-distributions-v3",
+    "reference": "fp32-flashinfer-topk-v1"
+  },
+  "isolation": "fresh-exec-leased-uid-v3",
+  "hardware": {
+    "name": "NVIDIA H200",
+    "capability": "9.0",
+    "memory_gb": 139.8,
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "driver": "595.112.13"
+  },
+  "protected_report_sha256": "e595483f5893d32bfa73de7a17f3f0cda6e7c88f09419e372930a3a788405c80"
+}

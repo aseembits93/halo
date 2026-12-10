@@ -1,0 +1,13 @@
+{
+  "package": "harbor",
+  "version": "0.27.0",
+  "filename": "harbor-0.27.0-py3-none-any.whl",
+  "url": "https://files.pythonhosted.org/packages/91/47/2c2dffef319bfc42ba409689b1018eeda8ea6f664c3df37355443c4b7328/harbor-0.27.0-py3-none-any.whl",
+  "wheel_sha256": "79c4eea06e02229e36d85a584b447c907f936b52c02368ded9d0a1bb27bd3a00",
+  "bytes": 2810520,
+  "source_sha256": {
+    "harbor/agents/protocols/__init__.py": "2f9e5f4a785139d6ee62b3b935ac0891ddbcde2ab33f2208cabf0f258f20ff2a",
+    "harbor/agents/protocols/acp.py": "43d270de8278bd53b86486432a5504fe0a57f9b5296ff085d0d1f2ada4dc9752"
+  },
+  "files_executed": false
+}

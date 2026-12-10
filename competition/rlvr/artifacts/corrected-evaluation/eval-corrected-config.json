@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "plan": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/competition/rlvr/eval_plan.json",
+  "cache_dir": "/tmp/halo-rlvr/hf/hub",
+  "output_directory": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected",
+  "launch_record": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/launch.json",
+  "input_record": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/inputs.json",
+  "runtime_directory": "/tmp/halo-rlvr/evaluation-runtime",
+  "public_python_target": "/tmp/halo-public-opencv",
+  "training_selection": "/tmp/halo-rlvr/source/98776f3fb7a0890dbce91f2a77c0c814bbb5a6fe/competition/rlvr/eval_training_selection_corrected.json"
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "source_revision": "d10fbfc1f0aa69b39f095973ac82700f1852cf74",
+  "reference_manifest_sha256": "106c4a57af0a93c3f4d6baedfcede57707dd6f985eebb4971caea41dd822b04e",
+  "tasks": {
+    "deepselect-topk": {
+      "schema": 1,
+      "task_id": "deepselect-topk",
+      "entrypoint": "topk",
+      "instruction_sha256": "fa1975c5aba11c07cb8c2fff74c354670118989804b65a7201e96da7546a3181",
+      "original_instruction_sha256": "79322e133a0bd42d140322c3be9158d4b940d99b589fcd63133fba235a8fdb20",
+      "instruction_adaptation": "family-balanced-reward-v1",
+      "runtime_adaptation": "halo-hopper-public-opencv-v1",
+      "starter_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5"
+    },
+    "opencv-contours": {
+      "schema": 1,
+      "task_id": "opencv-contours",
+      "entrypoint": "find_contours",
+      "instruction_sha256": "02c3b9dc7f2b62c495e7cc022a6a4666b1be3f426ee00e5d43adeab6dc078b79",
+      "original_instruction_sha256": "5e4eb72c75e18dc8a8492101aec4bcc3d4429022c0193dd78a96f943425c39ed",
+      "instruction_adaptation": "family-balanced-reward-v1",
+      "runtime_adaptation": "halo-hopper-public-opencv-v1",
+      "starter_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096"
+    }
+  },
+  "files": {
+    "deepselect-topk/instruction.md": "fa1975c5aba11c07cb8c2fff74c354670118989804b65a7201e96da7546a3181",
+    "deepselect-topk/original_instruction.md": "79322e133a0bd42d140322c3be9158d4b940d99b589fcd63133fba235a8fdb20",
+    "deepselect-topk/original_task.toml": "ed1564b226dcc6486db299b473f290b09ec5fbeebef365e7a223886f676ea736",
+    "deepselect-topk/rlvr.json": "07c7708775174aef83fda1b04d95050fe9a7238b07ca0a5e8e9a004afc805041",
+    "deepselect-topk/starter.py": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+    "deepselect-topk/task.toml": "7d9983db1687ca623238733d8615649ac93816d8d22eec187d99a6b98bf8a330",
+    "deepselect-topk/tests/test.sh": "94b125e8a6abb695bc7f089dca5e09ad7ca5bbb4d0b3aa712f6d538e46b2b54a",
+    "opencv-contours/instruction.md": "02c3b9dc7f2b62c495e7cc022a6a4666b1be3f426ee00e5d43adeab6dc078b79",
+    "opencv-contours/original_instruction.md": "5e4eb72c75e18dc8a8492101aec4bcc3d4429022c0193dd78a96f943425c39ed",
+    "opencv-contours/original_task.toml": "e493e9a4d8e5021aa1092c76796b407e23e7ef77775df8af11561df37b8e2886",
+    "opencv-contours/rlvr.json": "24d0ca775d57a814f92b691682753f5c76ebb6847f84d890decac71e4b99fefa",
+    "opencv-contours/starter.py": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+    "opencv-contours/task.toml": "708a9e39a860ff92b878a990c0861ec3c1a921a5aceb770fc700c069d9d31981",
+    "opencv-contours/tests/test.sh": "94b125e8a6abb695bc7f089dca5e09ad7ca5bbb4d0b3aa712f6d538e46b2b54a"
+  }
+}

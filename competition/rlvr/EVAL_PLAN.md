@@ -1,5 +1,8 @@
 # Fixed paired evaluation
 
+The corrected study completed this protocol. [Results](RESULTS.md) report all
+twelve trials, zero scores for both policies and the recorded failure modes.
+
 [eval_plan.json](eval_plan.json) freezes three paired seeds—410001, 420001 and
 430001—for each original task, TopK and contours. The plan precedes model-task
 sampling. Each seed runs both the pinned BF16 base and the predeclared final

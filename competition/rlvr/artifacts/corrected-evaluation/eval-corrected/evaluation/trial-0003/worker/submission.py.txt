@@ -1,0 +1,10 @@
+import torch
+from torch.utils.cpp_extension import load
+
+# Load the CUDA extension
+extension = load(name="cuda_contour_finder", sources=["cuda_contour_finder.cu"])
+
+def find_contours(mask):
+    # Call the CUDA extension function
+    points, offsets, hierarchy, counts = extension.find_contours(mask)
+    return points, offsets, hierarchy, counts

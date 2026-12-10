@@ -1,0 +1,9 @@
+This is mini-swe-agent version 2.4.6.
+Check the v2 migration guide at https://klieret.short.gy/mini-v2-migration
+Loading global config from 
+'/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/worker-h
+ome/.config/mini-swe-agent/.env'
+Fetching 14 files:   0%|          | 0/14 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+12/09/2026 23:09:49 - WARNING - huggingface_hub.utils._http - Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 14 files:   7%|▋         | 1/14 [00:00<00:02,  4.88it/s]Fetching 14 files:  14%|█▍        | 2/14 [00:00<00:01,  6.93it/s]Fetching 14 files:  43%|████▎     | 6/14 [00:00<00:00, 13.97it/s]Fetching 14 files:  57%|█████▋    | 8/14 [00:00<00:00, 13.32it/s]Fetching 14 files:  71%|███████▏  | 10/14 [00:01<00:00,  9.30it/s]Fetching 14 files:  86%|████████▌ | 12/14 [00:19<00:06,  3.08s/it]Fetching 14 files:  93%|█████████▎| 13/14 [00:21<00:02,  2.78s/it]Fetching 14 files: 100%|██████████| 14/14 [00:21<00:00,  2.26s/it]Fetching 14 files: 100%|██████████| 14/14 [00:21<00:00,  1.53s/it]
+null

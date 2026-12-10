@@ -1,0 +1,93 @@
+{
+  "artifacts": {
+    "episode": "trial-0010/worker/episode",
+    "harbor": "trial-0010/harbor/trial",
+    "policy_samples": "trial-0010/worker/policy",
+    "protected_grading": "trial-0010/worker/grading",
+    "response": "trial-0010/response.json",
+    "trial_directory": "trial-0010"
+  },
+  "canonical_report_sha256": "284f557589e57691b4e0a8a078139e06b908ac6fc750f31e7f09bb497e1e4c9f",
+  "cases": [],
+  "correctness_complete": false,
+  "error": "CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source",
+  "family_score": {
+    "B": 0,
+    "C_family": null,
+    "C_raw": null,
+    "S": 0.0,
+    "correctness_complete": false,
+    "families": {
+      "micro_topologies": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 1024,
+        "weight": 0.3333333333333333
+      },
+      "production_shapes": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 36,
+        "weight": 0.3333333333333333
+      },
+      "structure_and_edges": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 96,
+        "weight": 0.3333333333333333
+      }
+    },
+    "hardware": {
+      "capability": "9.0",
+      "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+      "cpu_threads": 1,
+      "cuda": "13.0",
+      "driver": "595.112.13",
+      "gpu": "NVIDIA H200",
+      "memory_bytes": 150111977472,
+      "opencv": "4.12.0",
+      "opencv_build_sha256": "22af1df884df4068b185cdf6d07a4454a62a0046af4bb1bb3345401bdbd86610",
+      "opencv_optimized": true,
+      "opencv_threads": 1,
+      "opencv_wheel": "4.12.0.88",
+      "torch": "2.11.0+cu130"
+    },
+    "input_seed": 430001,
+    "isolation": "fresh-exec-leased-uid-v3",
+    "policy_eligible": false,
+    "protocol": {
+      "correctness_deck": "binary-external-topology-v3",
+      "reference": "opencv-4.12-external-none-packed-v3",
+      "repeats": 30,
+      "timer": "contours-cpu-roundtrip-v1",
+      "warmup": 10
+    },
+    "score": 0.0,
+    "source_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+    "task": "opencv-contours",
+    "training_reward": 0.0,
+    "version": "family-balanced-v1"
+  },
+  "grader_status": "failed",
+  "original_reward": 0,
+  "plan_fingerprint": "703daaeefd7db1318556c4979dc223f30540d9f4cce83689543e85fb77cde31e",
+  "policy": "trained",
+  "policy_eligible": false,
+  "policy_sha256": "6fea96773610a44b2ee9d52d47fbb732e987a8d40d26d922ee9da9791a0768b5",
+  "seed": 430001,
+  "source_sha256": "2f2f3fe2c839309c7f9f1e2e8cd1591754c186a1d844b60675ee7f2fdac6f096",
+  "status": "complete",
+  "submission_policy": {
+    "scope": "original automated source and runtime guards",
+    "status": "failed",
+    "version": "contours-cuda-only-v1"
+  },
+  "task": "opencv-contours",
+  "timing_complete": false,
+  "timing_diagnostics": [],
+  "timings": [],
+  "unscored_candidate_timings": []
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "grading_protocol": "full-deck-v1",
+  "reward_version": "graded-v1",
+  "profile": "full",
+  "task": "opencv-contours",
+  "created_at": "2026-12-09T23:41:33.121180+00:00",
+  "seed": 410001,
+  "source_sha256": "c89c2432c52246e7864c02f5b38a541c5bdca083e8bbfac93da2d2257744206b",
+  "source_code": "import torch\nfrom torch.utils.cpp_extension import load\n\n# Load the CUDA extension\nextension = load(name=\"cuda_contour_finder\", sources=[\"cuda_contour_finder.cu\"])\n\ndef find_contours(mask):\n    # Call the CUDA extension function\n    points, offsets, hierarchy, counts = extension.find_contours(mask)\n    return points, offsets, hierarchy, counts\n",
+  "isolation": "fresh-exec-leased-uid-v3",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8488C",
+    "cpu_threads": 1,
+    "torch": "2.11.0+cu130",
+    "cuda": "13.0",
+    "opencv": "4.12.0",
+    "opencv_wheel": "4.12.0.88",
+    "opencv_optimized": true,
+    "opencv_threads": 1,
+    "opencv_build_sha256": "22af1df884df4068b185cdf6d07a4454a62a0046af4bb1bb3345401bdbd86610",
+    "gpu": "NVIDIA H200",
+    "capability": "9.0",
+    "memory_bytes": 150111977472,
+    "driver": "595.112.13"
+  },
+  "protocol": {
+    "timer": "contours-cpu-roundtrip-v1",
+    "warmup": 10,
+    "repeats": 30,
+    "correctness_deck": "binary-external-topology-v3",
+    "reference": "opencv-4.12-external-none-packed-v3"
+  },
+  "submission_policy": {
+    "version": "contours-cuda-only-v1",
+    "status": "failed",
+    "scope": "original automated source and runtime guards"
+  },
+  "correctness": {
+    "passed": 0,
+    "total": 1156,
+    "attempted": 0,
+    "complete": false
+  },
+  "correctness_cases": [],
+  "cases": [],
+  "diagnostics": [],
+  "timing_complete": false,
+  "performance_gate": null,
+  "reward": 0,
+  "status": "failed",
+  "error": "CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source",
+  "error_origin": "candidate",
+  "reward_components": {
+    "C": 0.0,
+    "S": 0.0,
+    "B": 0,
+    "R": 0.0,
+    "policy_eligible": false
+  },
+  "rlvr_reward": 0.0
+}

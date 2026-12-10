@@ -27,9 +27,10 @@ sixteen episodes and exact-token validation. Stock Halo retained twelve rows
 after tied-group removal and completed three full-corpus updates. The selected
 checkpoint 3 passed production reload; 112 adapter tensors changed between
 checkpoints 1 and 3. The first paired Harbor attempt was canceled for an
-artifact-upload fault; it persisted no trial results. The fix passed image
-validation and the unchanged comparison has restarted. Its scores remain
-unmeasured, so the manifest's result fields are empty.
+artifact-upload fault; it persisted no trial results. The completed replacement
+[comparison](rlvr/RESULTS.md) contains all twelve fixed trials. Base and trained
+scores are both 0.0: no improvement was measured. Every submission failed
+CUDA-source eligibility before candidate correctness or timing checks.
 
 Both stopped predecessors remain separate incomplete experiments: the
 participant-stopped original pilot and the first scaffolded attempt with a
@@ -47,7 +48,8 @@ fixtures and reference smoke checks. HF marked the stack validation job as timed
 out while the uploaded script record reports exit zero; both are preserved.
 The [public scoring front end](rlvr/PUBLIC_SCORING.md) separates runtime
 provisioning from anonymous model downloads and scoring. Fresh-image provisioning
-and the base-model handoff passed; full scoring and final reproduction remain pending.
+and the base-model handoff passed. Clean base/head training reproduction is
+running; full public scoring remains pending.
 The actual executed training recipe and command are recorded in the manifest.
 
 ## What it builds on

@@ -1,0 +1,16 @@
+{
+  "adapter": null,
+  "adapter_files_sha256": {},
+  "attention_implementation": "sdpa",
+  "eos_token_ids": [
+    151645
+  ],
+  "generation_autocast": "bfloat16",
+  "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+  "pad_token_id": 151643,
+  "precision": "bfloat16",
+  "revision": "c03e6d358207e414f1eca0bb1891e29f1db0e242",
+  "settings_sha256": "4de4fc159fae59765f68991f93f3e5c5ae86092131a8bf47a6e4819ce13d9140",
+  "template_sha256": "ae788a4ad5302c8c6cb4bf6fd00b1f0af5407a317a532c04e5d1f86fe8b55c28",
+  "tokenizer_sha256": "b2a3b4158be4e15472e8a1b720a53176c4b169300528cb9dd37bc58b75db1f22"
+}

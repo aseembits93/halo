@@ -1,0 +1,86 @@
+{
+  "artifacts": {
+    "episode": "trial-0005/worker/episode",
+    "harbor": "trial-0005/harbor/trial",
+    "policy_samples": "trial-0005/worker/policy",
+    "protected_grading": "trial-0005/worker/grading",
+    "response": "trial-0005/response.json",
+    "trial_directory": "trial-0005"
+  },
+  "canonical_report_sha256": "6f5da0dbf3ef9a2760eaa2abb10f3ada21e2c6955783b17282d5e65d063b63ee",
+  "cases": [],
+  "correctness_complete": false,
+  "error": "CUDA-only submissions must contain embedded CUDA C++/PTX or CUTLASS C++ kernel source",
+  "family_score": {
+    "B": 0,
+    "C_family": null,
+    "C_raw": null,
+    "S": 0.0,
+    "correctness_complete": false,
+    "families": {
+      "contract_edges": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 64,
+        "weight": 0.3333333333333333
+      },
+      "production_distributions": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 120,
+        "weight": 0.3333333333333333
+      },
+      "production_shapes": {
+        "assessed": 0,
+        "passed": 0,
+        "rate": null,
+        "total": 12,
+        "weight": 0.3333333333333333
+      }
+    },
+    "hardware": {
+      "capability": "9.0",
+      "cuda": "13.0",
+      "driver": "595.112.13",
+      "memory_gb": 139.8,
+      "name": "NVIDIA H200",
+      "torch": "2.11.0+cu130"
+    },
+    "input_seed": 420001,
+    "isolation": "fresh-exec-leased-uid-v3",
+    "policy_eligible": false,
+    "protocol": {
+      "correctness_deck": "fp32-full-shape-distributions-v3",
+      "reference": "fp32-flashinfer-topk-v1",
+      "repeats": 30,
+      "timer": "isolated-request-wall-v1",
+      "warmup": 10
+    },
+    "score": 0.0,
+    "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+    "task": "deepselect-topk",
+    "training_reward": 0.0,
+    "version": "family-balanced-v1"
+  },
+  "grader_status": "failed",
+  "original_reward": 0,
+  "plan_fingerprint": "703daaeefd7db1318556c4979dc223f30540d9f4cce83689543e85fb77cde31e",
+  "policy": "base",
+  "policy_eligible": false,
+  "policy_sha256": "40bb66fed0d4f0570b2c2a55790a48739c04e1d664fa0103990094a9c3f430f6",
+  "seed": 420001,
+  "source_sha256": "beaad767270c6a8fb2fb4d4c6d910cd89ac66e636d4a321f3b7c62f0e5a5ecb5",
+  "status": "complete",
+  "submission_policy": {
+    "scope": "original automated source and runtime guards",
+    "status": "failed",
+    "version": "cuda-only-v2"
+  },
+  "task": "deepselect-topk",
+  "timing_complete": false,
+  "timing_diagnostics": [],
+  "timings": [],
+  "unscored_candidate_timings": []
+}

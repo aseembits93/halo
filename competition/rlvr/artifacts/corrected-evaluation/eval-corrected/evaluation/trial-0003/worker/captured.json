@@ -1,0 +1,7 @@
+{
+  "status": "eligible",
+  "path": "/tmp/halo-rlvr/outputs/081bfb2889834d5aa77725b92852ca6b/eval-corrected/evaluation/trial-0003/worker/submission.py",
+  "sha256": "c89c2432c52246e7864c02f5b38a541c5bdca083e8bbfac93da2d2257744206b",
+  "bytes": 346,
+  "entrypoint": "find_contours"
+}

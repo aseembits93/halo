@@ -1,0 +1,68 @@
+{
+  "status": "passed",
+  "scope": "complete compact and full public paired evaluation payloads",
+  "tool_version": "3.100.1",
+  "binary_sha256": "cedff9d0ce44d68d86d068e41337ca85677bb06ab8ed18e5bbaf9c547ec24509",
+  "flags": [
+    "--no-verification",
+    "--no-update",
+    "--no-ignore-tag",
+    "--fail-on-scan-errors",
+    "--json",
+    "--concurrency=4",
+    "--results=verified,unverified,unknown,filtered_unverified"
+  ],
+  "exit_code": 0,
+  "findings": [
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/public/dataset/evaluation/081bfb2889834d5aa77725b92852ca6b/audit/validation.json",
+      "line": 365,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/public/dataset/evaluation/081bfb2889834d5aa77725b92852ca6b/audit/validation.json",
+      "line": 364,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/archive/eval-corrected/evaluation/plan.json",
+      "line": 202,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/archive/eval-corrected/evaluation/plan.json",
+      "line": 201,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/public/dataset/evaluation/081bfb2889834d5aa77725b92852ca6b/eval-corrected/evaluation/plan.json",
+      "line": 202,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/public/dataset/evaluation/081bfb2889834d5aa77725b92852ca6b/eval-corrected/evaluation/plan.json",
+      "line": 201,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/archive/validation.json",
+      "line": 365,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    },
+    {
+      "detector": "ProtocolsIO",
+      "path": "/tmp/halo-completed-corrected-evaluation-archive/archive/validation.json",
+      "line": 364,
+      "classification": "Harbor 0.27.0 source SHA-256 verified against public PyPI wheel"
+    }
+  ],
+  "unresolved": 0,
+  "source_hash_proof": "public-source-hash-verification.json"
+}

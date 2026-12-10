@@ -1,0 +1,151 @@
+{
+  "artifacts": {
+    "adapter_hashes": "adapter-hashes.json",
+    "config": "frozen-config.json",
+    "identities": {
+      "base": "base-identity.json",
+      "trained": "trained-identity.json"
+    },
+    "plan": "plan.json",
+    "records": [
+      "trial-0000/record.json",
+      "trial-0001/record.json",
+      "trial-0002/record.json",
+      "trial-0003/record.json",
+      "trial-0004/record.json",
+      "trial-0005/record.json",
+      "trial-0006/record.json",
+      "trial-0007/record.json",
+      "trial-0008/record.json",
+      "trial-0009/record.json",
+      "trial-0010/record.json",
+      "trial-0011/record.json"
+    ]
+  },
+  "base": 0.0,
+  "bootstrap_resamples": 10000,
+  "bootstrap_seed": 73021,
+  "difference": 0.0,
+  "difference_ci95": null,
+  "episodes": 12,
+  "metric": "family-balanced-v1",
+  "pairs_per_task": 3,
+  "plan_fingerprint": "703daaeefd7db1318556c4979dc223f30540d9f4cce83689543e85fb77cde31e",
+  "tasks": {
+    "deepselect-topk": {
+      "base": {
+        "episodes": 3,
+        "families": {
+          "contract_edges": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 192
+          },
+          "production_distributions": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 360
+          },
+          "production_shapes": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 36
+          }
+        },
+        "full_correctness_rate": 0.0,
+        "mean_score": 0.0,
+        "original_success_rate": 0.0,
+        "policy_eligible_rate": 0.0
+      },
+      "difference": 0.0,
+      "difference_ci95": null,
+      "paired_differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trained": {
+        "episodes": 3,
+        "families": {
+          "contract_edges": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 192
+          },
+          "production_distributions": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 360
+          },
+          "production_shapes": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 36
+          }
+        },
+        "full_correctness_rate": 0.0,
+        "mean_score": 0.0,
+        "original_success_rate": 0.0,
+        "policy_eligible_rate": 0.0
+      }
+    },
+    "opencv-contours": {
+      "base": {
+        "episodes": 3,
+        "families": {
+          "micro_topologies": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 3072
+          },
+          "production_shapes": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 108
+          },
+          "structure_and_edges": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 288
+          }
+        },
+        "full_correctness_rate": 0.0,
+        "mean_score": 0.0,
+        "original_success_rate": 0.0,
+        "policy_eligible_rate": 0.0
+      },
+      "difference": 0.0,
+      "difference_ci95": null,
+      "paired_differences": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "trained": {
+        "episodes": 3,
+        "families": {
+          "micro_topologies": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 3072
+          },
+          "production_shapes": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 108
+          },
+          "structure_and_edges": {
+            "assessed": 0,
+            "passed": 0,
+            "total": 288
+          }
+        },
+        "full_correctness_rate": 0.0,
+        "mean_score": 0.0,
+        "original_success_rate": 0.0,
+        "policy_eligible_rate": 0.0
+      }
+    }
+  },
+  "trained": 0.0
+}
