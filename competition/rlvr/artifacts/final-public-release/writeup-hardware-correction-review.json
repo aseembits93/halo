@@ -1,0 +1,41 @@
+{
+  "description_changes": {
+    "README.md": {
+      "after": {
+        "bytes": 7001,
+        "sha256": "58742faebc21a324a97461f51536e71d4300d5ed97d7d2c454b96fb04b3f02b0"
+      },
+      "before": {
+        "bytes": 6997,
+        "sha256": "6bb363e223e3e7f65c1651e2f3baa0f6fbf330b8edb9bbc93340fe40a0453c74"
+      },
+      "replacements": 1
+    },
+    "index.html": {
+      "after": {
+        "bytes": 33708,
+        "sha256": "24dcd49b0be5f2c8f041eef80977597052279f4e5359cf64041618f17252e960"
+      },
+      "before": {
+        "bytes": 33700,
+        "sha256": "5d286d639e51b5071f046ad33d0d76aec5bf96fbe0aa257db5a23560df847a0d"
+      },
+      "replacements": 2
+    }
+  },
+  "expected_parent": "859174ee540d4662558eea3de6b05df6c4cf4cfc",
+  "inventory_sha256": "60c23ac3842aed2c6feea1093cfdf2f3b73ff6d49e92839cca4e5c902e325716",
+  "no_new_model_measurements": true,
+  "participant_title_preserved": true,
+  "payload_changed_paths": [
+    "README.md",
+    "index.html",
+    "source-records.json"
+  ],
+  "prior_verified_revision": "19d9d82c8f4eb867da076ee2a19586baebbaccbc",
+  "schema": 1,
+  "source_record_change": "Only generated_files README.md and index.html size/hash values updated.",
+  "status": "reviewed_parent_and_payload_verified",
+  "tree_sha256": "2f0a6a18075e2aaddedf666c26243c6c3f6741e6a00695f5ac34f2b2c8bbf560",
+  "unchanged_payload_file_count": 204
+}

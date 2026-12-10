@@ -1115,4 +1115,4 @@ extra:
   final_release_receipts: "competition/rlvr/artifacts/final-public-release"
   release_revision_scope: "The final release revisions identify cards and assembled evidence. public_dataset_revision and public_model_revision remain the immutable inputs used for measured reproduction and scoring; released training inputs and adapter bytes are unchanged."
   trajectory_scope: "The linked archive contains mini-swe-agent training-harness trajectories used for this submission. Codex implementation-session exports are not included."
-  final_release_writeup_revision: "19d9d82c8f4eb867da076ee2a19586baebbaccbc"
+  final_release_writeup_revision: "f3c67c47cf8de344f728673d7131cec6bb45cc6f"

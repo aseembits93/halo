@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "status": "public_static_page_and_repository_verified",
+  "revision": "f3c67c47cf8de344f728673d7131cec6bb45cc6f",
+  "space_url": "https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr",
+  "repository_payload_files_verified": 207,
+  "publication_receipt_sha256": "6afeb964549b74000292b647602d44de406d4e9005132c25233ca0a8b8fa146f",
+  "deployed_file_checks": {
+    "index.html": {
+      "status": 200,
+      "anonymous": true,
+      "served_bytes": 34297,
+      "served_sha256": "e07f64d77f2179fbd167e8c868bc237b74a74febd3a65a9457b1e1a3a0eae001",
+      "authored_bytes_sha256": "24dcd49b0be5f2c8f041eef80977597052279f4e5359cf64041618f17252e960",
+      "provider_metadata_removed_for_comparison": true
+    },
+    "source-records.json": {
+      "status": 200,
+      "anonymous": true,
+      "served_bytes": 150746,
+      "served_sha256": "df9e72092cd9a36eb4f44a2e3bf16d43280b4eb9d2f10ad8e265e4df0d86eb04",
+      "authored_bytes_sha256": "df9e72092cd9a36eb4f44a2e3bf16d43280b4eb9d2f10ad8e265e4df0d86eb04",
+      "provider_metadata_removed_for_comparison": false
+    }
+  },
+  "exact_provider_insertions": [
+    "<script>window.huggingface={variables:{\"SPACE_CREATOR_USER_ID\":\"698003a3ee7aa39f4e27b0f3\"}};</script>",
+    "<meta property=\"og:title\" content=\"Halo CUDA kernel-optimization RLVR\"><meta property=\"og:description\" content=\"Optimizing top-k and findContours on H200 (Hopper) GPUs\"><meta property=\"og:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/codecodes123/halo-cuda-rlvr.png\"><meta name=\"twitter:card\" content=\"summary_large_image\"><meta name=\"twitter:image\" content=\"https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/codecodes123/halo-cuda-rlvr.png\">"
+  ],
+  "no_signin_required": true,
+  "hardware_or_storage_requested": false,
+  "verified_at": "2026-12-10T04:00:52.500242+00:00",
+  "visual_review": {
+    "desktop": "Passed in native Zen Browser; participant title and H200 (Hopper) label visible without clipping.",
+    "scope": "Only title and hardware description text changed; no styles or evidence changed.",
+    "space_left_open": true
+  }
+}

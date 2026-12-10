@@ -3,7 +3,7 @@
   "status": "public_release_verified_participant_post_pending",
   "dataset_revision": "bc2300088e8ea6b6455d45ab942c444585dc374a",
   "model_revision": "724890aaa96018f75c09fa0e61a6a05ec0f66bb1",
-  "space_revision": "19d9d82c8f4eb867da076ee2a19586baebbaccbc",
+  "space_revision": "f3c67c47cf8de344f728673d7131cec6bb45cc6f",
   "writeup": "https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr",
   "executed_public_dataset_revision": "24cb5d55bf413e1109a68b35b1a8cfdca7c78559",
   "executed_public_model_revision": "95dc5d07a2a7d38b0b746af788bf2e9f30b3f7f5",
@@ -12,9 +12,10 @@
     "Complete anonymous byte readback for both final Hub payloads, 2799 dataset files and 16 model files. Original commit-returned verification failures are preserved; recovery made no new commit.",
     "Complete anonymous byte readback for all 207 static Space payload files. Four deployed endpoints were also checked; HF creator/social metadata insertions are documented separately from authored HTML.",
     "Space creation included a default starter index and stylesheet, so the initial publisher stopped before content commit. The exact bootstrap was inspected; unused style.css remains unchanged.",
-    "The final page update only removed a footer claim about scripts, because HF injects creator metadata. Generated source-records index hash changed with it; all raw evidence stayed identical.",
+    "The initial final-page update removed a footer claim about scripts, because HF injects creator metadata. Its original receipts remain preserved.",
     "Git history audit binds 3f199fdc, before this metadata publication update; new staged files receive a separate exact-index scan.",
-    "Public code final_review remains false and finetune.post empty until the participant supplies their actual X post URL."
+    "Public code final_review remains false and finetune.post empty until the participant supplies their actual X post URL.",
+    "The participant title from Space revision 859174ee540d4662558eea3de6b05df6c4cf4cfc is preserved. Three Blackwell descriptions now name the measured H200 (Hopper) hardware, and the two generated file hashes are refreshed. The other 204 payload files remain byte-identical. The corrected Space passed complete anonymous byte readback and live index/source-record checks; all earlier receipts remain unchanged."
   ],
   "receipt_files": {
     "dataset-publication-attempt.json": {
@@ -104,6 +105,26 @@
     "training-trajectory-audit.json": {
       "bytes": 3741,
       "sha256": "596d18913bb5049a7e20a031bc7872c03fd9d3507fc823b298e4104fe0030e4d"
+    },
+    "writeup-hardware-correction-inventory.json": {
+      "bytes": 39601,
+      "sha256": "60c23ac3842aed2c6feea1093cfdf2f3b73ff6d49e92839cca4e5c902e325716"
+    },
+    "writeup-hardware-correction-publication.json": {
+      "bytes": 163794,
+      "sha256": "6afeb964549b74000292b647602d44de406d4e9005132c25233ca0a8b8fa146f"
+    },
+    "writeup-hardware-correction-review.json": {
+      "bytes": 1366,
+      "sha256": "d0cfb8882d4a2a99cddd1fd1a28997d0a4428bbb0975094454fc473549ac06b2"
+    },
+    "writeup-hardware-correction-scan.json": {
+      "bytes": 6065,
+      "sha256": "00ccc6df93616aa02efeccd8a7ab1730a820bf5eb1a94129e4524e01a7c3ca05"
+    },
+    "writeup-hardware-correction-verification.json": {
+      "bytes": 2149,
+      "sha256": "d7d0a0942e569a3b68a4476f77e8e6d6da2676afe883230a9776bccad7d1daa2"
     }
   },
   "self_hash_scope": "This index is excluded from its own receipt map."

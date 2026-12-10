@@ -38,7 +38,7 @@ The first failed attempt remains preserved.
 command. Six trials per model scored 0.0, separately
 from the primary paired comparison. Neither study assessed candidate correctness.
 
-Hugging Face Jobs under `codecodes123` used one H200 at a time. Twenty-two
+Hugging Face Jobs under `codecodes123` used one H200 (Hopper) at a time. Twenty-two
 terminal jobs total 413 ceiling minutes and a USD 34.416529 compute upper
 estimate, within the USD 75 authorization; this is not invoiced billing.
 The [writeup](https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr) links the public
