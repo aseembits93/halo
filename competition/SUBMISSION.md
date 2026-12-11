@@ -42,9 +42,10 @@ Hugging Face Jobs under `codecodes123` used one H200 (Hopper) at a time. Twenty-
 terminal jobs total 413 ceiling minutes and a USD 34.416529 compute upper
 estimate, within the USD 75 authorization; this is not invoiced billing.
 The [writeup](https://huggingface.co/spaces/codecodes123/halo-cuda-rlvr) links the public
-model, dataset, evidence and training-harness trajectories. The participant's X
-post remains pending. Failed and stopped runs remain separate, with no replacement
-samples.
+model, dataset, evidence and training-harness trajectories. The participant's
+[X post](https://x.com/aseembits93/status/2131474063914893330) links the writeup;
+the manifest enables final review. Failed and stopped runs remain separate,
+with no replacement samples.
 
 The [provenance inventory](rlvr/provenance.json) credits Halo, Qwen, mini-swe-agent,
 Harbor, FlashInfer, OpenCV and the prior T4 task/verifier sources. The participant

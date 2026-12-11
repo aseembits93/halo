@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "public_release_verified_participant_post_pending",
+  "status": "public_release_verified_final_review_requested",
   "dataset_revision": "bc2300088e8ea6b6455d45ab942c444585dc374a",
   "model_revision": "724890aaa96018f75c09fa0e61a6a05ec0f66bb1",
   "space_revision": "f3c67c47cf8de344f728673d7131cec6bb45cc6f",
@@ -14,7 +14,7 @@
     "Space creation included a default starter index and stylesheet, so the initial publisher stopped before content commit. The exact bootstrap was inspected; unused style.css remains unchanged.",
     "The initial final-page update removed a footer claim about scripts, because HF injects creator metadata. Its original receipts remain preserved.",
     "Git history audit binds 3f199fdc, before this metadata publication update; new staged files receive a separate exact-index scan.",
-    "Public code final_review remains false and finetune.post empty until the participant supplies their actual X post URL.",
+    "The participant X post is public and links the writeup. The manifest records its URL and sets final_review to true; this does not claim an App receipt or competition acceptance.",
     "The participant title from Space revision 859174ee540d4662558eea3de6b05df6c4cf4cfc is preserved. Three Blackwell descriptions now name the measured H200 (Hopper) hardware, and the two generated file hashes are refreshed. The other 204 payload files remain byte-identical. The corrected Space passed complete anonymous byte readback and live index/source-record checks; all earlier receipts remain unchanged."
   ],
   "receipt_files": {
@@ -29,6 +29,10 @@
     "model-publication-attempt.json": {
       "bytes": 4122,
       "sha256": "36bed2fa045024837c1118193f5642c2d52a86ae0ae8207cdba62cdf07615ece"
+    },
+    "participant-post-verification.json": {
+      "bytes": 814,
+      "sha256": "3da2e6f374fd207322abbf2b75aacae81dbe9c71ecb8a56e973d1aae12e6f331"
     },
     "public-source-at-3f199fdc.json": {
       "bytes": 1535,
@@ -127,5 +131,6 @@
       "sha256": "d7d0a0942e569a3b68a4476f77e8e6d6da2676afe883230a9776bccad7d1daa2"
     }
   },
-  "self_hash_scope": "This index is excluded from its own receipt map."
+  "self_hash_scope": "This index is excluded from its own receipt map.",
+  "finetune_post": "https://x.com/aseembits93/status/2131474063914893330"
 }

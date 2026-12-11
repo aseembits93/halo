@@ -51,5 +51,6 @@ their recorded hashes, not a new independent runtime audit.
 
 The earlier [upload-failed attempt](artifacts/evaluation-attempt-1/source.json)
 has no durable trial records and an unknown executed trial count. None of its
-outcomes is inferred or included here. Clean training reproduction and scoring
-from the public adapter are separate checks and remain pending.
+outcomes is inferred or included here. [Clean training reproduction](STOCK_REPRODUCTION.md)
+and [public-adapter scoring](PUBLIC_SCORING.md#completed-validation) completed
+as separate checks.

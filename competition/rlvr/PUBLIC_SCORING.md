@@ -150,11 +150,12 @@ submission path, with capture reporting `missing_or_symlink_submission`.
 These standalone scores are separate from the primary alternating paired
 comparison and are never pooled into its confidence interval.
 
-The full raw retained mini/Harbor payload is staged for final public release at
-[public-scoring/fff0db5784fe4784ab988fcbc32d0426/](https://huggingface.co/datasets/codecodes123/halo-cuda-first-action-rlvr/tree/main/public-scoring/fff0db5784fe4784ab988fcbc32d0426).
+The full raw retained mini/Harbor payload is public at
+[public-scoring/fff0db5784fe4784ab988fcbc32d0426/](https://huggingface.co/datasets/codecodes123/halo-cuda-first-action-rlvr/tree/bc2300088e8ea6b6455d45ab942c444585dc374a/public-scoring/fff0db5784fe4784ab988fcbc32d0426).
 Its inventory records omitted runtime/model caches and any absent log prefixes;
 recorded package hashes do not independently rehash those absent bytes. The
 anonymous handoffs match the reviewed `token=False` source and are not a
-separate network capture. Final assembled-payload scans and publication remain
-pending. Successful clean stock retraining on base and head is a separate
-validation and remains pending.
+separate network capture. The [release receipts](artifacts/final-public-release/source.json)
+record completed payload scans, publication and anonymous byte verification.
+[Clean stock retraining](STOCK_REPRODUCTION.md) also completed on base and head
+as a separate validation.
